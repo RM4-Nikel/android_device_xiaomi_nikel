@@ -1,3 +1,6 @@
 # The stock HAL probes paths beneath the emulated-storage mount root.
 allow mediaserver storage_file:dir search;
 allow mediaserver storage_file:lnk_file read;
+
+# MTK camera/media path probes traverse /storage/self/primary via /mnt/user.
+allow mediaserver mnt_user_file:dir search;
