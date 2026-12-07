@@ -6,9 +6,14 @@
 Продукт сборки — `lineage_nikel`, архитектуры — ARM64 и ARM32.
 Дерево развивается поэтапно, с отдельными коммитами для подсистем.
 
-Проверены выбор продукта через `lunch`, сборка контрольного `boot.img`, приложения
-FMRadio, библиотек телефонии и нативных зависимостей. Проверки загрузки, камеры,
-звука, связи, FM, отпечатка и шифрования на телефоне ещё предстоят.
+2026-12-08 полный ZIP установлен через TWRP 3.2.1-1 без очистки Data.
+Подтверждены загрузка, Wi-Fi 5 ГГц, интернет, LTE-регистрация и обычный звонок
+со звуком в обе стороны без зависания после завершения. В журнале есть
+подтверждения DSP и модема, без сбросов в записанном тесте.
+[Отчёт установки ZIP](validation/2026-12-08-installed-zip.md).
+
+Камера, FM, отпечаток, шифрование, слот 2, входящие/экстренные звонки,
+Bluetooth/headset и длительная стабильность требуют отдельной проверки.
 
 Пользовательская часть отпечатка включает FPC и Goodix. Готовое ядро в этом дереве
 собрано с поддержкой Goodix. Для FPC потребуется соответствующая конфигурация ядра.
@@ -26,7 +31,8 @@ FMRadio, библиотек телефонии и нативных зависи�
 | `overlay/` | Настройки ресурсов Android для Nikel |
 | `sepolicy/` | Дополнения политики SELinux |
 | `ril-cm13/` | Адаптер MediaTek RIL для API телефонии CM13 |
-| `prebuilt/kernel` | Ядро в формате `Image.gz-dtb` |
+| `prebuilt/kernel-stock` | Проверенное стоковое ядро по умолчанию |
+| `prebuilt/kernel` | Ядро из исходников для отдельных тестов |
 | `proprietary-blobs.txt` | Список блобов, сгруппированный по подсистемам |
 | `patches/` | Изменения платформы, необходимые этому дереву |
 | `tools/` | Проверка vendor-файлов и загрузочного образа |
@@ -47,9 +53,10 @@ Java-сборки нужен Python 2.7 под именем `python`. Скрип
 `/home/ma3axata/nikel-validation/python2-bin`. Этот каталог можно добавить в начало
 `PATH` перед запуском Java-сборки.
 
-Готовое ядро собрано из коммита `70e2df0c7b9efa37b920a291ad6e32ac92d4ca98`
-с `nikel_defconfig` и GCC 4.9 из ALPS. Источник блобов — распакованный сток Nikel
-MIUI `V10.2.1.0.MBFMIXM`, Android 6.0.
+По умолчанию используется `prebuilt/kernel-stock` из оригинального Boot MIUI
+`V10.2.1.0.MBFMIXM`, проверенное с ramdisk LineageOS. Ядро из исходников
+сохранено в `prebuilt/kernel`: коммит `70e2df0c7b9efa37b920a291ad6e32ac92d4ca98`,
+`nikel_defconfig`, GCC 4.9 из ALPS. Блобы и аудиотаблицы — из того же стока.
 
 Исходники ядра доступны в репозитории проекта.
 [RM4-Nikel/android_kernel_xiaomi_nikel](https://github.com/RM4-Nikel/android_kernel_xiaomi_nikel)
@@ -77,6 +84,63 @@ git -C frameworks/av apply ../../device/xiaomi/nikel/patches/frameworks-av-camer
 ```
 
 ## Работа с vendor
+
+### Библиотеки MediaTek из ALPS
+
+В локальном `hardware/mediatek` подготовлены исходники для следующих замен.
+Они не входят в эти device/vendor репозитории; флаг ALPS требует их отдельно:
+
+| Подсистема | Модули |
+|---|---|
+| Графика и память | `libgralloc_extra`, `libion_mtk`, `libm4u`, `libbwc`, `librrc`, `memtrack.mt6797`, `libmtk_mmutils` |
+| Камера | `libcam.utils.cpuctrl`, `libcam_mmp` |
+| OpenMAX | `libMtkOmxCore`, `libstagefrighthw` |
+| Звук и FM | `libaudio_param_parser`, `libaudiosetting`, `libfmcust` |
+| ANT и ИК | `libantradio`, `consumerir.mt6797` |
+| Поиск в номеронабирателе | `libmtksqlite3_custom` |
+
+`librrc` и `libmtksqlite3_custom` собираются для ARM32. Остальные
+модули собираются для ARM32 и ARM64.
+`libgralloc_extra` обращается к стоковому HAL `gralloc.mt6797.so`.
+В `libion_mtk` функция `ion_alloc_camera` использует ID кучи 12, как в
+стоковой библиотеке Nikel.
+
+Обычная сборка использует стоковые копии. Для полной сборки с модулями ALPS
+используй отдельный выходной каталог, чтобы исключить повторное использование
+файлов от сборки со стоковыми библиотеками.
+
+```bash
+source build/envsetup.sh
+lunch lineage_nikel-userdebug
+OUT_DIR=out-nikel-alps NIKEL_BUILD_ALPS_LIBRARIES=true make -j8 bacon
+```
+
+Для отдельной проверки `libgralloc_extra` используй флаг
+`NIKEL_BUILD_GRALLOC_EXTRA_FROM_SOURCE=true` и цели
+`libgralloc_extra libgralloc_extra_32`.
+
+Проверены сборка отдельных модулей и их динамические зависимости. Экспорты
+совпадают со стоком с одним исключением: `libbwc` из ALPS, адаптированная
+для CM13, не экспортирует внутреннюю запись MTK Xlog из `setProfile`.
+Среди стоковых библиотек Nikel ссылок на неё нет. Полный ZIP для recovery
+собран. В target-files проверены 32 библиотеки из исходников и 497 стоковых
+файлов. Полный ZIP проверен на телефоне, см. отчёт выше.
+`audio-compat.mk` сохраняет стоковые `libaudio_param_parser` и `libaudiosetting`
+даже при включении остальных модулей ALPS.
+
+Сохраняются стоковые реализации `lights.mt6797` (в ALPS только RGB-каналы),
+`gps.mt6797` (другая реализация обмена с `mnld`), `libperfservicenative`
+(нет `PerfServiceNative_reInit`), `libmrdump` (нет функций DRAM log) и
+`libccci_util` (нет стоковых экспортов Xlog). `libmnl`, `libblisrc` и
+`libspeech_enh_lib` поставляются в ALPS готовыми бинарниками.
+
+| Стоковый HAL | Зависимость, которую нужно сохранить для Nikel |
+|---|---|
+| `camera.mt6797` | `libcameracustom` и настройки сенсоров, включая OV13853 и варианты S5K3L8. Эталонный ALPS-проект `nb6797_6c_m` использует другой набор сенсоров. |
+| `audio.primary.mt6797` | NVRAM и бинарные зависимости обработки звука, включая `libspeech_enh_lib` и `libblisrc`. Стоковые XML включены в vendor. `libaudio_param_parser` из исходников выбирает набор `b6a` при `BoardID=3`. |
+| `hwcomposer.mt6797` | Основная реализация HWC 1.5.0 в ALPS поставляется статическими ARM32 и ARM64 архивами из `vendor/nb/libs/mt6797_64`. Исходник `hwc.cpp` содержит обёртку. |
+
+### Извлечение блобов
 
 `proprietary-blobs.txt` содержит пути относительно `system/` стокового дампа.
 Запись `source:destination` задаёт другое имя при установке. Общие зависимости
@@ -136,15 +200,23 @@ make -j6 bacon
 ```
 
 Результат: `out/target/product/nikel/lineage-13.0-*-UNOFFICIAL-nikel.zip`.
-Первая полная сборка завершена успешно. Проверены CRC архива, OTA-подпись
-ключом testkey из исходников, проверка модели Nikel, контрольная сумма system,
-совпадение boot.img и всех 406 vendor-файлов в target-files.
-Это сборка userdebug с отладочными ключами. Загрузка и работа оборудования
-на телефоне пока не проверены.
+Проверенный ZIP: SHA-256
+`3aeb7f2ede6783f3de16956d5cca5356d2c2d65f124e64d75c27874b20f54cc8`.
+Проверены CRC ZIP, точное совпадение рабочего Boot, 177 файлов из восстановленного
+System и обе OTA-контрольные суммы раздела. Установка пишет System и Boot,
+не очищает Data и напрямую не прошивает recovery или заводские modem/NVRAM
+разделы. Автообновление recovery оставлять выключенным для сохранения TWRP.
+Сборка userdebug, ключи testkey. Проверено обновление рабочей установки;
+чистая установка без существующих данных отдельно не проверялась.
+
+Рабочая сборка использовала `OUT_DIR=out-nikel-alps` и
+`NIKEL_BUILD_ALPS_LIBRARIES=true`. Сохранять вместе стоковый audio HAL,
+Aurisys (библиотеку и параметры), SPM loader/firmware, права IPI и метки
+свойств речи. Не использовать прежние диагностические варианты без звука.
 
 Для сравнения с другим ядром можно задать `TARGET_PREBUILT_KERNEL` при сборке.
 Ядро должно иметь формат gzip с добавленным DTB. Скрипт `verify-boot.py` сверяет
-образ с `prebuilt/kernel` из этого дерева.
+образ с `prebuilt/kernel-stock` по умолчанию; для другого ядра есть `--kernel`.
 
 ```bash
 make -j4 bootimage TARGET_PREBUILT_KERNEL=/path/to/Image.gz-dtb

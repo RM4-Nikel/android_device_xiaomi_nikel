@@ -6,9 +6,14 @@ Device tree for LineageOS 13.0 based on Android 6.0.1, targeting MediaTek MT6797
 The build product is `lineage_nikel`, with ARM64 and ARM32 support.
 Development proceeds incrementally, with separate commits for each subsystem.
 
-Validation covers product selection through `lunch`, a control `boot.img` build,
-FMRadio, telephony libraries and native dependencies. On-device testing of boot,
-camera, audio, connectivity, FM, fingerprint and encryption is still pending.
+The full ZIP was installed through TWRP 3.2.1-1 without wiping Data on
+2026-12-08. Boot, Wi-Fi at 5 GHz, internet, LTE registration and an ordinary
+voice call with audio in both directions were confirmed on the phone. DSP and
+modem speech acknowledgements completed, with no modem reset or post-call hang
+in the captured test. See [installed ZIP validation](validation/2026-12-08-installed-zip.md).
+
+Camera, FM, fingerprint, encryption, slot 2, incoming/emergency calls,
+Bluetooth/headset calls and long-term stability still need separate validation.
 
 Fingerprint userspace includes FPC and Goodix support. The bundled prebuilt kernel
 is configured for Goodix. FPC requires a corresponding kernel configuration.
@@ -26,7 +31,8 @@ in permissive mode to collect SELinux denials during initial bring-up.
 | `overlay/` | Nikel-specific Android resource settings |
 | `sepolicy/` | Device SELinux policy additions |
 | `ril-cm13/` | MediaTek RIL adapter for the CM13 telephony API |
-| `prebuilt/kernel` | Kernel in `Image.gz-dtb` format |
+| `prebuilt/kernel-stock` | Default stock kernel validated on the phone |
+| `prebuilt/kernel` | Source-built kernel retained for explicit testing |
 | `proprietary-blobs.txt` | Blob list grouped by subsystem |
 | `patches/` | Platform changes required by this tree |
 | `tools/` | Vendor file and boot image verification |
@@ -47,10 +53,11 @@ the `python` link to Python 2 are in
 `/home/ma3axata/nikel-validation/python2-bin`. Add this directory to the beginning
 of `PATH` before running Java builds on this machine.
 
-The prebuilt kernel was built from commit
-`70e2df0c7b9efa37b920a291ad6e32ac92d4ca98`, using `nikel_defconfig` and GCC 4.9
-from ALPS. Blobs come from an unpacked Nikel MIUI `V10.2.1.0.MBFMIXM` stock dump
-based on Android 6.0.
+The default `prebuilt/kernel-stock` was extracted from the original Nikel
+MIUI `V10.2.1.0.MBFMIXM` Boot and validated with the Lineage ramdisk. The earlier
+source-built `prebuilt/kernel` comes from commit
+`70e2df0c7b9efa37b920a291ad6e32ac92d4ca98`, `nikel_defconfig`, and ALPS GCC 4.9.
+Stock blobs and audio tuning use the same Android 6.0 MIUI version.
 
 Kernel sources are available in the project repository.
 [RM4-Nikel/android_kernel_xiaomi_nikel](https://github.com/RM4-Nikel/android_kernel_xiaomi_nikel)
@@ -143,15 +150,28 @@ make -j6 bacon
 ```
 
 The resulting package is `out/target/product/nikel/lineage-13.0-*-UNOFFICIAL-nikel.zip`.
-The first full build completed successfully. ZIP CRC, the whole-file OTA signature
-with the source testkey, the Nikel device assertion, system payload checksum,
-boot image identity and all 406 vendor files in target-files were verified.
-This is a userdebug build signed with development test keys. Boot and hardware
-operation have not been tested on a phone.
+The verified package SHA-256 is
+`3aeb7f2ede6783f3de16956d5cca5356d2c2d65f124e64d75c27874b20f54cc8`.
+ZIP CRC, the exact working Boot, 177 files from the reconstructed System and
+both OTA System range hashes were checked. The installation writes System and
+Boot without wiping Data or directly writing recovery or factory modem/NVRAM
+partitions. Keep automatic recovery updating disabled to preserve TWRP.
+This is a userdebug build signed with development test keys. Validation covers
+an update over the working installation, rather than a clean Data partition.
+
+The tested local build used `OUT_DIR=out-nikel-alps` and
+`NIKEL_BUILD_ALPS_LIBRARIES=true`. Optional ALPS modules require the separately
+prepared sources under `hardware/mediatek`; these sources are not distributed
+in the device/vendor repositories. The default uses stock libraries.
+`audio-compat.mk` keeps matching stock `libaudio_param_parser` and
+`libaudiosetting` even when the other ALPS modules are enabled. Keep the stock
+HAL, Aurisys library/parameter bundle, SPM loader/firmware, IPI permissions and
+speech property labels together.
 
 To compare another kernel, set `TARGET_PREBUILT_KERNEL` when building.
 The kernel must use gzip format with an appended DTB. The `verify-boot.py` script
-compares the image with this tree's `prebuilt/kernel`.
+compares the image with `prebuilt/kernel-stock` by default; pass `--kernel`
+to verify an explicit alternative.
 
 ```bash
 make -j4 bootimage TARGET_PREBUILT_KERNEL=/path/to/Image.gz-dtb
