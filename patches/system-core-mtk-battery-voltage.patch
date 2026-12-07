@@ -1,0 +1,31 @@
+diff --git a/healthd/Android.mk b/healthd/Android.mk
+index f509aceed..2a0bed46a 100644
+--- a/healthd/Android.mk
++++ b/healthd/Android.mk
+@@ -31,6 +31,10 @@ LOCAL_UNSTRIPPED_PATH := $(TARGET_ROOT_OUT_SBIN_UNSTRIPPED)
+ 
+ LOCAL_CFLAGS := -D__STDC_LIMIT_MACROS -Werror
+ 
++ifeq ($(TARGET_BATTERY_VOLTAGE_IN_MILLIVOLTS),true)
++LOCAL_CFLAGS += -DMTK_BATTERY_VOLTAGE_MILLIVOLTS
++endif
++
+ HEALTHD_CHARGER_DEFINES := RED_LED_PATH \
+     GREEN_LED_PATH \
+     BLUE_LED_PATH \
+diff --git a/healthd/BatteryMonitor.cpp b/healthd/BatteryMonitor.cpp
+index 86a4fc629..9c95257c2 100644
+--- a/healthd/BatteryMonitor.cpp
++++ b/healthd/BatteryMonitor.cpp
+@@ -207,7 +207,11 @@ bool BatteryMonitor::update(void) {
+     props.batteryLevel = mBatteryFixedCapacity ?
+         mBatteryFixedCapacity :
+         getIntField(mHealthdConfig->batteryCapacityPath);
++#ifdef MTK_BATTERY_VOLTAGE_MILLIVOLTS
++    props.batteryVoltage = getIntField(mHealthdConfig->batteryVoltagePath);
++#else
+     props.batteryVoltage = getIntField(mHealthdConfig->batteryVoltagePath) / 1000;
++#endif
+ 
+     props.batteryTemperature = mBatteryFixedTemperature ?
+         mBatteryFixedTemperature :

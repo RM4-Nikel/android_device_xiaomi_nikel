@@ -58,5 +58,5 @@ WIFI_DRIVER_FW_PATH_STA := STA
 WIFI_DRIVER_FW_PATH_AP := AP
 WIFI_DRIVER_FW_PATH_P2P := P2P
 
-# Correct MT6797 battery voltage units using the board healthd hook.
-BOARD_HAL_STATIC_LIBRARIES += libhealthd.nikel
+# MT6797 voltage_now is already in millivolts.
+TARGET_BATTERY_VOLTAGE_IN_MILLIVOLTS := true
