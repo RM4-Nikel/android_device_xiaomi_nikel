@@ -1,2 +1,3 @@
 # The stock HAL probes paths beneath the emulated-storage mount root.
 allow mediaserver storage_file:dir search;
+allow mediaserver storage_file:lnk_file read;

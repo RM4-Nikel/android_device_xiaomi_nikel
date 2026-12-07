@@ -23,3 +23,10 @@
 /dev/mobicore  0600  system  system
 /dev/mobicore-user  0660  system  drmrpc
 /dev/uinput  0660  system  system
+
+# Stock exceptions to the radio-owned CCCI wildcard.
+/dev/ccci_pcm_rx 0660 audio audio
+/dev/ccci_pcm_tx 0660 audio audio
+/dev/ccci_aud 0660 audio audio
+/dev/ccci2_aud 0660 audio audio
+/dev/ccci3_aud 0660 audio audio
