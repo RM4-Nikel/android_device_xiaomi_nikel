@@ -506,3 +506,9 @@ etc/firmware/pcm_sodi.bin
 etc/firmware/pcm_sodi_by_mp1.bin
 etc/firmware/pcm_deepidle.bin
 etc/firmware/pcm_deepidle_by_mp1.bin
+
+# Audio - Aurisys speech processing library and parameters
+lib/libfvaudio_call.so
+lib64/libfvaudio_call.so
+etc/aurisys_param/FV-SAM-MTK2_call.dat
+etc/aurisys_param/b6a/FV-SAM-MTK2_call.dat
