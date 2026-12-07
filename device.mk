@@ -1,5 +1,8 @@
 $(call inherit-product-if-exists, vendor/xiaomi/nikel/nikel-vendor.mk)
 
+# Java heap sizing for Nikel with 3 GiB RAM.
+$(call inherit-product, frameworks/native/build/phone-xxhdpi-3072-dalvik-heap.mk)
+
 ifneq ($(wildcard vendor/xiaomi/nikel/nikel-vendor.mk),)
 PRODUCT_PACKAGES += libcurl libtinyxml
 PRODUCT_PACKAGES += libtinycompress librilutils libtinyalsa
