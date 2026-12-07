@@ -70,19 +70,18 @@ public class MediaTekRIL extends RIL implements CommandsInterface {
 
     private int[] dataCallCids = { -1, -1, -1, -1, -1 };
 
-    private Context mContext;
+    // Use BaseCommands.mContext, initialized before RIL starts its receiver.
     private TelephonyManager mTelephonyManager;
     private MtkEccList mEccList;
 
     //***** Constructors
     public MediaTekRIL(Context context, int preferredNetworkType, int cdmaSubscription) {
-        super(context, preferredNetworkType, cdmaSubscription, null);
+        this(context, preferredNetworkType, cdmaSubscription, null);
     }
 
     public MediaTekRIL(Context context, int preferredNetworkType,
             int cdmaSubscription, Integer instanceId) {
         super(context, preferredNetworkType, cdmaSubscription, instanceId);
-        mContext = context;
         mTelephonyManager = (TelephonyManager) context.getSystemService(Context.TELEPHONY_SERVICE);
         mEccList = new MtkEccList();
     }
