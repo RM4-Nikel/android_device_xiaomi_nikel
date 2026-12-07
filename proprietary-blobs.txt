@@ -461,6 +461,7 @@ bin/thermal
 bin/thermal_manager
 bin/thermald
 bin/thermalloadalgod
+lib/libthermalalgo.so
 
 # Performance - application coordination and resource control
 lib/libgas.so
