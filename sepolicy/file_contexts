@@ -14,3 +14,7 @@
 /dev/mobicore(-user)? u:object_r:tee_device:s0
 /dev/(goodix_fp|fpsensor) u:object_r:fingerprint_device:s0
 /dev/wmtWifi u:object_r:wmt_wifi_device:s0
+/dev/socket/rild[2-4] u:object_r:rild_socket:s0
+/dev/socket/rild-(ims|oem|mtk-ut|mtk-ut-2|mtk-modem|atci|mal|mal-at|vsim|mbim) u:object_r:rild_socket:s0
+/dev/ccci[^/]* u:object_r:radio_device:s0
+/dev/ttyC[^/]* u:object_r:radio_device:s0
