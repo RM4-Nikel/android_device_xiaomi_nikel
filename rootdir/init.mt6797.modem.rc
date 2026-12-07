@@ -4,6 +4,8 @@ on init
 on post-fs-data
     mkdir /data/ccci_cfg 0770 system radio
     mkdir /data/nvram/md 0770 root system
+    mkdir /data/nvram/md3 0770 root system
+    mkdir /data/md3 0770 root system
     chown radio radio /sys/kernel/ccci/boot
 
 # CCCI starts this after MD1 is ready, then starts ril-daemon-mtk.
@@ -54,4 +56,17 @@ service nvram_daemon /system/bin/nvram_daemon
     class main
     user root
     group system
+    oneshot
+
+# Stock secondary modem filesystem and boot coordination.
+service ccci3_fsd /system/bin/ccci_fsd 2
+    user radio
+    group radio system
+    class core
+    oneshot
+
+service ccci3_mdinit /system/bin/ccci_mdinit 2
+    user system
+    group radio system
+    class core
     oneshot
