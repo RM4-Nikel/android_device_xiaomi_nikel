@@ -46,3 +46,6 @@
 
 /system/bin/rilproxy u:object_r:rild_exec:s0
 /dev/socket/(mrild[2-4]?|msap_uim_socket[1-4]|rilproxy-(atci|mal)) u:object_r:rild_socket:s0
+
+/system/bin/spm_loader u:object_r:nikel_spm_loader_exec:s0
+/dev/spm u:object_r:nikel_spm_device:s0

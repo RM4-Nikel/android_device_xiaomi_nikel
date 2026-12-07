@@ -494,3 +494,15 @@ bin/rilproxy
 lib64/librilproxy.so
 lib64/librilproxyutils.so
 lib64/mtk-rilproxy.so
+
+# Power management - stock SPM loader and PCM firmware
+bin/spm_loader
+etc/firmware/pcm_suspend.bin
+etc/firmware/pcm_suspend_by_mp1.bin
+etc/firmware/pcm_vcorefs_lpm.bin
+etc/firmware/pcm_vcorefs_hpm.bin
+etc/firmware/pcm_vcorefs_ultra.bin
+etc/firmware/pcm_sodi.bin
+etc/firmware/pcm_sodi_by_mp1.bin
+etc/firmware/pcm_deepidle.bin
+etc/firmware/pcm_deepidle_by_mp1.bin

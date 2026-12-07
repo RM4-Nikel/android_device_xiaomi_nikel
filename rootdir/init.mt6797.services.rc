@@ -43,3 +43,10 @@ service mnld /system/xbin/mnld
     user gps
     group gps inet misc sdcard_rw sdcard_r media_rw system
     socket mnld stream 660 gps system
+
+# Stock loader triggers the kernel's dynamic PCM firmware requests through /dev/spm.
+service spm_script /system/bin/spm_loader
+    class core
+    user root
+    group root
+    oneshot
