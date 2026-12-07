@@ -90,6 +90,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     device/xiaomi/nikel/gps/agps_profiles_conf2.xml:system/etc/agps_profiles_conf2.xml
 
+# Recording profiles for the camera HAL IDs 0 and 1.
+PRODUCT_COPY_FILES += \
+    device/xiaomi/nikel/configs/media_profiles.xml:system/etc/media_profiles.xml
+
 # Stock MediaTek thermal policy.
 PRODUCT_COPY_FILES += \
     device/xiaomi/nikel/configs/thermal.conf:system/etc/.tp/thermal.conf
