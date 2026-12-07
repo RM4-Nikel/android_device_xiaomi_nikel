@@ -1,0 +1,2 @@
+# MTK GPS HAL sends commands to mnld over an abstract datagram socket.
+allow system_server mtk_daemon:unix_dgram_socket sendto;

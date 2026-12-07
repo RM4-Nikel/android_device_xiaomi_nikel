@@ -21,3 +21,5 @@
 
 # MTK NVRAM filesystem (includes factory audio calibration).
 /nvdata(/.*)? u:object_r:mtk_nvram_data_file:s0
+
+/dev/socket/(agpsd[23]?|mnld) u:object_r:gps_socket:s0
