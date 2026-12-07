@@ -3,6 +3,38 @@ $(call inherit-product-if-exists, vendor/xiaomi/nikel/nikel-vendor.mk)
 # Java heap sizing for Nikel with 3 GiB RAM.
 $(call inherit-product, frameworks/native/build/phone-xxhdpi-3072-dalvik-heap.mk)
 
+ifneq ($(filter true,$(NIKEL_BUILD_GRALLOC_EXTRA_FROM_SOURCE) $(NIKEL_BUILD_ALPS_LIBRARIES)),)
+PRODUCT_PACKAGES += libgralloc_extra
+PRODUCT_COPY_FILES_OVERRIDES += \
+    system/lib/libgralloc_extra.so \
+    system/lib64/libgralloc_extra.so
+endif
+
+ifeq ($(NIKEL_BUILD_ALPS_LIBRARIES),true)
+NIKEL_ALPS_LIBRARIES := \
+    libantradio \
+    libaudio_param_parser \
+    libaudiosetting \
+    libbwc \
+    libcam.utils.cpuctrl \
+    libcam_mmp \
+    libfmcust \
+    libion_mtk \
+    libm4u \
+    libMtkOmxCore \
+    libmtk_mmutils \
+    libstagefrighthw
+NIKEL_ALPS_HAL_MODULES := consumerir.mt6797 memtrack.mt6797
+
+PRODUCT_PACKAGES += $(NIKEL_ALPS_LIBRARIES) $(NIKEL_ALPS_HAL_MODULES) libmtksqlite3_custom librrc
+PRODUCT_COPY_FILES_OVERRIDES += $(foreach libdir,lib lib64, \
+    $(addsuffix .so,$(addprefix system/$(libdir)/,$(NIKEL_ALPS_LIBRARIES))) \
+    $(addsuffix .so,$(addprefix system/$(libdir)/hw/,$(NIKEL_ALPS_HAL_MODULES))))
+PRODUCT_COPY_FILES_OVERRIDES += \
+    system/lib/libmtksqlite3_custom.so \
+    system/lib/librrc.so
+endif
+
 include device/xiaomi/nikel/audio-compat.mk
 
 ifneq ($(wildcard vendor/xiaomi/nikel/nikel-vendor.mk),)
