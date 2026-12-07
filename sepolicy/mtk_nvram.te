@@ -4,3 +4,7 @@ type mtk_nvram_data_file, file_type;
 allow mediaserver mtk_nvram_data_file:dir rw_dir_perms;
 allow mediaserver mtk_nvram_data_file:file create_file_perms;
 allow mediaserver mtk_nvram_data_file:lnk_file r_file_perms;
+
+# Allow filesystem checks on the separate nvdata/nvcfg filesystems.
+type mtk_nvram_block_device, dev_type;
+allow fsck mtk_nvram_block_device:blk_file rw_file_perms;
