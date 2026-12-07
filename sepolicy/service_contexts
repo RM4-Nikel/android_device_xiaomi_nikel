@@ -1,0 +1,2 @@
+android.hardware.fingerprint.IGoodixFingerprintDaemon u:object_r:fingerprintd_service:s0
+goodixfingerprintd u:object_r:fingerprintd_service:s0

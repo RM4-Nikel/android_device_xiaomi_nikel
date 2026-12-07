@@ -3,6 +3,9 @@ on post-fs-data
     mkdir /data/app/mcRegistry/TbStorage 0775 system system
     mkdir /data/fpc 0770 system system
     mkdir /data/fpsensor 0770 system system
+    restorecon_recursive /data/app/mcRegistry
+    restorecon_recursive /data/fpc
+    restorecon_recursive /data/fpsensor
     chown system system /sys/bus/platform/devices/soc/soc:fpc_interrupt@0/irq
     chown system system /sys/bus/platform/devices/soc/soc:fpc_interrupt@0/clk_enable
     chown system system /sys/bus/platform/devices/soc/soc:fpc_interrupt@0/do_wakeup

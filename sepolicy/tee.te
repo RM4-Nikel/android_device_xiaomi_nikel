@@ -1,0 +1,3 @@
+# Trustonic registry and clients use the platform TEE domain.
+allow tee tee_data_file:dir create_dir_perms;
+allow fingerprintd tee:unix_stream_socket connectto;
