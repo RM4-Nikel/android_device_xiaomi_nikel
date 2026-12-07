@@ -65,6 +65,11 @@ it to another revision.
 |---|---|---|
 | `system-core-mtk-init.patch` | `system/core` | MTK RIL environment and disabling automatic startup of the standard rild |
 | `system-core-mtk-ril.patch` | `system/core` | CCMNI network ioctls for MediaTek RIL |
+| `system-core-mtk-xlog.patch` | `system/core` | Legacy xlog entry points for stock MTK HALs |
+| `system-core-mtk-throttle.patch` | `system/core` | `ifc_set_throttle` client used by the thermal daemon |
+| `netd-mtk-throttle.patch` | `system/netd` | MTK interface throttling commands |
+| `system-core-mtk-battery-voltage.patch` | `system/core` | Preserve MT6797 voltage values already expressed in millivolts |
+| `frameworks-av-mtk-audio-compat.patch` | `frameworks/av` | AudioSystem compatibility symbols; optional VoiceUnlock stays unsupported |
 | `frameworks-av-camera-flip.patch` | `frameworks/av` | `CameraParameters` symbols used by the stock camera |
 | `tinycompress-prebuilt-kernel.patch` | `external/tinycompress` | Bionic UAPI headers when using the Nikel prebuilt kernel |
 | `tinyalsa-prebuilt-kernel.patch` | `external/tinyalsa` | Exported UAPI headers with the Nikel prebuilt kernel |
