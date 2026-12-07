@@ -43,3 +43,6 @@
 /system/bin/viarild u:object_r:rild_exec:s0
 /dev/ttySDIO[0-9]* u:object_r:radio_device:s0
 /dev/socket/(rild-via|msap_c2k_socket[1-4]|rpc|rild-c2k-debug|rild-ctclient|rild-atci-c2k) u:object_r:rild_socket:s0
+
+/system/bin/rilproxy u:object_r:rild_exec:s0
+/dev/socket/(mrild[2-4]?|msap_uim_socket[1-4]|rilproxy-(atci|mal)) u:object_r:rild_socket:s0

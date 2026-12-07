@@ -488,3 +488,9 @@ bin/viarild
 lib/libc2kril.so
 lib/libviatelecom-withuim-ril.so
 lib64/librpcril.so
+
+# C2K - shared RIL proxy frontend
+bin/rilproxy
+lib64/librilproxy.so
+lib64/librilproxyutils.so
+lib64/mtk-rilproxy.so

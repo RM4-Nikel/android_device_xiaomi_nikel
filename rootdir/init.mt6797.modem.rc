@@ -19,10 +19,10 @@ service gsm0710muxd /system/bin/gsm0710muxd -s /dev/ttyC0 -f 512 -n 8 -m basic
 service ril-daemon-mtk /system/bin/mtkrild
     class core
     disabled
-    socket rild stream 660 root radio
-    socket rild2 stream 660 root radio
-    socket rild3 stream 660 root radio
-    socket rild4 stream 660 root radio
+    socket mrild stream 660 root radio
+    socket mrild2 stream 660 root radio
+    socket mrild3 stream 660 root radio
+    socket mrild4 stream 660 root radio
     socket rild-ims stream 660 root radio
     socket rild-debug stream 660 radio system
     socket rild-oem stream 660 radio system
@@ -34,8 +34,10 @@ service ril-daemon-mtk /system/bin/mtkrild
     socket rild-mal-at stream 660 radio system
     socket rild-vsim stream 660 root radio
     socket rild-mbim stream 660 root radio
-    socket sap_uim_socket1 stream 660 bluetooth bluetooth
-    socket sap_uim_socket2 stream 660 bluetooth bluetooth
+    socket msap_uim_socket1 stream 660 radio radio
+    socket msap_uim_socket2 stream 660 radio radio
+    socket msap_uim_socket3 stream 660 radio radio
+    socket msap_uim_socket4 stream 660 radio radio
     user root
     group radio cache inet misc audio sdcard_r sdcard_rw log system
     oneshot
@@ -83,6 +85,27 @@ service viarild /system/bin/viarild -l /system/lib/libviatelecom-withuim-ril.so 
     socket rild-c2k-debug stream 660 radio system
     socket rild-ctclient stream 660 radio system
     socket rild-atci-c2k stream 660 radio system
+    group radio cache inet misc audio sdcard_r sdcard_rw log system
+    disabled
+    oneshot
+
+# The main MTK RIL requests the proxy after native modem initialization.
+on property:ril.rilproxy=1
+    start ril-proxy
+
+service ril-proxy /system/bin/rilproxy -l mtk-rilproxy.so
+    class core
+    socket rild stream 660 root radio
+    socket rild2 stream 660 root radio
+    socket rild3 stream 660 root radio
+    socket rild4 stream 660 root radio
+    socket rilproxy-atci stream 660 root radio
+    socket rilproxy-mal stream 660 radio system
+    socket sap_uim_socket1 stream 660 bluetooth bluetooth
+    socket sap_uim_socket2 stream 660 bluetooth bluetooth
+    socket sap_uim_socket3 stream 660 bluetooth bluetooth
+    socket sap_uim_socket4 stream 660 bluetooth bluetooth
+    user root
     group radio cache inet misc audio sdcard_r sdcard_rw log system
     disabled
     oneshot
