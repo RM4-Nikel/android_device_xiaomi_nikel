@@ -1,0 +1,40 @@
+diff --git a/res/values/config.xml b/res/values/config.xml
+index d43fa3141..a21676f65 100644
+--- a/res/values/config.xml
++++ b/res/values/config.xml
+@@ -21,4 +21,6 @@
+     <integer name="max_video_recording_length">0</integer>
+     <!-- Disable on products whose front HAL advertises a broken HDR path. -->
+     <bool name="camera_hdr_front_supported">true</bool>
++    <!-- HAL1 products may opt into the classic PhotoModule. -->
++    <bool name="camera_use_capture_module">true</bool>
+ </resources>
+diff --git a/src/com/android/camera/CameraActivity.java b/src/com/android/camera/CameraActivity.java
+index 5ac39bf24..9ff5bc471 100644
+--- a/src/com/android/camera/CameraActivity.java
++++ b/src/com/android/camera/CameraActivity.java
+@@ -1470,7 +1470,8 @@ public class CameraActivity extends QuickActivity
+         mSettingsManager = getServices().getSettingsManager();
+         mSoundPlayer = new SoundPlayer(mAppContext);
+         mFeatureConfig = OneCameraFeatureConfigCreator.createDefault(getContentResolver(),
+-                getServices().getMemoryManager());
++                getServices().getMemoryManager(),
++                getResources().getBoolean(R.bool.camera_use_capture_module));
+         mFatalErrorHandler = new FatalErrorHandlerImpl(this);
+         checkPermissions();
+         if (!mHasCriticalPermissions) {
+diff --git a/src/com/android/camera/one/config/OneCameraFeatureConfigCreator.java b/src/com/android/camera/one/config/OneCameraFeatureConfigCreator.java
+index 0cedb183e..9e062a915 100644
+--- a/src/com/android/camera/one/config/OneCameraFeatureConfigCreator.java
++++ b/src/com/android/camera/one/config/OneCameraFeatureConfigCreator.java
+@@ -39,9 +39,7 @@ public class OneCameraFeatureConfigCreator {
+      * Create the default camera feature config.
+      */
+     public static OneCameraFeatureConfig createDefault(ContentResolver contentResolver,
+-            MemoryManager memoryManager) {
+-        // Enable CaptureModule on all M devices.
+-        boolean useCaptureModule = true;
++            MemoryManager memoryManager, boolean useCaptureModule) {
+         Log.i(TAG, "CaptureModule? " + useCaptureModule);
+ 
+         // HDR+ has multiple levels of support.

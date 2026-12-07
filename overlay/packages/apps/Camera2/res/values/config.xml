@@ -2,4 +2,6 @@
 <resources>
     <!-- Stock MorphoHdrShot crashes for OpenID 1 with a missing stream provider. -->
     <bool name="camera_hdr_front_supported">false</bool>
+    <!-- Use direct Camera API1 with the stock HAL1 capture pipeline. -->
+    <bool name="camera_use_capture_module">false</bool>
 </resources>
