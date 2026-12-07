@@ -39,3 +39,7 @@
 /dev/otp u:object_r:mtk_otp_device:s0
 
 /dev/radio(/.*)? u:object_r:radio_device:s0
+
+/system/bin/viarild u:object_r:rild_exec:s0
+/dev/ttySDIO[0-9]* u:object_r:radio_device:s0
+/dev/socket/(rild-via|msap_c2k_socket[1-4]|rpc|rild-c2k-debug|rild-ctclient|rild-atci-c2k) u:object_r:rild_socket:s0

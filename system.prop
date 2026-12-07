@@ -12,3 +12,12 @@ ro.telephony.default_network=9,9
 ro.mtk_gemini_support=1
 persist.radio.gemini_support=1
 ril.current.share_modem=2
+
+# Stock modem feature flags used by the paired MD1/MD3 native RILs.
+ro.mtk_lte_support=1
+ro.mtk_c2k_support=1
+ro.mtk_srlte_support=1
+ro.c2k.irat.support=1
+ro.mtk.c2k.slot2.support=1
+mtk.eccci.c2k=enabled
+ro.mtk.c2k.om.mode=cllwtg

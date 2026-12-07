@@ -482,3 +482,9 @@ lib64/libmrdump.so
 # Database - MediaTek SQLite extensions
 lib/libmtksqlite3_android.so
 lib/libmtksqlite3_custom.so
+
+# C2K - secondary modem control and RPC
+bin/viarild
+lib/libc2kril.so
+lib/libviatelecom-withuim-ril.so
+lib64/librpcril.so
