@@ -52,6 +52,7 @@ lib64/libantradio.so
 
 # Connectivity - WMT loader and shared firmware
 bin/wmt_loader
+bin/6620_launcher
 etc/firmware/ROMv3_patch_1_0_hdr.bin
 etc/firmware/ROMv3_patch_1_1_hdr.bin
 etc/firmware/WMT_SOC.cfg

@@ -4,6 +4,12 @@ service wmtLoader /system/bin/wmt_loader
     group root
     oneshot
 
+# Stock WMT transport setup and firmware-request handler.
+service conn_launcher /system/bin/6620_launcher -p /system/etc/firmware/
+    class main
+    user system
+    group system
+
 service thermal_manager /system/bin/thermal_manager
     class main
     user root
