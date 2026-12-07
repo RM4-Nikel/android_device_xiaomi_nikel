@@ -5,3 +5,8 @@ allow hostapd wmt_wifi_device:chr_file rw_file_perms;
 
 # netd performs firmware/mode reload before supplicant starts; WMT creates p2p0 here.
 allow netd wmt_wifi_device:chr_file rw_file_perms;
+
+# WMT reads calibration in kernel context through the /data/nvram symlink.
+type mtk_wifi_nvram_file, file_type;
+allow kernel mtk_nvram_data_file:dir search;
+allow kernel mtk_wifi_nvram_file:file r_file_perms;
