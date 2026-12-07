@@ -1,0 +1,6 @@
+type mtk_nvram_data_file, file_type;
+
+# The stock audio HAL reads and updates its calibration records through libnvram.
+allow mediaserver mtk_nvram_data_file:dir rw_dir_perms;
+allow mediaserver mtk_nvram_data_file:file create_file_perms;
+allow mediaserver mtk_nvram_data_file:lnk_file r_file_perms;

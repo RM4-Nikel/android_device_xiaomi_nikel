@@ -18,3 +18,6 @@
 /dev/socket/rild-(ims|oem|mtk-ut|mtk-ut-2|mtk-modem|atci|mal|mal-at|vsim|mbim) u:object_r:rild_socket:s0
 /dev/ccci[^/]* u:object_r:radio_device:s0
 /dev/ttyC[^/]* u:object_r:radio_device:s0
+
+# MTK NVRAM filesystem (includes factory audio calibration).
+/nvdata(/.*)? u:object_r:mtk_nvram_data_file:s0
