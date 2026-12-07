@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Stock MorphoHdrShot crashes for OpenID 1 with a missing stream provider. -->
+    <bool name="camera_hdr_front_supported">false</bool>
+</resources>

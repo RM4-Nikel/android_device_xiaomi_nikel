@@ -1,0 +1,55 @@
+diff --git a/res/values/config.xml b/res/values/config.xml
+index 33e1e146b..d43fa3141 100644
+--- a/res/values/config.xml
++++ b/res/values/config.xml
+@@ -19,4 +19,6 @@
+ <resources>
+     <!-- Maximum recording length in milliseconds. 0 means unlimited. -->
+     <integer name="max_video_recording_length">0</integer>
++    <!-- Disable on products whose front HAL advertises a broken HDR path. -->
++    <bool name="camera_hdr_front_supported">true</bool>
+ </resources>
+diff --git a/src/com/android/camera/CaptureModule.java b/src/com/android/camera/CaptureModule.java
+index 640da4fd5..8530de620 100644
+--- a/src/com/android/camera/CaptureModule.java
++++ b/src/com/android/camera/CaptureModule.java
+@@ -699,7 +699,7 @@ public class CaptureModule extends CameraModule implements
+         mHdrPlusEnabled = mStickyGcamCamera || mAppController.getSettingsManager().getInteger(
+                 SettingsManager.SCOPE_GLOBAL, Keys.KEY_CAMERA_HDR_PLUS) == 1;
+ 
+-        mHdrSceneEnabled = !mStickyGcamCamera && mAppController.getSettingsManager().getBoolean(
++        mHdrSceneEnabled = isHdrSceneAllowed() && !mStickyGcamCamera && mAppController.getSettingsManager().getBoolean(
+               SettingsManager.SCOPE_GLOBAL, Keys.KEY_CAMERA_HDR);
+ 
+         // This means we are resuming with an existing preview texture. This
+@@ -768,6 +768,11 @@ public class CaptureModule extends CameraModule implements
+         }
+     }
+ 
++    private boolean isHdrSceneAllowed() {
++        return mCameraFacing != Facing.FRONT ||
++                mContext.getResources().getBoolean(R.bool.camera_hdr_front_supported);
++    }
++
+     @Override
+     public HardwareSpec getHardwareSpec() {
+         return new HardwareSpec() {
+@@ -778,6 +783,9 @@ public class CaptureModule extends CameraModule implements
+ 
+             @Override
+             public boolean isHdrSupported() {
++                if (!isHdrSceneAllowed()) {
++                    return false;
++                }
+                 if (ApiHelper.IS_NEXUS_4 && is16by9AspectRatio(mPictureSize)) {
+                     Log.v(TAG, "16:9 N4, no HDR support");
+                     return false;
+@@ -1097,7 +1105,7 @@ public class CaptureModule extends CameraModule implements
+                         mHdrPlusEnabled = hdrEnabled == 1;
+                         switchCamera();
+                     } else {
+-                        mHdrSceneEnabled = hdrEnabled == 1;
++                        mHdrSceneEnabled = isHdrSceneAllowed() && hdrEnabled == 1;
+                     }
+                 }
+             };
