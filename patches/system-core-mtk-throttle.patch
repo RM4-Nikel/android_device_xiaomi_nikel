@@ -1,0 +1,85 @@
+diff --git a/include/netutils/ifc.h b/include/netutils/ifc.h
+index c88c8c824..c12f7e892 100644
+--- a/include/netutils/ifc.h
++++ b/include/netutils/ifc.h
+@@ -23,6 +23,7 @@
+ __BEGIN_DECLS
+ 
+ extern int ifc_init(void);
++extern int ifc_set_throttle(const char *ifname, int rxKbps, int txKbps);
+ extern void ifc_close(void);
+ 
+ extern int ifc_get_ifindex(const char *name, int *if_indexp);
+diff --git a/libnetutils/ifc_utils.c b/libnetutils/ifc_utils.c
+index ba7137878..481193a06 100644
+--- a/libnetutils/ifc_utils.c
++++ b/libnetutils/ifc_utils.c
+@@ -21,6 +21,8 @@
+ #include <errno.h>
+ 
+ #include <sys/socket.h>
++#include <sys/un.h>
++#include <sys/time.h>
+ #include <sys/select.h>
+ #include <sys/types.h>
+ #include <netinet/in.h>
+@@ -778,3 +780,59 @@ int ifc_set_txq_state(const char *ifname, int state)
+     close(ctl_sock);
+     return ret;
+ }
++
++/* MTK thermal uses the legacy netd rate-limiting command. */
++int ifc_set_throttle(const char *ifname, int rxKbps, int txKbps)
++{
++    int fd, saved_errno = 0, rc = -1;
++    struct sockaddr_un address;
++    struct timeval timeout = { 5, 0 };
++    char command[128], response[256];
++    size_t sent = 0, used = 0;
++    int length;
++    if (ifname == NULL || strnlen(ifname, IFNAMSIZ) >= IFNAMSIZ ||
++        rxKbps < -1 || txKbps < -1) { errno = EINVAL; return -1; }
++    for (const char *p = ifname; *p; ++p) {
++        if (!((*p >= 'a' && *p <= 'z') || (*p >= 'A' && *p <= 'Z') ||
++              (*p >= '0' && *p <= '9') || *p == '_' || *p == '-' ||
++              *p == '.' || *p == ':')) { errno = EINVAL; return -1; }
++    }
++    if (*ifname == '\0') { errno = EINVAL; return -1; }
++    fd = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0);
++    if (fd < 0) return -1;
++    setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
++    setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &timeout, sizeof(timeout));
++    memset(&address, 0, sizeof(address));
++    address.sun_family = AF_UNIX;
++    strlcpy(address.sun_path, "/dev/socket/netd", sizeof(address.sun_path));
++    if (TEMP_FAILURE_RETRY(connect(fd, (struct sockaddr *)&address, sizeof(address))) < 0)
++        goto out;
++    length = snprintf(command, sizeof(command), "1 interface setthrottle %s %d %d",
++                      ifname, rxKbps, txKbps);
++    if (length < 0 || (size_t)length >= sizeof(command)) { errno = EINVAL; goto out; }
++    while (sent < (size_t)length + 1) {
++        ssize_t written = TEMP_FAILURE_RETRY(send(fd, command + sent,
++                                  (size_t)length + 1 - sent, MSG_NOSIGNAL));
++        if (written <= 0) { if (!written) errno = EIO; goto out; }
++        sent += written;
++    }
++    while (used < sizeof(response) - 1) {
++        ssize_t count = TEMP_FAILURE_RETRY(read(fd, response + used, 1));
++        if (count <= 0) { if (!count) errno = EIO; goto out; }
++        if (response[used++] == '\0') {
++            int code, sequence;
++            if (sscanf(response, "%d %d", &code, &sequence) == 2 && sequence == 1 &&
++                code >= 200 && code < 600) {
++                if (code == 200) rc = 0; else errno = EIO;
++                goto out;
++            }
++            used = 0;
++        }
++    }
++    errno = EMSGSIZE;
++out:
++    saved_errno = errno;
++    close(fd);
++    if (rc < 0) errno = saved_errno;
++    return rc;
++}
