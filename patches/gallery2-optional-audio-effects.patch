@@ -1,0 +1,30 @@
+diff --git a/src/com/android/gallery3d/app/MovieActivity.java b/src/com/android/gallery3d/app/MovieActivity.java
+index fe0539047..e16f61437 100644
+--- a/src/com/android/gallery3d/app/MovieActivity.java
++++ b/src/com/android/gallery3d/app/MovieActivity.java
+@@ -444,11 +444,23 @@ public class MovieActivity extends Activity {
+     public void initEffects(int sessionId) {
+         // Singleton instance
+         if ((mBassBoostEffect == null) && mBassBoostSupported) {
+-            mBassBoostEffect = new BassBoost(0, sessionId);
++            try {
++                mBassBoostEffect = new BassBoost(0, sessionId);
++            } catch (RuntimeException e) {
++                // A listed effect may still be unavailable for this audio session.
++                mBassBoostSupported = false;
++                Log.w(TAG, "BassBoost unavailable; continuing video playback", e);
++            }
+         }
+ 
+         if ((mVirtualizerEffect == null) && mVirtualizerSupported) {
+-            mVirtualizerEffect = new Virtualizer(0, sessionId);
++            try {
++                mVirtualizerEffect = new Virtualizer(0, sessionId);
++            } catch (RuntimeException e) {
++                // A listed effect may still be unavailable for this audio session.
++                mVirtualizerSupported = false;
++                Log.w(TAG, "Virtualizer unavailable; continuing video playback", e);
++            }
+         }
+ 
+         if (mIsHeadsetOn || isBtHeadsetConnected()) {
