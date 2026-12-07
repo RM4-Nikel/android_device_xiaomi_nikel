@@ -102,6 +102,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     device/xiaomi/nikel/rootdir/fstab.mt6797:root/fstab.mt6797 \
     device/xiaomi/nikel/rootdir/init.mt6797.rc:root/init.mt6797.rc \
+    device/xiaomi/nikel/rootdir/init.mt6797.usb.rc:root/init.mt6797.usb.rc \
     device/xiaomi/nikel/rootdir/init.mt6797.services.rc:root/init.mt6797.services.rc \
     device/xiaomi/nikel/rootdir/init.mt6797.modem.rc:root/init.mt6797.modem.rc \
     device/xiaomi/nikel/rootdir/init.mt6797.fingerprint.rc:root/init.mt6797.fingerprint.rc \
