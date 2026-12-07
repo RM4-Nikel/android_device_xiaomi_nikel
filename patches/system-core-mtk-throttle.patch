@@ -11,7 +11,7 @@ index c88c8c824..c12f7e892 100644
  
  extern int ifc_get_ifindex(const char *name, int *if_indexp);
 diff --git a/libnetutils/ifc_utils.c b/libnetutils/ifc_utils.c
-index ba7137878..481193a06 100644
+index ba7137878..b52ca92d5 100644
 --- a/libnetutils/ifc_utils.c
 +++ b/libnetutils/ifc_utils.c
 @@ -21,6 +21,8 @@
@@ -23,7 +23,7 @@ index ba7137878..481193a06 100644
  #include <sys/select.h>
  #include <sys/types.h>
  #include <netinet/in.h>
-@@ -778,3 +780,59 @@ int ifc_set_txq_state(const char *ifname, int state)
+@@ -778,3 +780,61 @@ int ifc_set_txq_state(const char *ifname, int state)
      close(ctl_sock);
      return ret;
  }
@@ -37,9 +37,10 @@ index ba7137878..481193a06 100644
 +    char command[128], response[256];
 +    size_t sent = 0, used = 0;
 +    int length;
++    const char *p;
 +    if (ifname == NULL || strnlen(ifname, IFNAMSIZ) >= IFNAMSIZ ||
 +        rxKbps < -1 || txKbps < -1) { errno = EINVAL; return -1; }
-+    for (const char *p = ifname; *p; ++p) {
++    for (p = ifname; *p; ++p) {
 +        if (!((*p >= 'a' && *p <= 'z') || (*p >= 'A' && *p <= 'Z') ||
 +              (*p >= '0' && *p <= '9') || *p == '_' || *p == '-' ||
 +              *p == '.' || *p == ':')) { errno = EINVAL; return -1; }
@@ -47,8 +48,9 @@ index ba7137878..481193a06 100644
 +    if (*ifname == '\0') { errno = EINVAL; return -1; }
 +    fd = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0);
 +    if (fd < 0) return -1;
-+    setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
-+    setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &timeout, sizeof(timeout));
++    if (setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout)) < 0 ||
++        setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &timeout, sizeof(timeout)) < 0)
++        goto out;
 +    memset(&address, 0, sizeof(address));
 +    address.sun_family = AF_UNIX;
 +    strlcpy(address.sun_path, "/dev/socket/netd", sizeof(address.sun_path));
