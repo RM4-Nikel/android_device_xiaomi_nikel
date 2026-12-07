@@ -313,6 +313,7 @@ lib64/libvcodecdrv.so
 # Radio - RIL, CCCI and modem firmware
 bin/ccci_fsd
 bin/ccci_mdinit
+bin/gsm0710muxd
 bin/mtkrild
 etc/firmware/dsp_1_ulwctg_n.bin
 etc/firmware/modem_1_ulwctg_n.img

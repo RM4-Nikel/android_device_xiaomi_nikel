@@ -3,8 +3,17 @@ on post-fs-data
     mkdir /data/nvram/md 0770 root system
     chown radio radio /sys/kernel/ccci/boot
 
+# CCCI starts this after MD1 is ready, then starts ril-daemon-mtk.
+service gsm0710muxd /system/bin/gsm0710muxd -s /dev/ttyC0 -f 512 -n 8 -m basic
+    class core
+    user root
+    group radio cache inet misc
+    disabled
+    oneshot
+
 service ril-daemon-mtk /system/bin/mtkrild
-    class main
+    class core
+    disabled
     socket rild stream 660 root radio
     socket rild2 stream 660 root radio
     socket rild3 stream 660 root radio
