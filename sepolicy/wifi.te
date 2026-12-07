@@ -1,0 +1,4 @@
+type wmt_wifi_device, dev_type;
+allow system_server wmt_wifi_device:chr_file rw_file_perms;
+allow wpa wmt_wifi_device:chr_file rw_file_perms;
+allow hostapd wmt_wifi_device:chr_file rw_file_perms;

@@ -13,3 +13,4 @@
 /data/(fpc|fpsensor)(/.*)? u:object_r:fingerprintd_data_file:s0
 /dev/mobicore(-user)? u:object_r:tee_device:s0
 /dev/(goodix_fp|fpsensor) u:object_r:fingerprint_device:s0
+/dev/wmtWifi u:object_r:wmt_wifi_device:s0
