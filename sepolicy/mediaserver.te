@@ -4,3 +4,6 @@ allow mediaserver storage_file:lnk_file read;
 
 # MTK camera/media path probes traverse /storage/self/primary via /mnt/user.
 allow mediaserver mnt_user_file:dir search;
+
+# MTK camera preview waits for SensorService during sensor-listener setup.
+allow mediaserver sensorservice_service:service_manager find;
