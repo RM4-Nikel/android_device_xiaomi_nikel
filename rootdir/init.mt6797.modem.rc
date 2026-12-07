@@ -1,3 +1,6 @@
+on init
+    mkdir /dev/radio 0770 radio radio
+
 on post-fs-data
     mkdir /data/ccci_cfg 0770 system radio
     mkdir /data/nvram/md 0770 root system

@@ -37,3 +37,5 @@
 /nvdata/APCFG/APRDEB/WIFI(_CUSTOM)? u:object_r:mtk_wifi_nvram_file:s0
 
 /dev/otp u:object_r:mtk_otp_device:s0
+
+/dev/radio(/.*)? u:object_r:radio_device:s0
