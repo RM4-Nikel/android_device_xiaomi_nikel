@@ -51,3 +51,6 @@
 /dev/spm u:object_r:nikel_spm_device:s0
 
 /dev/audio_ipi u:object_r:audio_device:s0
+
+/dev/Vcodec u:object_r:video_device:s0
+/dev/MTK_SMI u:object_r:nikel_smi_device:s0

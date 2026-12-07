@@ -39,3 +39,7 @@
 
 # Stock OpenDSP speech transport; requires the stock SPM firmware loader.
 /dev/audio_ipi 0640 media media
+
+# Stock hardware video codec and memory-bandwidth controller ownership.
+/dev/Vcodec 0660 media system
+/dev/MTK_SMI 0660 media media
