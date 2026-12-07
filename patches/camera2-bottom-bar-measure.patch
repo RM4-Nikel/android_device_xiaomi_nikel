@@ -1,0 +1,12 @@
+diff --git a/src/com/android/camera/ui/BottomBar.java b/src/com/android/camera/ui/BottomBar.java
+index 7369778fc..c024138bd 100644
+--- a/src/com/android/camera/ui/BottomBar.java
++++ b/src/com/android/camera/ui/BottomBar.java
+@@ -345,6 +345,7 @@ public class BottomBar extends FrameLayout {
+         final int measureWidth = MeasureSpec.getSize(widthMeasureSpec);
+         final int measureHeight = MeasureSpec.getSize(heightMeasureSpec);
+         if (measureWidth == 0 || measureHeight == 0) {
++            super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+             return;
+         }
+ 
