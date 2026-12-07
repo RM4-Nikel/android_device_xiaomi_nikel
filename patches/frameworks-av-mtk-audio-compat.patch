@@ -1,0 +1,73 @@
+diff --git a/include/media/AudioSystem.h b/include/media/AudioSystem.h
+index 3f4a610a0..3991a88ea 100644
+--- a/include/media/AudioSystem.h
++++ b/include/media/AudioSystem.h
+@@ -162,6 +162,16 @@ public:
+     static audio_hw_sync_t getAudioHwSyncForSession(audio_session_t sessionId);
+ 
+     // Indicate JAVA services are ready (scheduling, power management ...)
++    // MTK HAL ABI. Non-MTK AudioFlinger has no voice-unlock reference path.
++    static int ReadRefFromRing(void* buffer, uint32_t size, void* dlTime);
++    static int GetVoiceUnlockULTime(void* dlTime);
++    static int SetVoiceUnlockSRC(unsigned int rate, unsigned int channels);
++    static bool startVoiceUnlockDL();
++    static bool stopVoiceUnlockDL();
++    static void freeVoiceUnlockDLInstance();
++    static bool getVoiceUnlockDLInstance();
++    static int GetVoiceUnlockDLLatency();
++
+     static status_t systemReady();
+ 
+     // Events used to synchronize actions between audio sessions.
+diff --git a/media/libmedia/Android.mk b/media/libmedia/Android.mk
+index efcd54177..3d2f45561 100644
+--- a/media/libmedia/Android.mk
++++ b/media/libmedia/Android.mk
+@@ -71,6 +71,10 @@ LOCAL_SRC_FILES:= \
+     AudioPolicy.cpp
+ 
+ 
++ifeq ($(TARGET_USES_MTK_AUDIO_COMPAT),true)
++LOCAL_SRC_FILES += AudioSystemMtkCompat.cpp
++endif
++
+ #QTI Resampler
+ ifeq ($(call is-vendor-board-platform,QCOM), true)
+ ifeq ($(strip $(AUDIO_FEATURE_ENABLED_EXTN_RESAMPLER)), true)
+diff --git a/media/libmedia/AudioSystemMtkCompat.cpp b/media/libmedia/AudioSystemMtkCompat.cpp
+new file mode 100644
+index 000000000..0e60f910b
+--- /dev/null
++++ b/media/libmedia/AudioSystemMtkCompat.cpp
+@@ -0,0 +1,31 @@
++/*
++ * Copyright (C) 2006-2007 The Android Open Source Project
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *      http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++// Fallback semantics match ALPS AudioSystem.cpp when MTK_AUDIO is disabled.
++// This exports the ABI needed by the stock HAL; voice unlock is unavailable.
++#include <media/AudioSystem.h>
++namespace android {
++int AudioSystem::ReadRefFromRing(void* __unused buffer, uint32_t __unused size,
++                                void* __unused dlTime) { return 0; }
++int AudioSystem::GetVoiceUnlockULTime(void* __unused dlTime) { return 0; }
++int AudioSystem::SetVoiceUnlockSRC(unsigned int __unused rate,
++                                  unsigned int __unused channels) { return 0; }
++bool AudioSystem::startVoiceUnlockDL() { return false; }
++bool AudioSystem::stopVoiceUnlockDL() { return false; }
++void AudioSystem::freeVoiceUnlockDLInstance() {}
++bool AudioSystem::getVoiceUnlockDLInstance() { return false; }
++int AudioSystem::GetVoiceUnlockDLLatency() { return 0; }
++} // namespace android
