@@ -1,12 +1,12 @@
 diff --git a/src/com/android/services/telephony/TelephonyConnectionService.java b/src/com/android/services/telephony/TelephonyConnectionService.java
-index 0d22c90a..abf7160e 100644
+index 0d22c90a..9617e654 100644
 --- a/src/com/android/services/telephony/TelephonyConnectionService.java
 +++ b/src/com/android/services/telephony/TelephonyConnectionService.java
 @@ -270,6 +270,7 @@ public class TelephonyConnectionService extends ConnectionService {
                  }
              }
  
-+            Log.w(this, "Nikel outgoing account did not resolve to a phone");
++            android.util.Log.w("NikelCall", "Outgoing account did not resolve to a phone");
              Log.d(this, "onCreateOutgoingConnection, phone is null");
              return Connection.createFailedConnection(
                      DisconnectCauseUtil.toTelecomDisconnectCause(
@@ -14,11 +14,11 @@ index 0d22c90a..abf7160e 100644
  
          // Check both voice & data RAT to enable normal CS call,
          // when voice RAT is OOS but Data RAT is present.
-+        Log.i(this, "Nikel outgoing phoneId=%d subId=%d voice=%d data=%d voiceRat=%d dataRat=%d",
-+                phone.getPhoneId(), phone.getSubId(),
-+                phone.getServiceState().getState(), phone.getServiceState().getDataRegState(),
-+                phone.getServiceState().getVoiceNetworkType(),
-+                phone.getServiceState().getDataNetworkType());
++        android.util.Log.w("NikelCall", "Outgoing phoneId=" + phone.getPhoneId()
++                + " subId=" + phone.getSubId() + " voice=" + phone.getServiceState().getState()
++                + " data=" + phone.getServiceState().getDataRegState()
++                + " voiceRat=" + phone.getServiceState().getVoiceNetworkType()
++                + " dataRat=" + phone.getServiceState().getDataNetworkType());
          int state = phone.getServiceState().getState();
          if (state == ServiceState.STATE_OUT_OF_SERVICE) {
              int dataNetType = phone.getServiceState().getDataNetworkType();
