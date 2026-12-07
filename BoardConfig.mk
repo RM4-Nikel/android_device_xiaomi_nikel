@@ -1,4 +1,6 @@
 TARGET_BOARD_PLATFORM := mt6797
+# Stock MTK HALs require the xlog entry point in platform liblog.
+TARGET_USES_MTK_XLOG := true
 TARGET_BOOTLOADER_BOARD_NAME := mt6797
 TARGET_NO_BOOTLOADER := true
 
