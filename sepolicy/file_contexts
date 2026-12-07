@@ -49,3 +49,5 @@
 
 /system/bin/spm_loader u:object_r:nikel_spm_loader_exec:s0
 /dev/spm u:object_r:nikel_spm_device:s0
+
+/dev/audio_ipi u:object_r:audio_device:s0
