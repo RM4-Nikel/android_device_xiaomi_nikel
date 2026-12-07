@@ -1,0 +1,3 @@
+# MTK speech HAL state shared by its modem and SCP controllers.
+af. u:object_r:audio_prop:s0
+persist.af. u:object_r:audio_prop:s0
