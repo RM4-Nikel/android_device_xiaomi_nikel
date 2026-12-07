@@ -2,3 +2,4 @@
 # Follow GSM mux PTY links under the stock /dev/radio directory.
 allow rild radio_device:dir search;
 allow rild radio_device:lnk_file r_file_perms;
+allow rild mtk_daemon_devpts:chr_file rw_file_perms;

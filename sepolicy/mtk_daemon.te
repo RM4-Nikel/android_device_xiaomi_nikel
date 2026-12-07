@@ -5,3 +5,6 @@ init_daemon_domain(mtk_daemon)
 userdebug_or_eng(
     permissive mtk_daemon;
 )
+
+# Stock GSM mux creates PTYs used for RIL AT channels.
+create_pty(mtk_daemon)
