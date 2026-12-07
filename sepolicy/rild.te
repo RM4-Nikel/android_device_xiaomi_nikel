@@ -3,3 +3,6 @@
 allow rild radio_device:dir search;
 allow rild radio_device:lnk_file r_file_perms;
 allow rild mtk_daemon_devpts:chr_file rw_file_perms;
+
+# Shared proxy connects to the GSM/C2K daemons through their Unix sockets.
+unix_socket_connect(rild, rild, rild)
