@@ -35,3 +35,5 @@
 
 # Kernel Wi-Fi driver reads only these factory calibration records.
 /nvdata/APCFG/APRDEB/WIFI(_CUSTOM)? u:object_r:mtk_wifi_nvram_file:s0
+
+/dev/otp u:object_r:mtk_otp_device:s0

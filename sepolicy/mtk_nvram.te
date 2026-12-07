@@ -8,3 +8,7 @@ allow mediaserver mtk_nvram_data_file:lnk_file r_file_perms;
 # Allow filesystem checks on the separate nvdata/nvcfg filesystems.
 type mtk_nvram_block_device, dev_type;
 allow fsck mtk_nvram_block_device:blk_file rw_file_perms;
+
+# Stock CCCI opens OTP to query its size and read factory records.
+type mtk_otp_device, dev_type;
+allow mtk_daemon mtk_otp_device:chr_file rw_file_perms;
