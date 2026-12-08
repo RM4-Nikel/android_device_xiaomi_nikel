@@ -1,0 +1,31 @@
+Subject: [PATCH] bmi160_stc: do not reinitialize shared hardware on resume
+
+Reference: https://github.com/Smosia/hennessy_3.10.72/blob/b6de2dc92084c307f253ac05bc25400a15bc0f2c/kernel-3.10/drivers/misc/mediatek/step_counter/bmi160_stc/bmi160_stc.c
+Stock Nikel disassembly independently confirms the same suspend/resume logic.
+This is an equivalent source fix for that legacy driver, not a claim that the
+current RM4-Nikel source checkout contains or reproduces the 2019 stock kernel.
+
+Suspend only changes a software flag. Probe already initialized the shared
+BMI160 using obj->client. The resume callback receives dummy client 0x7a,
+which cannot read the chip ID. Reinitializing through obj->client instead would
+also force 200 Hz and suspend mode over the native accelerometer/FIFO state.
+Leave hardware ownership with the native driver; pair the software flag only.
+
+--- a/drivers/misc/mediatek/step_counter/bmi160_stc/bmi160_stc.c
++++ b/drivers/misc/mediatek/step_counter/bmi160_stc/bmi160_stc.c
+@@ -291,13 +291,9 @@
+ 
+ static int step_c_resume(struct i2c_client *client)
+ {
+-	int err;
+ 	struct step_c_i2c_data *obj = obj_i2c_data;
+-	err = step_c_init_client(client);
+-	if (err) {
+-		STEP_C_ERR("initialize client failed.\n");
+-		return err;
+-	}
++	/* Suspend changes only this flag. Do not reset shared BMI160 registers
++	 * or issue I2C transfers through the dummy step-counter client. */
+ 	atomic_set(&obj->suspend, 0);
+ 	return 0;
+ }
