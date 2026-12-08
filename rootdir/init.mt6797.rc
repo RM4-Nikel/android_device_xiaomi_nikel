@@ -83,3 +83,9 @@ service iprenew_p2p /system/bin/dhcpcd -n
     group net_admin net_raw
     disabled
     oneshot
+
+# RGB trigger ownership required by the source lights HAL.
+on boot
+    chown system system /sys/class/leds/red/trigger
+    chown system system /sys/class/leds/green/trigger
+    chown system system /sys/class/leds/blue/trigger
