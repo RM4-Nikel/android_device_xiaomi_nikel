@@ -64,3 +64,6 @@ TARGET_BATTERY_VOLTAGE_IN_MILLIVOLTS := true
 
 # Avoid opaque MTK decoder buffers in the stock Mali EGL driver.
 TARGET_MTK_AVC_SOFTWARE_RENDERER := true
+
+# Stock Mali retains the native-buffer handle value during EGL image teardown.
+BOARD_EGL_NEEDS_HANDLE_VALUE := true
