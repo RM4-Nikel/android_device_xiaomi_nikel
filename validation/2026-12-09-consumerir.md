@@ -1,0 +1,40 @@
+# ALPS consumer IR validation — 2026-12-09
+
+## Initial state and rollback
+
+The phone exposes consumer_ir and hasIrEmitter=true. A temporary ordinary APK,
+requesting only normal TRANSMIT_IR permission, queried the public API successfully:
+30000, 33000, 36000, 38000, 40000 and 56000 Hz (six point ranges).
+No root ADB or new device permissions were enabled. /dev/irtx remains system:system
+0660 from existing ueventd rules; a direct shell read is denied, as expected.
+The phone already has Mi Remote installed.
+
+Both currently installed HALs were preserved privately:
+/home/ma3axata/nikel-validation/2026-12-09/consumerir/.
+ARM32 lib-consumerir.before.so: 18440 bytes, SHA256
+f209e46a1f84b49990f2b2a330a4e1f1d6f48b31ca8335eca61a57ad652b3fc0.
+ARM64 lib64-consumerir.before.so: 10544 bytes, SHA256
+820c39ae7793676cdebdf582db8f348024433a631f18fc41117ddd756736f0a4.
+These are pre-change installed providers, not a claim of a TV-validated rollback.
+
+## Source and driver review
+
+The selected ALPS import is hardware/mediatek/consumerir/consumerir.c, currently
+outside the versioned device repository. The original source checksum is retained
+in consumerir/ALPS-SHA256SUMS and the original file is saved in the private folder.
+The MT6797 kernel reference uses IRTX_IOC_SET_CARRIER_FREQ (_IOW R/0/u32), then
+write of a packed bitmap: one bit per microsecond, starting mark, alternating
+marks/spaces. Writes return a byte count; the HAL API instead requires zero on
+success and a negative error on failure. No kernel change is needed from this
+review alone.
+
+Source defects found: check_prop_match compares the supplied expected string
+with the literal enable value instead of the actual property, so any nonempty
+LG-test property can substitute an unrelated TV-power pattern. ioctl failure
+can return success. Successful writes return bytes rather than HAL success=0.
+The bitmap uses signed 1<<31, unchecked malloc, signed total-length arithmetic
+and no independent argument validation. The built-in LG test leaks its bitmap.
+The observed test properties were empty; no hidden TV power command was enabled.
+
+The TV is Skyworth 32E3 Opera TV. Physical carrier/emission and TV response are
+pending. A successful public transmit() return alone cannot prove reception.
