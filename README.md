@@ -259,3 +259,13 @@ display while powered off, followed by normal Android startup and charging.
 
 Русский: офлайн-зарядка исправлена и проверена пользователем; обычная загрузка
 и зарядка работают. Данные сохранены; новый полный ZIP пока не собран.
+
+## ALPS lights HAL (optional)
+
+Lights can now be built from the ALPS source included in this device tree for
+ARM32 and ARM64. Set `NIKEL_BUILD_LIGHTS_FROM_SOURCE=true` before lunch; the
+existing `NIKEL_BUILD_ALPS_LIBRARIES=true` flag also selects it. Both stock
+vendor copies are retained and excluded from installation when source is used.
+Build both module targets: `make -j6 lights.mt6797 lights.mt6797_32`.
+No lights binary has been installed on the phone or validated on hardware yet.
+[Source audit, build results and validation](validation/2026-12-08-lights.md).
