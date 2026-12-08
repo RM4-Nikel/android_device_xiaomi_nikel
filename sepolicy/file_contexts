@@ -59,3 +59,5 @@
 /data/misc/sensor(/.*)? u:object_r:nikel_sensor_data_file:s0
 
 /dev/stpbt u:object_r:hci_attach_dev:s0
+
+/dev/(stpgps|gps|gps_emi) u:object_r:gps_device:s0
