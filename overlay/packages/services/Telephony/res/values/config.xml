@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MT6797 supports LTE; expose LTE/GSM/WCDMA alongside 3G and 2G. -->
+    <bool name="config_enabled_lte">true</bool>
+</resources>

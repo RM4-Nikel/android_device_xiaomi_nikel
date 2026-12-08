@@ -204,3 +204,9 @@ fallback. HEVC Main 8-bit and VP9 Profile 0 were subsequently validated with HWC
 720p30 and 1080p30: [HEVC report](validation/2026-12-08-hevc.md),
 [VP9 report](validation/2026-12-08-vp9.md). Main10/HDR, VP9 Profile 2, 4K
 and DRM paths remain untested.
+
+## LTE network selection
+
+The TeleService device overlay enables the LTE/3G/2G preferred-network menu.
+LTE uses the standard LTE/GSM/WCDMA mode with fallback for calls.
+[On-device menu validation](validation/2026-12-08-lte-menu.md).
