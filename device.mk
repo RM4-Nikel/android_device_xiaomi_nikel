@@ -163,3 +163,9 @@ PRODUCT_COPY_FILES_OVERRIDES += \
     system/lib/hw/lights.mt6797.so \
     system/lib64/hw/lights.mt6797.so
 endif
+
+# Optional ALPS HAL for clients using libhardware's vibrator module loader.
+# CM13 VibratorService continues to use the source-built legacy sysfs path.
+ifneq ($(filter true,$(NIKEL_BUILD_VIBRATOR_FROM_SOURCE) $(NIKEL_BUILD_ALPS_LIBRARIES)),)
+PRODUCT_PACKAGES += vibrator.mt6797
+endif
