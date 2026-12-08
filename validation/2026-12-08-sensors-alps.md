@@ -125,3 +125,12 @@ Post-rollback checks passed: sys.boot_completed=1, original HAL SHA256 matches,
 Bosch descriptors returned in sensorservice, accelerometer event history is
 populated, SELinux remains Enforcing. This confirms restoration of the prior
 provider, not a successful ALPS motion-sensor port.
+
+## Subsequent BMI160 FIFO work
+
+The earlier rollback remains part of the test history. Native BMI160 FIFO and ODR
+handling are now implemented; the final 25-second test recorded 1213 events at
+48.713 Hz for a 50 Hz request, with zero backward/future timestamps. The user
+explicitly chose to leave the experimental HAL installed for further debugging.
+Gyro/magnetometer are still incomplete; Bosch rollback copies are retained.
+[Detailed research, final artifact and limits](2026-12-08-bmi160-fifo.md).

@@ -311,7 +311,11 @@ switching providers so make cannot retain a newer binary from the other build.
 The experimental list contains accelerometer, gyro, magnetic field/orientation,
 light and proximity. This is not a replacement for verified Bosch fusion:
 protocol/scaling, calibration, events and wake-up behavior need phone testing.
-Phone testing confirmed ALPS light/proximity operation but failed motion sensors.
-Bosch was restored after the test; the source candidate is not ready for daily use.
+The native BMI160 FIFO accelerometer is now implemented and tested: 1213 events
+in 25 seconds, 48.713 Hz for a 50 Hz request, with no backward/future timestamps.
+Light/proximity were confirmed previously. Gyro/magnetometer and Bosch calibration/
+fusion parity remain incomplete. The user chose to keep the experimental HAL
+on the test phone; the working Bosch blob is preserved for rollback.
 Calibration and factory data were not modified.
+[BMI160 protocol research and validation](validation/2026-12-08-bmi160-fifo.md).
 [Audit, rollback and build verification](validation/2026-12-08-sensors-alps.md).
