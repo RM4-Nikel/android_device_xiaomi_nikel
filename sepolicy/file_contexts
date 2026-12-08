@@ -57,3 +57,5 @@
 
 /dev/(hwmsensor|gsensor|gyroscope|msensor|als_ps|m_acc_misc|m_gyro_misc|m_mag_misc|m_alsps_misc|m_step_c_misc|m_smart_misc|step_counter) u:object_r:sensors_device:s0
 /data/misc/sensor(/.*)? u:object_r:nikel_sensor_data_file:s0
+
+/dev/stpbt u:object_r:hci_attach_dev:s0

@@ -57,3 +57,6 @@
 /dev/m_step_c_misc 0660 system system
 /dev/m_smart_misc 0660 system system
 /dev/step_counter 0660 system system
+
+# MTK combo Bluetooth HCI transport (stock ownership).
+/dev/stpbt 0660 bluetooth net_bt_stack
