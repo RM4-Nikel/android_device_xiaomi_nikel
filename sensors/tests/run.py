@@ -11,6 +11,8 @@ with tempfile.TemporaryDirectory(prefix="nikel-sensors-list-") as tmp:
     (tmp / "cutils").mkdir()
     (tmp / "cutils/log.h").write_text("".join(
         "#define ALOG" + level + "(...) ((void)0)\n" for level in "DEIV"))
+    (tmp / "utils").mkdir()
+    (tmp / "utils/SystemClock.h").write_text("#pragma once\n#include <stdint.h>\nnamespace android { inline int64_t elapsedRealtimeNano() { static int64_t t=1000000000; return t+=30000000; } }\n")
     result = subprocess.run([
         "gcc", "-std=gnu99", "-I" + str(tmp), "-I" + str(sensors),
         "-I" + str(sensors / "include"),
@@ -33,4 +35,15 @@ with tempfile.TemporaryDirectory(prefix="nikel-sensors-list-") as tmp:
         "-o", str(tmp / "test-fifo"),
     ], check=True)
     subprocess.run([str(tmp / "test-fifo")], check=True)
+    (tmp / "shared/linux").mkdir(parents=True)
+    (tmp / "shared/linux/hwmsensor.h").write_text("#pragma once\n#define ID_ACCELEROMETER 0\n#define ID_GYROSCOPE 3\n")
+    subprocess.run([
+        "g++", "-std=c++11", "-pthread", "-Wall", "-Wextra", "-Werror", "-Wno-unused-variable",
+        "-I" + str(tmp / "shared"),
+        "-I" + str(tmp), "-I" + str(sensors), "-I" + str(sensors / "include"),
+        "-I" + str(root / "hardware/libhardware/include"),
+        "-I" + str(root / "system/core/include"),
+        str(sensors / "tests/test-shared.cpp"), "-o", str(tmp / "test-shared"),
+    ], check=True)
+    subprocess.run([str(tmp / "test-shared")], check=True)
 print("PASS: six configured types, unique handles, nonempty names, positive range/resolution; BMI range/mounting math; bounded FIFO parser")

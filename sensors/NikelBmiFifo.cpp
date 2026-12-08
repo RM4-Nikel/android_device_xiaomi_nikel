@@ -2,6 +2,7 @@
 #include "NikelBmiFifo.h"
 #include "NikelBmiFifoData.h"
 #include "NikelBmiAccelData.h"
+#include "NikelBmiGyroData.h"
 #include "nusensors.h"
 #include <linux/hwmsensor.h>
 #include <cutils/log.h>
@@ -9,20 +10,27 @@
 #include <sys/timerfd.h>
 #include <fcntl.h>
 #include <unistd.h>
+#include <pthread.h>
 #include <errno.h>
 #include <stdio.h>
 #include <string.h>
 
 namespace {
 const char* const BASE = "/sys/bus/platform/drivers/gsensor/";
+const char* const GYRO_MODE = "/sys/bus/platform/drivers/gyroscope/gyro_op_mode";
+const char* const GYRO_ODR = "/sys/bus/platform/drivers/gyroscope/gyro_odr";
+const char* const GYRO_RANGE = "/sys/bus/platform/drivers/gyroscope/gyro_range";
+pthread_mutex_t mutex = PTHREAD_MUTEX_INITIALIZER;
 struct Lock {
-    explicit Lock(pthread_mutex_t* mutex) : mutex(mutex) { pthread_mutex_lock(mutex); }
-    ~Lock() { pthread_mutex_unlock(mutex); }
-    pthread_mutex_t* mutex;
+    Lock() { pthread_mutex_lock(&mutex); }
+    ~Lock() { pthread_mutex_unlock(&mutex); }
 };
+int mask = 0, savedSelection = 0, savedWatermark = 0, savedAccOdr = 0, savedGyroOdr = 0;
+int64_t lastFrame = 0;
+unsigned badChunks = 0, emptyReads = 0;
 int writeControl(const char* name, int value) {
     char path[192], text[32];
-    snprintf(path, sizeof(path), "%s%s", BASE, name);
+    snprintf(path, sizeof(path), "%s%s", name[0] == '/' ? "" : BASE, name);
     int fd = open(path, O_WRONLY | O_CLOEXEC);
     if (fd < 0) return -errno;
     int length = snprintf(text, sizeof(text), "%d\n", value);
@@ -32,7 +40,7 @@ int writeControl(const char* name, int value) {
 }
 int readControl(const char* name, int* value) {
     char path[192], text[64] = {0};
-    snprintf(path, sizeof(path), "%s%s", BASE, name);
+    snprintf(path, sizeof(path), "%s%s", name[0] == '/' ? "" : BASE, name);
     int fd = open(path, O_RDONLY | O_CLOEXEC);
     if (fd < 0) return -errno;
     ssize_t n = TEMP_FAILURE_RETRY(read(fd, text, sizeof(text)-1));
@@ -41,148 +49,151 @@ int readControl(const char* name, int* value) {
     if (!result && (n <= 0 || sscanf(text, "%d", value) != 1)) result = -EINVAL;
     return result;
 }
-int setActive(int enabled) {
-    int fd = open("/sys/class/misc/m_acc_misc/accactive", O_WRONLY | O_CLOEXEC);
+int setActive(int enabled, bool gyro = false) {
+    int fd = open(gyro ? "/sys/class/misc/m_gyro_misc/gyroactive" : "/sys/class/misc/m_acc_misc/accactive", O_WRONLY | O_CLOEXEC);
     if (fd < 0) return -errno;
     const char* text = enabled ? "1\n" : "0\n";
     ssize_t n = TEMP_FAILURE_RETRY(write(fd, text, 2));
     int result = n < 0 ? -errno : (n == 2 ? 0 : -EIO);
     close(fd); return result;
 }
+int startBase() {
+    int running=0, err=readControl("enable_timer", &running);
+    if (err) return err;
+    if (running) return -EBUSY;
+    if ((err=readControl("fifo_data_sel", &savedSelection)) ||
+        (err=readControl("fifo_watermark", &savedWatermark)) ||
+        (err=readControl("acc_odr", &savedAccOdr))) return err;
+    if (savedAccOdr < 0 || savedAccOdr > 12) return -EINVAL;
+    if ((err=setActive(1))) return err;
+    if (!(err=writeControl("acc_op_mode",0))) err=writeControl("acc_odr",8);
+    if (err) { setActive(0); writeControl("acc_op_mode",2); }
+    lastFrame=0; badChunks=emptyReads=0;
+    return err;
 }
-
-NikelBmiFifo::NikelBmiFifo(float scale)
+void stopBase() {
+    writeControl("fifo_data_sel",savedSelection);
+    writeControl("fifo_watermark",savedWatermark);
+    setActive(0); writeControl("acc_op_mode",2);
+    if (savedAccOdr > 0) writeControl("acc_odr",savedAccOdr);
+}
+int startGyro(float* scale) {
+    int range=-1, err=readControl(GYRO_ODR,&savedGyroOdr);
+    if (err) return err;
+    if (savedGyroOdr < 0 || savedGyroOdr > 13) return -EINVAL;
+    if ((err=setActive(1,true))) return err;
+    if (!(err=writeControl(GYRO_MODE,0))) err=writeControl(GYRO_ODR,8);
+    if (!err) err=readControl(GYRO_RANGE,&range);
+    if (!err) { *scale=nikel_bmi_gyro_scale(range); if (!*scale) err=-EINVAL; }
+    if (err) { setActive(0,true); writeControl(GYRO_MODE,2);
+        if (savedGyroOdr > 0) writeControl(GYRO_ODR,savedGyroOdr); }
+    else ALOGI("BMI160 gyro range=%d scale=%g rad/s/LSB",range,*scale);
+    return err;
+}
+void stopGyro() {
+    setActive(0,true); writeControl(GYRO_MODE,2);
+    if (savedGyroOdr > 0) writeControl(GYRO_ODR,savedGyroOdr);
+}
+}
+NikelBmiFifo* NikelBmiFifo::sClients[2] = {NULL,NULL};
+NikelBmiFifo::NikelBmiFifo(float scale, bool gyro)
     : mFd(timerfd_create(CLOCK_BOOTTIME, TFD_NONBLOCK | TFD_CLOEXEC)),
-      mEnabled(false), mScale(scale), mPreviousSelection(0), mPreviousWatermark(0), mPreviousOdr(0),
-      mPeriodNs(20000000), mLastFrameNs(0), mNextReportNs(0), mBadChunks(0), mEmptyReads(0) {
-    pthread_mutex_init(&mLock, NULL);
+      mKind(gyro ? 1 : 0), mEnabled(false), mScale(scale),
+      mPeriodNs(20000000), mNextReportNs(0) {
+    Lock lock;
+    if (sClients[mKind]) { if (mFd>=0) close(mFd); mFd=-1; }
+    else sClients[mKind]=this;
 }
 NikelBmiFifo::~NikelBmiFifo() {
     enable(0);
-    if (mFd >= 0) close(mFd);
-    pthread_mutex_destroy(&mLock);
+    Lock lock;
+    if (sClients[mKind]==this) sClients[mKind]=NULL;
+    if (mFd>=0) close(mFd);
 }
 int NikelBmiFifo::enable(int enabled) {
-    Lock lock(&mLock);
-    if (!!enabled == mEnabled) return 0;
-    if (mFd < 0) return -ENODEV;
-    itimerspec timer = {};
+    Lock lock;
+    if (!!enabled==mEnabled) return 0;
+    if (mFd<0) return -ENODEV;
+    const int bit=1<<mKind;
+    const int next=enabled ? mask|bit : mask&~bit;
+    int err=0;
     if (enabled) {
-        int running = 0;
-        int err = readControl("enable_timer", &running);
-        if (err) return err;
-        // There must be only one ring consumer/producer owner.
-        if (running) return -EBUSY;
-        if ((err = readControl("fifo_data_sel", &mPreviousSelection)) ||
-                (err = readControl("fifo_watermark", &mPreviousWatermark)) ||
-                (err = readControl("acc_odr", &mPreviousOdr))) return err;
-        // A suspended/cold native device may report ODR 0 before activation.
-        // It is not a valid rate to restore; initialize the owned stream below.
-        if (mPreviousOdr < 0 || mPreviousOdr > 12) {
-            ALOGE("Unsupported previous BMI160 ODR: %d", mPreviousOdr);
-            return -EINVAL;
-        }
-        ALOGI("BMI160 FIFO prior controls: selection=%d watermark=%d odr=%d",
-                mPreviousSelection, mPreviousWatermark, mPreviousOdr);
-        if ((err = setActive(1))) return err;
-        // MTK activation can power the chip without updating the native Bosch
-        // worker's cached power state. Use the native normal-mode interface too.
-        err = writeControl("acc_op_mode", 0);
-        // The native FIFO decoder derives intervals from its cached ODR. MTK
-        // setDelay bypasses that cache; initialize it through the native node.
-        if (!err) err = writeControl("acc_odr", 8); // 100 Hz, matching HAL max rate.
-        if (!err) err = writeControl("fifo_data_sel", 1);
-        if (!err)
-            err = writeControl("fifo_watermark", 4); // 4-byte units; enable watermark IRQ.
-        // enable_timer is a debug reader that steals FIFO bytes; leave it off.
-        timer.it_value.tv_nsec = timer.it_interval.tv_nsec = 20000000;
-        if (!err && timerfd_settime(mFd, 0, &timer, NULL) < 0) err = -errno;
-        if (err) {
-            writeControl("fifo_data_sel", mPreviousSelection);
-            writeControl("fifo_watermark", mPreviousWatermark);
-            setActive(0);
-            writeControl("acc_op_mode", 2);
-            if (mPreviousOdr > 0) writeControl("acc_odr", mPreviousOdr);
+        if (!mask && (err=startBase())) return err;
+        if (mKind && (err=startGyro(&mScale))) {
+            if (!mask) stopBase();
             return err;
         }
-        mEnabled = true;
-        mLastFrameNs = mNextReportNs = 0;
-        mBadChunks = mEmptyReads = 0;
-        mPending.clear();
-        ALOGI("native BMI160 FIFO enabled; scale=%g", mScale);
-        return 0;
+        // Keep ACC in the hardware stream even for gyro-only clients: the
+        // native decoder's time base depends on its configured ACC ODR.
+        err=writeControl("fifo_data_sel",(next&2) ? 3 : 1);
+        if (!err) err=writeControl("fifo_watermark",4);
+        itimerspec timer={};
+        timer.it_value.tv_nsec=timer.it_interval.tv_nsec=20000000;
+        if (!err && timerfd_settime(mFd,0,&timer,NULL)<0) err=-errno;
+        if (err) {
+            if (mKind) stopGyro();
+            if (!mask) stopBase();
+            else { writeControl("fifo_data_sel",(mask&2)?3:1); writeControl("fifo_watermark",4); }
+            return err;
+        }
+    } else {
+        itimerspec timer={}; timerfd_settime(mFd,0,&timer,NULL);
+        if (!next) { if (mKind) stopGyro(); stopBase(); }
+        else if (mKind) { writeControl("fifo_data_sel",1); stopGyro(); }
     }
-    timerfd_settime(mFd, 0, &timer, NULL);
-    int err = 0;
-    int activeErr = setActive(0);
-    int powerErr = writeControl("acc_op_mode", 2);
-    if (mPreviousOdr > 0) writeControl("acc_odr", mPreviousOdr);
-    writeControl("fifo_data_sel", mPreviousSelection);
-    writeControl("fifo_watermark", mPreviousWatermark);
-    mEnabled = false;
-    mPending.clear();
-    mLastFrameNs = mNextReportNs = 0;
-    ALOGI("native BMI160 FIFO disabled");
-    return err ? err : (activeErr ? activeErr : powerErr);
-}
-int NikelBmiFifo::setDelay(int64_t ns) {
-    if (ns <= 0) return -EINVAL;
-    Lock lock(&mLock);
-    mPeriodNs = ns < 10000000 ? 10000000 : ns;
-    mNextReportNs = 0;
+    mask=next; mEnabled=!!enabled; mPending.clear(); mNextReportNs=0;
+    ALOGI("BMI160 shared FIFO mask=%d changed=%s enabled=%d",mask,mKind?"gyro":"accel",enabled);
     return 0;
 }
-bool NikelBmiFifo::hasPendingEvents() const {
-    Lock lock(&mLock);
-    return !mPending.empty();
+int NikelBmiFifo::setDelay(int64_t ns) {
+    if (ns<=0) return -EINVAL;
+    Lock lock; mPeriodNs=ns<10000000?10000000:ns; mNextReportNs=0; return 0;
 }
-int NikelBmiFifo::readEvents(sensors_event_t* data, int count) {
-    if (count <= 0) return -EINVAL;
-    Lock lock(&mLock);
-    uint64_t ticks;
-    ssize_t result = read(mFd, &ticks, sizeof(ticks));
-    if (mEnabled && result == sizeof(ticks)) {
-        char text[4097] = {0};
-        int fd = open("/sys/bus/platform/drivers/gsensor/bmi_ring_buf", O_RDONLY | O_CLOEXEC);
-        ssize_t n = fd < 0 ? -1 : TEMP_FAILURE_RETRY(read(fd, text, sizeof(text)-1));
-        int error = errno;
-        if (fd >= 0) close(fd);
-        std::vector<NikelBmiFrame> frames;
-        if (n > 0 && !nikel_parse_bmi_ring(text, n, &frames)) {
-            if (++mBadChunks <= 3) ALOGE("Invalid BMI160 ring chunk, bytes=%zd prefix=%.160s", n, text);
-        } else if (n < 0) {
-            if (++mBadChunks <= 3) ALOGE("BMI160 ring read failed: %d", error);
-        } else if (n == 0 && mEmptyReads < 3) {
-            ++mEmptyReads;
-            int running=-1, selection=-1, bytes=-1;
-            readControl("enable_timer", &running);
-            readControl("fifo_data_sel", &selection);
-            readControl("fifo_bytecount", &bytes);
-            ALOGD("Empty ring: timer=%d selection=%d fifo_bytes=%d", running, selection, bytes);
-        } else if (!frames.empty()) {
-            int64_t timestamp = android::elapsedRealtimeNano();
-            for (size_t i=1; i<frames.size(); ++i) timestamp -= frames[i].intervalNs;
-            for (size_t i=0; i<frames.size(); ++i) {
-                if (i) timestamp += frames[i].intervalNs;
-                if (timestamp <= mLastFrameNs) continue;
-                mLastFrameNs = timestamp;
-                if (!nikel_bmi_report_due(timestamp, mPeriodNs, &mNextReportNs)) continue;
-                sensors_event_t event = {};
-                event.version = sizeof(event);
-                event.sensor = ID_ACCELEROMETER;
-                event.type = SENSOR_TYPE_ACCELEROMETER;
-                event.timestamp = timestamp;
-                int raw[3] = { frames[i].accel[0], frames[i].accel[1], frames[i].accel[2] };
-                nikel_bmi_accel_map(raw, mScale, event.data);
-                event.acceleration.status = SENSOR_STATUS_UNRELIABLE;
-                if (mPending.size() == 128) mPending.pop_front();
-                mPending.push_back(event);
-            }
+bool NikelBmiFifo::hasPendingEvents() const {
+    Lock lock; return !mPending.empty();
+}
+void NikelBmiFifo::pump() {
+    char text[4097]={0};
+    int fd=open("/sys/bus/platform/drivers/gsensor/bmi_ring_buf",O_RDONLY|O_CLOEXEC);
+    ssize_t n=fd<0?-1:TEMP_FAILURE_RETRY(read(fd,text,sizeof(text)-1));
+    int error=errno; if (fd>=0) close(fd);
+    std::vector<NikelBmiFrame> frames;
+    if (n>0 && !nikel_parse_bmi_ring(text,n,&frames)) {
+        if (++badChunks<=3) ALOGE("Invalid BMI160 ring chunk bytes=%zd prefix=%.160s",n,text);
+        return;
+    }
+    if (n<0) { if (++badChunks<=3) ALOGE("BMI160 ring read failed: %d",error); return; }
+    if (!n) { if (emptyReads++<3) ALOGD("Empty shared BMI160 ring mask=%d",mask); return; }
+    int64_t timestamp=android::elapsedRealtimeNano();
+    for (size_t i=1;i<frames.size();++i) timestamp-=frames[i].intervalNs;
+    for (size_t i=0;i<frames.size();++i) {
+        if (i) timestamp+=frames[i].intervalNs;
+        if (timestamp<=lastFrame) continue;
+        lastFrame=timestamp;
+        for (int kind=0;kind<2;++kind) {
+            NikelBmiFifo* c=sClients[kind];
+            if (!c || !c->mEnabled || !nikel_bmi_report_due(timestamp,c->mPeriodNs,&c->mNextReportNs)) continue;
+            sensors_event_t event={};
+            event.version=sizeof(event); event.timestamp=timestamp;
+            event.sensor=kind?ID_GYROSCOPE:ID_ACCELEROMETER;
+            event.type=kind?SENSOR_TYPE_GYROSCOPE:SENSOR_TYPE_ACCELEROMETER;
+            int raw[3];
+            for (int axis=0;axis<3;++axis) raw[axis]=kind?frames[i].gyro[axis]:frames[i].accel[axis];
+            // Both sets of raw FIFO axes belong to the same BMI160 die.
+            nikel_bmi_accel_map(raw,c->mScale,event.data);
+            event.acceleration.status=SENSOR_STATUS_UNRELIABLE;
+            if (c->mPending.size()==128) c->mPending.pop_front();
+            c->mPending.push_back(event);
         }
     }
-    int written = 0;
-    while (written < count && !mPending.empty()) {
-        data[written++] = mPending.front(); mPending.pop_front();
-    }
+}
+int NikelBmiFifo::readEvents(sensors_event_t* data,int count) {
+    if (count<=0) return -EINVAL;
+    Lock lock;
+    uint64_t ticks;
+    ssize_t n=read(mFd,&ticks,sizeof(ticks));
+    if (mEnabled && n==sizeof(ticks)) pump();
+    int written=0;
+    while (written<count && !mPending.empty()) { data[written++]=mPending.front(); mPending.pop_front(); }
     return written;
 }
