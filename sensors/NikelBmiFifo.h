@@ -18,6 +18,7 @@ private:
     float mScale;
     int mPreviousSelection;
     int mPreviousWatermark;
+    int mPreviousOdr;
     int64_t mPeriodNs;
     int64_t mLastFrameNs;
     int64_t mLastReportNs;

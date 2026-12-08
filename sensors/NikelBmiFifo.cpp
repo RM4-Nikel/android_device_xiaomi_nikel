@@ -53,7 +53,7 @@ int setActive(int enabled) {
 
 NikelBmiFifo::NikelBmiFifo(float scale)
     : mFd(timerfd_create(CLOCK_BOOTTIME, TFD_NONBLOCK | TFD_CLOEXEC)),
-      mEnabled(false), mScale(scale), mPreviousSelection(0), mPreviousWatermark(0),
+      mEnabled(false), mScale(scale), mPreviousSelection(0), mPreviousWatermark(0), mPreviousOdr(0),
       mPeriodNs(20000000), mLastFrameNs(0), mLastReportNs(0), mBadChunks(0), mEmptyReads(0) {
     pthread_mutex_init(&mLock, NULL);
 }
@@ -74,11 +74,16 @@ int NikelBmiFifo::enable(int enabled) {
         // There must be only one ring consumer/producer owner.
         if (running) return -EBUSY;
         if ((err = readControl("fifo_data_sel", &mPreviousSelection)) ||
-                (err = readControl("fifo_watermark", &mPreviousWatermark))) return err;
+                (err = readControl("fifo_watermark", &mPreviousWatermark)) ||
+                (err = readControl("acc_odr", &mPreviousOdr))) return err;
+        if (mPreviousOdr < 1 || mPreviousOdr > 12) return -EINVAL;
         if ((err = setActive(1))) return err;
         // MTK activation can power the chip without updating the native Bosch
         // worker's cached power state. Use the native normal-mode interface too.
         err = writeControl("acc_op_mode", 0);
+        // The native FIFO decoder derives intervals from its cached ODR. MTK
+        // setDelay bypasses that cache; initialize it through the native node.
+        if (!err) err = writeControl("acc_odr", 8); // 100 Hz, matching HAL max rate.
         if (!err) err = writeControl("fifo_data_sel", 1);
         if (!err)
             err = writeControl("fifo_watermark", 4); // 4-byte units; enable watermark IRQ.
@@ -90,6 +95,7 @@ int NikelBmiFifo::enable(int enabled) {
             writeControl("fifo_watermark", mPreviousWatermark);
             setActive(0);
             writeControl("acc_op_mode", 2);
+            writeControl("acc_odr", mPreviousOdr);
             return err;
         }
         mEnabled = true;
@@ -103,6 +109,7 @@ int NikelBmiFifo::enable(int enabled) {
     int err = 0;
     int activeErr = setActive(0);
     int powerErr = writeControl("acc_op_mode", 2);
+    writeControl("acc_odr", mPreviousOdr);
     writeControl("fifo_data_sel", mPreviousSelection);
     writeControl("fifo_watermark", mPreviousWatermark);
     mEnabled = false;
