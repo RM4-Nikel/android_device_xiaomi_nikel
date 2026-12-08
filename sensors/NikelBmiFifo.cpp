@@ -53,8 +53,8 @@ int setActive(int enabled) {
 
 NikelBmiFifo::NikelBmiFifo(float scale)
     : mFd(timerfd_create(CLOCK_BOOTTIME, TFD_NONBLOCK | TFD_CLOEXEC)),
-      mEnabled(false), mScale(scale), mPreviousSelection(0), mPreviousDelay(0),
-      mPeriodNs(20000000), mLastFrameNs(0), mLastReportNs(0), mBadChunks(0) {
+      mEnabled(false), mScale(scale), mPreviousSelection(0), mPreviousWatermark(0),
+      mPeriodNs(20000000), mLastFrameNs(0), mLastReportNs(0), mBadChunks(0), mEmptyReads(0) {
     pthread_mutex_init(&mLock, NULL);
 }
 NikelBmiFifo::~NikelBmiFifo() {
@@ -74,38 +74,37 @@ int NikelBmiFifo::enable(int enabled) {
         // There must be only one ring consumer/producer owner.
         if (running) return -EBUSY;
         if ((err = readControl("fifo_data_sel", &mPreviousSelection)) ||
-                (err = readControl("delay", &mPreviousDelay))) return err;
+                (err = readControl("fifo_watermark", &mPreviousWatermark))) return err;
         if ((err = setActive(1))) return err;
         // MTK activation can power the chip without updating the native Bosch
         // worker's cached power state. Use the native normal-mode interface too.
         err = writeControl("acc_op_mode", 0);
         if (!err) err = writeControl("fifo_data_sel", 1);
         if (!err)
-            err = writeControl("delay", 10); // Bosch drain-worker period in ms.
-        if (!err) err = writeControl("enable_timer", 1);
+            err = writeControl("fifo_watermark", 4); // 4-byte units; enable watermark IRQ.
+        // enable_timer is a debug reader that steals FIFO bytes; leave it off.
         timer.it_value.tv_nsec = timer.it_interval.tv_nsec = 20000000;
         if (!err && timerfd_settime(mFd, 0, &timer, NULL) < 0) err = -errno;
         if (err) {
-            writeControl("enable_timer", 0);
             writeControl("fifo_data_sel", mPreviousSelection);
-            writeControl("delay", mPreviousDelay);
+            writeControl("fifo_watermark", mPreviousWatermark);
             setActive(0);
             writeControl("acc_op_mode", 2);
             return err;
         }
         mEnabled = true;
         mLastFrameNs = mLastReportNs = 0;
-        mBadChunks = 0;
+        mBadChunks = mEmptyReads = 0;
         mPending.clear();
         ALOGI("native BMI160 FIFO enabled; scale=%g", mScale);
         return 0;
     }
     timerfd_settime(mFd, 0, &timer, NULL);
-    int err = writeControl("enable_timer", 0);
+    int err = 0;
     int activeErr = setActive(0);
     int powerErr = writeControl("acc_op_mode", 2);
     writeControl("fifo_data_sel", mPreviousSelection);
-    writeControl("delay", mPreviousDelay);
+    writeControl("fifo_watermark", mPreviousWatermark);
     mEnabled = false;
     mPending.clear();
     mLastFrameNs = mLastReportNs = 0;
@@ -138,8 +137,8 @@ int NikelBmiFifo::readEvents(sensors_event_t* data, int count) {
             if (++mBadChunks <= 3) ALOGE("Invalid BMI160 ring chunk, bytes=%zd prefix=%.160s", n, text);
         } else if (n < 0) {
             if (++mBadChunks <= 3) ALOGE("BMI160 ring read failed: %d", error);
-        } else if (n == 0 && mBadChunks < 3) {
-            ++mBadChunks;
+        } else if (n == 0 && mEmptyReads < 3) {
+            ++mEmptyReads;
             int running=-1, selection=-1, bytes=-1;
             readControl("enable_timer", &running);
             readControl("fifo_data_sel", &selection);

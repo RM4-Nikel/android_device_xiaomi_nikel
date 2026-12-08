@@ -17,11 +17,12 @@ private:
     bool mEnabled;
     float mScale;
     int mPreviousSelection;
-    int mPreviousDelay;
+    int mPreviousWatermark;
     int64_t mPeriodNs;
     int64_t mLastFrameNs;
     int64_t mLastReportNs;
     unsigned int mBadChunks;
+    unsigned int mEmptyReads;
     mutable pthread_mutex_t mLock;
     std::deque<sensors_event_t> mPending;
 };
