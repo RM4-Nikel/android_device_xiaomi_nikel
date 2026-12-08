@@ -260,6 +260,19 @@ display while powered off, followed by normal Android startup and charging.
 Русский: офлайн-зарядка исправлена и проверена пользователем; обычная загрузка
 и зарядка работают. Данные сохранены; новый полный ZIP пока не собран.
 
+## Full ZIP with working ALPS HALs
+
+The 2026-12-08 bundle includes the phone-validated source lights, vibrator and
+sensors HALs, including compass/orientation, with the patched VibratorService.
+Build with `NIKEL_BUILD_ALPS_LIBRARIES=true`,
+`NIKEL_BUILD_LIGHTS_FROM_SOURCE=true` and `NIKEL_BUILD_SENSORS_FROM_SOURCE=true`
+before lunch, using the existing Java 8/Python 2 compatibility environment.
+The verified ZIP SHA256 is
+`e2e5fea4b3f210a0a10d6b4313ba453ce38080635294e5dddd9f9805c91b301a`.
+The OTA System was reconstructed and critical files match the phone-tested
+binaries exactly; this ZIP itself has not yet been flashed.
+[Build, metadata regeneration and archive verification](validation/2026-12-08-alps-full-zip.md).
+
 ## ALPS lights HAL (optional)
 
 Lights can now be built from the ALPS source included in this device tree for

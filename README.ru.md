@@ -367,3 +367,15 @@ HAL оставлен на тестовом телефоне; рабочий Bosc
 Калибровки и заводские данные не менялись.
 [Исследование протокола и проверка BMI160](validation/2026-12-08-bmi160-fifo.md).
 [Аудит, откат и проверка сборки](validation/2026-12-08-sensors-alps.md).
+
+## Полный ZIP с рабочими ALPS HAL — 8 декабря 2026
+
+Собран пакет с проверенными на телефоне lights, vibrator и sensors, включая
+компас/ориентацию, и патчем VibratorService. Перед lunch нужны
+`NIKEL_BUILD_ALPS_LIBRARIES=true`, `NIKEL_BUILD_LIGHTS_FROM_SOURCE=true` и
+`NIKEL_BUILD_SENSORS_FROM_SOURCE=true`; среда Java 8/Python 2 остаётся прежней.
+SHA256 ZIP:
+`e2e5fea4b3f210a0a10d6b4313ba453ce38080635294e5dddd9f9805c91b301a`.
+System восстановлен из установочного пакета: ключевые файлы совпадают
+побайтово с проверенными HAL/JNI. Сам новый ZIP ещё не прошивался.
+[Сборка, обновление метаданных и проверка архива](validation/2026-12-08-alps-full-zip.md).
