@@ -54,7 +54,9 @@
 
 struct input_event;
 
+class NikelYas537;
 class MagneticSensor : public SensorBase {
+    NikelYas537* mNativeYas;
     int mEnabled;
     int mOrientationEnabled;
     InputEventCircularReader mInputReader;
@@ -91,6 +93,7 @@ public:
             MagneticSensor();
     virtual ~MagneticSensor();
 
+    virtual bool hasPendingEvents() const;
     virtual int readEvents(sensors_event_t* data, int count);
     virtual int setDelay(int32_t handle, int64_t ns);
     virtual int enable(int32_t handle, int enabled);

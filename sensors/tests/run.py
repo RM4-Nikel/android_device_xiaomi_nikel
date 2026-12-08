@@ -46,4 +46,10 @@ with tempfile.TemporaryDirectory(prefix="nikel-sensors-list-") as tmp:
         str(sensors / "tests/test-shared.cpp"), "-o", str(tmp / "test-shared"),
     ], check=True)
     subprocess.run([str(tmp / "test-shared")], check=True)
-print("PASS: six configured types, unique handles, nonempty names, positive range/resolution; BMI range/mounting math; bounded FIFO parser")
+    subprocess.run([
+        "g++", "-std=c++11", "-Wall", "-Wextra", "-Werror",
+        "-I" + str(sensors), str(sensors / "tests/test-yas.cpp"),
+        "-o", str(tmp / "test-yas"),
+    ], check=True)
+    subprocess.run([str(tmp / "test-yas")], check=True)
+print("PASS: six configured types, unique handles, nonempty names, positive range/resolution; BMI range/mounting math; bounded FIFO parser; YAS537 signed units/frame loss")

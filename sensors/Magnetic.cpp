@@ -45,6 +45,7 @@
 #include <cutils/log.h>
 
 #include "Magnetic.h"
+#include "NikelYas537.h"
 #include <utils/SystemClock.h>
 #include <utils/Timers.h>
 #ifdef LOG_TAG
@@ -66,6 +67,7 @@ MagneticSensor::MagneticSensor()
       mInputReader(BATCH_SENSOR_MAX_READ_INPUT_NUMEVENTS),
       mPendingMask(0)
 {
+    mNativeYas = NULL;
     input_sysfs_path_len = 0;
     memset(input_sysfs_path, 0, PATH_MAX);
     mPendingEvent[0].version = sizeof(sensors_event_t);
@@ -157,11 +159,17 @@ MagneticSensor::MagneticSensor()
 }
 
 MagneticSensor::~MagneticSensor() {
-    if (mdata_fd >= 0)
-        close(mdata_fd);
+    if (mNativeYas) delete mNativeYas;
+    else if (mdata_fd >= 0) close(mdata_fd);
 }
 
 int MagneticSensor::FindDataFd() {
+    int native=openInput("yas537_raw");
+    if(native>=0){
+        NikelYas537* yas=new NikelYas537(native);
+        if(yas->getFd()>=0){mNativeYas=yas;return yas->getFd();}
+        delete yas;
+    }
     int fd = -1;
     int num = -1;
     char buf[64]={0};
@@ -217,6 +225,7 @@ int MagneticSensor::write_attr(char* path, char* buf,int len)
 }
 int MagneticSensor::enable(int32_t handle, int en)
 {
+    if(mNativeYas)return mNativeYas->enable(handle,en);
     int fd=-1;
     int flags = en ? 1 : 0;
     int err=0;
@@ -265,6 +274,7 @@ int MagneticSensor::enable(int32_t handle, int en)
 }
 int MagneticSensor::setDelay(int32_t handle, int64_t ns)
 {
+    if(mNativeYas)return mNativeYas->setDelay(handle,ns);
     //uint32_t ms=0;
     //ms = ns/1000000;
     int err;
@@ -298,6 +308,7 @@ int MagneticSensor::setDelay(int32_t handle, int64_t ns)
 }
 int MagneticSensor::batch(int handle, int flags, int64_t samplingPeriodNs, int64_t maxBatchReportLatencyNs)
 {
+    if(mNativeYas)return maxBatchReportLatencyNs?-EINVAL:((flags&SENSORS_BATCH_DRY_RUN)?0:mNativeYas->setDelay(handle,samplingPeriodNs));
     int fd=-1;
     int flag=0;
     int err=0;
@@ -353,11 +364,13 @@ int MagneticSensor::batch(int handle, int flags, int64_t samplingPeriodNs, int64
 
 int MagneticSensor::flush(int handle)
 {
+    if(mNativeYas)return -EINVAL;
     ALOGD("handle=%d\n",handle);
     return -errno;
 }
 int MagneticSensor::readEvents(sensors_event_t* data, int count)
 {
+    if(mNativeYas)return mNativeYas->readEvents(data,count);
     if (count < 1)
     {
         return -EINVAL;
@@ -501,4 +514,8 @@ void MagneticSensor::processEvent(int type, int code, int value)
                 break;
         }
     }
+}
+
+bool MagneticSensor::hasPendingEvents() const {
+    return mNativeYas ? mNativeYas->hasPendingEvents() : false;
 }

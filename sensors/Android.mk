@@ -43,7 +43,7 @@ LOCAL_CFLAGS := -include $(LOCAL_PATH)/hwmsen_custom.h
 LOCAL_SHARED_LIBRARIES := liblog libcutils libutils
 LOCAL_C_INCLUDES := $(LOCAL_PATH)/include $(LOCAL_PATH)
 LOCAL_SRC_FILES := \
-NikelBmiFifo.cpp sensors.c  hwmsen_chip_info.c nusensors.cpp InputEventReader.cpp SensorBase.cpp Hwmsen.cpp Acceleration.cpp \
+NikelYas537.cpp NikelBmiFifo.cpp sensors.c  hwmsen_chip_info.c nusensors.cpp InputEventReader.cpp SensorBase.cpp Hwmsen.cpp Acceleration.cpp \
 Magnetic.cpp Gyroscope.cpp AmbienteLight.cpp Proximity.cpp Pressure.cpp Temprature.cpp sensordebug.cpp BatchSensor.cpp StepCounter.cpp \
 Shake.cpp Activity.cpp FaceDown.cpp  Pedometer.cpp PickUp.cpp HeartRate.cpp Tilt.cpp WakeGesture.cpp GlanceGesture.cpp Humidity.cpp \
 GameRotationVector.cpp Linearacceleration.cpp GeomagneticRotationVector.cpp RotationVector.cpp Bringtosee.cpp Gravity.cpp Uncaligyro.cpp \
