@@ -50,3 +50,16 @@ The existing DAC rule already specifies system:system 0660. A dedicated
 nikel_ir_device label and only system_server chr_file getattr/open/read/write/
 ioctl access are added; no generic device permission or shell device grant.
 Matching rebuilt Boot/sepolicy/file_contexts must be installed for this change.
+
+## Stock driver contract differs from generic ALPS
+
+After the label fix the request reached the HAL but ConsumerIrService reported
+-EIO. Offline stock-kernel disassembly establishes that its dev_char_write loops
+through input u32 words, sums them as durations and generates PWM internally.
+The stock MIUI ARM64 HAL normal transmit path at 0xe64–0xe70 passes the original
+pattern pointer and pattern_len*4 to write. Generic ALPS bitmap packing therefore
+feeds wrong units to this driver. Neither a TV code sweep nor a permissive policy
+would correct that wire mismatch. The Nikel adapter now forwards validated pulse
+durations directly, with no bitmap or transmission-time heap allocation.
+The earlier generic packing test proves only the generic ALPS encoding and is
+superseded by tests for the actual Nikel raw-duration contract.
