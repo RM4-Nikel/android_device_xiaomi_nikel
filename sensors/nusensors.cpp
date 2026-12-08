@@ -557,6 +557,12 @@ int sensors_poll_context_t::pollEvents(sensors_event_t* data, int count)
             SensorBase* const sensor(mSensors[i]);
             if ((mPollFds[i].revents & POLLIN) || (sensor->hasPendingEvents())) {
                 int nb = sensor->readEvents(data, count);
+                if (nb < 0 || nb > count) {
+                    mPollFds[i].revents = 0;
+                    ALOGE("sensor driver %d returned invalid event count %d", i, nb);
+                    return nb < 0 ? nb : -EINVAL;
+                }
+
 
             if (data->type == SENSOR_TYPE_PEDOMETER) {
                 /* ALOGD("pollEvents pedometer buffer data[0]:%f data[1]:%f data[2]:%f data[3]:%f ",
