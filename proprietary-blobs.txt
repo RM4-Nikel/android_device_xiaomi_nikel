@@ -637,3 +637,8 @@ lib/libfvaudio_call.so
 lib64/libfvaudio_call.so
 etc/aurisys_param/FV-SAM-MTK2_call.dat
 etc/aurisys_param/b6a/FV-SAM-MTK2_call.dat
+
+# Offline charging - MTK KPOC renderer and fuel gauge
+bin/kpoc_charger
+bin/fuelgauged
+lib/libshowlogo.so

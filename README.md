@@ -249,3 +249,13 @@ Slot 1 validation confirmed incoming calls with two-way audio, SMS in both
 directions and LTE -> UMTS (3G) -> LTE call fallback. LTE returned about 1.5 seconds
 after the idle callback. No second SIM was available.
 [Cellular validation and limits](validation/2026-12-08-cellular.md).
+
+## Offline charging
+
+Stock MTK KPOC display and fuel-gauge startup are restored with dedicated
+enforcing domains and ramdisk entrypoints. The user confirmed the battery
+display while powered off, followed by normal Android startup and charging.
+[Validation and limits](validation/2026-12-08-offline-charging.md).
+
+Русский: офлайн-зарядка исправлена и проверена пользователем; обычная загрузка
+и зарядка работают. Данные сохранены; новый полный ZIP пока не собран.

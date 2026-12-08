@@ -148,3 +148,10 @@ PRODUCT_COPY_FILES += device/xiaomi/nikel/rootdir/init.mt6797.sensors.rc:root/in
 
 # Multimedia audio over the CM13 Bluetooth A2DP stack.
 PRODUCT_PACKAGES += audio.a2dp.default
+
+PRODUCT_COPY_FILES += device/xiaomi/nikel/rootdir/init.mt6797.charger.rc:root/init.mt6797.charger.rc
+
+# Ramdisk entrypoints use explicit enforcing init domains (the healthd model).
+PRODUCT_COPY_FILES += \
+    vendor/xiaomi/nikel/proprietary/bin/kpoc_charger:root/sbin/kpoc_charger \
+    vendor/xiaomi/nikel/proprietary/bin/fuelgauged:root/sbin/fuelgauged

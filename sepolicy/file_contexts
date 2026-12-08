@@ -61,3 +61,9 @@
 /dev/stpbt u:object_r:hci_attach_dev:s0
 
 /dev/(stpgps|gps|gps_emi) u:object_r:gps_device:s0
+
+/dev/block/mmcblk0p22 u:object_r:nikel_logo_block_device:s0
+/dev/block/platform/mtk-msdc\.0/11230000\.msdc0/by-name/logo u:object_r:nikel_logo_block_device:s0
+/dev/mtk-adc-cali u:object_r:nikel_adc_device:s0
+
+/sbin/(kpoc_charger|fuelgauged) u:object_r:rootfs:s0

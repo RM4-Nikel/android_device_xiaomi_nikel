@@ -1,3 +1,4 @@
+import /init.mt6797.charger.rc
 import /init.mt6797.sensors.rc
 import /init.mt6797.usb.rc
 import /init.mt6797.services.rc

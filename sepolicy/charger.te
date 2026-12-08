@@ -1,0 +1,34 @@
+# Dedicated enforcing domains for the stock offline charging components.
+type nikel_charger, domain;
+# Like healthd, the executable is in the ramdisk and init sets its domain.
+# No automatic transition for other rootfs executables is introduced.
+domain_trans(init, rootfs, nikel_charger)
+tmpfs_domain(nikel_charger)
+type nikel_logo_block_device, dev_type;
+
+r_dir_file(nikel_charger, sysfs)
+allow nikel_charger sysfs:file write;
+allow nikel_charger self:capability { dac_override sys_nice sys_boot };
+allow nikel_charger self:netlink_kobject_uevent_socket create_socket_perms;
+allow nikel_charger graphics_device:dir search;
+allow nikel_charger graphics_device:chr_file rw_file_perms;
+r_dir_file(nikel_charger, input_device)
+allow nikel_charger input_device:chr_file rw_file_perms;
+allow nikel_charger block_device:dir search;
+allow nikel_charger block_device:lnk_file r_file_perms;
+allow nikel_charger nikel_logo_block_device:lnk_file r_file_perms;
+allow nikel_charger nikel_logo_block_device:blk_file r_file_perms;
+allow nikel_charger { rtc_device alarm_device }:chr_file rw_file_perms;
+allow nikel_charger kmsg_device:chr_file { open write };
+set_prop(nikel_charger, powerctl_prop)
+
+type nikel_fuelgauged, domain;
+domain_trans(init, rootfs, nikel_fuelgauged)
+tmpfs_domain(nikel_fuelgauged)
+type nikel_adc_device, dev_type;
+allow nikel_fuelgauged nikel_adc_device:chr_file rw_file_perms;
+r_dir_file(nikel_fuelgauged, sysfs)
+r_dir_file(nikel_fuelgauged, input_device)
+allow nikel_fuelgauged self:netlink_socket create_socket_perms;
+allow nikel_fuelgauged self:netlink_kobject_uevent_socket create_socket_perms;
+allow nikel_fuelgauged kmsg_device:chr_file { open write };

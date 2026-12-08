@@ -1,0 +1,20 @@
+# KPOC skips the normal fs/late-init path; mount only System, as on MIUI.
+on charger
+    mount ext4 /dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/system /system ro wait
+    start spm_script
+    start servicemanager
+    start fuelgauged
+    start kpoc_charger
+
+# Explicit start after the mount avoids class_start charger racing /system.
+service kpoc_charger /sbin/kpoc_charger
+    seclabel u:r:nikel_charger:s0
+    class charger
+    disabled
+
+service fuelgauged /sbin/fuelgauged
+    seclabel u:r:nikel_fuelgauged:s0
+    class charger
+    user root
+    group root
+    disabled
