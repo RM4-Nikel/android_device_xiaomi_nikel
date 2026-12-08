@@ -1,8 +1,8 @@
 diff --git a/media/libstagefright/ACodec.cpp b/media/libstagefright/ACodec.cpp
-index 581bfba31..99d8dfecd 100644
+index 581bfba31..f2099d034 100644
 --- a/media/libstagefright/ACodec.cpp
 +++ b/media/libstagefright/ACodec.cpp
-@@ -2006,8 +2006,19 @@ status_t ACodec::configureCodec(
+@@ -2006,8 +2006,37 @@ status_t ACodec::configureCodec(
      if (video) {
          // determine need for software renderer
          bool usingSwRenderer = false;
@@ -11,6 +11,24 @@ index 581bfba31..99d8dfecd 100644
 +        forceMtkAvcSoftwareRenderer = !encoder &&
 +                mComponentName == "OMX.MTK.VIDEO.DECODER.AVC";
 +        if (forceMtkAvcSoftwareRenderer) {
++            // Native-window metadata may already have been enabled above.
++            // Disable it before requesting ordinary decoded byte buffers.
++            if (mFlags & kFlagIsGrallocUsageProtected) {
++                return PERMISSION_DENIED;
++            }
++            if (storingMetadataInDecodedBuffers()) {
++                err = mOMX->storeMetaDataInBuffers(
++                        mNode, kPortIndexOutput, OMX_FALSE, &mOutputMetadataType);
++                if (err != OK) {
++                    return err;
++                }
++                mOutputMetadataType = kMetadataBufferTypeInvalid;
++            }
++            err = mOMX->enableGraphicBuffers(mNode, kPortIndexOutput, OMX_FALSE);
++            if (err != OK) {
++                return err;
++            }
++            inputFormat->setInt32("adaptive-playback", false);
 +            // Keep hardware decoding, but avoid importing opaque MTK buffers in Mali.
 +            msg->setInt32("color-format", OMX_COLOR_FormatYUV420Planar);
 +            ALOGI("Using standard planar output and software rendering for MTK AVC");
