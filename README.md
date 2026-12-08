@@ -268,6 +268,7 @@ existing `NIKEL_BUILD_ALPS_LIBRARIES=true` flag also selects it. Both stock
 vendor copies are retained and excluded from installation when source is used.
 Build both module targets: `make -j6 lights.mt6797 lights.mt6797_32`.
 The source HAL is installed on the test phone: manual screen brightness, button
-illumination and green notification blinking were confirmed. Red was not visible
-in the test with either stock or source HAL; blue remains untested.
+illumination and green, red and orange/amber notification blinking were confirmed.
+Red requires unused channels to be disabled first; amber uses the stock yellow
+selector with matching init/ueventd ownership. Blue remains untested.
 [Source audit, build results and validation](validation/2026-12-08-lights.md).
