@@ -22,4 +22,9 @@ with tempfile.TemporaryDirectory(prefix="nikel-sensors-list-") as tmp:
     if result.returncode:
         raise RuntimeError(result.stderr)
     subprocess.run([str(tmp / "test")], check=True)
-print("PASS: six configured types, unique handles, nonempty names, positive range/resolution")
+    subprocess.run([
+        "g++", "-I" + str(sensors), str(sensors / "tests/test-bmi.cpp"),
+        "-o", str(tmp / "test-bmi"),
+    ], check=True)
+    subprocess.run([str(tmp / "test-bmi")], check=True)
+print("PASS: six configured types, unique handles, nonempty names, positive range/resolution; BMI range/mounting math")

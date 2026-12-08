@@ -311,5 +311,7 @@ switching providers so make cannot retain a newer binary from the other build.
 The experimental list contains accelerometer, gyro, magnetic field/orientation,
 light and proximity. This is not a replacement for verified Bosch fusion:
 protocol/scaling, calibration, events and wake-up behavior need phone testing.
-The source HAL has not been installed; no runtime or calibration settings changed.
+Phone testing confirmed ALPS light/proximity operation but failed motion sensors.
+Bosch was restored after the test; the source candidate is not ready for daily use.
+Calibration and factory data were not modified.
 [Audit, rollback and build verification](validation/2026-12-08-sensors-alps.md).
