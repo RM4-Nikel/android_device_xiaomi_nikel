@@ -216,3 +216,10 @@ LTE uses the standard LTE/GSM/WCDMA mode with fallback for calls.
 MTK/Bosch sensor device and sysfs ownership is restored for the in-process HAL.
 Accelerometer, gyro, magnetic field and fusion events were checked on the phone.
 [Sensor validation and remaining tests](validation/2026-12-08-sensors.md).
+
+## Bluetooth
+
+MTK STP transport ownership and read-only NVRAM access are restored. The CM13
+A2DP audio HAL is included for multimedia playback. Headphone pairing, two-way
+call audio and media sound were confirmed on the phone.
+[Bluetooth validation and remaining tests](validation/2026-12-08-bluetooth.md).
