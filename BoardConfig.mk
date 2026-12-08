@@ -61,3 +61,6 @@ WIFI_DRIVER_FW_PATH_P2P := P2P
 
 # MT6797 voltage_now is already in millivolts.
 TARGET_BATTERY_VOLTAGE_IN_MILLIVOLTS := true
+
+# Avoid opaque MTK decoder buffers in the stock Mali EGL driver.
+TARGET_MTK_AVC_SOFTWARE_RENDERER := true
