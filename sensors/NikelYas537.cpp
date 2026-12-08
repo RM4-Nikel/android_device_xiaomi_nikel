@@ -146,7 +146,9 @@ int NikelYas537::readEvents(sensors_event_t* out,int count){
       if(!NikelBmiFifo::getLatestAcceleration(gravity,&time) ||
          !nikel_orientation(gravity,time,magnetic,now,event.data))continue;
      }else for(int axis=0;axis<3;++axis)event.data[axis]=magnetic[axis];
-     if(!nikel_bmi_report_due(now,mPeriods[kind],&mNext[kind]))continue;
+     // The timer already limits the fastest clients. A second phase
+     // gate at that same rate loses valid samples on ordinary read jitter.
+     if(mPeriods[kind]>mPeriodNs && !nikel_bmi_report_due(now,mPeriods[kind],&mNext[kind]))continue;
      if(mPending.size()==128)mPending.pop_front();
      mPending.push_back(event);
     }

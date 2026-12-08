@@ -54,6 +54,9 @@ int main(){
  assert(yas.enable(ID_ORIENTATION,1)==0 && lease && mode==1);
  assert(yas.readEvents(out,4)==1 && out[0].type==SENSOR_TYPE_ORIENTATION);
  assert(out[0].data[0]==0); // North, no public magnetic event.
+ // A genuine timer tick may complete early relative to the previous read.
+ // Do not drop the fastest client's valid sample through a second phase gate.
+ assert(yas.readEvents(out,4)==1 && out[0].type==SENSOR_TYPE_ORIENTATION);
  assert(yas.enable(ID_MAGNETIC,1)==0);
  android::elapsedRealtimeNano(); // Advance the fake clock beyond both phase deadlines.
  assert(yas.readEvents(out,1)==1 && out[0].type==SENSOR_TYPE_MAGNETIC_FIELD);
