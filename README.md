@@ -275,3 +275,19 @@ selector with matching init/ueventd ownership. Blue remains untested.
 
 Charging LEDs remain visible while the screen is on. Notification blinking takes
 priority only with the screen off; waking restores the current battery LED state.
+
+## Vibration and optional ALPS HAL
+
+Vibration already uses source-built `libhardware_legacy` through CM13
+VibratorService, writing `/sys/class/timed_output/vibrator/enable` directly.
+Its implementation matches ALPS; there is no stock vibrator blob to replace.
+
+The matching ALPS standard HAL is additionally packaged in this device tree as
+`vibrator.mt6797` for ARM32/ARM64. Select it before lunch with
+`export NIKEL_BUILD_VIBRATOR_FROM_SOURCE=true` (or the general
+`NIKEL_BUILD_ALPS_LIBRARIES=true` flag), then build both targets:
+`make -j6 vibrator.mt6797 vibrator.mt6797_32`.
+The generic `vibrator.default` fallback is retained. This optional module serves
+clients using libhardware; it does not switch the existing CM13 framework away
+from its legacy implementation. No phone installation was performed.
+[Source audit and build verification](validation/2026-12-08-vibrator.md).
