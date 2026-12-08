@@ -243,4 +243,7 @@ make -j4 bootimage TARGET_PREBUILT_KERNEL=/path/to/Image.gz-dtb
 содержит патч native, флаги и ограничения. LiveDisplay по умолчанию выключен:
 программная цветовая матрица отключает HWC, а Mali не умеет читать этот
 блочный NV12. Программный рендерер сохранён как резервный вариант.
-HEVC, VP9 и защищённое видео пока отдельно не проверены.
+Позже проверены HEVC Main 8-bit и VP9 Profile 0: аппаратные декодеры и HWC
+на 720p30 и 1080p30. [HEVC](validation/2026-12-08-hevc.md),
+[VP9](validation/2026-12-08-vp9.md). Main10/HDR, VP9 Profile 2, 4K
+и защищённое видео пока не проверены.

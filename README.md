@@ -198,4 +198,7 @@ See [hardware AVC/HWC validation](validation/2026-12-08-hardware-avc-hwc.md)
 for the required native patch, flags and limitations. LiveDisplay defaults off:
 software color transforms disable HWC and are incompatible with tiled NV12
 video on the stock Mali driver. The software renderer remains an optional
-fallback. Other codecs and DRM paths have not been validated.
+fallback. HEVC Main 8-bit and VP9 Profile 0 were subsequently validated with HWC at
+720p30 and 1080p30: [HEVC report](validation/2026-12-08-hevc.md),
+[VP9 report](validation/2026-12-08-vp9.md). Main10/HDR, VP9 Profile 2, 4K
+and DRM paths remain untested.

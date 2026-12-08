@@ -28,3 +28,5 @@ Both ABI versions of libsurfaceflinger and libstagefright were installed through
 Private evidence: /home/ma3axata/nikel-validation/2026-12-08/camera/nv12-hwc. The working-native-checkpoint directory contains tested library artifacts and hashes. Raw logs and personal video are not committed.
 
 Scope: ordinary non-DRM H.264 1080p playback of the recorded sample, hardware H.264 recording previously validated. HEVC, VP9, secure playback, screen recording, picture-in-picture, other displays/resolutions and long-term performance remain untested. Camera HDR remains unverified. This change is local and not yet packaged into a new full ZIP or pushed.
+
+Subsequent tests: [HEVC Main 8-bit](2026-12-08-hevc.md) and [VP9 Profile 0](2026-12-08-vp9.md) passed at 720p30 and 1080p30 with hardware decoding and HWC output. The earlier untested list above describes this checkpoint before those tests.
