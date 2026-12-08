@@ -33,6 +33,7 @@
  * applicable license agreements with MediaTek Inc.
  */
 #include "gpshal.h"
+#include <errno.h>
 #include "gpshal_param_check.h"
 #include "hal2mnl_interface.h"
 #include "mtk_lbs_utility.h"
@@ -46,7 +47,8 @@ extern struct hw_module_t HAL_MODULE_INFO_SYM;
 // Thread: BackgroundThread
 //      GpsMeasurementsProvider uses GpsLocationProvider's handler
 static int measinf_init(GpsMeasurementCallbacks* callbacks) {
-    g_gpshal_ctx.meas_cbs = callbacks;
+    if(!callbacks || callbacks->size!=sizeof(*callbacks))return -EINVAL;
+    gpshal_save_callback(4,callbacks,sizeof(*callbacks));
     int ret = hal2mnl_set_gps_measurement(true);
     return (ret > 0)?
             GPS_GEOFENCE_OPERATION_SUCCESS :
@@ -56,6 +58,7 @@ static int measinf_init(GpsMeasurementCallbacks* callbacks) {
 // Thread: BackgroundThread
 //      GpsMeasurementsProvider uses GpsLocationProvider's handler
 static void measinf_close(void) {
+    gpshal_save_callback(4,NULL,sizeof(GpsMeasurementCallbacks));
     hal2mnl_set_gps_measurement(false);
 }
 
@@ -71,7 +74,8 @@ const GpsMeasurementInterface mtk_gps_meas_inf = {
 // Thread: BackgroundThread
 // GpsNavigationMessageProvider uses GpsLocationProvider's handler
 static int navimsginf_init(GpsNavigationMessageCallbacks* callbacks) {
-    g_gpshal_ctx.navimsg_cbs = callbacks;
+    if(!callbacks || callbacks->size!=sizeof(*callbacks))return -EINVAL;
+    gpshal_save_callback(5,callbacks,sizeof(*callbacks));
     int ret = hal2mnl_set_gps_navigation(true);
     return (ret > 0)?
             GPS_NAVIGATION_MESSAGE_OPERATION_SUCCESS :
@@ -81,6 +85,7 @@ static int navimsginf_init(GpsNavigationMessageCallbacks* callbacks) {
 // Thread: BackgroundThread
 //      GpsNavigationMessageProvider uses GpsLocationProvider's handler
 static void navimsginf_close(void) {
+    gpshal_save_callback(5,NULL,sizeof(GpsNavigationMessageCallbacks));
     hal2mnl_set_gps_navigation(false);
 }
 
@@ -103,6 +108,7 @@ const GpsNavigationMessageInterface mtk_navi_msg_inf = {
 //     android_location_GpsLocationProvider_class_init_native
 //     sGpsInterface->get_extension
 static const void* gpsinf_get_extension(const char* name) {
+    if(!name)return NULL;
     if (strcmp(name, AGPS_INTERFACE) == 0) {
         return &mtk_agps_inf;
     }
@@ -138,22 +144,19 @@ static int gpsinf_init(GpsCallbacks* callbacks) {
     }
 
     gpshal_set_gps_state_intent(GPSHAL_STATE_INIT);
-    gpshal2mnl_gps_init();
-    return 0;  // OK to init
+    return gpshal2mnl_gps_init();  // OK to init
 }
 
 // Thread: BackgroundThread
 static int gpsinf_start(void) {
     gpshal_set_gps_state_intent(GPSHAL_STATE_START);
-    gpshal2mnl_gps_start();
-    return 0;  // OK to start
+    return gpshal2mnl_gps_start();  // OK to start
 }
 
 // Thread: BackgroundThread
 static int gpsinf_stop(void) {
     gpshal_set_gps_state_intent(GPSHAL_STATE_STOP);
-    gpshal2mnl_gps_stop();
-    return 0;  // OK to stop
+    return gpshal2mnl_gps_stop();  // OK to stop
 }
 
 // Thread: BackgroundThread
@@ -164,8 +167,8 @@ static void gpsinf_cleanup(void) {
 
 // Thread: BackgroundThread
 static int gpsinf_inject_time(GpsUtcTime time, int64_t timeReference, int uncertainty) {
-    hal2mnl_gps_inject_time(time, timeReference, uncertainty);
-    return 0;  // 0:ok,   non-zero: error; but GPS JNI will ignore it
+    int ret=hal2mnl_gps_inject_time(time, timeReference, uncertainty);
+    return ret<0?ret:0;  // 0:ok,   non-zero: error; but GPS JNI will ignore it
 }
 
 // Thread: BackgroundThread
@@ -174,8 +177,8 @@ static int gpsinf_inject_location(
         double latitude,
         double longitude,
         float  accuracy) {
-    hal2mnl_gps_inject_location(latitude, longitude, accuracy);
-    return 0;  // 0:ok,   non-zero: error; but GPS JNI will ignore it
+    int ret=hal2mnl_gps_inject_location(latitude, longitude, accuracy);
+    return ret<0?ret:0;  // 0:ok,   non-zero: error; but GPS JNI will ignore it
 }
 
 // Thread: Binder Thread of LocationManagerService
@@ -200,13 +203,13 @@ static int gpsinf_set_position_mode(
         uint32_t min_interval,
         uint32_t preferred_accuracy,
         uint32_t preferred_time) {
-    hal2mnl_gps_set_position_mode(
+    int ret=hal2mnl_gps_set_position_mode(
             mode,
             recurrence,
             min_interval,
             preferred_accuracy,
             preferred_time);
-    return 0;  // 0:ok,   non-zero: error; GLP will show log if error
+    return ret<0?ret:0;
 }
 
 
@@ -231,7 +234,7 @@ static const GpsInterface  mtk_gps_inf = {
 
 static const GpsInterface* gps_device__get_gps_interface(
         __unused struct gps_device_t* device) {
-    GPS_DEVICE__GET_GPS_INTERFACE__CHECK_PARAM;
+    if(!device || device->common.module!=&HAL_MODULE_INFO_SYM)return NULL;
     hal2mnl_hal_reboot();
     return &mtk_gps_inf;
 }
@@ -255,7 +258,7 @@ static int gps_hw_module_open(
         __unused const struct hw_module_t* module,
         __unused char const* id,
         struct hw_device_t** device) {
-    GPS_HW_MODULE_OPEN__CHECK_PARAM;
+    if(!module || module!=&HAL_MODULE_INFO_SYM || !id || strcmp(id,GPS_HARDWARE_MODULE_ID) || !device)return -EINVAL;
     *device = (struct hw_device_t*)&gps_device;
     return 0;  // OK: refer to the cpp of GPS JNI
 }

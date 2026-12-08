@@ -17,7 +17,7 @@
 #ifndef ANDROID_INCLUDE_HARDWARE_GPS_MTK_H
 #define ANDROID_INCLUDE_HARDWARE_GPS_MTK_H
 
-#include <hardware/gps_internal.h>
+#include <hardware/gps.h>
 
 __BEGIN_DECLS
 

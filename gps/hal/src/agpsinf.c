@@ -39,27 +39,31 @@
 // Agps Interface
 
 static void agpsinf_init(AGpsCallbacks* callbacks) {
-    g_gpshal_ctx.agps_cbs = callbacks;
+    if(callbacks)gpshal_save_callback(1,callbacks,sizeof(*callbacks));
 }
 
 static int agpsinf_set_server(AGpsType type, const char* hostname, int port) {
-    hal2mnl_set_server(type, hostname, port);
-    return 0;  // 0:ok,   non-zero: error; but GPS JNI will ignore it
+    int ret=hal2mnl_set_server(type, hostname, port);
+    return ret<0?ret:0;  // 0:ok,   non-zero: error; but GPS JNI will ignore it
 }
 
 static int agpsinf_data_conn_open_with_apn_ip_type(
         const char* apn,
         ApnIpType apnIpType) {
-    hal2mnl_data_conn_open_with_apn_ip_type(apn, apnIpType);
-    return 0;  // 0:ok,   non-zero: error; but GPS JNI will ignore it
+    int ret=hal2mnl_data_conn_open_with_apn_ip_type(apn, apnIpType);
+    return ret<0?ret:0;  // 0:ok,   non-zero: error; but GPS JNI will ignore it
 }
+
+static int agps_open(const char *apn) { int n=hal2mnl_data_conn_open(apn);return n<0?n:0; }
+static int agps_closed(void) { int n=hal2mnl_data_conn_closed();return n<0?n:0; }
+static int agps_failed(void) { int n=hal2mnl_data_conn_failed();return n<0?n:0; }
 
 const AGpsInterface mtk_agps_inf = {
     sizeof(AGpsInterface),
     agpsinf_init,
-    hal2mnl_data_conn_open,    // GPS JNI will ignore its ret value
-    hal2mnl_data_conn_closed,  // GPS JNI will ignore its ret value
-    hal2mnl_data_conn_failed,  // GPS JNI will ignore its ret value
+    agps_open,    // GPS JNI will ignore its ret value
+    agps_closed,  // GPS JNI will ignore its ret value
+    agps_failed,  // GPS JNI will ignore its ret value
     agpsinf_set_server,
     agpsinf_data_conn_open_with_apn_ip_type
 };
@@ -69,7 +73,7 @@ const AGpsInterface mtk_agps_inf = {
 // Gps Ni Interface
 
 static void gpsni_init(GpsNiCallbacks *callbacks) {
-    g_gpshal_ctx.gpsni_cbs = callbacks;
+    if(callbacks)gpshal_save_callback(2,callbacks,sizeof(*callbacks));
 }
 
 static void gpsni_respond(int notif_id, GpsUserResponseType user_response) {
@@ -87,12 +91,13 @@ const GpsNiInterface  mtk_gps_ni_inf = {
 // Agps Ril Interface
 
 static void agps_ril_init(AGpsRilCallbacks* callbacks) {
-    g_gpshal_ctx.agpsril_cbs = callbacks;
+    if(callbacks)gpshal_save_callback(3,callbacks,sizeof(*callbacks));
 }
 
 static void agps_ril_set_ref_location(
         const AGpsRefLocation *agps_reflocation,
         __unused size_t sz_struct) {
+    if(!agps_reflocation || sz_struct < sizeof(*agps_reflocation))return;
     uint16_t type = agps_reflocation->type;
     switch (type) {
         case AGPS_REF_LOCATION_TYPE_GSM_CELLID:
@@ -112,7 +117,7 @@ static void agps_ril_set_set_id(AGpsSetIDType type, const char* setid) {
 }
 
 static void agps_ril_ni_message(uint8_t *msg, size_t len) {
-    hal2mnl_ni_message((char*)msg, len);
+    if(len<=HAL_MNL_BUFF_SIZE)hal2mnl_ni_message((char*)msg, (int)len);
 }
 
 static void agps_ril_update_network_state(int connected, int type, int roaming, const char* extra_info) {

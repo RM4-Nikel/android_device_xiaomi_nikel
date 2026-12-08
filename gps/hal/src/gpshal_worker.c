@@ -33,6 +33,10 @@
  * applicable license agreements with MediaTek Inc.
  */
 #include "gpshal.h"
+#include "nikel_gps_adapter.h"
+#include <math.h>
+#include <netinet/in.h>
+#include <stdio.h>
 #include <sys/epoll.h>  // epoll_create, epoll_event
 #include <errno.h>     // errno
 #include <string.h>    // strerror
@@ -48,7 +52,7 @@
 //=========================================================
 
 static void update_mnld_reboot() {
-    gpshal_state state = g_gpshal_ctx.gps_state_intent;
+    gpshal_state state = gpshal_get_state_intent();
     LOGD("state: (%d)", state);
     switch (state) {
         case GPSHAL_STATE_INIT:
@@ -66,9 +70,10 @@ static void update_mnld_reboot() {
     }
 }
 static void update_location(gps_location location) {
-    GpsLocation loc;
-    dump_gps_location(location);
-    gpshal_state state = g_gpshal_ctx.gps_state_intent;
+    gpshal_callback_snapshot_t c; gpshal_get_callbacks(&c);
+    GpsLocation loc = {0};
+
+    gpshal_state state = gpshal_get_state_intent();
     LOGD("state: (%d)", state);
     if (GPSHAL_STATE_START == state) {
         loc.size      = sizeof(loc);
@@ -80,7 +85,7 @@ static void update_location(gps_location location) {
         loc.bearing   = location.bearing;
         loc.accuracy  = location.accuracy;
         loc.timestamp = location.timestamp;
-        g_gpshal_ctx.gps_cbs->location_cb(&loc);
+        if (c.gps.location_cb) c.gps.location_cb(&loc);
     } else {
         // Do not report this location to GLP to avoid strange TTFF time issue
         LOGW("we have a location when gps_state_intent: %s (%d)",
@@ -88,50 +93,40 @@ static void update_location(gps_location location) {
     }
 }
 static void update_gps_status(gps_status status) {
+    gpshal_callback_snapshot_t c; gpshal_get_callbacks(&c);
     GpsStatus s;
     LOGD("  status=%d", status);
     s.size   = sizeof(s);
     s.status = status;
-    g_gpshal_ctx.gps_cbs->status_cb(&s);
+    if (c.gps.status_cb) c.gps.status_cb(&s);
 }
 
 static void update_gps_sv(gnss_sv_info sv) {
-
-    int i;
-    GnssSvStatus gss;
-    dump_gnss_sv_info(sv);
-    gss.size = sizeof(gss);
-    gss.num_svs = sv.num_svs;
-    for (i = 0; i < gss.num_svs; i++) {
-        GnssSvInfo* dst = &gss.gnss_sv_list[i];
-        gnss_sv*    src = &sv.sv_list[i];
-        dst->size = sizeof(*dst);
-        fieldp_copy(dst, src, svid);
-        fieldp_copy(dst, src, constellation);
-        fieldp_copy(dst, src, c_n0_dbhz);
-        fieldp_copy(dst, src, elevation);
-        fieldp_copy(dst, src, azimuth);
-        fieldp_copy(dst, src, flags);
-    }
-    g_gpshal_ctx.gps_cbs->gnss_sv_status_cb(&gss);
+    gpshal_callback_snapshot_t c; gpshal_get_callbacks(&c);
+    GpsSvStatus status;
+    if (!nikel_convert_sv(&sv,&status)) return;
+    if (c.gps.sv_status_cb)
+        c.gps.sv_status_cb(&status);
 }
 
 static void update_nmea(int64_t timestamp, const char* nmea, int length) {
-    LOGD("  timestamp=%lld nmea=[%s] length=%d",
-        timestamp, nmea, length);
-    g_gpshal_ctx.gps_cbs->nmea_cb(timestamp, nmea, length);
+    gpshal_callback_snapshot_t c; gpshal_get_callbacks(&c);
+
+    if (c.gps.nmea_cb) c.gps.nmea_cb(timestamp, nmea, length);
 }
 static void update_gps_capabilities(gps_capabilites capabilities) {
+    gpshal_callback_snapshot_t c; gpshal_get_callbacks(&c);
     LOGD("  capabilities=0x%x", capabilities);
-    g_gpshal_ctx.gps_cbs->set_capabilities_cb(capabilities);
+    if (c.gps.set_capabilities_cb) c.gps.set_capabilities_cb(capabilities & (GPS_CAPABILITY_SCHEDULING|GPS_CAPABILITY_MSB|GPS_CAPABILITY_MSA|GPS_CAPABILITY_SINGLE_SHOT|GPS_CAPABILITY_ON_DEMAND_TIME|GPS_CAPABILITY_MEASUREMENTS|GPS_CAPABILITY_NAV_MESSAGES));
 }
 static void update_gps_measurements(gps_data data) {
+    gpshal_callback_snapshot_t c; gpshal_get_callbacks(&c);
     size_t i;
-    GpsData gd;
-    dump_gps_data(data);
+    GpsData gd = {0};
+
     gd.size = sizeof(gd);
     field_copy(gd, data, measurement_count);
-    for (i = 0; i < GPS_MAX_MEASUREMENT; i++) {
+    for (i = 0; i < data.measurement_count; i++) {
         GpsMeasurement*  dst = &gd.measurements[i];
         gps_measurement* src = &data.measurements[i];
         dst->size  = sizeof(*dst);
@@ -185,11 +180,12 @@ static void update_gps_measurements(gps_data data) {
         fieldp_copy(dst, src, drift_nsps);
         fieldp_copy(dst, src, drift_uncertainty_nsps);
     }
-    g_gpshal_ctx.meas_cbs->measurement_callback(&gd);
+    if (c.meas.measurement_callback) c.meas.measurement_callback(&gd);
 }
 static void update_gps_navigation(gps_nav_msg msg) {
-    GpsNavigationMessage gnm;
-    dump_gps_nav_msg(msg);
+    gpshal_callback_snapshot_t c; gpshal_get_callbacks(&c);
+    GpsNavigationMessage gnm = {0};
+
     gnm.size = sizeof(gnm);
     field_copy(gnm, msg, prn);
     field_copy(gnm, msg, type);
@@ -198,105 +194,47 @@ static void update_gps_navigation(gps_nav_msg msg) {
     field_copy(gnm, msg, submessage_id);
     field_copy(gnm, msg, data_length);
     gnm.data = (uint8_t*) msg.data;
-    g_gpshal_ctx.navimsg_cbs->navigation_message_callback(&gnm);
-}
-
-static void update_gnss_measurements(gnss_data data) {
-    size_t i;
-    GnssData gd;
-    dump_gnss_data(data);
-    gd.size = sizeof(gd);
-    field_copy(gd, data, measurement_count);
-    for (i = 0; i < GNSS_MAX_MEASUREMENT; i++) {
-        GnssMeasurement*  dst = &gd.measurements[i];
-        gnss_measurement*  src = &data.measurements[i];
-        dst->size  = sizeof(*dst);
-        fieldp_copy(dst, src, flags);
-        fieldp_copy(dst, src, svid);
-        fieldp_copy(dst, src, constellation);
-        fieldp_copy(dst, src, time_offset_ns);
-        fieldp_copy(dst, src, state);
-        fieldp_copy(dst, src, received_sv_time_in_ns);
-        fieldp_copy(dst, src, received_sv_time_uncertainty_in_ns);
-        fieldp_copy(dst, src, c_n0_dbhz);
-        fieldp_copy(dst, src, pseudorange_rate_mps);
-        fieldp_copy(dst, src, pseudorange_rate_uncertainty_mps);
-        fieldp_copy(dst, src, accumulated_delta_range_state);
-        fieldp_copy(dst, src, accumulated_delta_range_m);
-        fieldp_copy(dst, src, accumulated_delta_range_uncertainty_m);
-        fieldp_copy(dst, src, carrier_frequency_hz);
-        fieldp_copy(dst, src, carrier_cycles);
-        fieldp_copy(dst, src, carrier_phase);
-        fieldp_copy(dst, src, carrier_phase_uncertainty);
-        fieldp_copy(dst, src, multipath_indicator);
-        fieldp_copy(dst, src, snr_db);
-    }
-
-    // To do things like field_copy(gd, data, clock)
-    {
-        GnssClock*  dst = &gd.clock;
-        gnss_clock* src = &data.clock;
-        dst->size = sizeof(*dst);
-        fieldp_copy(dst, src, flags);
-        fieldp_copy(dst, src, leap_second);
-        fieldp_copy(dst, src, time_ns);
-        fieldp_copy(dst, src, time_uncertainty_ns);
-        fieldp_copy(dst, src, full_bias_ns);
-        fieldp_copy(dst, src, bias_ns);
-        fieldp_copy(dst, src, bias_uncertainty_ns);
-        fieldp_copy(dst, src, drift_nsps);
-        fieldp_copy(dst, src, drift_uncertainty_nsps);
-        fieldp_copy(dst, src, hw_clock_discontinuity_count);
-    }
-
-    g_gpshal_ctx.meas_cbs->gnss_measurement_callback(&gd);
-}
-
-static void update_gnss_navigation(gnss_nav_msg msg) {
-    GnssNavigationMessage gnm;
-    dump_gnss_nav_msg(msg);
-    gnm.size = sizeof(gnm);
-    field_copy(gnm, msg, svid);
-    field_copy(gnm, msg, type);
-    field_copy(gnm, msg, status);
-    field_copy(gnm, msg, message_id);
-    field_copy(gnm, msg, submessage_id);
-    field_copy(gnm, msg, data_length);
-    gnm.data = (uint8_t*) msg.data;
-    g_gpshal_ctx.navimsg_cbs->gnss_navigation_message_callback(&gnm);
+    if (c.nav.navigation_message_callback) c.nav.navigation_message_callback(&gnm);
 }
 
 static void request_wakelock() {
-    g_gpshal_ctx.gps_cbs->acquire_wakelock_cb();
+    gpshal_callback_snapshot_t c; gpshal_get_callbacks(&c);
+    if (c.gps.acquire_wakelock_cb) c.gps.acquire_wakelock_cb();
 }
 static void release_wakelock() {
-    g_gpshal_ctx.gps_cbs->release_wakelock_cb();
+    gpshal_callback_snapshot_t c; gpshal_get_callbacks(&c);
+    if (c.gps.release_wakelock_cb) c.gps.release_wakelock_cb();
 }
 static void request_utc_time() {
-    g_gpshal_ctx.gps_cbs->request_utc_time_cb();
+    gpshal_callback_snapshot_t c; gpshal_get_callbacks(&c);
+    if (c.gps.request_utc_time_cb) c.gps.request_utc_time_cb();
 }
 static void request_data_conn(__unused struct sockaddr_storage* addr) {
+    gpshal_callback_snapshot_t c; gpshal_get_callbacks(&c);
     UNUSED(addr);
-    AGpsStatus as;
+    AGpsStatus as = {0};
     as.size   = sizeof(AGpsStatus);  // our imp supports v3
     as.type   = AGPS_TYPE_SUPL;
     as.status = GPS_REQUEST_AGPS_DATA_CONN;
     as.addr   = *addr;
-    g_gpshal_ctx.agps_cbs->status_cb(&as);
+    as.ipaddr = addr->ss_family==AF_INET ? ((struct sockaddr_in*)addr)->sin_addr.s_addr : INADDR_NONE;
+    if (c.agps.status_cb) c.agps.status_cb(&as);
 }
 static void release_data_conn() {
-    AGpsStatus as;
+    gpshal_callback_snapshot_t c; gpshal_get_callbacks(&c);
+    AGpsStatus as = {0};
     as.size   = sizeof(AGpsStatus_v1);  // use v1 size to omit optional fields
     as.type   = AGPS_TYPE_SUPL;
     as.status = GPS_RELEASE_AGPS_DATA_CONN;
-    g_gpshal_ctx.agps_cbs->status_cb(&as);
+    if (c.agps.status_cb) c.agps.status_cb(&as);
 }
 static void request_ni_notify(int session_id, agps_notify_type type, const char* requestor_id,
         const char* client_name, ni_encoding_type requestor_id_encoding,
         ni_encoding_type client_name_encoding) {
+    gpshal_callback_snapshot_t c; gpshal_get_callbacks(&c);
     LOGD("  session_id=%d type=%d requestor_id=[%s] client_name=[%s] requestor_id_encoding=%d client_name_encoding=%d",
         session_id, type, requestor_id, client_name, requestor_id_encoding, client_name_encoding);
-    GpsNiNotification gnn;
+    GpsNiNotification gnn = {0};
     gnn.size = sizeof(gnn);
     gnn.notification_id = session_id;
     gnn.ni_type = GPS_NI_TYPE_UMTS_SUPL;
@@ -318,20 +256,22 @@ static void request_ni_notify(int session_id, agps_notify_type type, const char*
     }
     gnn.timeout          = 8;
     gnn.default_response = GPS_NI_RESPONSE_NORESP;
-    strcpy(gnn.requestor_id, requestor_id);
-    strcpy(gnn.text,         client_name);
+    snprintf(gnn.requestor_id, sizeof(gnn.requestor_id), "%s", requestor_id ? requestor_id : "");
+    snprintf(gnn.text, sizeof(gnn.text), "%s", client_name ? client_name : "");
     gnn.requestor_id_encoding = requestor_id_encoding;
     gnn.text_encoding         = client_name_encoding;
     gnn.extras[0] = 0;  // be an empty string ""
-    g_gpshal_ctx.gpsni_cbs->notify_cb(&gnn);
+    if (c.ni.notify_cb) c.ni.notify_cb(&gnn);
 }
 static void request_set_id(request_setid flags) {
+    gpshal_callback_snapshot_t c; gpshal_get_callbacks(&c);
     LOGD("  flags=0x%x", flags);
-    g_gpshal_ctx.agpsril_cbs->request_setid(flags);
+    if (c.ril.request_setid) c.ril.request_setid(flags);
 }
 static void request_ref_loc(request_refloc flags) {
+    gpshal_callback_snapshot_t c; gpshal_get_callbacks(&c);
     LOGD("  flags=0x%x", flags);
-    g_gpshal_ctx.agpsril_cbs->request_refloc(flags);
+    if (c.ril.request_refloc) c.ril.request_refloc(flags);
 }
 
 static mnl2hal_interface gpshal_mnl2hal_interface = {
@@ -343,8 +283,8 @@ static mnl2hal_interface gpshal_mnl2hal_interface = {
     update_gps_capabilities,
     update_gps_measurements,
     update_gps_navigation,
-    update_gnss_measurements,
-    update_gnss_navigation,
+    NULL, /* Android 7 GNSS API is outside the CM13 contract. */
+    NULL,
     request_wakelock,
     release_wakelock,
     request_utc_time,

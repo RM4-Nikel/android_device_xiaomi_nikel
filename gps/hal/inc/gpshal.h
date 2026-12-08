@@ -81,14 +81,21 @@ extern const AGpsRilInterface mtk_agps_ril_inf;
 
 extern const char* gpshal_state_to_string(gpshal_state state);
 
+typedef struct {
+    GpsCallbacks gps; AGpsCallbacks agps; GpsNiCallbacks ni;
+    AGpsRilCallbacks ril; GpsMeasurementCallbacks meas; GpsNavigationMessageCallbacks nav;
+} gpshal_callback_snapshot_t;
+extern void gpshal_get_callbacks(gpshal_callback_snapshot_t *out);
+extern int gpshal_save_callback(int kind, const void *src, size_t bytes);
+extern gpshal_state gpshal_get_state_intent(void);
 extern int gpshal_gpscbs_save(GpsCallbacks* src);
 
 extern void gpshal_set_gps_state_intent(gpshal_state newState);
 
-extern void gpshal2mnl_gps_init();
-extern void gpshal2mnl_gps_start();
-extern void gpshal2mnl_gps_stop();
-extern void gpshal2mnl_gps_cleanup();
+extern int gpshal2mnl_gps_init();
+extern int gpshal2mnl_gps_start();
+extern int gpshal2mnl_gps_stop();
+extern int gpshal2mnl_gps_cleanup();
 
 extern void gpshal_worker_thread(void *arg);
 

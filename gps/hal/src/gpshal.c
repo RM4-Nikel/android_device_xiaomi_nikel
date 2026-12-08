@@ -33,151 +33,88 @@
  * applicable license agreements with MediaTek Inc.
  */
 #include "gpshal.h"
-#include <sys/epoll.h>  // epoll_create, epoll_event
-#include <errno.h>     // errno
-#include <string.h>    // strerror
 #include "hal2mnl_interface.h"
 #include "mtk_lbs_utility.h"
+#include <sys/epoll.h>
+#include <unistd.h>
+#include <string.h>
+#include <errno.h>
 
-#define GPSHAL_WORKER_THREAD_NAME "gpshal_worker_thread"
+gpshal_context_t g_gpshal_ctx={.fd_mnl2hal=-1,.fd_worker_epoll=-1,
+    .mutex_gps_state_intent=PTHREAD_MUTEX_INITIALIZER,
+    .gps_state_intent=GPSHAL_STATE_UNKNOWN,.gps_state=GPSHAL_STATE_UNKNOWN};
+static pthread_mutex_t resources=PTHREAD_MUTEX_INITIALIZER;
+static pthread_mutex_t commands=PTHREAD_MUTEX_INITIALIZER;
+static pthread_mutex_t callback_lock=PTHREAD_MUTEX_INITIALIZER;
+static gpshal_callback_snapshot_t callbacks;
 
-//=========================================================
-
-gpshal_context_t g_gpshal_ctx = {
-    .fd_mnl2hal        = -1,
-    .fd_worker_epoll   = -1,
-    .thd_worker        = 0,
-    .mutex_gps_state_intent = PTHREAD_MUTEX_INITIALIZER,
-    .gps_state_intent  = GPSHAL_STATE_UNKNOWN,
-    .gps_state         = GPSHAL_STATE_UNKNOWN,
-    .gps_cbs           = NULL,
-    .agps_cbs          = NULL,
-    .gpsni_cbs         = NULL,
-    .agpsril_cbs       = NULL,
-    .meas_cbs          = NULL,
-    .navimsg_cbs       = NULL
-};
-
-//=========================================================
-
-const char* gpshal_state_to_string(gpshal_state state) {
-    switch (state) {
-        case GPSHAL_STATE_UNKNOWN:  return "UNKNOWN";
-        case GPSHAL_STATE_RESOURCE: return "RESOURCE_INIT";
-        case GPSHAL_STATE_CLEANUP:  return "CLEANUP";
-        case GPSHAL_STATE_INIT:     return "INIT";
-        case GPSHAL_STATE_STOP:     return "STOP";
-        case GPSHAL_STATE_START:    return "START";
-        default:                    return "INVALID";
-    }
+const char *gpshal_state_to_string(gpshal_state s) {
+    static const char *names[]={"UNKNOWN","RESOURCE","CLEANUP","INIT","STOP","START"};
+    return s>=0 && s<=GPSHAL_STATE_START?names[s]:"INVALID";
 }
-
-static void gpshal_set_gps_state(gpshal_state newState) {
-    LOGD("gps_state: %s -> %s (intent: %s)",
-            gpshal_state_to_string(g_gpshal_ctx.gps_state),
-            gpshal_state_to_string(newState),
-            gpshal_state_to_string(g_gpshal_ctx.gps_state_intent));
-    g_gpshal_ctx.gps_state = newState;
+void gpshal_get_callbacks(gpshal_callback_snapshot_t *out) {
+    pthread_mutex_lock(&callback_lock);*out=callbacks;pthread_mutex_unlock(&callback_lock);
 }
-
-void gpshal_set_gps_state_intent(gpshal_state newState) {
-    LOGD("gps_state: %s (intent: %s -> %s)",
-            gpshal_state_to_string(g_gpshal_ctx.gps_state),
-            gpshal_state_to_string(g_gpshal_ctx.gps_state_intent),
-            gpshal_state_to_string(newState));
-    g_gpshal_ctx.gps_state_intent = newState;
+int gpshal_save_callback(int kind,const void *src,size_t bytes) {
+    void *dest;size_t expected;
+    switch(kind) {
+    case 0: dest=&callbacks.gps;expected=sizeof(callbacks.gps);break;
+    case 1: dest=&callbacks.agps;expected=sizeof(callbacks.agps);break;
+    case 2: dest=&callbacks.ni;expected=sizeof(callbacks.ni);break;
+    case 3: dest=&callbacks.ril;expected=sizeof(callbacks.ril);break;
+    case 4: dest=&callbacks.meas;expected=sizeof(callbacks.meas);break;
+    case 5: dest=&callbacks.nav;expected=sizeof(callbacks.nav);break;
+    default:return -EINVAL;
+    }
+    if(bytes!=expected)return -EINVAL;
+    pthread_mutex_lock(&callback_lock);
+    if(src)memcpy(dest,src,bytes);else memset(dest,0,bytes);
+    pthread_mutex_unlock(&callback_lock);return 0;
 }
-
-//=========================================================
-
-// Design policy
-//     Init resources at most once (no retry)
-//         Because we can not save an unstable system,
-//         we think "less system call is better" for an unstable system
-//     Do not deinit resources
-//         We want to have a simple design for a built-in service
-//         "Deinit" is for an installable / removable service
-static void gpshal_resource_init(GpsCallbacks* src) {
-    g_gpshal_ctx.gps_cbs = (GpsCallbacks*)src;
-    if (GPSHAL_STATE_UNKNOWN != g_gpshal_ctx.gps_state_intent) return;  // at most once
-
-    g_gpshal_ctx.gps_cbs->set_capabilities_cb( \
-        GPS_CAP_SCHEDULING | GPS_CAP_MEASUREMENTS);
-
-    GnssSystemInfo system_info;
-    system_info.year_of_hw = 2016;
-    system_info.size = sizeof(GnssSystemInfo);
-    g_gpshal_ctx.gps_cbs->set_system_info_cb(&system_info);
-
-    g_gpshal_ctx.fd_mnl2hal = create_mnl2hal_fd();
-    if (-1 == g_gpshal_ctx.fd_mnl2hal) return;  // error
-
-    g_gpshal_ctx.fd_worker_epoll = epoll_create(MAX_EPOLL_EVENT);
-    if (-1 == g_gpshal_ctx.fd_worker_epoll) {
-        LOGE("Fail to create epoll reason=[%s]%d",
-                strerror(errno), errno);
-        return;  // error
-    }
-
-    if (epoll_add_fd(
-            g_gpshal_ctx.fd_worker_epoll,
-            g_gpshal_ctx.fd_mnl2hal) == -1) {
-        LOGE("Fail to add fd_mnl2hal");
-        return;  // error
-    }
-
-    g_gpshal_ctx.thd_worker = g_gpshal_ctx.gps_cbs->create_thread_cb(
-            GPSHAL_WORKER_THREAD_NAME, gpshal_worker_thread, NULL);
-    if (!g_gpshal_ctx.thd_worker) {
-        LOGE("Fail to create %s", GPSHAL_WORKER_THREAD_NAME);
-        return;  // error
-    }
-
-    gpshal_set_gps_state(GPSHAL_STATE_RESOURCE);
+gpshal_state gpshal_get_state_intent(void) {
+    pthread_mutex_lock(&g_gpshal_ctx.mutex_gps_state_intent);
+    gpshal_state s=g_gpshal_ctx.gps_state_intent;
+    pthread_mutex_unlock(&g_gpshal_ctx.mutex_gps_state_intent);return s;
 }
-
-int gpshal_gpscbs_save(GpsCallbacks* src) {
-    if (sizeof(GpsCallbacks) == src->size) {
-        LOGD("Use GpsCallbacks");
-        gpshal_resource_init(src);
-        return 0;
-    }
-    LOGE("Bad callback, size: %zd, expected: %zd",
-            src->size, sizeof(GpsCallbacks));
-    return -1;    //  error
+void gpshal_set_gps_state_intent(gpshal_state s) {
+    pthread_mutex_lock(&g_gpshal_ctx.mutex_gps_state_intent);
+    g_gpshal_ctx.gps_state_intent=s;
+    pthread_mutex_unlock(&g_gpshal_ctx.mutex_gps_state_intent);
 }
-
-//=========================================================
-
-void gpshal2mnl_gps_init() {
-    if (GPSHAL_STATE_RESOURCE <= g_gpshal_ctx.gps_state) {  // Check this for unstable system
-        if (hal2mnl_gps_init() > 0) {
-            gpshal_set_gps_state(GPSHAL_STATE_INIT);
-        }
-    }
+int gpshal_gpscbs_save(GpsCallbacks *src) {
+    if(!src || src->size!=sizeof(*src) || !src->create_thread_cb || !src->location_cb || !src->status_cb)return -EINVAL;
+    pthread_mutex_lock(&resources);
+    if(g_gpshal_ctx.thd_worker) {gpshal_save_callback(0,src,sizeof(*src));pthread_mutex_unlock(&resources);return 0;}
+    gpshal_save_callback(0,src,sizeof(*src));
+    int error=-EIO;
+    int fd=create_mnl2hal_fd();if(fd<0){error=fd;goto fail;}
+    g_gpshal_ctx.fd_mnl2hal=fd;
+    fd=epoll_create1(EPOLL_CLOEXEC);if(fd<0){error=-errno;goto fail;}
+    g_gpshal_ctx.fd_worker_epoll=fd;
+    if(epoll_add_fd(fd,g_gpshal_ctx.fd_mnl2hal)<0){error=-errno;goto fail;}
+    g_gpshal_ctx.thd_worker=src->create_thread_cb("nikel_gps_worker",gpshal_worker_thread,NULL);
+    if(!g_gpshal_ctx.thd_worker)goto fail;
+    pthread_mutex_lock(&commands);g_gpshal_ctx.gps_state=GPSHAL_STATE_RESOURCE;pthread_mutex_unlock(&commands);
+    pthread_mutex_unlock(&resources);
+    if(src->set_capabilities_cb)src->set_capabilities_cb(GPS_CAPABILITY_SCHEDULING|GPS_CAPABILITY_MEASUREMENTS|GPS_CAPABILITY_NAV_MESSAGES);
+    return 0;
+fail:
+    if(g_gpshal_ctx.fd_worker_epoll>=0)close(g_gpshal_ctx.fd_worker_epoll);
+    if(g_gpshal_ctx.fd_mnl2hal>=0)close(g_gpshal_ctx.fd_mnl2hal);
+    g_gpshal_ctx.fd_worker_epoll=g_gpshal_ctx.fd_mnl2hal=-1;
+    pthread_mutex_unlock(&resources);return error;
 }
-
-void gpshal2mnl_gps_start() {
-    if (GPSHAL_STATE_RESOURCE <= g_gpshal_ctx.gps_state) {
-        if (hal2mnl_gps_start() > 0) {
-            gpshal_set_gps_state(GPSHAL_STATE_START);
-        }
-    }
+static int transition(int (*send)(void),gpshal_state s) {
+    pthread_mutex_lock(&commands);
+    gpshal_state intent=gpshal_get_state_intent();
+    bool stale=(s==GPSHAL_STATE_START && intent!=GPSHAL_STATE_START) ||
+               (s==GPSHAL_STATE_STOP && intent!=GPSHAL_STATE_STOP) ||
+               (s==GPSHAL_STATE_CLEANUP && intent!=GPSHAL_STATE_CLEANUP);
+    int result=stale?-ECANCELED:(g_gpshal_ctx.gps_state>=GPSHAL_STATE_RESOURCE?send():-ENODEV);
+    if(result>=0)g_gpshal_ctx.gps_state=s;
+    pthread_mutex_unlock(&commands);return result<0?result:0;
 }
-
-void gpshal2mnl_gps_stop() {
-    if (GPSHAL_STATE_RESOURCE <= g_gpshal_ctx.gps_state) {
-        if (hal2mnl_gps_stop() > 0) {
-            gpshal_set_gps_state(GPSHAL_STATE_STOP);
-        }
-    }
-}
-
-void gpshal2mnl_gps_cleanup() {
-    if (GPSHAL_STATE_RESOURCE <= g_gpshal_ctx.gps_state) {
-        if (hal2mnl_gps_cleanup() > 0) {
-            gpshal_set_gps_state(GPSHAL_STATE_CLEANUP);
-        }
-    }
-}
-
+int gpshal2mnl_gps_init(void){return transition(hal2mnl_gps_init,GPSHAL_STATE_INIT);}
+int gpshal2mnl_gps_start(void){return transition(hal2mnl_gps_start,GPSHAL_STATE_START);}
+int gpshal2mnl_gps_stop(void){return transition(hal2mnl_gps_stop,GPSHAL_STATE_STOP);}
+int gpshal2mnl_gps_cleanup(void){return transition(hal2mnl_gps_cleanup,GPSHAL_STATE_CLEANUP);}
