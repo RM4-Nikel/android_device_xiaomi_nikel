@@ -38,3 +38,15 @@ The observed test properties were empty; no hidden TV power command was enabled.
 
 The TV is Skyworth 32E3 Opera TV. Physical carrier/emission and TV response are
 pending. A successful public transmit() return alone cannot prove reception.
+
+## Confirmed runtime blocker
+
+The first public-API transmission returned without an application exception,
+but ConsumerIrHal logged open(/dev/irtx) errno=13 and ConsumerIrService logged -1.
+The user reported no TV reaction. Kernel audit showed system_server read/write
+access denied to /dev/irtx with generic device label, permissive=0. This confirms
+that an API return alone was insufficient and the test did not reach hardware.
+The existing DAC rule already specifies system:system 0660. A dedicated
+nikel_ir_device label and only system_server chr_file getattr/open/read/write/
+ioctl access are added; no generic device permission or shell device grant.
+Matching rebuilt Boot/sepolicy/file_contexts must be installed for this change.

@@ -67,3 +67,6 @@
 /dev/mtk-adc-cali u:object_r:nikel_adc_device:s0
 
 /sbin/(kpoc_charger|fuelgauged) u:object_r:rootfs:s0
+
+# Consumer IR transmitter used only through ConsumerIrService.
+/dev/irtx u:object_r:nikel_ir_device:s0
