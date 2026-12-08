@@ -1,0 +1,11 @@
+/* Nikel experimental MTK sensor list. Do not imply Bosch fusion compatibility. */
+#ifndef NIKEL_HWMSEN_CUSTOM_H
+#define NIKEL_HWMSEN_CUSTOM_H
+#define CUSTOM_KERNEL_ACCELEROMETER
+#define CUSTOM_KERNEL_MAGNETOMETER
+#define CUSTOM_KERNEL_GYROSCOPE
+#define CUSTOM_KERNEL_ALSPS
+#define MAGNETOMETER_MINDELAY 40000
+#define ORIENTATION_MINDELAY 40000
+#define GYROSCOPE_MINDELAY 10000
+#endif

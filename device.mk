@@ -167,3 +167,9 @@ endif
 # ALPS vibrator HAL required by the board-selected VibratorService dispatch.
 # Product selection precedes BoardConfig parsing; include this unconditionally.
 PRODUCT_PACKAGES += vibrator.mt6797
+
+# Experimental generic MTK sensors; opt in separately from other ALPS modules.
+ifeq ($(NIKEL_BUILD_SENSORS_FROM_SOURCE),true)
+PRODUCT_PACKAGES += sensors.mt6797
+PRODUCT_COPY_FILES_OVERRIDES += system/lib64/hw/sensors.mt6797.so
+endif
