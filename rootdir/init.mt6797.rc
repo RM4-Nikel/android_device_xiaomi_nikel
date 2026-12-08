@@ -92,3 +92,4 @@ on boot
 
 on boot
     chown system system /sys/class/leds/yellow/trigger
+    chown system system /sys/class/leds/yellow/brightness
