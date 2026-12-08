@@ -4,3 +4,6 @@ allow fingerprintd tee:unix_stream_socket connectto;
 
 # PackageManager stats entries under /data/app while scanning APKs.
 allow system_server tee_data_file:dir getattr;
+
+# Stock Gatekeeper enroll/verify uses the abstract mcdaemon TEE socket.
+allow gatekeeperd tee:unix_stream_socket connectto;
