@@ -35,6 +35,8 @@
 
 #include <fcntl.h>
 #include <errno.h>
+#include <stdio.h>
+#include <sys/ioctl.h>
 #include <math.h>
 #include <poll.h>
 #include <unistd.h>
@@ -104,42 +106,26 @@ bool SensorBase::hasPendingEvents() const {
 int64_t SensorBase::getTimestamp() {
     return android::elapsedRealtimeNano();
 }
-/*
 int SensorBase::openInput(const char* inputName) {
-    int fd = -1;
-    const char *dirname = "/dev/input";
-    char devname[PATH_MAX];
-    char *filename;
-    DIR *dir;
-    struct dirent *de;
-    dir = opendir(dirname);
-    if(dir == NULL)
-        return -1;
-    strcpy(devname, dirname);
-    filename = devname + strlen(devname);
-    *filename++ = '/';
-    while((de = readdir(dir))) {
-        if(de->d_name[0] == '.' &&
-                (de->d_name[1] == '\0' ||
-                        (de->d_name[1] == '.' && de->d_name[2] == '\0')))
-            continue;
-        strcpy(filename, de->d_name);
-        fd = open(devname, O_RDONLY);
-        if (fd>=0) {
-            char name[80];
-            if (ioctl(fd, EVIOCGNAME(sizeof(name) - 1), &name) < 1) {
-                name[0] = '\0';
-            }
-            if (!strcmp(name, inputName)) {
-                break;
-            } else {
-                close(fd);
-                fd = -1;
-            }
+    DIR* dir = opendir("/dev/input");
+    if (!dir) return -errno;
+    int result = -ENODEV;
+    struct dirent* entry;
+    while ((entry = readdir(dir)) != NULL) {
+        if (strncmp(entry->d_name, "event", 5)) continue;
+        char path[PATH_MAX];
+        int n = snprintf(path, sizeof(path), "/dev/input/%s", entry->d_name);
+        if (n < 0 || static_cast<size_t>(n) >= sizeof(path)) continue;
+        int fd = open(path, O_RDONLY | O_CLOEXEC);
+        if (fd < 0) continue;
+        char name[128] = {0};
+        if (ioctl(fd, EVIOCGNAME(sizeof(name)-1), name) >= 0 &&
+                strcmp(name, inputName) == 0) {
+            result = fd;
+            break;
         }
+        close(fd);
     }
     closedir(dir);
-    ALOGE_IF(fd<0, "couldn't find '%s' input device", inputName);
-    return fd;
+    return result;
 }
-*/
