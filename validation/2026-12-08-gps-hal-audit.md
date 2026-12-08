@@ -74,3 +74,9 @@ claimed by this audit. No phone write or GitHub push was performed.
 - Android.mk: 21e09ab66e67c2cd4734006a68ef96511ca6bf7973b4a646143a3f1bc86c7e53
 - gps_mtk_aosp.c: 44e8cccd993ef016e96c2fda3d6c9be6ae7ff0efba255ea907e43c6080718dff
 - gps_mtk.h: 95cd78e4bbd6ca0de155a92754b985864b58e3947ea2bcf9ef8040d14188916a
+
+## Subsequent candidate
+
+The build-only adaptation is now complete; see the
+[CM13 GPS candidate report](2026-12-08-gps-hal-candidate.md). Stock remains selected
+and the source candidate has not been installed or exercised with real mnld.

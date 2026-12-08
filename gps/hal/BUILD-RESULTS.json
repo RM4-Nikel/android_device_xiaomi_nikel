@@ -1,0 +1,54 @@
+{
+  "lib": {
+    "bytes": 34688,
+    "sha256": "534c887da4ed237a841a7878592fbf8d792a73af0786453a741d68eba8e37676",
+    "elf_class": 32,
+    "machine": "EM_ARM",
+    "HMI": true,
+    "needed": [
+      "liblog.so",
+      "libcutils.so",
+      "libhardware.so",
+      "libc++.so",
+      "libdl.so",
+      "libc.so",
+      "libm.so"
+    ],
+    "unresolved_strong_symbols": [],
+    "checked_working_libraries": [
+      "libc++.so",
+      "libc.so",
+      "libcutils.so",
+      "libdl.so",
+      "libhardware.so",
+      "liblog.so",
+      "libm.so"
+    ]
+  },
+  "lib64": {
+    "bytes": 39232,
+    "sha256": "7fecebd2592815727061c0cbf89934aaad770c635191e98d3537fef9ae6e837b",
+    "elf_class": 64,
+    "machine": "EM_AARCH64",
+    "HMI": true,
+    "needed": [
+      "liblog.so",
+      "libcutils.so",
+      "libhardware.so",
+      "libc++.so",
+      "libdl.so",
+      "libc.so",
+      "libm.so"
+    ],
+    "unresolved_strong_symbols": [],
+    "checked_working_libraries": [
+      "libc++.so",
+      "libc.so",
+      "libcutils.so",
+      "libdl.so",
+      "libhardware.so",
+      "liblog.so",
+      "libm.so"
+    ]
+  }
+}
