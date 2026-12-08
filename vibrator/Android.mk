@@ -1,6 +1,6 @@
 # ALPS standard vibrator HAL; Nikel owns the platform-specific module name.
 LOCAL_PATH := $(call my-dir)
-ifneq ($(filter true,$(NIKEL_BUILD_VIBRATOR_FROM_SOURCE) $(NIKEL_BUILD_ALPS_LIBRARIES)),)
+ifneq ($(filter true,$(TARGET_USES_VIBRATOR_HAL) $(NIKEL_BUILD_VIBRATOR_FROM_SOURCE) $(NIKEL_BUILD_ALPS_LIBRARIES)),)
 include $(CLEAR_VARS)
 LOCAL_MODULE := vibrator.$(TARGET_BOARD_PLATFORM)
 LOCAL_MODULE_TAGS := optional

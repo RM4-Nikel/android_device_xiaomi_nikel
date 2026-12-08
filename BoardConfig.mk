@@ -70,3 +70,6 @@ TARGET_MTK_NV12_HWC_ONLY := true
 
 # Hardware color calibration after overlay composition.
 BOARD_HARDWARE_CLASS += device/xiaomi/nikel/cmhw
+
+# Route VibratorService through the ALPS timed-output HAL.
+TARGET_USES_VIBRATOR_HAL := true
