@@ -4,14 +4,16 @@
 #include <unistd.h>
 #include <string.h>
 #include <stdio.h>
-static int testRange=5;
+static int testRange=5, testGyroRange=0, gyroFd=0;
 static int fake_open(const char* path,int flags,...) {
- (void)flags;assert(strcmp(path,"/sys/bus/platform/drivers/gsensor/acc_range")==0);return 42;
+ (void)flags;
+ if(strcmp(path,"/sys/bus/platform/drivers/gyroscope/gyro_range")==0){gyroFd=1;return 43;}
+ assert(strcmp(path,"/sys/bus/platform/drivers/gsensor/acc_range")==0);gyroFd=0;return 42;
 }
 static ssize_t fake_read(int fd,void* data,size_t size) {
- assert(fd==42);return snprintf(data,size,"%d\n",testRange);
+ assert(fd==42 || fd==43);return snprintf(data,size,"%d\n",gyroFd?testGyroRange:testRange);
 }
-static int fake_close(int fd){assert(fd==42);return 0;}
+static int fake_close(int fd){assert(fd==42 || fd==43);return 0;}
 #define open fake_open
 #define read fake_read
 #define close fake_close
@@ -31,6 +33,11 @@ int main(void) {
   assert(sSensorList[ACCELEROMETER_NUM].maxRange==32768.0f*nikel_bmi_accel_scale(testRange));
  }
 
+ for(int r=0;r<5;++r){
+  testGyroRange=r;HAL_MODULE_INFO_SYM.get_sensors_list(&HAL_MODULE_INFO_SYM,&list);
+  assert(sSensorList[GYROSCOPE_NUM].resolution==nikel_bmi_gyro_scale(r));
+  assert(sSensorList[GYROSCOPE_NUM].maxRange==32768.0f*nikel_bmi_gyro_scale(r));
+ }
  for(int i=0;i<n;i++) {
   assert(list[i].name && list[i].vendor); assert(list[i].maxRange>0);assert(list[i].resolution>0);
   assert(list[i].type>0 && list[i].type<32);types|=1U<<list[i].type;

@@ -50,6 +50,7 @@
 #include <linux/hwmsensor.h>
 #include "hwmsen_custom.h"
 #include "NikelBmiAccelData.h"
+#include "NikelBmiGyroData.h"
 #include <fcntl.h>
 #include <unistd.h>
 #include <stdio.h>
@@ -1332,6 +1333,22 @@ static int sensors__get_sensors_list(struct sensors_module_t* module,
             if (scale > 0) {
                 sSensorList[ACCELEROMETER_NUM].resolution = scale;
                 sSensorList[ACCELEROMETER_NUM].maxRange = 32768.0f * scale;
+            }
+        }
+    }
+#endif
+#ifdef CUSTOM_KERNEL_GYROSCOPE
+    {
+        char text[64]={0}; int range=-1;
+        int gyroFd=open("/sys/bus/platform/drivers/gyroscope/gyro_range",O_RDONLY|O_CLOEXEC);
+        if (gyroFd>=0) {
+            ssize_t n=read(gyroFd,text,sizeof(text)-1); close(gyroFd);
+            if (n>0 && sscanf(text,"%d",&range)==1) {
+                float scale=nikel_bmi_gyro_scale(range);
+                if (scale>0) {
+                    sSensorList[GYROSCOPE_NUM].resolution=scale;
+                    sSensorList[GYROSCOPE_NUM].maxRange=32768.0f*scale;
+                }
             }
         }
     }

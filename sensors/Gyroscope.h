@@ -50,7 +50,9 @@
 /*****************************************************************************/
 struct input_event;
 
+class NikelBmiFifo;
 class GyroscopeSensor : public SensorBase {
+    NikelBmiFifo* mFifo;
     int mEnabled;
     InputEventCircularReader mInputReader;
     int64_t mEnabledTime;
@@ -76,6 +78,7 @@ public:
             GyroscopeSensor();
     virtual ~GyroscopeSensor();
 
+    virtual bool hasPendingEvents() const;
     virtual int readEvents(sensors_event_t* data, int count);
     virtual int setDelay(int32_t handle, int64_t ns);
     virtual int enable(int32_t handle, int enabled);

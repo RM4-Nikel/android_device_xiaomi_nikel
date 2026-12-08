@@ -45,6 +45,7 @@
 #include <cutils/log.h>
 
 #include "Gyroscope.h"
+#include "NikelBmiFifo.h"
 #include <utils/SystemClock.h>
 #include <string.h>
 
@@ -65,6 +66,7 @@ GyroscopeSensor::GyroscopeSensor()
       mEnabled(0),
       mInputReader(BATCH_SENSOR_MAX_READ_INPUT_NUMEVENTS)
 {
+    mFifo = NULL;
     mPendingEvent.version = sizeof(sensors_event_t);
     mPendingEvent.sensor = ID_GYROSCOPE;
     mPendingEvent.type = SENSOR_TYPE_GYROSCOPE;
@@ -119,10 +121,16 @@ GyroscopeSensor::GyroscopeSensor()
 }
 
 GyroscopeSensor::~GyroscopeSensor() {
-if (mdata_fd >= 0)
-        close(mdata_fd);
+if (mFifo) delete mFifo;
+    else if (mdata_fd >= 0) close(mdata_fd);
 }
 int GyroscopeSensor::FindDataFd() {
+    if (access("/sys/bus/platform/drivers/gsensor/bmi_ring_buf", R_OK)==0 &&
+        access("/sys/bus/platform/drivers/gyroscope/gyro_range", R_OK)==0) {
+        NikelBmiFifo* fifo=new NikelBmiFifo(0.0f,true);
+        if (fifo->getFd()>=0) { mFifo=fifo; return fifo->getFd(); }
+        delete fifo;
+    }
     int fd = -1;
     int num = -1;
     char buf[64]={0};
@@ -184,6 +192,7 @@ int GyroscopeSensor::enableNoHALData(int en) {
 }
 int GyroscopeSensor::enable(int32_t handle, int en)
 {
+    if (mFifo) return mFifo->enable(en);
     int fd=-1;
     int flags = en ? 1 : 0;
 
@@ -220,6 +229,7 @@ int GyroscopeSensor::enable(int32_t handle, int en)
 
 int GyroscopeSensor::setDelay(int32_t handle, int64_t ns)
 {
+    if (mFifo) return mFifo->setDelay(ns);
     int fd=-1;
     ALOGD("setDelay: (handle=%d, ns=%lld)",handle, ns);
         strcpy(&input_sysfs_path[input_sysfs_path_len], "gyrodelay");
@@ -238,6 +248,7 @@ int GyroscopeSensor::setDelay(int32_t handle, int64_t ns)
 
 int GyroscopeSensor::batch(int handle, int flags, int64_t samplingPeriodNs, int64_t maxBatchReportLatencyNs)
 {
+    if (mFifo) return maxBatchReportLatencyNs ? -EINVAL : ((flags & SENSORS_BATCH_DRY_RUN) ? 0 : mFifo->setDelay(samplingPeriodNs));
     int fd;
     int flag;
     ALOGE("GYRO batch: handle:%d, en:%d,samplingPeriodNs:%lld, maxBatchReportLatencyNs:%lld \r\n",handle, flags,samplingPeriodNs, maxBatchReportLatencyNs);
@@ -280,12 +291,14 @@ int GyroscopeSensor::batch(int handle, int flags, int64_t samplingPeriodNs, int6
 
 int GyroscopeSensor::flush(int handle)
 {
+    if (mFifo) return -EINVAL;
     ALOGD("handle=%d\n",handle);
     return -errno;
 }
 
 int GyroscopeSensor::readEvents(sensors_event_t* data, int count)
 {
+    if (mFifo) return mFifo->readEvents(data,count);
 
     //ALOGE("fwq read Event 1\r\n");
     if (count < 1)
@@ -388,4 +401,8 @@ void GyroscopeSensor::processEvent(int type, int code, int value)
         }
     }
 
+}
+
+bool GyroscopeSensor::hasPendingEvents() const {
+    return mFifo ? mFifo->hasPendingEvents() : false;
 }
