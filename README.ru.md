@@ -73,6 +73,7 @@ Java-сборки нужен Python 2.7 под именем `python`. Скрип
 
 | Патч | Репозиторий | Назначение |
 |---|---|---|
+| `frameworks-base-locksettings-missing-credential.patch` | `frameworks/base` | Отказ проверки при отсутствующем credential вместо падения службы |
 | `system-core-mtk-init.patch` | `system/core` | Окружение MTK RIL и отключение запуска стандартного rild |
 | `system-core-mtk-ril.patch` | `system/core` | Сетевые ioctl CCMNI для MediaTek RIL |
 | `frameworks-av-camera-flip.patch` | `frameworks/av` | Символы `CameraParameters`, используемые стоковой камерой |
