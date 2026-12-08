@@ -64,3 +64,6 @@ TARGET_BATTERY_VOLTAGE_IN_MILLIVOLTS := true
 
 # Avoid opaque MTK decoder buffers in the stock Mali EGL driver.
 TARGET_MTK_AVC_SOFTWARE_RENDERER := true
+
+# Test overlay-only presentation of the decoder block-NV12 format.
+TARGET_MTK_NV12_HWC_ONLY := true

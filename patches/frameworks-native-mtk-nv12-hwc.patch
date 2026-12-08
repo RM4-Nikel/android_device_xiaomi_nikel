@@ -1,0 +1,56 @@
+diff --git a/services/surfaceflinger/Android.mk b/services/surfaceflinger/Android.mk
+index 25fa503be..214df8680 100644
+--- a/services/surfaceflinger/Android.mk
++++ b/services/surfaceflinger/Android.mk
+@@ -4,6 +4,10 @@ include $(CLEAR_VARS)
+ LOCAL_CLANG := true
+ 
+ LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/Android.mk
++
++ifeq ($(TARGET_MTK_NV12_HWC_ONLY),true)
++LOCAL_CFLAGS += -DMTK_NV12_HWC_ONLY
++endif
+ LOCAL_SRC_FILES := \
+     Client.cpp \
+     DisplayDevice.cpp \
+diff --git a/services/surfaceflinger/Layer.cpp b/services/surfaceflinger/Layer.cpp
+index 6a9cdb7a4..c21ddecee 100644
+--- a/services/surfaceflinger/Layer.cpp
++++ b/services/surfaceflinger/Layer.cpp
+@@ -664,6 +664,14 @@ void Layer::onDraw(const sp<const DisplayDevice>& hw, const Region& clip,
+         return;
+     }
+ 
++#ifdef MTK_NV12_HWC_ONLY
++    if (mActiveBuffer->getPixelFormat() == 0x7f000001) {
++        // A GPU fallback cannot sample this tiled format. Keep the compositor
++        // alive and report the missing overlay instead of entering Mali.
++        ALOGE("MTK block NV12 layer requires HWC; refusing unsupported GLES fallback");
++        return;
++    }
++#endif
+     // Bind the current buffer to the GL texture, and wait for it to be
+     // ready for us to draw into.
+     status_t err = mSurfaceFlingerConsumer->bindTextureImage();
+diff --git a/services/surfaceflinger/SurfaceFlingerConsumer.cpp b/services/surfaceflinger/SurfaceFlingerConsumer.cpp
+index ed1f31b55..d8bbd2630 100644
+--- a/services/surfaceflinger/SurfaceFlingerConsumer.cpp
++++ b/services/surfaceflinger/SurfaceFlingerConsumer.cpp
+@@ -84,6 +84,17 @@ status_t SurfaceFlingerConsumer::updateTexImage(BufferRejecter* rejecter,
+         return err;
+     }
+ 
++#ifdef MTK_NV12_HWC_ONLY
++    // MTK block NV12 is an overlay format that stock Mali cannot texture.
++    // Preserve producer ordering without the legacy eager GLES import.
++    if (mSlots[buf].mGraphicBuffer->getPixelFormat() == 0x7f000001) {
++        if (item.mFence != NULL) {
++            err = item.mFence->wait(1000);
++        }
++        ALOGD("MTK block NV12 retained for HWC, fence status=%d", err);
++        return err;
++    }
++#endif
+     if (!SyncFeatures::getInstance().useNativeFenceSync()) {
+         // Bind the new buffer to the GL texture.
+         //
