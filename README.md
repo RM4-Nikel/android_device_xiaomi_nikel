@@ -76,6 +76,7 @@ it to another revision.
 | Patch | Repository | Purpose |
 |---|---|---|
 | `frameworks-base-locksettings-missing-credential.patch` | `frameworks/base` | Reject non-empty verification when no stored credential exists; avoid a service crash |
+| `settings-active-credential-confirmation.patch` | `packages/apps/Settings` | Confirm an existing lock using active credential quality instead of stale metadata |
 | `system-core-mtk-init.patch` | `system/core` | MTK RIL environment and disabling automatic startup of the standard rild |
 | `system-core-mtk-ril.patch` | `system/core` | CCMNI network ioctls for MediaTek RIL |
 | `system-core-mtk-xlog.patch` | `system/core` | Legacy xlog entry points for stock MTK HALs |
