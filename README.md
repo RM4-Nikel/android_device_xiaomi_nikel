@@ -276,18 +276,16 @@ selector with matching init/ueventd ownership. Blue remains untested.
 Charging LEDs remain visible while the screen is on. Notification blinking takes
 priority only with the screen off; waking restores the current battery LED state.
 
-## Vibration and optional ALPS HAL
+## Vibration through the ALPS HAL
 
-Vibration already uses source-built `libhardware_legacy` through CM13
-VibratorService, writing `/sys/class/timed_output/vibrator/enable` directly.
-Its implementation matches ALPS; there is no stock vibrator blob to replace.
+Nikel now sets `TARGET_USES_VIBRATOR_HAL=true` and includes `vibrator.mt6797`
+for ARM32/ARM64. Apply `patches/frameworks-base-vibrator-hal.patch` in
+frameworks/base: it routes VibratorService JNI through libhardware instead of
+the legacy direct sysfs implementation. Other boards retain their legacy path.
+The generic vibrator.default fallback remains available to the module loader.
 
-The matching ALPS standard HAL is additionally packaged in this device tree as
-`vibrator.mt6797` for ARM32/ARM64. Select it before lunch with
-`export NIKEL_BUILD_VIBRATOR_FROM_SOURCE=true` (or the general
-`NIKEL_BUILD_ALPS_LIBRARIES=true` flag), then build both targets:
-`make -j6 vibrator.mt6797 vibrator.mt6797_32`.
-The generic `vibrator.default` fallback is retained. This optional module serves
-clients using libhardware; it does not switch the existing CM13 framework away
-from its legacy implementation. No phone installation was performed.
-[Source audit and build verification](validation/2026-12-08-vibrator.md).
+Build: `make -j6 libandroid_servers libandroid_servers_32 vibrator.mt6797 vibrator.mt6797_32`.
+The HAL uses `/sys/class/timed_output/vibrator/enable`; no new sysfs permissions
+or SELinux changes are required. A system_server restart/reboot is required after
+installing the JNI library. Previous JNI libraries and HAL presence were backed
+up privately for rollback. [Audit and validation](validation/2026-12-08-vibrator.md).

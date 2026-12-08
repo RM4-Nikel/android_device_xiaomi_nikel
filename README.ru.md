@@ -313,18 +313,16 @@ PIN, регистрация пальца и разблокировка посл�
 Индикация зарядки сохраняется при включённом экране. Уведомления получают
 приоритет только при погашенном экране; пробуждение возвращает состояние LED батареи.
 
-## Вибрация и опциональный HAL из ALPS
+## Вибрация через HAL из ALPS
 
-Вибрация уже работает из исходников: CM13 VibratorService вызывает
-`libhardware_legacy`, которая пишет в `/sys/class/timed_output/vibrator/enable`.
-Этот код совпадает с ALPS; стокового vibrator-блоба для замены нет.
+Nikel включает `TARGET_USES_VIBRATOR_HAL=true` и собирает `vibrator.mt6797`
+для ARM32/ARM64. Применить `patches/frameworks-base-vibrator-hal.patch` в
+frameworks/base: JNI VibratorService использует HAL через libhardware вместо
+прямой записи legacy-кода. Для других плат сохранён прежний путь.
+Резервный vibrator.default остаётся доступен загрузчику модулей.
 
-Стандартный HAL из ALPS дополнительно адаптирован как `vibrator.mt6797`
-для ARM32/ARM64. Перед lunch задать
-`export NIKEL_BUILD_VIBRATOR_FROM_SOURCE=true` (или общий флаг
-`NIKEL_BUILD_ALPS_LIBRARIES=true`), затем собрать
-`make -j6 vibrator.mt6797 vibrator.mt6797_32`.
-Резервный `vibrator.default` сохранён. Новый HAL предназначен для клиентов
-libhardware; существующий путь VibratorService через legacy-код не переключён.
-На телефон модуль пока не устанавливался.
-[Аудит исходников и проверка сборки](validation/2026-12-08-vibrator.md).
+Сборка: `make -j6 libandroid_servers libandroid_servers_32 vibrator.mt6797 vibrator.mt6797_32`.
+HAL использует `/sys/class/timed_output/vibrator/enable`, без новых разрешений
+sysfs или SELinux. После установки JNI нужна перезагрузка. Прежние JNI-библиотеки
+и сведения о наличии HAL сохранены локально для отката.
+[Аудит и проверка](validation/2026-12-08-vibrator.md).
