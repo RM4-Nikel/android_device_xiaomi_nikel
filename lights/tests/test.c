@@ -29,6 +29,26 @@ int main(void) {
  rgb.color=0x00ff8000;set_speaker_light_locked(NULL,&rgb);
  assert(strcmp(last_path,YELLOW_LED_FILE)==0);assert(strcmp(last_value,"255\n")==0);
  rgb.color=0;set_speaker_light_locked(NULL,&rgb);assert(strcmp(last_value,"0\n")==0);
+ /* Battery survives screen-on; notification wins only with screen-off. */
+ struct light_state_t battery = {.color=0xff00ff00};
+ struct light_state_t notification = {.color=0xffff0000,
+     .flashMode=LIGHT_FLASH_TIMED,.flashOnMS=500,.flashOffMS=1000};
+ struct light_state_t display = {.color=0xff808080};
+ g_backlight=128;
+ set_light_battery(NULL,&battery);
+ set_light_notifications(NULL,&notification);
+ assert(strcmp(last_path,GREEN_LED_FILE)==0);assert(strcmp(last_value,"255\n")==0);
+ display.color=0;set_light_backlight(NULL,&display);
+ assert(strcmp(last_path,RED_DELAY_ON_FILE)==0);assert(strcmp(last_value,"500\n")==0);
+ display.color=0xff808080;set_light_backlight(NULL,&display);
+ assert(strcmp(last_path,GREEN_LED_FILE)==0);assert(strcmp(last_value,"255\n")==0);
+ battery.color=0;set_light_battery(NULL,&battery);
+ assert(strcmp(last_value,"0\n")==0);
+ display.color=0;set_light_backlight(NULL,&display);
+ assert(strcmp(last_path,RED_DELAY_ON_FILE)==0);
+ notification.color=0;set_light_notifications(NULL,&notification);
+ assert(strcmp(last_value,"0\n")==0);
+ g_backlight=128;
  struct hw_device_t *dev=NULL;
  assert(open_lights(&HAL_MODULE_INFO_SYM,"unsupported",&dev)==-EINVAL);
  assert(open_lights(&HAL_MODULE_INFO_SYM,LIGHT_ID_BACKLIGHT,&dev)==0);

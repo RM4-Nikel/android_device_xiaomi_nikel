@@ -437,27 +437,15 @@ set_light_backlight(struct light_device_t* dev,
 {
     int err = 0;
     int brightness = rgb_to_brightness(state);
-	struct light_state_t off_state = {
-        .color = 0,
-        .flashMode = 0,
-        .flashOnMS = 0,
-        .flashOffMS = 0,
-        .brightnessMode = 0,
-    };
+    const int was_screen_on = g_backlight != 0;
 
-	
     pthread_mutex_lock(&g_lock);
     g_backlight = brightness;
-	if (is_lit(&g_battery) || is_lit(&g_notification)) {
-        if (g_backlight) {
-            set_speaker_light_locked(dev, &off_state);
-        }
-    }
     err = write_int(LCD_FILE, brightness);
     if (g_haveTrackballLight) {
         handle_trackball_light_locked(dev);
     }
-	if (g_backlight==0) {
+    if (was_screen_on != (g_backlight != 0)) {
         handle_notification_battery_locked(dev);
     }
     pthread_mutex_unlock(&g_lock);
@@ -543,30 +531,16 @@ set_speaker_light_locked(struct light_device_t* dev,
     return 0;
 }
 
-#if 0
-static void
-handle_speaker_battery_locked(struct light_device_t* dev)
-{
-    if (is_lit(&g_battery)) {
-        set_speaker_light_locked(dev, &g_battery);
-    } else {
-    	set_speaker_light_locked(dev, &g_battery); /*Turkey workaround: notification and Low battery case, IPO bootup, NLED cannot blink*/
-        set_speaker_light_locked(dev, &g_notification);
-    }
-}
-#endif
-
+/* The charging indication remains visible with the display on. Notification
+ * pulses take priority only while the display backlight is off. */
 static void
 handle_notification_battery_locked(struct light_device_t* dev)
 {
-	if(g_backlight == 0){
-		if (is_lit(&g_notification)) {
-        	set_speaker_light_locked(dev, &g_notification);
-	    } else {
-	    	set_speaker_light_locked(dev, &g_notification);
-	    	set_speaker_light_locked(dev, &g_battery);       
-	    }
-	}
+    const struct light_state_t *state = &g_battery;
+    if (g_backlight == 0 && is_lit(&g_notification)) {
+        state = &g_notification;
+    }
+    set_speaker_light_locked(dev, state);
 }
 
 

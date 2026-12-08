@@ -272,3 +272,6 @@ illumination and green, red and orange/amber notification blinking were confirme
 Red requires unused channels to be disabled first; amber uses the stock yellow
 selector with matching init/ueventd ownership. Blue remains untested.
 [Source audit, build results and validation](validation/2026-12-08-lights.md).
+
+Charging LEDs remain visible while the screen is on. Notification blinking takes
+priority only with the screen off; waking restores the current battery LED state.
