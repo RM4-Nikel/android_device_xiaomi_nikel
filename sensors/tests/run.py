@@ -52,4 +52,4 @@ with tempfile.TemporaryDirectory(prefix="nikel-sensors-list-") as tmp:
         "-o", str(tmp / "test-yas"),
     ], check=True)
     subprocess.run([str(tmp / "test-yas")], check=True)
-print("PASS: six configured types, unique handles, nonempty names, positive range/resolution; BMI range/mounting math; bounded FIFO parser; YAS537 signed units/frame loss")
+print("PASS: six configured types, unique handles, nonempty names, positive range/resolution; BMI range/mounting math; bounded FIFO parser; YAS537 signed units/bounded native parser")
