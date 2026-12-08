@@ -17,7 +17,7 @@ struct NikelYas537Data {
             return 0;
         }
         if (e.type==EV_ABS) {
-            if (e.code>=ABS_X && e.code<=ABS_Z) raw[e.code-ABS_X]=e.value;
+            if (e.code<=ABS_Z) raw[e.code-ABS_X]=e.value;
             if (e.code==ABS_RUDDER) fresh=true;
         }
         if (e.type==EV_SYN && e.code==SYN_REPORT) {
