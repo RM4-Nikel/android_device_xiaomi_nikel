@@ -155,3 +155,11 @@ PRODUCT_COPY_FILES += device/xiaomi/nikel/rootdir/init.mt6797.charger.rc:root/in
 PRODUCT_COPY_FILES += \
     vendor/xiaomi/nikel/proprietary/bin/kpoc_charger:root/sbin/kpoc_charger \
     vendor/xiaomi/nikel/proprietary/bin/fuelgauged:root/sbin/fuelgauged
+
+# ALPS lights can be tested independently of the other source replacements.
+ifneq ($(filter true,$(NIKEL_BUILD_LIGHTS_FROM_SOURCE) $(NIKEL_BUILD_ALPS_LIBRARIES)),)
+PRODUCT_PACKAGES += lights.mt6797
+PRODUCT_COPY_FILES_OVERRIDES += \
+    system/lib/hw/lights.mt6797.so \
+    system/lib64/hw/lights.mt6797.so
+endif

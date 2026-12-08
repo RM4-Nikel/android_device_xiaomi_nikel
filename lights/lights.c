@@ -57,6 +57,7 @@
 
 #include <cutils/log.h>
 
+#include <stdio.h>
 #include <stdint.h>
 #include <string.h>
 #include <unistd.h>
@@ -176,7 +177,7 @@ int led_wait_delay(int ms)
 void init_globals(void)
 {
     // init the mutex
-    pthread_mutex_init(&g_lock, NULL);
+    /* g_lock is already initialized by PTHREAD_MUTEX_INITIALIZER. */
 
     // figure out if we have the trackball LED or not
     g_haveTrackballLight = (access(TRACKBALL_FILE, W_OK) == 0) ? 1 : 0;
@@ -235,7 +236,6 @@ is_lit(struct light_state_t const* state)
 static int
 blink_red(int level, int onMS, int offMS)
 {
-	static int preStatus = 0; // 0: off, 1: blink, 2: no blink
 	int nowStatus;
 	int i = 0;
 
@@ -246,8 +246,7 @@ blink_red(int level, int onMS, int offMS)
 	else
 		nowStatus = 2;
 
-	if (preStatus == nowStatus)
-		return -1;
+	/* Reapply brightness and timing even when the flash mode is unchanged. */
 
 #ifdef LIGHTS_DBG_ON
 	ALOGD("blink_red, level=%d, onMS=%d, offMS=%d\n", level, onMS, offMS);
@@ -271,7 +270,6 @@ blink_red(int level, int onMS, int offMS)
         	write_int(RED_LED_FILE, level); // default full brightness
 	}
 
-	preStatus = nowStatus;
 
 	return 0;
 }
@@ -279,7 +277,6 @@ blink_red(int level, int onMS, int offMS)
 static int
 blink_green(int level, int onMS, int offMS)
 {
-	static int preStatus = 0; // 0: off, 1: blink, 2: no blink
 	int nowStatus;
 	int i = 0;
 
@@ -290,8 +287,7 @@ blink_green(int level, int onMS, int offMS)
 	else
 		nowStatus = 2;
 
-	if (preStatus == nowStatus)
-		return -1;
+	/* Reapply brightness and timing even when the flash mode is unchanged. */
 
 #ifdef LIGHTS_DBG_ON
 	ALOGD("blink_green, level=%d, onMS=%d, offMS=%d\n", level, onMS, offMS);
@@ -315,7 +311,6 @@ blink_green(int level, int onMS, int offMS)
         	write_int(GREEN_LED_FILE, level); // default full brightness
 	}
 
-	preStatus = nowStatus;
 
 	return 0;
 }
@@ -323,7 +318,6 @@ blink_green(int level, int onMS, int offMS)
 static int
 blink_blue(int level, int onMS, int offMS)
 {
-	static int preStatus = 0; // 0: off, 1: blink, 2: no blink
 	int nowStatus;
 	int i = 0;
 
@@ -334,8 +328,7 @@ blink_blue(int level, int onMS, int offMS)
 	else
 		nowStatus = 2;
 
-	if (preStatus == nowStatus)
-		return -1;
+	/* Reapply brightness and timing even when the flash mode is unchanged. */
 
 #ifdef LIGHTS_DBG_ON
 	ALOGD("blink_blue, level=%d, onMS=%d, offMS=%d\n", level, onMS, offMS);
@@ -359,7 +352,6 @@ blink_blue(int level, int onMS, int offMS)
         	write_int(BLUE_LED_FILE, level); // default full brightness
 	}
 
-	preStatus = nowStatus;
 
 	return 0;
 }
@@ -668,6 +660,9 @@ static int open_lights(const struct hw_module_t* module, char const* name,
     pthread_once(&g_init, init_globals);
 
     struct light_device_t *dev = malloc(sizeof(struct light_device_t));
+    if (!dev) {
+        return -ENOMEM;
+    }
     memset(dev, 0, sizeof(*dev));
 
     dev->common.tag = HARDWARE_DEVICE_TAG;
