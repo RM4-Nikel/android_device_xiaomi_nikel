@@ -296,3 +296,20 @@ readback changed from 1982 ms remaining to 0 after cancel. Android boot and
 HAL initialization were confirmed; SELinux remains Enforcing. The temporary
 test app was removed. Long-duration/pattern and notification/call tests remain
 outside this validation. Rollback copies are retained; no new full ZIP was built.
+
+## Experimental ALPS sensors HAL
+
+Default sensors remain the validated stock ARM64 Bosch HAL. A generic MTK HAL
+from ALPS is available in `sensors/`, with local headers and board configuration.
+Opt in explicitly before lunch with `export NIKEL_BUILD_SENSORS_FROM_SOURCE=true`,
+then `make -j6 sensors.mt6797`. The general ALPS flag does not select it.
+Only the source-enabled build overrides the stock lib64/hw copy; the vendor blob
+and extraction entry remain intact for rollback. Use a separate output directory
+for provider comparisons, or remove the generated sensors.mt6797.so output when
+switching providers so make cannot retain a newer binary from the other build.
+
+The experimental list contains accelerometer, gyro, magnetic field/orientation,
+light and proximity. This is not a replacement for verified Bosch fusion:
+protocol/scaling, calibration, events and wake-up behavior need phone testing.
+The source HAL has not been installed; no runtime or calibration settings changed.
+[Audit, rollback and build verification](validation/2026-12-08-sensors-alps.md).
