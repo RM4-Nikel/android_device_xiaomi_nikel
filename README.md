@@ -233,3 +233,12 @@ the receiver and reports satellites (up to 6 in the indoor test). The user
 subsequently confirmed a position fix after approximately five minutes near a
 window. Accuracy, controlled cold-start timing and sustained tracking remain untested.
 [GPS investigation and validation](validation/2026-12-08-gps.md).
+
+## Fingerprint (Goodix)
+
+Enrollment is under Settings -> Lock screen -> Fingerprint. Gatekeeper/TEE access
+and recovery from stale credential metadata are fixed; apply the two credential
+patches listed above. The user confirmed PIN creation, wrong-PIN rejection,
+fingerprint enrollment and unlock after display-off; an unregistered finger was
+rejected. The tested variant is Goodix (gdx); FPC remains untested.
+[Fingerprint validation and limits](validation/2026-12-08-fingerprint.md).
