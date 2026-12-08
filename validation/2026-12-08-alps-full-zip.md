@@ -70,3 +70,9 @@ The new ZIP has not been flashed; previous phone confirmations apply to the
 identical packaged HAL/JNI binaries, not to a fresh-install test of this ZIP.
 Magnetic calibration/absolute heading accuracy remain unverified. No phone or
 GitHub changes were made during this build task.
+
+## Installed follow-up
+
+This ZIP was subsequently installed without wiping Data. Boot, exact installed
+HAL/JNI files and physical functions were verified.
+[Post-flash phone report](2026-12-08-alps-zip-phone.md).

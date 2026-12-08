@@ -270,7 +270,9 @@ before lunch, using the existing Java 8/Python 2 compatibility environment.
 The verified ZIP SHA256 is
 `e2e5fea4b3f210a0a10d6b4313ba453ce38080635294e5dddd9f9805c91b301a`.
 The OTA System was reconstructed and critical files match the phone-tested
-binaries exactly; this ZIP itself has not yet been flashed.
+binaries exactly. This ZIP was then installed through TWRP without wiping Data;
+boot, lights, vibrator and all six sensors were checked, with user confirmation.
+[Post-flash phone validation](validation/2026-12-08-alps-zip-phone.md).
 [Build, metadata regeneration and archive verification](validation/2026-12-08-alps-full-zip.md).
 
 ## ALPS lights HAL (optional)
