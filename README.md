@@ -289,3 +289,10 @@ The HAL uses `/sys/class/timed_output/vibrator/enable`; no new sysfs permissions
 or SELinux changes are required. A system_server restart/reboot is required after
 installing the JNI library. Previous JNI libraries and HAL presence were backed
 up privately for rollback. [Audit and validation](validation/2026-12-08-vibrator.md).
+
+Phone validation confirmed a 300 ms pulse and a second 2000 ms request with
+explicit early cancellation: both were felt and vibration stopped. Driver
+readback changed from 1982 ms remaining to 0 after cancel. Android boot and
+HAL initialization were confirmed; SELinux remains Enforcing. The temporary
+test app was removed. Long-duration/pattern and notification/call tests remain
+outside this validation. Rollback copies are retained; no new full ZIP was built.
