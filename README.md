@@ -242,3 +242,10 @@ patches listed above. The user confirmed PIN creation, wrong-PIN rejection,
 fingerprint enrollment and unlock after display-off; an unregistered finger was
 rejected. The tested variant is Goodix (gdx); FPC remains untested.
 [Fingerprint validation and limits](validation/2026-12-08-fingerprint.md).
+
+## Single-SIM calls and SMS
+
+Slot 1 validation confirmed incoming calls with two-way audio, SMS in both
+directions and LTE -> UMTS (3G) -> LTE call fallback. LTE returned about 1.5 seconds
+after the idle callback. No second SIM was available.
+[Cellular validation and limits](validation/2026-12-08-cellular.md).
