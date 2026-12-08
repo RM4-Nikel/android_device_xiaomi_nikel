@@ -223,3 +223,10 @@ MTK STP transport ownership and read-only NVRAM access are restored. The CM13
 A2DP audio HAL is included for multimedia playback. Headphone pairing, two-way
 call audio and media sound were confirmed on the phone.
 [Bluetooth validation and remaining tests](validation/2026-12-08-bluetooth.md).
+
+## GPS startup
+
+GPS driver power ownership and runtime paths are restored. The phone now starts
+the receiver and reports satellites (up to 6 in the indoor test). A position fix
+and accuracy still require an open-sky test.
+[GPS investigation and validation](validation/2026-12-08-gps.md).
