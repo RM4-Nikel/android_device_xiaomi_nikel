@@ -7,10 +7,10 @@
 #include <unistd.h>
 #include <pthread.h>
 #include <stdarg.h>
-static int ppm=2,cpu=0,writes,fail_cpu,short_cpu,missing;
+static int ppm=2,cpu=0,writes,fail_cpu,short_cpu,missing,readonly;
 static void test_log(const char* fmt,...){(void)fmt;}
 static int fake_open(const char* path,int flags,...){
- (void)flags;
+ if(readonly && (flags&O_ACCMODE)==O_WRONLY){errno=EACCES;return -1;}
  if(missing){errno=ENOENT;return -1;}
  if(!strcmp(path,"/proc/ppm/mode"))return 10;
  assert(!strcmp(path,"/proc/cpufreq/cpufreq_power_mode"));return 11;
@@ -54,6 +54,7 @@ int main(void){
  short_cpu=1;m->powerHint(m,POWER_HINT_LOW_POWER,&v);assert(ppm==2 && cpu==0 && !saver);
  m->powerHint(m,(power_hint_t)ALPS_POWER_SAVING,NULL);assert(ppm==0 && cpu==1);
  m->powerHint(m,(power_hint_t)ALPS_BALANCED,NULL);assert(ppm==2 && cpu==0);
+ ready=0;readonly=1;v=writes;assert(m->getFeature(m,POWER_FEATURE_SUPPORTED_PROFILES)==0);assert(writes==v);readonly=0;
  ready=0;missing=1;v=writes;assert(m->getFeature(m,POWER_FEATURE_SUPPORTED_PROFILES)==0);
  m->powerHint(m,(power_hint_t)ALPS_PERFORMANCE,NULL);assert(writes==v);
  puts("PASS: CM13 hints/profiles, saver precedence, no startup/screen writes, rollback and missing nodes");

@@ -66,6 +66,14 @@ static int ensure_ready(void) {
  if(ready)return 0;
  err=read_modes(&m);
  if(err){report_error("read supported policy nodes",err);return err;}
+ /* A partial installation without matching init/policy must not advertise
+  * profiles that system_server cannot apply. Opening does not change policy. */
+ {
+  int fd=open(PPM_PATH,O_WRONLY|O_CLOEXEC);
+  if(fd<0){err=-errno;report_error("PPM write access",err);return err;}close(fd);
+  fd=open(CPU_PATH,O_WRONLY|O_CLOEXEC);
+  if(fd<0){err=-errno;report_error("CPU write access",err);return err;}close(fd);
+ }
  ready=1;ALOGI("native MT6797 policies available; initial PPM=%s CPU=%s",ppm_names[m.ppm],cpu_names[m.cpu]);return 0;
 }
 static int apply_policy(int selected,int low_power) {
