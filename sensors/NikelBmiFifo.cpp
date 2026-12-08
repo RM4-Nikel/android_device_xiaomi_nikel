@@ -76,7 +76,11 @@ int NikelBmiFifo::enable(int enabled) {
         if ((err = readControl("fifo_data_sel", &mPreviousSelection)) ||
                 (err = readControl("delay", &mPreviousDelay))) return err;
         if ((err = setActive(1))) return err;
-        if (!(err = writeControl("fifo_data_sel", 1)))
+        // MTK activation can power the chip without updating the native Bosch
+        // worker's cached power state. Use the native normal-mode interface too.
+        err = writeControl("acc_op_mode", 0);
+        if (!err) err = writeControl("fifo_data_sel", 1);
+        if (!err)
             err = writeControl("delay", 10); // Bosch drain-worker period in ms.
         if (!err) err = writeControl("enable_timer", 1);
         timer.it_value.tv_nsec = timer.it_interval.tv_nsec = 20000000;
@@ -86,6 +90,7 @@ int NikelBmiFifo::enable(int enabled) {
             writeControl("fifo_data_sel", mPreviousSelection);
             writeControl("delay", mPreviousDelay);
             setActive(0);
+            writeControl("acc_op_mode", 2);
             return err;
         }
         mEnabled = true;
@@ -98,13 +103,14 @@ int NikelBmiFifo::enable(int enabled) {
     timerfd_settime(mFd, 0, &timer, NULL);
     int err = writeControl("enable_timer", 0);
     int activeErr = setActive(0);
+    int powerErr = writeControl("acc_op_mode", 2);
     writeControl("fifo_data_sel", mPreviousSelection);
     writeControl("delay", mPreviousDelay);
     mEnabled = false;
     mPending.clear();
     mLastFrameNs = mLastReportNs = 0;
     ALOGI("native BMI160 FIFO disabled");
-    return err ? err : activeErr;
+    return err ? err : (activeErr ? activeErr : powerErr);
 }
 int NikelBmiFifo::setDelay(int64_t ns) {
     if (ns <= 0) return -EINVAL;
@@ -132,6 +138,13 @@ int NikelBmiFifo::readEvents(sensors_event_t* data, int count) {
             if (++mBadChunks <= 3) ALOGE("Invalid BMI160 ring chunk, bytes=%zd prefix=%.160s", n, text);
         } else if (n < 0) {
             if (++mBadChunks <= 3) ALOGE("BMI160 ring read failed: %d", error);
+        } else if (n == 0 && mBadChunks < 3) {
+            ++mBadChunks;
+            int running=-1, selection=-1, bytes=-1;
+            readControl("enable_timer", &running);
+            readControl("fifo_data_sel", &selection);
+            readControl("fifo_bytecount", &bytes);
+            ALOGD("Empty ring: timer=%d selection=%d fifo_bytes=%d", running, selection, bytes);
         } else if (!frames.empty()) {
             int64_t timestamp = android::elapsedRealtimeNano();
             for (size_t i=1; i<frames.size(); ++i) timestamp -= frames[i].intervalNs;
