@@ -12,7 +12,12 @@ voice call with audio in both directions were confirmed on the phone. DSP and
 modem speech acknowledgements completed, with no modem reset or post-call hang
 in the captured test. See [installed ZIP validation](validation/2026-12-08-installed-zip.md).
 
-Camera, FM, fingerprint, encryption, slot 2, incoming/emergency calls,
+Camera preview, settings, ordinary photos, H.264/AAC video recording and playback
+were subsequently tested; see [camera/video checkpoint](validation/2026-12-08-camera-video.md)
+for the required Camera2, Gallery2 and stagefright patches and their order.
+HDR and other camera/video modes remain unverified.
+
+FM, fingerprint, encryption, slot 2, incoming/emergency calls,
 Bluetooth/headset calls and long-term stability still need separate validation.
 
 Fingerprint userspace includes FPC and Goodix support. The bundled prebuilt kernel
