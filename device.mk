@@ -145,3 +145,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += libjni_livedisplay_nikel
 
 PRODUCT_COPY_FILES += device/xiaomi/nikel/rootdir/init.mt6797.sensors.rc:root/init.mt6797.sensors.rc
+
+# Multimedia audio over the CM13 Bluetooth A2DP stack.
+PRODUCT_PACKAGES += audio.a2dp.default
