@@ -227,6 +227,7 @@ call audio and media sound were confirmed on the phone.
 ## GPS startup
 
 GPS driver power ownership and runtime paths are restored. The phone now starts
-the receiver and reports satellites (up to 6 in the indoor test). A position fix
-and accuracy still require an open-sky test.
+the receiver and reports satellites (up to 6 in the indoor test). The user
+subsequently confirmed a position fix after approximately five minutes near a
+window. Accuracy, controlled cold-start timing and sustained tracking remain untested.
 [GPS investigation and validation](validation/2026-12-08-gps.md).
