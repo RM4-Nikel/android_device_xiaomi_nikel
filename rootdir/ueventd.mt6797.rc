@@ -71,3 +71,6 @@
 /sys/devices/leds@0/leds/green delay_off 0644 system system
 /sys/devices/leds@0/leds/blue delay_on 0644 system system
 /sys/devices/leds@0/leds/blue delay_off 0644 system system
+
+/sys/devices/leds@0/leds/yellow delay_on 0644 system system
+/sys/devices/leds@0/leds/yellow delay_off 0644 system system

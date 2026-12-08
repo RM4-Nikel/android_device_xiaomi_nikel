@@ -89,3 +89,6 @@ on boot
     chown system system /sys/class/leds/red/trigger
     chown system system /sys/class/leds/green/trigger
     chown system system /sys/class/leds/blue/trigger
+
+on boot
+    chown system system /sys/class/leds/yellow/trigger

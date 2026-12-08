@@ -127,6 +127,12 @@ char const*const BLUE_DELAY_ON_FILE
 char const*const BLUE_DELAY_OFF_FILE
         = "/sys/class/leds/blue/delay_off";
 
+/* Nikel stock driver exposes a dedicated red+green color selector. */
+static const char *const YELLOW_LED_FILE = "/sys/class/leds/yellow/brightness";
+static const char *const YELLOW_TRIGGER_FILE = "/sys/class/leds/yellow/trigger";
+static const char *const YELLOW_DELAY_ON_FILE = "/sys/class/leds/yellow/delay_on";
+static const char *const YELLOW_DELAY_OFF_FILE = "/sys/class/leds/yellow/delay_off";
+
 /* LCD BACKLIGHT */
 char const*const LCD_FILE
         = "/sys/class/leds/lcd-backlight/brightness";
@@ -316,6 +322,47 @@ blink_green(int level, int onMS, int offMS)
 }
 
 static int
+blink_yellow(int level, int onMS, int offMS)
+{
+	int nowStatus;
+	int i = 0;
+
+	if (level == 0)
+		nowStatus = 0;
+	else if (onMS && offMS)
+		nowStatus = 1;
+	else
+		nowStatus = 2;
+
+	/* Reapply brightness and timing even when the flash mode is unchanged. */
+
+#ifdef LIGHTS_DBG_ON
+	ALOGD("blink_yellow, level=%d, onMS=%d, offMS=%d\n", level, onMS, offMS);
+#endif
+	if (nowStatus == 0) {
+        write_int(YELLOW_LED_FILE, 0);
+	}
+	else if (nowStatus == 1) {
+//        write_int(YELLOW_LED_FILE, level); // default full brightness
+		write_str(YELLOW_TRIGGER_FILE, "timer");
+		while (((access(YELLOW_DELAY_OFF_FILE, F_OK) == -1) || (access(YELLOW_DELAY_OFF_FILE, R_OK|W_OK) == -1)) && i<10) {
+			ALOGD("YELLOW_DELAY_OFF_FILE doesn't exist or cannot write!!\n");
+			led_wait_delay(5);//sleep 5ms for wait kernel LED class create led delay_off/delay_on node of fs
+			i++;
+		}
+		write_int(YELLOW_DELAY_OFF_FILE, offMS);
+		write_int(YELLOW_DELAY_ON_FILE, onMS);
+	}
+	else {
+		write_str(YELLOW_TRIGGER_FILE, "none");
+        write_int(YELLOW_LED_FILE, level); // default full brightness
+	}
+
+
+	return 0;
+}
+
+static int
 blink_blue(int level, int onMS, int offMS)
 {
 	int nowStatus;
@@ -474,13 +521,23 @@ set_speaker_light_locked(struct light_device_t* dev,
     red = (colorRGB >> 16) & 0xFF;
     green = (colorRGB >> 8) & 0xFF;
     blue = colorRGB & 0xFF;
-    /* Match stock ordering: disable unused outputs before enabling a color. */
-    if (!red) blink_red(0, 0, 0);
-    if (!green) blink_green(0, 0, 0);
-    if (!blue) blink_blue(0, 0, 0);
-    if (red) blink_red(red, onMS, offMS);
-    if (green) blink_green(green, onMS, offMS);
-    if (blue) blink_blue(blue, onMS, offMS);
+    /* Stock routes red+green to the driver's yellow selector. */
+    const int yellow = red && green && !blue;
+    if (yellow) {
+        blink_red(0, 0, 0);
+        blink_green(0, 0, 0);
+        blink_blue(0, 0, 0);
+        blink_yellow(red > green ? red : green, onMS, offMS);
+    } else {
+        blink_yellow(0, 0, 0);
+        /* Disable unused outputs before enabling the requested channels. */
+        if (!red) blink_red(0, 0, 0);
+        if (!green) blink_green(0, 0, 0);
+        if (!blue) blink_blue(0, 0, 0);
+        if (red) blink_red(red, onMS, offMS);
+        if (green) blink_green(green, onMS, offMS);
+        if (blue) blink_blue(blue, onMS, offMS);
+    }
 
 
     return 0;

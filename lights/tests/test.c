@@ -26,6 +26,8 @@ int main(void) {
  assert(strcmp(last_path,BLUE_LED_FILE)==0);assert(strcmp(last_value,"255\n")==0);
  rgb.color=0x00ff0000;set_speaker_light_locked(NULL,&rgb);
  assert(strcmp(last_path,RED_LED_FILE)==0);assert(strcmp(last_value,"255\n")==0);
+ rgb.color=0x00ff8000;set_speaker_light_locked(NULL,&rgb);
+ assert(strcmp(last_path,YELLOW_LED_FILE)==0);assert(strcmp(last_value,"255\n")==0);
  rgb.color=0;set_speaker_light_locked(NULL,&rgb);assert(strcmp(last_value,"0\n")==0);
  struct hw_device_t *dev=NULL;
  assert(open_lights(&HAL_MODULE_INFO_SYM,"unsupported",&dev)==-EINVAL);
