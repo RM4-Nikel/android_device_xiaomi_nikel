@@ -9,6 +9,13 @@ int main() {
   assert(std::fabs(out[2]-9.80665f)<0.0001f);
  }
  int raw[]={100,-200,300};float out[3];nikel_bmi_accel_map(raw,1,out);
- assert(out[0]==200 && out[1]==100 && out[2]==300);
+ assert(out[0]==-100 && out[1]==200 && out[2]==300);
+ // Captured native dominant axes in user-confirmed physical poses.
+ int portrait[]={0,-8192,0};
+ nikel_bmi_accel_map(portrait,nikel_bmi_accel_scale(5),out);
+ assert(out[0]==0 && std::fabs(out[1]-9.80665f)<0.0001f && out[2]==0);
+ int rightEdgeDown[]={8192,0,0};
+ nikel_bmi_accel_map(rightEdgeDown,nikel_bmi_accel_scale(5),out);
+ assert(std::fabs(out[0]+9.80665f)<0.0001f && out[1]==0 && out[2]==0);
  assert(nikel_bmi_accel_scale(7)==0);
 }

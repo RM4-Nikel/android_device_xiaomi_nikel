@@ -9,9 +9,11 @@ static inline float nikel_bmi_accel_scale(int range) {
     default: return 0.0f;
     }
 }
-// Nikel BMI160 device-tree mounting direction 3.
+// Native BMI160 stream -> Android display coordinates on stock Nikel.
+// Measured upright portrait: native -Y; right edge down: native +X.
+// The MTK direction index alone does not describe this native stream ABI.
 static inline void nikel_bmi_accel_map(const int raw[3], float scale, float out[3]) {
-    out[0] = -raw[1] * scale;
-    out[1] = raw[0] * scale;
+    out[0] = -raw[0] * scale;
+    out[1] = -raw[1] * scale;
     out[2] = raw[2] * scale;
 }
