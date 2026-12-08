@@ -317,8 +317,14 @@ Light/proximity were confirmed previously. The shared native BMI160 gyro stream
 now responds on all three axes alongside the accelerometer at about 49 Hz for a
 50 Hz request, with monotonic timestamps. The YAS537 native magnetic stream is also implemented: 623 events / 24.957 Hz
 for a 25 Hz request, with BMI160 continuing near 50 Hz. All three magnetic axes
-change with movement. Gyro/magnetic calibration, controlled axis-sign validation,
-legacy orientation and Bosch fusion parity remain incomplete.
+change with movement. Legacy orientation now derives tilt-compensated magnetic
+azimuth/pitch/roll from the native field and fresh BMI160 gravity, including
+orientation-only subscriptions with internally owned dependencies. The phone
+verified orientation/magnetic delivery near 25 Hz and accel/gyro near 50 Hz;
+the user confirmed the compass needle and tilt angles move. Calibrated
+heading accuracy, controlled physical axis validation, hard/soft-iron correction
+and Bosch fusion parity remain unverified; status stays UNRELIABLE.
+[Orientation implementation, lifecycle tests and rollback](validation/2026-12-08-orientation.md).
 [YAS537 stock ABI, measurements and rollback](validation/2026-12-08-yas537.md).
 [Gyro implementation, hardware tests and rollback](validation/2026-12-08-bmi160-gyro.md). The user chose to keep the experimental HAL
 on the test phone; the working Bosch blob is preserved for rollback.
