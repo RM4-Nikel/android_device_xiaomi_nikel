@@ -125,3 +125,9 @@ then optional AGPS/NI, measurements and navigation. Actual acquisition/TTFF,
 accuracy, window/outdoor tracking, suspend/wake and battery behavior remain
 untested for this source candidate. Existing stock boot-time SELinux/permissions
 remain the baseline; no new policy grants are justified without runtime evidence.
+
+## Subsequent phone installation
+
+The build-only status above is historical. See the
+[runtime report](2026-12-08-gps-hal-runtime.md) for installation, confirmed
+start/satellite/stop callbacks with stock mnld and the remaining unconfirmed fix.
