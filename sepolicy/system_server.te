@@ -1,2 +1,5 @@
 # MTK GPS HAL sends commands to mnld over an abstract datagram socket.
 allow system_server mtk_daemon:unix_dgram_socket sendto;
+
+# CM hardware service applies post-composition CCORR to the display.
+allow system_server graphics_device:chr_file rw_file_perms;

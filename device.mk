@@ -141,3 +141,5 @@ PRODUCT_COPY_FILES += \
     device/xiaomi/nikel/rootdir/init.mt6797.modem.rc:root/init.mt6797.modem.rc \
     device/xiaomi/nikel/rootdir/init.mt6797.fingerprint.rc:root/init.mt6797.fingerprint.rc \
     device/xiaomi/nikel/rootdir/ueventd.mt6797.rc:root/ueventd.mt6797.rc
+
+PRODUCT_PACKAGES += libjni_livedisplay_nikel
