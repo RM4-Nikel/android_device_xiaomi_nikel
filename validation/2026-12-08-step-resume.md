@@ -47,3 +47,20 @@ Working power-enabled Boot is preserved privately under
 SHA256 3f39acd975142edcc94fc028ffb039cb0f3abb72ab1cbe18fb114a55e28de057.
 A fresh partition backup/readback is required before flashing the candidate.
 Runtime validation is pending; no success claim is made from host checks.
+
+## Boot packaging
+
+BoardConfig now selects prebuilt/kernel-stock-step-resume by default; original
+kernel-stock and the previous source-built kernel remain available. The Boot
+verifier uses the new default and accepts --kernel for historical backups.
+Normal make -j6 bootimage with all working ALPS flags including power succeeded
+in 40 seconds. Its output equals the installed candidate byte-for-byte:
+SHA256 eb7ed0989298c4e7b1d9ee4bcd1b15d8f6dcdffa88b1b4f2669ff84e90701a72,
+9854976 bytes. Ramdisk matches the previous working power Boot exactly.
+Fresh 16 MiB Boot partition backup matched the known working Boot before write;
+installed partition was read back and candidate bytes matched. System and Data
+were not flashed or wiped. Android boot completed with SELinux Enforcing,
+power flag=1, balanced Performance/Default. All six configured sensor types
+produced events before standby; accel/gyro ~50 Hz, mag/orientation ~25 Hz,
+no backwards/future timestamps. ALS was stationary at 0 lux in this test;
+this is not a new functional lighting/proximity test.

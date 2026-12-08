@@ -26,8 +26,9 @@ BOARD_KERNEL_PAGESIZE := 2048
 BOARD_MKBOOTIMG_ARGS := --kernel_offset 0x00008000 \
     --ramdisk_offset 0x04f88000 \
     --tags_offset 0x03f88000
-# Validated stock kernel; retain prebuilt/kernel for explicit source-kernel testing.
-TARGET_PREBUILT_KERNEL ?= device/xiaomi/nikel/prebuilt/kernel-stock
+# Stock kernel with the reviewed step-counter resume correction.
+# Original kernel-stock and source-built kernel remain available for rollback/testing.
+TARGET_PREBUILT_KERNEL ?= device/xiaomi/nikel/prebuilt/kernel-stock-step-resume
 
 # Partition sizes from MT6797_Android_scatter.txt.
 BOARD_BOOTIMAGE_PARTITION_SIZE := 16777216

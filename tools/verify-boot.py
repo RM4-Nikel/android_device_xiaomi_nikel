@@ -9,7 +9,7 @@ import zlib
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("image", type=Path)
-parser.add_argument("--kernel", type=Path, help="Expected kernel (default: validated stock kernel)")
+parser.add_argument("--kernel", type=Path, help="Expected kernel (default: stock kernel with step resume correction)")
 args = parser.parse_args()
 data = args.image.read_bytes()
 assert data[:8] == b"ANDROID!", "Android boot magic"
@@ -28,7 +28,7 @@ for section in (kernel, ramdisk, b""):
     digest.update(struct.pack("<I", len(section)))
 assert data[576:596] == digest.digest(), "Boot header SHA1"
 device = Path(__file__).resolve().parents[1]
-expected_kernel = args.kernel or device / "prebuilt/kernel-stock"
+expected_kernel = args.kernel or device / "prebuilt/kernel-stock-step-resume"
 assert kernel == expected_kernel.read_bytes(), "Unexpected packaged kernel"
 decoder = zlib.decompressobj(31)
 image = decoder.decompress(kernel)
