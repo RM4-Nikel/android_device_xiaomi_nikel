@@ -26,7 +26,7 @@ void tag_log(int type, const char* tag, const char *fmt, ...);
 #ifdef LOGE
 #undef LOGE
 #endif
-#define LOGD(...) tag_log(1, "[gpshal][Default]", __VA_ARGS__);
+#define LOGD(...) ((void)0)
 #define LOGW(...) tag_log(1, "[gpshal] WARNING: [Default]", __VA_ARGS__);
 #define LOGE(...) tag_log(1, "[gpshal] ERR: [Default]", __VA_ARGS__);
 void msleep(int interval);

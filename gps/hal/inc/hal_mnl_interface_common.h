@@ -110,7 +110,7 @@ typedef enum {
     MNL2HAL_REQUEST_REF_LOC         = 306,
 } mnl2hal_cmd;
 
-#define GNSS_MAX_SVS            64
+#define GNSS_MAX_SVS            256
 #define GPS_MAX_MEASUREMENT     32
 #define GNSS_MAX_MEASUREMENT    64
 
@@ -240,12 +240,13 @@ typedef struct {
 } gps_location;
 
 typedef struct {
-    int16_t   svid;
-    uint8_t   constellation;
-    float     c_n0_dbhz;
-    float     elevation;
-    float     azimuth;
-    uint8_t   flags;
+    int32_t prn;
+    float snr;
+    float elevation;
+    float azimuth;
+    uint8_t has_ephemeris;
+    uint8_t has_almanac;
+    uint8_t used_in_fix;
 } gnss_sv;
 
 typedef struct {
@@ -255,7 +256,7 @@ typedef struct {
 
 typedef struct {
     int prn;
-    bool used_in_fix;
+    uint8_t used_in_fix;
 } NmeaGSACash;
 
 typedef uint16_t NavigationMessageStatus;
@@ -851,7 +852,7 @@ typedef struct {
      * Whether the GPS represented by the measurement was used for computing the most recent fix.
      * If the data is available, 'flags' must contain GPS_MEASUREMENT_HAS_USED_IN_FIX.
      */
-    bool used_in_fix;
+    uint8_t used_in_fix;
 } gps_measurement;
 
 /**
@@ -1118,7 +1119,8 @@ typedef struct {
 
 typedef struct {
     /** Number of measurements. */
-    size_t measurement_count;
+    uint32_t measurement_count;
+    uint32_t wire_reserved;
 
     /** The array of measurements. */
     gps_measurement measurements[GPS_MAX_MEASUREMENT];
@@ -1137,7 +1139,8 @@ typedef struct {
  */
 typedef struct {
     /** Number of measurements. */
-    size_t measurement_count;
+    uint32_t measurement_count;
+    uint32_t wire_reserved;
 
     /** The array of measurements. */
     gnss_measurement measurements[GNSS_MAX_MEASUREMENT];

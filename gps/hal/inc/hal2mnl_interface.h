@@ -67,6 +67,7 @@ int hal2mnl_set_gps_measurement(bool enabled);
 int hal2mnl_set_gps_navigation(bool enabled);
 
 // -1 means failure
+int mnl2hal_decode(void *data, size_t len, mnl2hal_interface *h);
 int mnl2hal_hdlr(int fd, mnl2hal_interface* hdlr);
 
 // -1 means failure

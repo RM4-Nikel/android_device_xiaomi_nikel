@@ -1,33 +1,25 @@
-#ifndef __DATA_CODER_H__
-#define __DATA_CODER_H__
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-char        get_byte(char* buff, int* offset);
-short       get_short(char* buff, int* offset);
-int         get_int(char* buff, int* offset);
-long long   get_long(char* buff, int* offset);
-float       get_float(char* buff, int* offset);
-double      get_double(char* buff, int* offset);
-char*       get_string(char* buff, int* offset);
-char*       get_string2(char* buff, int* offset);
-int         get_binary(char* buff, int* offset, char* output);
-
-void put_byte(char* buff, int* offset, const char input);
-void put_short(char* buff, int* offset, const short input);
-void put_int(char* buff, int* offset, const int input);
-void put_long(char* buff, int* offset, const long long input);
-void put_float(char* buff, int* offset, const float input);
-void put_double(char* buff, int* offset, const double input);
-void put_string(char* buff, int* offset, const char* input);
-void put_binary(char* buff, int* offset, const char* input, int len);
-
-#ifdef __cplusplus
+/* Bounded little-endian MTK version-1 codec; Nikel CM13 adaptation. */
+#pragma once
+#include <stdint.h>
+#include <stddef.h>
+#include <stdbool.h>
+typedef struct { unsigned char *data; size_t size, offset; bool valid; } gps_buffer;
+static inline gps_buffer gps_buffer_init(void *data, size_t size) {
+    gps_buffer b = {data, size, 0, true}; return b;
 }
-#endif
-
-#endif
-
-
+char get_byte(gps_buffer *b);
+short get_short(gps_buffer *b);
+int get_int(gps_buffer *b);
+long long get_long(gps_buffer *b);
+float get_float(gps_buffer *b);
+double get_double(gps_buffer *b);
+char *get_string(gps_buffer *b);
+int get_binary(gps_buffer *b, void *out, size_t expected);
+void put_byte(gps_buffer *b, char value);
+void put_short(gps_buffer *b, short value);
+void put_int(gps_buffer *b, int value);
+void put_long(gps_buffer *b, long long value);
+void put_float(gps_buffer *b, float value);
+void put_double(gps_buffer *b, double value);
+void put_string(gps_buffer *b, const char *value);
+void put_binary(gps_buffer *b, const char *value, int len);
