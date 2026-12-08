@@ -87,3 +87,10 @@ An actual fix test near a window or outside is still needed, followed by accurac
 continued tracking and optional AGPS/measurement/navigation tests. No source HAL
 bug was established from the lack of an indoor fix, so the receiver's controls
 or parsing were not changed merely to make that result look successful.
+
+## Follow-up position validation — 2026-12-09
+
+The later window capture confirmed 58 fresh source-HAL position callbacks in
+60 seconds, with reported accuracy 2.4–5.5 m and age 1–28 ms. See the
+[window report](2026-12-09-gps-hal-window.md). The earlier indoor no-fix results
+remain historical observations, not the current validation boundary.

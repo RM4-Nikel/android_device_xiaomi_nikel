@@ -373,10 +373,13 @@ mnld version-1 protocol. Enable `NIKEL_BUILD_GPS_CANDIDATE=true` and build
 Both ABIs build; protocol, callback/lifecycle and host socket tests pass, with
 ELF/dependency checks. The distinct candidate name keeps stock gps.mt6797 selected.
 Working stock backups are preserved. It is now installed on the test phone:
-three request/start cycles, satellite callbacks (up to 12 SVs, SNR 43) and stop
-passed with stock mnld. No indoor coordinate fix was obtained; window/open-sky
-fix validation remains pending. Normal product selection still uses stock.
+three request/start cycles, satellite callbacks and stop passed with stock mnld.
+The subsequent window test confirmed 58 fresh fixes in 60 seconds, reported
+accuracy 2.4–5.5 m and data age 1–28 ms. Normal product selection still uses stock;
+controlled TTFF and outdoor navigation remain untested.
 [Initial audit](validation/2026-12-08-gps-hal-audit.md) and
 [adaptation, build, verification and rollback](validation/2026-12-08-gps-hal-candidate.md).
 
 [Phone installation, indoor results and rollback](validation/2026-12-08-gps-hal-runtime.md).
+
+[Confirmed source-HAL GPS fixes at the window](validation/2026-12-09-gps-hal-window.md).
