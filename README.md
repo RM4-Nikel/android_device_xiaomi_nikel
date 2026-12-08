@@ -313,8 +313,11 @@ light and proximity. This is not a replacement for verified Bosch fusion:
 protocol/scaling, calibration, events and wake-up behavior need phone testing.
 The native BMI160 FIFO accelerometer is now implemented and tested: 1213 events
 in 25 seconds, 48.713 Hz for a 50 Hz request, with no backward/future timestamps.
-Light/proximity were confirmed previously. Gyro/magnetometer and Bosch calibration/
-fusion parity remain incomplete. The user chose to keep the experimental HAL
+Light/proximity were confirmed previously. The shared native BMI160 gyro stream
+now responds on all three axes alongside the accelerometer at about 49 Hz for a
+50 Hz request, with monotonic timestamps. Gyro calibration, controlled axis-sign
+validation, magnetometer and Bosch fusion parity remain incomplete.
+[Gyro implementation, hardware tests and rollback](validation/2026-12-08-bmi160-gyro.md). The user chose to keep the experimental HAL
 on the test phone; the working Bosch blob is preserved for rollback.
 Calibration and factory data were not modified.
 [BMI160 protocol research and validation](validation/2026-12-08-bmi160-fifo.md).
