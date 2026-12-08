@@ -55,6 +55,8 @@
 #define SYSFS_PATH           "/sys/class/input"
 
 #include "NikelDiagnostics.h"
+#include "NikelBmiAccelData.h"
+#include <sys/ioctl.h>
 
 /*****************************************************************************/
 AccelerationSensor::AccelerationSensor()
@@ -72,6 +74,9 @@ AccelerationSensor::AccelerationSensor()
     mPendingEvent.reserved0 = 0;
     firstData = 0;
     mEnabledTime =0;
+    mNativeBmi = false;
+    mNativeScale = 0;
+    memset(mNativeRaw, 0, sizeof(mNativeRaw));
     mDataDiv = 1;
     mPendingEvent.timestamp =0;
     input_sysfs_path_len = 0;
@@ -123,6 +128,32 @@ AccelerationSensor::~AccelerationSensor() {
 }
 
 int AccelerationSensor::FindDataFd() {
+    // Stock Nikel routes real samples to bmi160_acc, not m_acc_input.
+    int native = openInput("bmi160_acc");
+    if (native >= 0) {
+        char text[64] = {0};
+        int range = -1;
+        int control = open("/sys/bus/platform/drivers/gsensor/acc_range", O_RDONLY);
+        if (control >= 0) {
+            ssize_t n = read(control, text, sizeof(text)-1); close(control);
+            if (n > 0) sscanf(text, "%d", &range);
+        }
+        mNativeScale = nikel_bmi_accel_scale(range);
+        if (mNativeScale > 0) {
+            mNativeBmi = true;
+            for (int axis=0; axis<3; ++axis) {
+                input_absinfo info;
+                if (ioctl(native, EVIOCGABS(ABS_X+axis), &info) == 0)
+                    mNativeRaw[axis] = info.value;
+            }
+            nikel_bmi_accel_map(mNativeRaw, mNativeScale, mPendingEvent.data);
+            ALOGI("Nikel native BMI160 accel range=%d scale=%g", range, mNativeScale);
+            return native;
+        }
+        ALOGE("Unsupported BMI160 accelerometer range: %s", text);
+        close(native);
+    }
+
     int fd = -1;
     int num = -1;
     char buf[64]={0};
@@ -313,8 +344,12 @@ int AccelerationSensor::readEvents(sensors_event_t* data, int count)
             processEvent(type, event->code, event->value);
             //ALOGE("fwq2....\r\n");
         }
-        else if (type == EV_SYN)
+        else if (type == EV_SYN && event->code == SYN_REPORT)
         {
+            if (mNativeBmi) {
+                mAllInputDataCompleteFlag = all_complete;
+                mPendingEvent.timestamp = android::elapsedRealtimeNano();
+            }
             //ALOGE("fwq3....\r\n");
             int64_t time = android::elapsedRealtimeNano();
             if (mEnabled) {
@@ -355,6 +390,14 @@ int AccelerationSensor::readEvents(sensors_event_t* data, int count)
 
 void AccelerationSensor::processEvent(int type, int code, int value)
 {
+    if (mNativeBmi) {
+        if (type == EV_ABS && code >= ABS_X && code <= ABS_Z) {
+            mNativeRaw[code-ABS_X] = value;
+            nikel_bmi_accel_map(mNativeRaw, mNativeScale, mPendingEvent.data);
+        }
+        return;
+    }
+
     //ALOGD("processEvent code=%d,value=%d\r\n",code, value);
     if (EV_ABS == type)
     {

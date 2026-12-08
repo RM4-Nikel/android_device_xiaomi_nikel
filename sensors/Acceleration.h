@@ -52,6 +52,9 @@
 struct input_event;
 
 class AccelerationSensor : public SensorBase {
+    bool mNativeBmi;
+    float mNativeScale;
+    int mNativeRaw[3];
     int mEnabled;
     int mOrientationEnabled;
     InputEventCircularReader mInputReader;
