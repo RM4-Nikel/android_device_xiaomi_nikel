@@ -267,5 +267,7 @@ ARM32 and ARM64. Set `NIKEL_BUILD_LIGHTS_FROM_SOURCE=true` before lunch; the
 existing `NIKEL_BUILD_ALPS_LIBRARIES=true` flag also selects it. Both stock
 vendor copies are retained and excluded from installation when source is used.
 Build both module targets: `make -j6 lights.mt6797 lights.mt6797_32`.
-No lights binary has been installed on the phone or validated on hardware yet.
+The source HAL is installed on the test phone: manual screen brightness, button
+illumination and green notification blinking were confirmed. Red was not visible
+in the test with either stock or source HAL; blue remains untested.
 [Source audit, build results and validation](validation/2026-12-08-lights.md).
