@@ -195,9 +195,11 @@ with the original author headers preserved. FMRadio comes from the CM13 sources.
 H.264 hardware decoding and direct HWC video presentation are now validated
 on the recorded 1080p sample (53 frames, 0 dropped in an active snapshot).
 See [hardware AVC/HWC validation](validation/2026-12-08-hardware-avc-hwc.md)
-for the required native patch, flags and limitations. LiveDisplay defaults off:
-software color transforms disable HWC and are incompatible with tiled NV12
-video on the stock Mali driver. The software renderer remains an optional
+for the required native patch, flags and limitations. LiveDisplay now uses the
+MT6797 hardware CCORR backend and defaults to automatic mode; it preserves HWC
+while changing color temperature. See [LiveDisplay validation](validation/2026-12-08-livedisplay.md).
+Other software color transforms still disable HWC and remain incompatible with
+tiled NV12 video on the stock Mali driver. The software renderer remains an optional
 fallback. HEVC Main 8-bit and VP9 Profile 0 were subsequently validated with HWC at
 720p30 and 1080p30: [HEVC report](validation/2026-12-08-hevc.md),
 [VP9 report](validation/2026-12-08-vp9.md). Main10/HDR, VP9 Profile 2, 4K

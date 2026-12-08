@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Software color transforms force GLES composition, which cannot sample
-         MTK block NV12 decoder buffers with the stock Mali driver. -->
-    <integer name="config_defaultLiveDisplayMode">0</integer>
+    <!-- Nikel cmhw applies color temperature through post-composition CCORR,
+         preserving HWC for MTK tiled NV12 video. -->
+    <integer name="config_defaultLiveDisplayMode">2</integer>
 </resources>
