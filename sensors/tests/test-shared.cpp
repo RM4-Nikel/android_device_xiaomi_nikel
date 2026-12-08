@@ -63,6 +63,17 @@ int main(){
  assert(gyro.enable(1)==0);assert(gyro.enable(0)==0);
  assert(controls["fifo_data_sel"]==1 && controls["accactive"]==1);
  assert(acc.enable(0)==0);
+ assert(NikelBmiFifo::setOrientationEnabled(true)==0);
+ assert(controls["accactive"]==1);
+ ring="0 -8192 0 0 0 0 10000000\n";
+ assert(acc.readEvents(a,4)==0); // Internal dependency must not leak public events.
+ float gravity[3];int64_t stamp=0;
+ assert(NikelBmiFifo::getLatestAcceleration(gravity,&stamp));
+ assert(gravity[1]>9.8 && stamp>0);
+ assert(acc.enable(1)==0);
+ assert(NikelBmiFifo::setOrientationEnabled(false)==0 && controls["accactive"]==1);
+ assert(acc.enable(0)==0 && controls["accactive"]==0);
+ assert(!NikelBmiFifo::getLatestAcceleration(gravity,&stamp));
  for(int r=0;r<5;++r)assert(std::fabs(nikel_bmi_gyro_scale(r)*32768-(2000.0f/(1<<r))*3.14159265f/180)<0.00001f);
  assert(nikel_bmi_gyro_scale(-1)==0 && nikel_bmi_gyro_scale(5)==0);
 }

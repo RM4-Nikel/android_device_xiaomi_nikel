@@ -26,7 +26,8 @@ struct Lock {
     ~Lock() { pthread_mutex_unlock(&mutex); }
 };
 int mask = 0, savedSelection = 0, savedWatermark = 0, savedAccOdr = 0, savedGyroOdr = 0, savedGyroRange = 0;
-int64_t lastFrame = 0;
+int64_t lastFrame = 0, latestAccTime = 0;
+float latestAcc[3]={0,0,0};
 unsigned badChunks = 0, emptyReads = 0;
 int writeControl(const char* name, int value) {
     char path[192], text[32];
@@ -104,20 +105,38 @@ void stopGyro() {
 NikelBmiFifo* NikelBmiFifo::sClients[2] = {NULL,NULL};
 NikelBmiFifo::NikelBmiFifo(float scale, bool gyro)
     : mFd(timerfd_create(CLOCK_BOOTTIME, TFD_NONBLOCK | TFD_CLOEXEC)),
-      mKind(gyro ? 1 : 0), mEnabled(false), mScale(scale),
+      mKind(gyro ? 1 : 0), mEnabled(false), mUserEnabled(false), mOrientationEnabled(false), mScale(scale),
       mPeriodNs(20000000), mNextReportNs(0) {
     Lock lock;
     if (sClients[mKind]) { if (mFd>=0) close(mFd); mFd=-1; }
     else sClients[mKind]=this;
 }
 NikelBmiFifo::~NikelBmiFifo() {
-    enable(0);
     Lock lock;
+    mOrientationEnabled=mUserEnabled=false;
+    applyEnabled(0);
     if (sClients[mKind]==this) sClients[mKind]=NULL;
     if (mFd>=0) close(mFd);
 }
 int NikelBmiFifo::enable(int enabled) {
     Lock lock;
+    int err=applyEnabled(!!enabled || mOrientationEnabled);
+    if(!err){mUserEnabled=!!enabled;if(!enabled)mPending.clear();}
+    return err;
+}
+int NikelBmiFifo::setOrientationEnabled(bool enabled) {
+    Lock lock;NikelBmiFifo* c=sClients[0];if(!c)return -ENODEV;
+    int err=c->applyEnabled(enabled || c->mUserEnabled);
+    if(!err)c->mOrientationEnabled=enabled;
+    return err;
+}
+bool NikelBmiFifo::getLatestAcceleration(float out[3],int64_t* timestamp) {
+    Lock lock;
+    if(!sClients[0] || !sClients[0]->mEnabled || !latestAccTime)return false;
+    for(int i=0;i<3;++i)out[i]=latestAcc[i];
+    *timestamp=latestAccTime;return true;
+}
+int NikelBmiFifo::applyEnabled(int enabled) {
     if (!!enabled==mEnabled) return 0;
     if (mFd<0) return -ENODEV;
     const int bit=1<<mKind;
@@ -178,7 +197,7 @@ void NikelBmiFifo::pump() {
         lastFrame=timestamp;
         for (int kind=0;kind<2;++kind) {
             NikelBmiFifo* c=sClients[kind];
-            if (!c || !c->mEnabled || !nikel_bmi_report_due(timestamp,c->mPeriodNs,&c->mNextReportNs)) continue;
+            if (!c || !c->mEnabled) continue;
             sensors_event_t event={};
             event.version=sizeof(event); event.timestamp=timestamp;
             event.sensor=kind?ID_GYROSCOPE:ID_ACCELEROMETER;
@@ -187,6 +206,11 @@ void NikelBmiFifo::pump() {
             for (int axis=0;axis<3;++axis) raw[axis]=kind?frames[i].gyro[axis]:frames[i].accel[axis];
             // Both sets of raw FIFO axes belong to the same BMI160 die.
             nikel_bmi_accel_map(raw,c->mScale,event.data);
+            if(!kind){
+                for(int axis=0;axis<3;++axis)latestAcc[axis]=event.data[axis];
+                latestAccTime=timestamp;
+            }
+            if(!c->mUserEnabled || !nikel_bmi_report_due(timestamp,c->mPeriodNs,&c->mNextReportNs))continue;
             event.acceleration.status=SENSOR_STATUS_UNRELIABLE;
             if (c->mPending.size()==128) c->mPending.pop_front();
             c->mPending.push_back(event);

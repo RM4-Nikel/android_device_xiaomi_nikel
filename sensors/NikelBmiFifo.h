@@ -7,6 +7,8 @@ class NikelBmiFifo {
 public:
     explicit NikelBmiFifo(float scale, bool gyro = false);
     ~NikelBmiFifo();
+    static int setOrientationEnabled(bool enabled);
+    static bool getLatestAcceleration(float out[3],int64_t* timestamp);
     int getFd() const { return mFd; }
     int enable(int enabled);
     int setDelay(int64_t ns);
@@ -15,7 +17,8 @@ public:
 private:
     int mFd;
     int mKind;
-    bool mEnabled;
+    bool mEnabled, mUserEnabled, mOrientationEnabled;
+    int applyEnabled(int enabled);
     float mScale;
     int64_t mPeriodNs;
     int64_t mNextReportNs;

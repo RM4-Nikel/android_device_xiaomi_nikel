@@ -52,4 +52,10 @@ with tempfile.TemporaryDirectory(prefix="nikel-sensors-list-") as tmp:
         "-o", str(tmp / "test-yas"),
     ], check=True)
     subprocess.run([str(tmp / "test-yas")], check=True)
+    subprocess.run([
+        "g++", "-std=c++11", "-Wall", "-Wextra", "-Werror",
+        "-I" + str(sensors), str(sensors / "tests/test-orientation.cpp"),
+        "-o", str(tmp / "test-orientation"),
+    ], check=True)
+    subprocess.run([str(tmp / "test-orientation")], check=True)
 print("PASS: six configured types, unique handles, nonempty names, positive range/resolution; BMI range/mounting math; bounded FIFO parser; YAS537 signed units/bounded native parser")
