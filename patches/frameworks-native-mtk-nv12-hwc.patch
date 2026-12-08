@@ -1,18 +1,26 @@
 diff --git a/services/surfaceflinger/Android.mk b/services/surfaceflinger/Android.mk
-index 25fa503be..214df8680 100644
+index 25fa503be..83802d0e6 100644
 --- a/services/surfaceflinger/Android.mk
 +++ b/services/surfaceflinger/Android.mk
-@@ -4,6 +4,10 @@ include $(CLEAR_VARS)
+@@ -4,6 +4,7 @@ include $(CLEAR_VARS)
  LOCAL_CLANG := true
  
  LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/Android.mk
 +
-+ifeq ($(TARGET_MTK_NV12_HWC_ONLY),true)
-+LOCAL_CFLAGS += -DMTK_NV12_HWC_ONLY
-+endif
  LOCAL_SRC_FILES := \
      Client.cpp \
      DisplayDevice.cpp \
+@@ -150,6 +151,10 @@ LOCAL_ADDITIONAL_DEPENDENCIES := \
+         $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr
+ endif
+ 
++ifeq ($(TARGET_MTK_NV12_HWC_ONLY),true)
++LOCAL_CFLAGS += -DMTK_NV12_HWC_ONLY
++endif
++
+ LOCAL_MODULE := libsurfaceflinger
+ 
+ LOCAL_CFLAGS += -Wall -Werror -Wunused -Wunreachable-code
 diff --git a/services/surfaceflinger/Layer.cpp b/services/surfaceflinger/Layer.cpp
 index 6a9cdb7a4..c21ddecee 100644
 --- a/services/surfaceflinger/Layer.cpp
