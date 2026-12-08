@@ -49,6 +49,10 @@
 #include <hardware/sensors.h>
 #include <linux/hwmsensor.h>
 #include "hwmsen_custom.h"
+#include "NikelBmiAccelData.h"
+#include <fcntl.h>
+#include <unistd.h>
+#include <stdio.h>
 
 typedef enum SENSOR_NUM_DEF
 {
@@ -1315,6 +1319,23 @@ static int sensors__get_sensors_list(struct sensors_module_t* module,
 {
     ALOGD(" sSensorList addr =%p, module addr =%p\r\n",sSensorList,module);
     ALOGD(" ARRAY_SIZE(sSensorList) =%d SENSORS_NUM=%d MAX_NUM_SENSOR=%d \r\n",ARRAY_SIZE(sSensorList), SENSORS_NUM, MAX_NUM_SENSOR);
+#ifdef CUSTOM_KERNEL_ACCELEROMETER
+    // Match descriptor SI units to the native range without changing hardware.
+    char rangeText[32] = {0};
+    int range = -1;
+    int fd = open("/sys/bus/platform/drivers/gsensor/acc_range", O_RDONLY | O_CLOEXEC);
+    if (fd >= 0) {
+        ssize_t n = read(fd, rangeText, sizeof(rangeText)-1);
+        close(fd);
+        if (n > 0 && sscanf(rangeText, "%d", &range) == 1) {
+            float scale = nikel_bmi_accel_scale(range);
+            if (scale > 0) {
+                sSensorList[ACCELEROMETER_NUM].resolution = scale;
+                sSensorList[ACCELEROMETER_NUM].maxRange = 32768.0f * scale;
+            }
+        }
+    }
+#endif
     *list = sSensorList;
     return ARRAY_SIZE(sSensorList);
 
