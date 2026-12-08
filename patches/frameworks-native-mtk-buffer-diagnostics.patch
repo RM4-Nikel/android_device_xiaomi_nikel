@@ -1,0 +1,45 @@
+diff --git a/libs/gui/Android.mk b/libs/gui/Android.mk
+index 76aec6ea6..e3dd522e6 100644
+--- a/libs/gui/Android.mk
++++ b/libs/gui/Android.mk
+@@ -84,6 +84,10 @@ LOCAL_SHARED_LIBRARIES := \
+ 
+ LOCAL_MODULE := libgui
+ 
++ifeq ($(TARGET_MTK_NATIVE_BUFFER_DIAGNOSTICS),true)
++LOCAL_CFLAGS += -DMTK_NATIVE_BUFFER_DIAGNOSTICS
++endif
++
+ ifeq ($(TARGET_BOARD_PLATFORM), tegra)
+ 	LOCAL_CFLAGS += -DDONT_USE_FENCE_SYNC
+ endif
+diff --git a/libs/gui/GLConsumer.cpp b/libs/gui/GLConsumer.cpp
+index 757e08a90..14e820332 100644
+--- a/libs/gui/GLConsumer.cpp
++++ b/libs/gui/GLConsumer.cpp
+@@ -1133,8 +1133,25 @@ status_t GLConsumer::EglImage::createIfNeeded(EGLDisplay eglDisplay,
+ }
+ 
+ void GLConsumer::EglImage::bindToTextureTarget(uint32_t texTarget) {
++#ifdef MTK_NATIVE_BUFFER_DIAGNOSTICS
++    const bool traceBuffer = mGraphicBuffer->getPixelFormat() >= 0x100;
++    if (traceBuffer) {
++        ALOGE("NikelBuffer pre-bind image=%p target=%#x buffer=%p handle=%p "
++              "w=%u h=%u stride=%u format=%#x usage=%#x version=%d",
++              mEglImage, texTarget, mGraphicBuffer.get(),
++              static_cast<const void*>(mGraphicBuffer->getNativeBuffer()->handle),
++              mGraphicBuffer->getWidth(), mGraphicBuffer->getHeight(),
++              mGraphicBuffer->getStride(), mGraphicBuffer->getPixelFormat(),
++              mGraphicBuffer->getUsage(), mGraphicBuffer->getNativeBuffer()->common.version);
++    }
++#endif
+     glEGLImageTargetTexture2DOES(texTarget,
+             static_cast<GLeglImageOES>(mEglImage));
++#ifdef MTK_NATIVE_BUFFER_DIAGNOSTICS
++    if (traceBuffer) {
++        ALOGE("NikelBuffer post-bind image=%p", mEglImage);
++    }
++#endif
+ }
+ 
+ EGLImageKHR GLConsumer::EglImage::createImage(EGLDisplay dpy,
