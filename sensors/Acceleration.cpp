@@ -54,6 +54,8 @@
 #define IGNORE_EVENT_TIME 350000000
 #define SYSFS_PATH           "/sys/class/input"
 
+#include "NikelDiagnostics.h"
+
 /*****************************************************************************/
 AccelerationSensor::AccelerationSensor()
     : SensorBase(NULL, "m_acc_input"),//ACC_INPUTDEV_NAME
@@ -215,6 +217,7 @@ int AccelerationSensor::enable(int32_t handle, int en)
       close(fd);
 
     ALOGD("ACC enable(%d) done", mEnabled );
+    nikel_trace_controls();
     return 0;
 }
 int AccelerationSensor::setDelay(int32_t handle, int64_t ns)
@@ -302,6 +305,7 @@ int AccelerationSensor::readEvents(sensors_event_t* data, int count)
     input_event const* event;
 
     while (count && mInputReader.readEvent(&event)) {
+        nikel_trace_event(event);
         int type = event->type;
         //ALOGE("fwq1....\r\n");
         if (type == EV_ABS || type == EV_REL)

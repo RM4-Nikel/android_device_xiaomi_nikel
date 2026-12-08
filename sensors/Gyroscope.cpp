@@ -57,6 +57,8 @@
 #define SYSFS_PATH           "/sys/class/input"
 
 
+#include "NikelDiagnostics.h"
+
 /*****************************************************************************/
 GyroscopeSensor::GyroscopeSensor()
     : SensorBase(NULL, "m_gyro_input"),//GYRO_INPUTDEV_NAME
@@ -211,6 +213,7 @@ int GyroscopeSensor::enable(int32_t handle, int en)
       close(fd);
 
     ALOGD("Gyro enable(%d) done", mEnabled );
+    nikel_trace_controls();
     return 0;
 
 }
@@ -295,6 +298,7 @@ int GyroscopeSensor::readEvents(sensors_event_t* data, int count)
     input_event const* event;
 
     while (count && mInputReader.readEvent(&event)) {
+        nikel_trace_event(event);
         int type = event->type;
         //ALOGE("fwq1....\r\n");
         if (type == EV_ABS || type == EV_REL)

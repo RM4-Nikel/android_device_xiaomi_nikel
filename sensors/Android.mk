@@ -48,5 +48,8 @@ Magnetic.cpp Gyroscope.cpp AmbienteLight.cpp Proximity.cpp Pressure.cpp Tempratu
 Shake.cpp Activity.cpp FaceDown.cpp  Pedometer.cpp PickUp.cpp HeartRate.cpp Tilt.cpp WakeGesture.cpp GlanceGesture.cpp Humidity.cpp \
 GameRotationVector.cpp Linearacceleration.cpp GeomagneticRotationVector.cpp RotationVector.cpp Bringtosee.cpp Gravity.cpp Uncaligyro.cpp \
 Uncalimag.cpp AnswerCall.cpp Pdr.cpp Gesture.cpp
+ifeq ($(NIKEL_SENSORS_TRACE),true)
+LOCAL_CFLAGS += -DNIKEL_SENSOR_DIAGNOSTICS
+endif
 include $(BUILD_SHARED_LIBRARY)
 endif
