@@ -355,8 +355,12 @@ SELinux policy. Both ABIs build from power/. Enable
 The general ALPS flag does not enable power. Activation is in Boot/default.prop.
 Three native profiles and Android Battery Saver passed API/readback tests;
 balanced is restored. Unplugged deep suspend was confirmed (~289 seconds, two
-cycles), with normal user-confirmed wake. The step_counter driver reports two
-resume errors, so logs are not fully clean. Long-term battery drain is untested.
+cycles), with normal user-confirmed wake. The subsequent stock-kernel step
+resume correction passed another ~139-second unplugged test: success=2,
+failed_resume=0; accel/gyro/magnetometer/orientation streams survived wake.
+Long-term battery drain is untested.
 Working Boot/default HAL backups are preserved; the last full ZIP lacks power.
 [Audit/build](validation/2026-12-08-power.md) and
 [installation, runtime tests and rollback](validation/2026-12-08-power-runtime.md).
+
+[Step-counter resume fix, checks and rollback](validation/2026-12-08-step-resume.md).

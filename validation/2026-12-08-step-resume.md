@@ -46,7 +46,7 @@ Working power-enabled Boot is preserved privately under
 /home/ma3axata/nikel-validation/2026-12-08/step-resume/boot-working-power.img,
 SHA256 3f39acd975142edcc94fc028ffb039cb0f3abb72ab1cbe18fb114a55e28de057.
 A fresh partition backup/readback is required before flashing the candidate.
-Runtime validation is pending; no success claim is made from host checks.
+Runtime checks were completed afterward; see the results below.
 
 ## Boot packaging
 
@@ -64,3 +64,31 @@ power flag=1, balanced Performance/Default. All six configured sensor types
 produced events before standby; accel/gyro ~50 Hz, mag/orientation ~25 Hz,
 no backwards/future timestamps. ALS was stationary at 0 lux in this test;
 this is not a new functional lighting/proximity test.
+
+## Unplugged deep-sleep validation
+
+User confirmed normal wake/unlock after unplugged standby. Before the test:
+elapsedRealtime=112108 ms, uptime=112108 ms, suspend success/fail/resume-failure=0.
+After: elapsedRealtime=302500 ms, uptime=163335 ms. The difference increased by
+139165 ms (~139 seconds of kernel suspend). success=2, fail=0 and every failed_*
+counter, including failed_resume, stayed 0; last_failed_dev remained empty.
+The saved kernel buffer contains two suspend entry/exit pairs and step_c_suspend,
+with no old dummy-address I2C/chip-ID/init/resume error. Captured logcat has no
+FATAL EXCEPTION, ANR or fatal signal. These observations cover this test only.
+
+system_server remained PID 819 across standby. Android remained booted with
+SELinux Enforcing, ro.nikel.power_hal=1, balanced Performance/Default and Battery
+Saver off. A subsequent 40-second sensor test produced 2005 accel and 2005 gyro
+events (~49.94 Hz), 1001 magnetometer and orientation events (~25.02 Hz), with
+no backwards/future timestamps. ALS/proximity emitted their current values;
+ALS remained 0 lux, so illumination response was not retested. No regression in
+the four motion/compass event streams was observed. This is not a pedometer
+counting test or a long-term power/drain measurement.
+
+Temporary diagnostic APK and clock JAR were removed. Private raw evidence and
+Boot backups are under the step-resume artifact directory above. Rollback is to
+restore boot-before.raw.img (fresh complete partition backup) or the known
+boot-working-power.img to Boot through TWRP, without wiping Data; this retains
+the previous power HAL ramdisk. Source rollback can override
+TARGET_PREBUILT_KERNEL=device/xiaomi/nikel/prebuilt/kernel-stock and rebuild Boot.
+No System/Data flash, full ZIP build or GitHub push was performed for this fix.

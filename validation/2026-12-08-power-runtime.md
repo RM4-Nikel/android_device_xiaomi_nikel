@@ -88,3 +88,10 @@ release explicitly select NIKEL_BUILD_POWER_FROM_SOURCE=true and regenerate
 Boot/default.prop and System properties; when switching the flag off use a
 separate OUT_DIR or clear stale generated candidate install/policy/property
 outputs. A flag change alone is not proof that old outputs disappeared.
+
+## Follow-up kernel correction
+
+The step-counter resume error observed above was subsequently corrected in the
+stock kernel. An unplugged retest confirmed ~139 seconds of suspend, success=2
+and failed_resume=0, with sensor streams preserved after wake. See the
+[step resume report](2026-12-08-step-resume.md) for scope and rollback.
