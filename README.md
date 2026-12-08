@@ -364,3 +364,10 @@ Working Boot/default HAL backups are preserved; the last full ZIP lacks power.
 [installation, runtime tests and rollback](validation/2026-12-08-power-runtime.md).
 
 [Step-counter resume fix, checks and rollback](validation/2026-12-08-step-resume.md).
+
+## Next source HAL: GPS
+
+GPS provider audit is recorded in [the GPS HAL audit](validation/2026-12-08-gps-hal-audit.md).
+The working stock ARM32/ARM64 HALs are backed up. Local ALPS uses a different
+mnld protocol; the newer matching-socket MTK reference also needs a CM13 callback
+adapter. No source GPS replacement is selected or installed yet.
