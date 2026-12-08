@@ -25,7 +25,7 @@ struct Lock {
     Lock() { pthread_mutex_lock(&mutex); }
     ~Lock() { pthread_mutex_unlock(&mutex); }
 };
-int mask = 0, savedSelection = 0, savedWatermark = 0, savedAccOdr = 0, savedGyroOdr = 0;
+int mask = 0, savedSelection = 0, savedWatermark = 0, savedAccOdr = 0, savedGyroOdr = 0, savedGyroRange = 0;
 int64_t lastFrame = 0;
 unsigned badChunks = 0, emptyReads = 0;
 int writeControl(const char* name, int value) {
@@ -83,14 +83,20 @@ int startGyro(float* scale) {
     if (savedGyroOdr < 0 || savedGyroOdr > 13) return -EINVAL;
     if ((err=setActive(1,true))) return err;
     if (!(err=writeControl(GYRO_MODE,0))) err=writeControl(GYRO_ODR,8);
+    if (!err) err=readControl(GYRO_RANGE,&savedGyroRange);
+    if (!err && !nikel_bmi_gyro_scale(savedGyroRange)) err=-EINVAL;
+    if (!err) err=writeControl(GYRO_RANGE,0); // Stable descriptor: +/-2000 deg/s.
     if (!err) err=readControl(GYRO_RANGE,&range);
+    if (!err && range!=0) err=-EIO;
     if (!err) { *scale=nikel_bmi_gyro_scale(range); if (!*scale) err=-EINVAL; }
     if (err) { setActive(0,true); writeControl(GYRO_MODE,2);
-        if (savedGyroOdr > 0) writeControl(GYRO_ODR,savedGyroOdr); }
+        if (savedGyroOdr > 0) writeControl(GYRO_ODR,savedGyroOdr);
+        if (nikel_bmi_gyro_scale(savedGyroRange)) writeControl(GYRO_RANGE,savedGyroRange); }
     else ALOGI("BMI160 gyro range=%d scale=%g rad/s/LSB",range,*scale);
     return err;
 }
 void stopGyro() {
+    writeControl(GYRO_RANGE,savedGyroRange);
     setActive(0,true); writeControl(GYRO_MODE,2);
     if (savedGyroOdr > 0) writeControl(GYRO_ODR,savedGyroOdr);
 }

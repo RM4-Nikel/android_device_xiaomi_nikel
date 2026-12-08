@@ -41,11 +41,11 @@ static int fakeTimerSet(int,int,const struct itimerspec*,struct itimerspec*){ret
 #define timerfd_settime fakeTimerSet
 #include "../NikelBmiFifo.cpp"
 int main(){
- controls["acc_odr"]=9;controls["gyro_odr"]=8;controls["gyro_range"]=0;
+ controls["acc_odr"]=9;controls["gyro_odr"]=8;controls["gyro_range"]=2;
  controls["fifo_watermark"]=128;
  NikelBmiFifo acc(9.80665f/8192),gyro(0,true);
  assert(acc.enable(1)==0 && controls["fifo_data_sel"]==1);
- assert(gyro.enable(1)==0 && controls["fifo_data_sel"]==3);
+ assert(gyro.enable(1)==0 && controls["fifo_data_sel"]==3 && controls["gyro_range"]==0);
  sensors_event_t a[4],g[4];
  ring="0 -8192 0 100 -200 300 10000000\n";
  assert(acc.readEvents(a,4)==1);assert(gyro.hasPendingEvents());assert(gyro.readEvents(g,4)==1);
@@ -56,7 +56,7 @@ int main(){
  ring="0 -8192 0 400 500 600 10000000\n";
  assert(gyro.readEvents(g,4)==1);assert(!acc.hasPendingEvents());
  assert(gyro.enable(0)==0 && controls["accactive"]==0 && controls["gyroactive"]==0);
- assert(controls["fifo_watermark"]==128 && controls["acc_odr"]==9);
+ assert(controls["fifo_watermark"]==128 && controls["acc_odr"]==9 && controls["gyro_range"]==2);
  assert(acc.enable(1)==0);
  failPath="gyro_odr";assert(gyro.enable(1)<0);failPath.clear();
  assert(controls["fifo_data_sel"]==1 && controls["accactive"]==1);

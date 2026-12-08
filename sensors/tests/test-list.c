@@ -35,8 +35,8 @@ int main(void) {
 
  for(int r=0;r<5;++r){
   testGyroRange=r;HAL_MODULE_INFO_SYM.get_sensors_list(&HAL_MODULE_INFO_SYM,&list);
-  assert(sSensorList[GYROSCOPE_NUM].resolution==nikel_bmi_gyro_scale(r));
-  assert(sSensorList[GYROSCOPE_NUM].maxRange==32768.0f*nikel_bmi_gyro_scale(r));
+  assert(sSensorList[GYROSCOPE_NUM].resolution==nikel_bmi_gyro_scale(0));
+  assert(sSensorList[GYROSCOPE_NUM].maxRange==32768.0f*nikel_bmi_gyro_scale(0));
  }
  for(int i=0;i<n;i++) {
   assert(list[i].name && list[i].vendor); assert(list[i].maxRange>0);assert(list[i].resolution>0);

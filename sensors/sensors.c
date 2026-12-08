@@ -1338,20 +1338,10 @@ static int sensors__get_sensors_list(struct sensors_module_t* module,
     }
 #endif
 #ifdef CUSTOM_KERNEL_GYROSCOPE
-    {
-        char text[64]={0}; int range=-1;
-        int gyroFd=open("/sys/bus/platform/drivers/gyroscope/gyro_range",O_RDONLY|O_CLOEXEC);
-        if (gyroFd>=0) {
-            ssize_t n=read(gyroFd,text,sizeof(text)-1); close(gyroFd);
-            if (n>0 && sscanf(text,"%d",&range)==1) {
-                float scale=nikel_bmi_gyro_scale(range);
-                if (scale>0) {
-                    sSensorList[GYROSCOPE_NUM].resolution=scale;
-                    sSensorList[GYROSCOPE_NUM].maxRange=32768.0f*scale;
-                }
-            }
-        }
-    }
+    // Keep descriptors stable even when native sysfs is unavailable at early
+    // boot. The native backend explicitly sets and verifies range code 0.
+    sSensorList[GYROSCOPE_NUM].resolution = nikel_bmi_gyro_scale(0);
+    sSensorList[GYROSCOPE_NUM].maxRange = 32768.0f * nikel_bmi_gyro_scale(0);
 #endif
     *list = sSensorList;
     return ARRAY_SIZE(sSensorList);
