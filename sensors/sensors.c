@@ -1340,8 +1340,13 @@ static int sensors__get_sensors_list(struct sensors_module_t* module,
 #ifdef CUSTOM_KERNEL_GYROSCOPE
     // Keep descriptors stable even when native sysfs is unavailable at early
     // boot. The native backend explicitly sets and verifies range code 0.
-    sSensorList[GYROSCOPE_NUM].resolution = nikel_bmi_gyro_scale(0);
-    sSensorList[GYROSCOPE_NUM].maxRange = 32768.0f * nikel_bmi_gyro_scale(0);
+    for (size_t i=0; i<ARRAY_SIZE(sSensorList); ++i) {
+        // The imported enum order differs from the descriptor array order.
+        if (sSensorList[i].type == SENSOR_TYPE_GYROSCOPE) {
+            sSensorList[i].resolution = nikel_bmi_gyro_scale(0);
+            sSensorList[i].maxRange = 32768.0f * nikel_bmi_gyro_scale(0);
+        }
+    }
 #endif
     *list = sSensorList;
     return ARRAY_SIZE(sSensorList);
