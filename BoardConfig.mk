@@ -62,8 +62,8 @@ WIFI_DRIVER_FW_PATH_P2P := P2P
 # MT6797 voltage_now is already in millivolts.
 TARGET_BATTERY_VOLTAGE_IN_MILLIVOLTS := true
 
-# Avoid opaque MTK decoder buffers in the stock Mali EGL driver.
-TARGET_MTK_AVC_SOFTWARE_RENDERER := true
+# Optional fallback: the validated default now presents block NV12 through HWC.
+TARGET_MTK_AVC_SOFTWARE_RENDERER ?= false
 
-# Test overlay-only presentation of the decoder block-NV12 format.
+# Keep block NV12 on HWC; stock Mali cannot sample it as a GLES texture.
 TARGET_MTK_NV12_HWC_ONLY := true
