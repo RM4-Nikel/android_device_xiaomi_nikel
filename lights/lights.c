@@ -474,57 +474,13 @@ set_speaker_light_locked(struct light_device_t* dev,
     red = (colorRGB >> 16) & 0xFF;
     green = (colorRGB >> 8) & 0xFF;
     blue = colorRGB & 0xFF;
-#if 0
-    if (red) {
-        blink_green(0, 0, 0);
-        blink_blue(0, 0, 0);
-        blink_red(red, onMS, offMS);
-    }
-    else if (green) {
-        blink_red(0, 0, 0);
-        blink_blue(0, 0, 0);
-        blink_green(green, onMS, offMS);
-    }
-    else if (blue) {
-        blink_red(0, 0, 0);
-        blink_green(0, 0, 0);
-        blink_blue(blue, onMS, offMS);
-    }
-    else {
-        blink_red(0, 0, 0);
-        blink_green(0, 0, 0);
-        blink_blue(0, 0, 0);
-    }
-#else
-
-	if((red&green)||(red&blue)||(green&blue)){     
-		/*For 3led SYNC*/
-		blink_red(0, 0, 0);
-		blink_green(0, 0, 0);
-		blink_blue(0, 0, 0);
-		led_wait_delay(200);
-	}
-
-		if (red){
-			blink_red(red, onMS, offMS);
-		}
-		else{
-			blink_red(0, 0, 0);
-		}
-		if (green){
-			blink_green(green, onMS, offMS);
-		}
-		else{
-			blink_green(0, 0, 0);
-		}
-		if (blue){
-			blink_blue(blue, onMS, offMS);
-		}
-		else{
-			blink_blue(0, 0, 0);
-		}
-	
-#endif
+    /* Match stock ordering: disable unused outputs before enabling a color. */
+    if (!red) blink_red(0, 0, 0);
+    if (!green) blink_green(0, 0, 0);
+    if (!blue) blink_blue(0, 0, 0);
+    if (red) blink_red(red, onMS, offMS);
+    if (green) blink_green(green, onMS, offMS);
+    if (blue) blink_blue(blue, onMS, offMS);
 
 
     return 0;
