@@ -210,3 +210,9 @@ and DRM paths remain untested.
 The TeleService device overlay enables the LTE/3G/2G preferred-network menu.
 LTE uses the standard LTE/GSM/WCDMA mode with fallback for calls.
 [On-device menu validation](validation/2026-12-08-lte-menu.md).
+
+## Sensors
+
+MTK/Bosch sensor device and sysfs ownership is restored for the in-process HAL.
+Accelerometer, gyro, magnetic field and fusion events were checked on the phone.
+[Sensor validation and remaining tests](validation/2026-12-08-sensors.md).

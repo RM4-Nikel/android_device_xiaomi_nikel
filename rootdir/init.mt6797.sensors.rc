@@ -1,0 +1,104 @@
+# Match the stock Bosch/MTK HAL control ownership. No calibration is reset.
+on post-fs-data
+    mkdir /data/misc/sensor 0770 system system
+    restorecon_recursive /data/misc/sensor
+    chown system system /sys/bus/platform/drivers/gsensor/acc_event_mode
+    chmod 0660 /sys/bus/platform/drivers/gsensor/acc_event_mode
+    chown system system /sys/bus/platform/drivers/gsensor/acc_odr
+    chmod 0660 /sys/bus/platform/drivers/gsensor/acc_odr
+    chown system system /sys/bus/platform/drivers/gsensor/acc_op_mode
+    chmod 0660 /sys/bus/platform/drivers/gsensor/acc_op_mode
+    chown system system /sys/bus/platform/drivers/gsensor/acc_range
+    chmod 0660 /sys/bus/platform/drivers/gsensor/acc_range
+    chown system system /sys/bus/platform/drivers/gsensor/bmi_ring_buf
+    chmod 0660 /sys/bus/platform/drivers/gsensor/bmi_ring_buf
+    chown system system /sys/bus/platform/drivers/gsensor/bmi_value
+    chmod 0660 /sys/bus/platform/drivers/gsensor/bmi_value
+    chown system system /sys/bus/platform/drivers/gsensor/delay
+    chmod 0660 /sys/bus/platform/drivers/gsensor/delay
+    chown system system /sys/bus/platform/drivers/gsensor/enable_timer
+    chmod 0660 /sys/bus/platform/drivers/gsensor/enable_timer
+    chown system system /sys/bus/platform/drivers/gsensor/fifo_bytecount
+    chmod 0660 /sys/bus/platform/drivers/gsensor/fifo_bytecount
+    chown system system /sys/bus/platform/drivers/gsensor/fifo_data_frame
+    chmod 0660 /sys/bus/platform/drivers/gsensor/fifo_data_frame
+    chown system system /sys/bus/platform/drivers/gsensor/fifo_data_sel
+    chmod 0660 /sys/bus/platform/drivers/gsensor/fifo_data_sel
+    chown system system /sys/bus/platform/drivers/gsensor/fifo_flush
+    chmod 0660 /sys/bus/platform/drivers/gsensor/fifo_flush
+    chown system system /sys/bus/platform/drivers/gsensor/fifo_watermark
+    chmod 0660 /sys/bus/platform/drivers/gsensor/fifo_watermark
+    chown system system /sys/bus/platform/drivers/gsensor/sensordata
+    chmod 0660 /sys/bus/platform/drivers/gsensor/sensordata
+    chown system system /sys/bus/platform/drivers/gyroscope/gyro_odr
+    chmod 0660 /sys/bus/platform/drivers/gyroscope/gyro_odr
+    chown system system /sys/bus/platform/drivers/gyroscope/gyro_op_mode
+    chmod 0660 /sys/bus/platform/drivers/gyroscope/gyro_op_mode
+    chown system system /sys/bus/platform/drivers/gyroscope/gyro_range
+    chmod 0660 /sys/bus/platform/drivers/gyroscope/gyro_range
+    chown system system /sys/bus/platform/drivers/gyroscope/rawdata
+    chmod 0660 /sys/bus/platform/drivers/gyroscope/rawdata
+    chown system system /sys/bus/platform/drivers/gyroscope/sensordata
+    chmod 0660 /sys/bus/platform/drivers/gyroscope/sensordata
+    chown system system /sys/bus/platform/drivers/msensor/daemon
+    chmod 0660 /sys/bus/platform/drivers/msensor/daemon
+    chown system system /sys/bus/platform/drivers/msensor/rawdata
+    chmod 0660 /sys/bus/platform/drivers/msensor/rawdata
+    chown system system /sys/bus/platform/drivers/msensor/op_mode
+    chmod 0660 /sys/bus/platform/drivers/msensor/op_mode
+    chown system system /sys/class/misc/m_acc_misc/accactive
+    chmod 0660 /sys/class/misc/m_acc_misc/accactive
+    chown system system /sys/class/misc/m_acc_misc/accbatch
+    chmod 0660 /sys/class/misc/m_acc_misc/accbatch
+    chown system system /sys/class/misc/m_acc_misc/accdelay
+    chmod 0660 /sys/class/misc/m_acc_misc/accdelay
+    chown system system /sys/class/misc/m_acc_misc/accflush
+    chmod 0660 /sys/class/misc/m_acc_misc/accflush
+    chown system system /sys/class/misc/m_gyro_misc/gyroactive
+    chmod 0660 /sys/class/misc/m_gyro_misc/gyroactive
+    chown system system /sys/class/misc/m_gyro_misc/gyrobatch
+    chmod 0660 /sys/class/misc/m_gyro_misc/gyrobatch
+    chown system system /sys/class/misc/m_gyro_misc/gyrodelay
+    chmod 0660 /sys/class/misc/m_gyro_misc/gyrodelay
+    chown system system /sys/class/misc/m_gyro_misc/gyroflush
+    chmod 0660 /sys/class/misc/m_gyro_misc/gyroflush
+    chown system system /sys/class/misc/m_mag_misc/magactive
+    chmod 0660 /sys/class/misc/m_mag_misc/magactive
+    chown system system /sys/class/misc/m_mag_misc/magbatch
+    chmod 0660 /sys/class/misc/m_mag_misc/magbatch
+    chown system system /sys/class/misc/m_mag_misc/magdelay
+    chmod 0660 /sys/class/misc/m_mag_misc/magdelay
+    chown system system /sys/class/misc/m_mag_misc/magflush
+    chmod 0660 /sys/class/misc/m_mag_misc/magflush
+    chown system system /sys/class/misc/m_mag_misc/magoactive
+    chmod 0660 /sys/class/misc/m_mag_misc/magoactive
+    chown system system /sys/class/misc/m_mag_misc/magobatch
+    chmod 0660 /sys/class/misc/m_mag_misc/magobatch
+    chown system system /sys/class/misc/m_mag_misc/magodelay
+    chmod 0660 /sys/class/misc/m_mag_misc/magodelay
+    chown system system /sys/class/misc/m_mag_misc/magoflush
+    chmod 0660 /sys/class/misc/m_mag_misc/magoflush
+    chown system system /sys/class/misc/m_alsps_misc/alsactive
+    chmod 0660 /sys/class/misc/m_alsps_misc/alsactive
+    chown system system /sys/class/misc/m_alsps_misc/alsbatch
+    chmod 0660 /sys/class/misc/m_alsps_misc/alsbatch
+    chown system system /sys/class/misc/m_alsps_misc/alsdelay
+    chmod 0660 /sys/class/misc/m_alsps_misc/alsdelay
+    chown system system /sys/class/misc/m_alsps_misc/alsflush
+    chmod 0660 /sys/class/misc/m_alsps_misc/alsflush
+    chown system system /sys/class/misc/m_alsps_misc/psactive
+    chmod 0660 /sys/class/misc/m_alsps_misc/psactive
+    chown system system /sys/class/misc/m_alsps_misc/psbatch
+    chmod 0660 /sys/class/misc/m_alsps_misc/psbatch
+    chown system system /sys/class/misc/m_alsps_misc/psdelay
+    chmod 0660 /sys/class/misc/m_alsps_misc/psdelay
+    chown system system /sys/class/misc/m_alsps_misc/psflush
+    chmod 0660 /sys/class/misc/m_alsps_misc/psflush
+    chown system system /sys/class/misc/m_step_c_misc/step_cactive
+    chmod 0660 /sys/class/misc/m_step_c_misc/step_cactive
+    chown system system /sys/class/misc/m_step_c_misc/step_cbatch
+    chmod 0660 /sys/class/misc/m_step_c_misc/step_cbatch
+    chown system system /sys/class/misc/m_step_c_misc/step_cdelay
+    chmod 0660 /sys/class/misc/m_step_c_misc/step_cdelay
+    chown system system /sys/class/misc/m_step_c_misc/step_cflush
+    chmod 0660 /sys/class/misc/m_step_c_misc/step_cflush

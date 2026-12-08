@@ -1,0 +1,4 @@
+# Private Bosch calibration profiles, owned by the in-process sensor HAL.
+type nikel_sensor_data_file, file_type, data_file_type;
+allow system_server nikel_sensor_data_file:dir create_dir_perms;
+allow system_server nikel_sensor_data_file:file create_file_perms;
