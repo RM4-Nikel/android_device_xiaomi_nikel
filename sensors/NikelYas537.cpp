@@ -23,7 +23,8 @@ struct Lock{pthread_mutex_t* p;explicit Lock(pthread_mutex_t* m):p(m){pthread_mu
 int readInt(const char* path,int* value){
  char text[64]={0};int fd=open(path,O_RDONLY|O_CLOEXEC);if(fd<0)return -errno;
  ssize_t n=TEMP_FAILURE_RETRY(read(fd,text,sizeof(text)-1));int err=n<0?-errno:0;close(fd);
- if(!err && (n<=0 || sscanf(text,"%d",value)!=1))err=-EINVAL;return err;
+ if(!err && (n<=0 || sscanf(text,"%d",value)!=1))err=-EINVAL;
+ return err;
 }
 int writeMode(int value){
  int fd=open(MODE,O_WRONLY|O_CLOEXEC);if(fd<0)return -errno;
@@ -56,7 +57,8 @@ NikelYas537::NikelYas537(int nativeInputFd):
 }
 NikelYas537::~NikelYas537(){
  enable(ID_ORIENTATION,0);enable(ID_MAGNETIC,0);
- if(mFd>=0)close(mFd);pthread_mutex_destroy(&mLock);
+ if(mFd>=0)close(mFd);
+ pthread_mutex_destroy(&mLock);
 }
 int NikelYas537::configureTimer(int64_t ns){
  itimerspec timer={};
@@ -69,7 +71,8 @@ int NikelYas537::enable(int handle,int enabled){
  if(index<0)return -EINVAL;
  Lock lock(&mLock);unsigned bit=1U<<index;
  unsigned next=enabled?mMask|bit:mMask&~bit;
- if(next==mMask)return 0;if(mFd<0)return -ENODEV;
+ if(next==mMask)return 0;
+ if(mFd<0)return -ENODEV;
  bool acquire=(next&2) && !(mMask&2);
  bool release=(mMask&2) && !(next&2);
  int err=0;
@@ -86,7 +89,8 @@ int NikelYas537::enable(int handle,int enabled){
   int actual=0;if(!err)err=readInt(MODE,&actual);if(!err && actual!=1)err=-EIO;
  }
  int64_t period=next==3?(mPeriods[0]<mPeriods[1]?mPeriods[0]:mPeriods[1]):mPeriods[index];
- if(next==1)period=mPeriods[0];if(next==2)period=mPeriods[1];
+ if(next==1)period=mPeriods[0];
+ if(next==2)period=mPeriods[1];
  if(!err)err=configureTimer(next?period:0);
  if(!err && !next)err=writeMode(mPreviousMode);
  if(err){
@@ -107,7 +111,8 @@ int NikelYas537::enable(int handle,int enabled){
 }
 int NikelYas537::setDelay(int handle,int64_t ns){
  int index=handle==ID_MAGNETIC?0:(handle==ID_ORIENTATION?1:-1);
- if(index<0)return -EINVAL;if(ns<=0)return -EINVAL;
+ if(index<0)return -EINVAL;
+ if(ns<=0)return -EINVAL;
  Lock lock(&mLock);ns=ns<40000000?40000000:ns;
  int64_t old=mPeriods[index];mPeriods[index]=ns;
  int64_t period=mMask==3?(mPeriods[0]<mPeriods[1]?mPeriods[0]:mPeriods[1]):((mMask&1)?mPeriods[0]:mPeriods[1]);
@@ -117,7 +122,8 @@ int NikelYas537::setDelay(int handle,int64_t ns){
 }
 bool NikelYas537::hasPendingEvents() const {Lock lock(&mLock);return !mPending.empty();}
 int NikelYas537::readEvents(sensors_event_t* out,int count){
- if(count<=0)return -EINVAL;Lock lock(&mLock);
+ if(count<=0)return -EINVAL;
+ Lock lock(&mLock);
  uint64_t ticks;ssize_t got=read(mFd,&ticks,sizeof(ticks));
  if(got<0 && errno!=EAGAIN)return -errno;
  if(mEnabled && got==sizeof(ticks)){
@@ -141,7 +147,8 @@ int NikelYas537::readEvents(sensors_event_t* out,int count){
          !nikel_orientation(gravity,time,magnetic,now,event.data))continue;
      }else for(int axis=0;axis<3;++axis)event.data[axis]=magnetic[axis];
      if(!nikel_bmi_report_due(now,mPeriods[kind],&mNext[kind]))continue;
-     if(mPending.size()==128)mPending.pop_front();mPending.push_back(event);
+     if(mPending.size()==128)mPending.pop_front();
+     mPending.push_back(event);
     }
    }
   }else if(mErrors++<3)ALOGE("YAS537 measurement rejected bytes=%zd error=%d prefix=%.100s",n,error,text);

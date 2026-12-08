@@ -36,7 +36,7 @@ with tempfile.TemporaryDirectory(prefix="nikel-sensors-list-") as tmp:
     ], check=True)
     subprocess.run([str(tmp / "test-fifo")], check=True)
     (tmp / "shared/linux").mkdir(parents=True)
-    (tmp / "shared/linux/hwmsensor.h").write_text("#pragma once\n#define ID_ACCELEROMETER 0\n#define ID_GYROSCOPE 3\n")
+    (tmp / "shared/linux/hwmsensor.h").write_text("#pragma once\n#define ID_ACCELEROMETER 0\n#define ID_GYROSCOPE 3\n#define ID_MAGNETIC 1\n#define ID_ORIENTATION 2\n")
     subprocess.run([
         "g++", "-std=c++11", "-pthread", "-Wall", "-Wextra", "-Werror", "-Wno-unused-variable",
         "-I" + str(tmp / "shared"),
@@ -58,4 +58,13 @@ with tempfile.TemporaryDirectory(prefix="nikel-sensors-list-") as tmp:
         "-o", str(tmp / "test-orientation"),
     ], check=True)
     subprocess.run([str(tmp / "test-orientation")], check=True)
+    subprocess.run([
+        "g++", "-std=c++11", "-pthread", "-Wall", "-Wextra", "-Werror", "-Wno-unused-variable",
+        "-I" + str(tmp / "shared"), "-I" + str(tmp), "-I" + str(sensors),
+        "-I" + str(root / "hardware/libhardware/include"),
+        "-I" + str(root / "system/core/include"),
+        str(sensors / "tests/test-orientation-lifecycle.cpp"),
+        "-o", str(tmp / "test-orientation-lifecycle"),
+    ], check=True)
+    subprocess.run([str(tmp / "test-orientation-lifecycle")], check=True)
 print("PASS: six configured types, unique handles, nonempty names, positive range/resolution; BMI range/mounting math; bounded FIFO parser; YAS537 signed units/bounded native parser")
