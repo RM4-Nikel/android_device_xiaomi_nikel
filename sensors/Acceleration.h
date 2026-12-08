@@ -51,7 +51,10 @@
 #define ACC_DIV 1000
 struct input_event;
 
+class NikelBmiFifo;
+
 class AccelerationSensor : public SensorBase {
+    NikelBmiFifo* mFifo;
     bool mNativeBmi;
     float mNativeScale;
     int mNativeRaw[3];
@@ -83,6 +86,7 @@ public:
             AccelerationSensor();
     virtual ~AccelerationSensor();
 
+    virtual bool hasPendingEvents() const;
     virtual int readEvents(sensors_event_t* data, int count);
     virtual int setDelay(int32_t handle, int64_t ns);
     virtual int enable(int32_t handle, int enabled);

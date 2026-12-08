@@ -56,6 +56,7 @@
 
 #include "NikelDiagnostics.h"
 #include "NikelBmiAccelData.h"
+#include "NikelBmiFifo.h"
 #include <sys/ioctl.h>
 
 /*****************************************************************************/
@@ -74,6 +75,7 @@ AccelerationSensor::AccelerationSensor()
     mPendingEvent.reserved0 = 0;
     firstData = 0;
     mEnabledTime =0;
+    mFifo = NULL;
     mNativeBmi = false;
     mNativeScale = 0;
     memset(mNativeRaw, 0, sizeof(mNativeRaw));
@@ -123,8 +125,8 @@ AccelerationSensor::AccelerationSensor()
 }
 
 AccelerationSensor::~AccelerationSensor() {
-    if (mdata_fd >= 0)
-        close(mdata_fd);
+    if (mFifo) delete mFifo;
+    else if (mdata_fd >= 0) close(mdata_fd);
 }
 
 int AccelerationSensor::FindDataFd() {
@@ -140,6 +142,15 @@ int AccelerationSensor::FindDataFd() {
         }
         mNativeScale = nikel_bmi_accel_scale(range);
         if (mNativeScale > 0) {
+            if (access("/sys/bus/platform/drivers/gsensor/bmi_ring_buf", R_OK) == 0) {
+                NikelBmiFifo* fifo = new NikelBmiFifo(mNativeScale);
+                if (fifo->getFd() >= 0) {
+                    mFifo = fifo;
+                    close(native);
+                    return fifo->getFd();
+                }
+                delete fifo;
+            }
             mNativeBmi = true;
             for (int axis=0; axis<3; ++axis) {
                 input_absinfo info;
@@ -219,6 +230,8 @@ int AccelerationSensor::enableNoHALDataAcc(int en)
 
 int AccelerationSensor::enable(int32_t handle, int en)
 {
+    if (mFifo) return mFifo->enable(en);
+
     int fd = -1;
     int flags = en ? 1 : 0;
     char buf[2] = {0};
@@ -253,6 +266,8 @@ int AccelerationSensor::enable(int32_t handle, int en)
 }
 int AccelerationSensor::setDelay(int32_t handle, int64_t ns)
 {
+    if (mFifo) return mFifo->setDelay(ns);
+
     int fd = -1;
     ALOGD("setDelay: (handle=%d, ns=%lld)",handle, ns);
     strcpy(&input_sysfs_path[input_sysfs_path_len], "accdelay");
@@ -272,6 +287,8 @@ int AccelerationSensor::setDelay(int32_t handle, int64_t ns)
 
 int AccelerationSensor::batch(int handle, int flags, int64_t samplingPeriodNs, int64_t maxBatchReportLatencyNs)
 {
+    if (mFifo) return maxBatchReportLatencyNs ? -EINVAL : ((flags & SENSORS_BATCH_DRY_RUN) ? 0 : mFifo->setDelay(samplingPeriodNs));
+
     int fd = -1;
     int flag = 0;
     char buf[2] = {0};
@@ -318,12 +335,16 @@ int AccelerationSensor::batch(int handle, int flags, int64_t samplingPeriodNs, i
 
 int AccelerationSensor::flush(int handle)
 {
+    if (mFifo) return -EINVAL;
+
     ALOGD("handle=%d\n",handle);
     return -errno;
 }
 
 int AccelerationSensor::readEvents(sensors_event_t* data, int count)
 {
+    if (mFifo) return mFifo->readEvents(data, count);
+
 
     //ALOGE("fwq read Event 1\r\n");
     if (count < 1)
@@ -443,4 +464,8 @@ void AccelerationSensor::processEvent(int type, int code, int value)
 
         }
     }
+}
+
+bool AccelerationSensor::hasPendingEvents() const {
+    return mFifo ? mFifo->hasPendingEvents() : false;
 }
