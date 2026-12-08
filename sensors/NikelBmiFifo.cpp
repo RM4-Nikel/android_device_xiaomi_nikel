@@ -76,7 +76,14 @@ int NikelBmiFifo::enable(int enabled) {
         if ((err = readControl("fifo_data_sel", &mPreviousSelection)) ||
                 (err = readControl("fifo_watermark", &mPreviousWatermark)) ||
                 (err = readControl("acc_odr", &mPreviousOdr))) return err;
-        if (mPreviousOdr < 1 || mPreviousOdr > 12) return -EINVAL;
+        // A suspended/cold native device may report ODR 0 before activation.
+        // It is not a valid rate to restore; initialize the owned stream below.
+        if (mPreviousOdr < 0 || mPreviousOdr > 12) {
+            ALOGE("Unsupported previous BMI160 ODR: %d", mPreviousOdr);
+            return -EINVAL;
+        }
+        ALOGI("BMI160 FIFO prior controls: selection=%d watermark=%d odr=%d",
+                mPreviousSelection, mPreviousWatermark, mPreviousOdr);
         if ((err = setActive(1))) return err;
         // MTK activation can power the chip without updating the native Bosch
         // worker's cached power state. Use the native normal-mode interface too.
@@ -95,7 +102,7 @@ int NikelBmiFifo::enable(int enabled) {
             writeControl("fifo_watermark", mPreviousWatermark);
             setActive(0);
             writeControl("acc_op_mode", 2);
-            writeControl("acc_odr", mPreviousOdr);
+            if (mPreviousOdr > 0) writeControl("acc_odr", mPreviousOdr);
             return err;
         }
         mEnabled = true;
@@ -109,7 +116,7 @@ int NikelBmiFifo::enable(int enabled) {
     int err = 0;
     int activeErr = setActive(0);
     int powerErr = writeControl("acc_op_mode", 2);
-    writeControl("acc_odr", mPreviousOdr);
+    if (mPreviousOdr > 0) writeControl("acc_odr", mPreviousOdr);
     writeControl("fifo_data_sel", mPreviousSelection);
     writeControl("fifo_watermark", mPreviousWatermark);
     mEnabled = false;
