@@ -189,3 +189,13 @@ on-device testing.
 The RIL adapter and its original CCMNI patch come from CoreXGT's CM13 device tree,
 with the original author headers preserved. FMRadio comes from the CM13 sources.
 [CoreXGT Nikel cm-13.0](https://github.com/CoreXGT/android_device_xiaomi-nikel-lineage-14.1/tree/cm-13.0)
+
+## Native hardware video checkpoint
+
+H.264 hardware decoding and direct HWC video presentation are now validated
+on the recorded 1080p sample (53 frames, 0 dropped in an active snapshot).
+See [hardware AVC/HWC validation](validation/2026-12-08-hardware-avc-hwc.md)
+for the required native patch, flags and limitations. LiveDisplay defaults off:
+software color transforms disable HWC and are incompatible with tiled NV12
+video on the stock Mali driver. The software renderer remains an optional
+fallback. Other codecs and DRM paths have not been validated.
