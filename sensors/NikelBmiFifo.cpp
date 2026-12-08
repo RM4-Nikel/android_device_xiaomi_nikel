@@ -3,6 +3,7 @@
 #include "NikelBmiFifoData.h"
 #include "NikelBmiAccelData.h"
 #include "nusensors.h"
+#include <linux/hwmsensor.h>
 #include <cutils/log.h>
 #include <utils/SystemClock.h>
 #include <sys/timerfd.h>
