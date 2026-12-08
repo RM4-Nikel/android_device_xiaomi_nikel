@@ -346,3 +346,16 @@ on the test phone; the working Bosch blob is preserved for rollback.
 Calibration and factory data were not modified.
 [BMI160 protocol research and validation](validation/2026-12-08-bmi160-fifo.md).
 [Audit, rollback and build verification](validation/2026-12-08-sensors-alps.md).
+
+## ALPS power HAL candidate
+
+The default ARM32/ARM64 power.default already builds from AOSP source. An opt-in
+ALPS MT6797 adapter is available in power/: export
+`NIKEL_BUILD_POWER_FROM_SOURCE=true` before lunch, then build
+`make -j6 power.mt6797 power.mt6797_32 sepolicy`. It maps CM13 battery saver and
+three profiles to confirmed PPM/CPU policy nodes, with no interaction boost or
+screen/suspend overrides. The general ALPS flag does not select this candidate.
+Both ABIs and policy passed build checks; the candidate has not been installed
+or power/battery tested. Installation requires matching Boot/init/policy and the
+product property, not just copying libraries. Working fallback and Boot are saved.
+[Audit, build, rollback and remaining validation](validation/2026-12-08-power.md).
