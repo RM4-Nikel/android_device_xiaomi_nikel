@@ -73,7 +73,8 @@ static int get_num_frequencies(consumerir_device_t *dev) {
 static int get_frequencies(consumerir_device_t *dev,size_t len,consumerir_freq_range_t *out) {
     (void)dev;if(len && !out)return -EINVAL;
     size_t n=sizeof(frequencies)/sizeof(frequencies[0]);if(len<n)n=len;
-    if(n)memcpy(out,frequencies,n*sizeof(*out));return (int)n;
+    if(n)memcpy(out,frequencies,n*sizeof(*out));
+    return (int)n;
 }
 static int close_ir(hw_device_t *dev) {if(!dev)return -EINVAL;free(dev);return 0;}
 static int open_ir(const hw_module_t *module,const char *name,hw_device_t **out) {
