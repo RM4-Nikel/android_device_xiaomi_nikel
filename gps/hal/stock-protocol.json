@@ -1,0 +1,104 @@
+{
+  "stock_hal_arm64_sha256": "9407a66bf9b01e7221084da424a13b6798e40bc0108ab51d40d8bf7628d7c52f",
+  "mnld_sha256": "e546e02748ea5a6362499cf77032f766ffa781fe695da237776e5edf33aef658",
+  "outgoing": {
+    "hal2mnl_hal_reboot": {
+      "version": 1,
+      "command": 0
+    },
+    "hal2mnl_gps_init": {
+      "version": 1,
+      "command": 101
+    },
+    "hal2mnl_gps_start": {
+      "version": 1,
+      "command": 102
+    },
+    "hal2mnl_gps_stop": {
+      "version": 1,
+      "command": 103
+    },
+    "hal2mnl_gps_cleanup": {
+      "version": 1,
+      "command": 104
+    },
+    "hal2mnl_gps_inject_time": {
+      "version": 1,
+      "command": 105
+    },
+    "hal2mnl_gps_inject_location": {
+      "version": 1,
+      "command": 106
+    },
+    "hal2mnl_gps_delete_aiding_data": {
+      "version": 1,
+      "command": 107
+    },
+    "hal2mnl_gps_set_position_mode": {
+      "version": 1,
+      "command": 108
+    },
+    "hal2mnl_data_conn_open": {
+      "version": 1,
+      "command": 201
+    },
+    "hal2mnl_data_conn_open_with_apn_ip_type": {
+      "version": 1,
+      "command": 202
+    },
+    "hal2mnl_data_conn_closed": {
+      "version": 1,
+      "command": 203
+    },
+    "hal2mnl_data_conn_failed": {
+      "version": 1,
+      "command": 204
+    },
+    "hal2mnl_set_server": {
+      "version": 1,
+      "command": 301
+    },
+    "hal2mnl_set_ref_location": {
+      "version": 1,
+      "command": 302
+    },
+    "hal2mnl_set_id": {
+      "version": 1,
+      "command": 303
+    },
+    "hal2mnl_ni_message": {
+      "version": 1,
+      "command": 401
+    },
+    "hal2mnl_ni_respond": {
+      "version": 1,
+      "command": 402
+    },
+    "hal2mnl_update_network_state": {
+      "version": 1,
+      "command": 501
+    },
+    "hal2mnl_update_network_availability": {
+      "version": 1,
+      "command": 502
+    },
+    "hal2mnl_set_gps_measurement": {
+      "version": 1,
+      "command": 601
+    },
+    "hal2mnl_set_gps_navigation": {
+      "version": 1,
+      "command": 602
+    }
+  },
+  "incoming_disassembly": {
+    "satellite_payload_bytes": 5124,
+    "satellite_stride": 20,
+    "max_satellites": 256,
+    "gps_data_payload_bytes": 7752,
+    "gps_measurement_stride": 240,
+    "navigation_arm64_bytes": 56,
+    "location_bytes": 56
+  },
+  "source": "stock HAL ARM64 objdump; command constants preceding put_int; callback copies/field loads"
+}

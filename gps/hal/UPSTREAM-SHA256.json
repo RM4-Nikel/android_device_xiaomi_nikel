@@ -1,0 +1,18 @@
+{
+  "Android.mk.upstream": "0d8fa97d3c4bc1f24697fd1179e64bcfc887184479b9b6c10de65c31c1f7507b",
+  "src/gpshal.c": "d65c6518de1c29746dfd5e066af7151c9ea5bc566743e2a2a9bdbcc9508b4c17",
+  "src/agpsinf.c": "1dfb417325839df6085919959edab03367c5556f8692d807db199974915fc94f",
+  "src/gpsinf.c": "a55d3a11fd0908162c4e962ad62e664149e15b5996a04fdf3f4eb7f93ecb4de9",
+  "src/mtk_lbs_utility.c": "2201dd347a8e99d1a813e90fd39ae98ae1bae7bdbe031472dcadad2911100ec3",
+  "src/gpshal_worker.c": "930222d7acd8d84a13fe96191dac39a51f6793216aa2a8d27ba696ed274b4449",
+  "src/hal_mnl_interface_common.c": "0a7cd2a73c314388fca6ae659f19ef0fceef386933dd18e4bc4a70ecf90b9ca3",
+  "src/hal2mnl_interface.c": "e30f01760cf52107ec420e813711e7bb0b39f28486f3518a1d3505971da40264",
+  "src/data_coder.c": "01dfca7dea2832dce3f2ec11ff0eef5dfafa981215eca8ae5fa44c16d6001814",
+  "inc/mtk_lbs_utility.h": "062f1e4f1628e21a31063ca9f511285a38e53a53c356efc2b1cfc605ceef8616",
+  "inc/hal_mnl_interface_common.h": "550f376edfe809f483fd267e29f4709b1d0677f2b91b9000759a4675c679549e",
+  "inc/gpshal_param_check.h": "937f7209fc9fd914791b4806b93d2b7cfef0531cd39503398a20b8985d6b8341",
+  "inc/data_coder.h": "ad031b7430afedbc529224eecca2b84518e02f3ab8312b8a395f81bcf3fa28f5",
+  "inc/hal2mnl_interface.h": "4c8204713ba66fa796b16bb1647b4f58070acde76599a443f6d116c7ebca9723",
+  "inc/gpshal.h": "835d73c2119a564a5c805a49271e2a4e0245275cddfd680f584b2758d66d8cc2",
+  "inc/hardware/gps_mtk.h": "1850fd66ee178a8fa8e05142dc6d3485217c9c0299ee38014d694e1002d5bee2"
+}
