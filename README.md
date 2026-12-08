@@ -315,8 +315,11 @@ The native BMI160 FIFO accelerometer is now implemented and tested: 1213 events
 in 25 seconds, 48.713 Hz for a 50 Hz request, with no backward/future timestamps.
 Light/proximity were confirmed previously. The shared native BMI160 gyro stream
 now responds on all three axes alongside the accelerometer at about 49 Hz for a
-50 Hz request, with monotonic timestamps. Gyro calibration, controlled axis-sign
-validation, magnetometer and Bosch fusion parity remain incomplete.
+50 Hz request, with monotonic timestamps. The YAS537 native magnetic stream is also implemented: 623 events / 24.957 Hz
+for a 25 Hz request, with BMI160 continuing near 50 Hz. All three magnetic axes
+change with movement. Gyro/magnetic calibration, controlled axis-sign validation,
+legacy orientation and Bosch fusion parity remain incomplete.
+[YAS537 stock ABI, measurements and rollback](validation/2026-12-08-yas537.md).
 [Gyro implementation, hardware tests and rollback](validation/2026-12-08-bmi160-gyro.md). The user chose to keep the experimental HAL
 on the test phone; the working Bosch blob is preserved for rollback.
 Calibration and factory data were not modified.
