@@ -347,15 +347,16 @@ Calibration and factory data were not modified.
 [BMI160 protocol research and validation](validation/2026-12-08-bmi160-fifo.md).
 [Audit, rollback and build verification](validation/2026-12-08-sensors-alps.md).
 
-## ALPS power HAL candidate
+## ALPS power HAL
 
-The default ARM32/ARM64 power.default already builds from AOSP source. An opt-in
-ALPS MT6797 adapter is available in power/: export
-`NIKEL_BUILD_POWER_FROM_SOURCE=true` before lunch, then build
-`make -j6 power.mt6797 power.mt6797_32 sepolicy`. It maps CM13 battery saver and
-three profiles to confirmed PPM/CPU policy nodes, with no interaction boost or
-screen/suspend overrides. The general ALPS flag does not select this candidate.
-Both ABIs and policy passed build checks; the candidate has not been installed
-or power/battery tested. Installation requires matching Boot/init/policy and the
-product property, not just copying libraries. Working fallback and Boot are saved.
-[Audit, build, rollback and remaining validation](validation/2026-12-08-power.md).
+The opt-in ALPS MT6797 power HAL is installed and tested with matching Boot/init/
+SELinux policy. Both ABIs build from power/. Enable
+`NIKEL_BUILD_POWER_FROM_SOURCE=true` before lunch and build the modules and Boot.
+The general ALPS flag does not enable power. Activation is in Boot/default.prop.
+Three native profiles and Android Battery Saver passed API/readback tests;
+balanced is restored. Unplugged deep suspend was confirmed (~289 seconds, two
+cycles), with normal user-confirmed wake. The step_counter driver reports two
+resume errors, so logs are not fully clean. Long-term battery drain is untested.
+Working Boot/default HAL backups are preserved; the last full ZIP lacks power.
+[Audit/build](validation/2026-12-08-power.md) and
+[installation, runtime tests and rollback](validation/2026-12-08-power-runtime.md).
