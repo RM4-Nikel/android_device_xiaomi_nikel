@@ -21,7 +21,7 @@ private:
     int mPreviousOdr;
     int64_t mPeriodNs;
     int64_t mLastFrameNs;
-    int64_t mLastReportNs;
+    int64_t mNextReportNs;
     unsigned int mBadChunks;
     unsigned int mEmptyReads;
     mutable pthread_mutex_t mLock;

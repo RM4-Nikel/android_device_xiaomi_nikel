@@ -2,6 +2,14 @@
 #include <cstring>
 #include "NikelBmiFifoData.h"
 int main() {
+ int64_t next=0;int reported=0;
+ for(int i=0;i<1500;i++) {
+  int64_t timestamp=1000000000LL+i*10000000LL+((i%3)-1)*100000;
+  if(nikel_bmi_report_due(timestamp,20000000,&next))reported++;
+ }
+ assert(reported>=749 && reported<=751);
+ next=0;assert(nikel_bmi_report_due(100,LLONG_MAX,&next));assert(next==LLONG_MAX);
+ assert(!nikel_bmi_report_due(0,100,&next));
  std::vector<NikelBmiFrame> frames;
  const char* good="-32768 0 32767 1 -2 3 5000000\n10 20 30 -1 0 1 10000000\n";
  assert(nikel_parse_bmi_ring(good,strlen(good),&frames));assert(frames.size()==2);

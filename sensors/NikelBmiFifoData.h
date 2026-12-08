@@ -4,6 +4,7 @@
 #include <errno.h>
 #include <stdlib.h>
 #include <ctype.h>
+#include <limits.h>
 #include <string>
 #include <vector>
 
@@ -50,5 +51,15 @@ static inline bool nikel_parse_bmi_ring(const char* data, size_t size,
         if (frames->size() == 128) { frames->clear(); return false; }
         frames->push_back(frame);
     }
+    return true;
+}
+
+// Select existing samples against a stable phase grid; do not accumulate jitter.
+static inline bool nikel_bmi_report_due(int64_t timestamp, int64_t period,
+        int64_t* next) {
+    if (timestamp <= 0 || period <= 0 || (*next && timestamp < *next)) return false;
+    int64_t phase = *next ? (timestamp - *next) % period : 0;
+    if (period - phase > LLONG_MAX - timestamp) *next = LLONG_MAX;
+    else *next = timestamp + period - phase;
     return true;
 }

@@ -54,7 +54,7 @@ int setActive(int enabled) {
 NikelBmiFifo::NikelBmiFifo(float scale)
     : mFd(timerfd_create(CLOCK_BOOTTIME, TFD_NONBLOCK | TFD_CLOEXEC)),
       mEnabled(false), mScale(scale), mPreviousSelection(0), mPreviousWatermark(0), mPreviousOdr(0),
-      mPeriodNs(20000000), mLastFrameNs(0), mLastReportNs(0), mBadChunks(0), mEmptyReads(0) {
+      mPeriodNs(20000000), mLastFrameNs(0), mNextReportNs(0), mBadChunks(0), mEmptyReads(0) {
     pthread_mutex_init(&mLock, NULL);
 }
 NikelBmiFifo::~NikelBmiFifo() {
@@ -99,7 +99,7 @@ int NikelBmiFifo::enable(int enabled) {
             return err;
         }
         mEnabled = true;
-        mLastFrameNs = mLastReportNs = 0;
+        mLastFrameNs = mNextReportNs = 0;
         mBadChunks = mEmptyReads = 0;
         mPending.clear();
         ALOGI("native BMI160 FIFO enabled; scale=%g", mScale);
@@ -114,7 +114,7 @@ int NikelBmiFifo::enable(int enabled) {
     writeControl("fifo_watermark", mPreviousWatermark);
     mEnabled = false;
     mPending.clear();
-    mLastFrameNs = mLastReportNs = 0;
+    mLastFrameNs = mNextReportNs = 0;
     ALOGI("native BMI160 FIFO disabled");
     return err ? err : (activeErr ? activeErr : powerErr);
 }
@@ -122,6 +122,7 @@ int NikelBmiFifo::setDelay(int64_t ns) {
     if (ns <= 0) return -EINVAL;
     Lock lock(&mLock);
     mPeriodNs = ns < 10000000 ? 10000000 : ns;
+    mNextReportNs = 0;
     return 0;
 }
 bool NikelBmiFifo::hasPendingEvents() const {
@@ -158,7 +159,7 @@ int NikelBmiFifo::readEvents(sensors_event_t* data, int count) {
                 if (i) timestamp += frames[i].intervalNs;
                 if (timestamp <= mLastFrameNs) continue;
                 mLastFrameNs = timestamp;
-                if (mLastReportNs && timestamp - mLastReportNs < mPeriodNs) continue;
+                if (!nikel_bmi_report_due(timestamp, mPeriodNs, &mNextReportNs)) continue;
                 sensors_event_t event = {};
                 event.version = sizeof(event);
                 event.sensor = ID_ACCELEROMETER;
@@ -169,7 +170,6 @@ int NikelBmiFifo::readEvents(sensors_event_t* data, int count) {
                 event.acceleration.status = SENSOR_STATUS_UNRELIABLE;
                 if (mPending.size() == 128) mPending.pop_front();
                 mPending.push_back(event);
-                mLastReportNs = timestamp;
             }
         }
     }
