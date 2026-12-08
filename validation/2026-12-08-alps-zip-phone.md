@@ -1,7 +1,7 @@
 # Post-flash ALPS HAL validation — 2026-12-08
 
-ZIP: lineage-13.0-20261208-UNOFFICIAL-nikel.zip  
-SHA256: e2e5fea4b3f210a0a10d6b4313ba453ce38080635294e5dddd9f9805c91b301a  
+ZIP: lineage-13.0-20261208-UNOFFICIAL-nikel.zip
+SHA256: e2e5fea4b3f210a0a10d6b4313ba453ce38080635294e5dddd9f9805c91b301a
 Build: eb4f5f61d8, LineageOS 13.0.
 
 ## Installation and boot
