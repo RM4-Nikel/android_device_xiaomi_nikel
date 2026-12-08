@@ -40,7 +40,7 @@ LOCAL_MODULE_TAGS := optional
 LOCAL_MULTILIB := 64
 LOCAL_MODULE_RELATIVE_PATH := hw
 LOCAL_CFLAGS := -include $(LOCAL_PATH)/hwmsen_custom.h
-LOCAL_SHARED_LIBRARIES := liblog libcutils libutils
+LOCAL_SHARED_LIBRARIES := liblog libcutils libutils libm
 LOCAL_C_INCLUDES := $(LOCAL_PATH)/include $(LOCAL_PATH)
 LOCAL_SRC_FILES := \
 NikelYas537.cpp NikelBmiFifo.cpp sensors.c  hwmsen_chip_info.c nusensors.cpp InputEventReader.cpp SensorBase.cpp Hwmsen.cpp Acceleration.cpp \
