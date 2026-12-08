@@ -178,5 +178,5 @@ endif
 PRODUCT_COPY_FILES += device/xiaomi/nikel/rootdir/init.mt6797.power.rc:root/init.mt6797.power.rc
 ifeq ($(NIKEL_BUILD_POWER_FROM_SOURCE),true)
 PRODUCT_PACKAGES += power.mt6797
-PRODUCT_PROPERTY_OVERRIDES += ro.nikel.power_hal=1
+PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.nikel.power_hal=1
 endif
