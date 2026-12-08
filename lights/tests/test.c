@@ -21,6 +21,10 @@ int main(void) {
  assert(blink_red(90,100,200)==0);n=writes;
  assert(blink_red(90,300,400)==0);assert(writes>n);assert(strcmp(last_path,RED_DELAY_ON_FILE)==0);assert(strcmp(last_value,"300\n")==0);
  assert(blink_red(0,0,0)==0);assert(strcmp(last_value,"0\n")==0);
+ struct light_state_t rgb = {.color=0x000000ff};
+ set_speaker_light_locked(NULL,&rgb);
+ assert(strcmp(last_path,BLUE_LED_FILE)==0);assert(strcmp(last_value,"255\n")==0);
+ rgb.color=0;set_speaker_light_locked(NULL,&rgb);assert(strcmp(last_value,"0\n")==0);
  struct hw_device_t *dev=NULL;
  assert(open_lights(&HAL_MODULE_INFO_SYM,"unsupported",&dev)==-EINVAL);
  assert(open_lights(&HAL_MODULE_INFO_SYM,LIGHT_ID_BACKLIGHT,&dev)==0);

@@ -447,7 +447,7 @@ set_speaker_light_locked(struct light_device_t* dev,
         struct light_state_t const* state)
 {
     int len;
-    int alpha, red, green, blue;
+    int red, green, blue;
     int onMS, offMS;
     unsigned int colorRGB;
 
@@ -470,14 +470,10 @@ set_speaker_light_locked(struct light_device_t* dev,
             colorRGB, onMS, offMS);
 #endif
 
-    alpha = (colorRGB >> 24) & 0xFF;
-    if (alpha) {
-    	red = (colorRGB >> 16) & 0xFF;
-    	green = (colorRGB >> 8) & 0xFF;
-    	blue = colorRGB & 0xFF;
-    } else { // alpha = 0 means turn the LED off
-    	red = green = blue = 0;
-    }
+    /* CM13 notification previews pass RGB without an alpha byte. */
+    red = (colorRGB >> 16) & 0xFF;
+    green = (colorRGB >> 8) & 0xFF;
+    blue = colorRGB & 0xFF;
 #if 0
     if (red) {
         blink_green(0, 0, 0);
