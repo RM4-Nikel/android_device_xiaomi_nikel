@@ -73,3 +73,7 @@ BOARD_HARDWARE_CLASS += device/xiaomi/nikel/cmhw
 
 # Route VibratorService through the ALPS timed-output HAL.
 TARGET_USES_VIBRATOR_HAL := true
+
+ifeq ($(NIKEL_BUILD_POWER_FROM_SOURCE),true)
+BOARD_SEPOLICY_DIRS += device/xiaomi/nikel/power/sepolicy
+endif

@@ -1,0 +1,11 @@
+LOCAL_PATH := $(call my-dir)
+ifeq ($(NIKEL_BUILD_POWER_FROM_SOURCE),true)
+include $(CLEAR_VARS)
+LOCAL_MODULE := power.mt6797
+LOCAL_MODULE_RELATIVE_PATH := hw
+LOCAL_MULTILIB := both
+LOCAL_SRC_FILES := power.c
+LOCAL_SHARED_LIBRARIES := liblog
+LOCAL_MODULE_TAGS := optional
+include $(BUILD_SHARED_LIBRARY)
+endif

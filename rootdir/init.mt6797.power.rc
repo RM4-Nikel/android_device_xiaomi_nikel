@@ -1,0 +1,6 @@
+# Inactive for default/Bosch builds; no generic proc/debugfs permissions.
+on post-fs-data && property:ro.nikel.power_hal=1
+    chown root system /proc/ppm/mode
+    chmod 0660 /proc/ppm/mode
+    chown root system /proc/cpufreq/cpufreq_power_mode
+    chmod 0660 /proc/cpufreq/cpufreq_power_mode

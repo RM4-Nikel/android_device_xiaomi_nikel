@@ -1,0 +1,2 @@
+genfscon proc /ppm/mode u:object_r:nikel_power_proc:s0
+genfscon proc /cpufreq/cpufreq_power_mode u:object_r:nikel_power_proc:s0

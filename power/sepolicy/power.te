@@ -1,0 +1,5 @@
+# Compiled only when NIKEL_BUILD_POWER_FROM_SOURCE=true.
+type nikel_power_proc, fs_type;
+allow init nikel_power_proc:file { getattr setattr open read write };
+allow system_server nikel_power_proc:file rw_file_perms;
+allow shell nikel_power_proc:file r_file_perms;
