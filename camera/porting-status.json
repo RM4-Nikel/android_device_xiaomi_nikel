@@ -165,8 +165,8 @@
     },
     {
       "module": "libcam.feature_utils",
-      "status": "batch_2_preparation",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "built_static_compatible_logging_records_differ",
+      "note": "Both ABIs build and resolve required imports; resolved tables match. Two stock template _xlog_rec data records absent, not imported by scanned consumers. No runtime test.",
       "recipes": [
         {
           "module": "libcam.feature_utils",
@@ -180,7 +180,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "ABI_review_then_single_library_phone_test"
     },
     {
       "module": "libcam.featureio.pipe.panorama",
@@ -653,8 +653,8 @@
     },
     {
       "module": "libcam1_utils",
-      "status": "batch_2_preparation",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "built_static_compatible",
+      "note": "Both ABIs build; required imports, stock exports and resolved non-Android virtual tables match. No runtime test.",
       "recipes": [
         {
           "module": "libcam1_utils",
@@ -691,7 +691,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "ABI_review_then_single_library_phone_test"
     },
     {
       "module": "libcam3_app",
@@ -955,8 +955,8 @@
     },
     {
       "module": "libcam_utils",
-      "status": "batch_2_preparation",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "built_hidden_methods_need_review",
+      "note": "Both ABIs build with ION/Gralloc and no missing consumer imports/exports. ARM32 tables match; ARM64 hidden ImageBufferHeap/format signatures differ and need relocation-aware review.",
       "recipes": [
         {
           "module": "libcam_utils",
@@ -988,7 +988,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "ABI_review_then_single_library_phone_test"
     },
     {
       "module": "libcamdrv_imem",
@@ -1352,8 +1352,8 @@
     },
     {
       "module": "libmtkcamera_client",
-      "status": "batch_2_preparation",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "built_static_compatible",
+      "note": "Both ABIs resolve required imports; restored all 13 Xiaomi keys. All 279 string objects and helper constructor bytes/field offsets match stock.",
       "recipes": [
         {
           "module": "libmtkcamera_client",
@@ -1365,7 +1365,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "ABI_review_then_single_library_phone_test"
     }
   ],
   "sequence": [

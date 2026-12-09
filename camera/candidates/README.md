@@ -4,7 +4,7 @@ The requested full camera migration is tracked in
 [`../porting-status.json`](../porting-status.json). The inventory finds 54 stock
 module names in 72 literal ALPS mtkcam recipes; this is not 54 verified MT6797
 ports. Alternate platform recipes, conditional sources and proprietary algorithm
-dependencies must be resolved per module. Forty-two module names have not yet
+dependencies must be resolved per module. Thirty-eight module names have not yet
 been attempted; four B6/3A/NVRAM boundaries require separate audits.
 
 ## First group
@@ -50,3 +50,13 @@ adapted_sha256 record Nikel-specific changes separately from original ALPS bytes
 Private artifacts, original rollback and logs are under workspace
 camera-research/2026-12-09-camera-batch1/. See the
 [batch report](../../validation/2026-12-09-camera-batch1.md).
+
+## Second group
+
+`build-batch2.sh` builds libmtkcamera_client, libcam_utils, libcam1_utils and
+libcam.feature_utils for both ABIs, all with separate candidate names. Required
+consumer imports/dependencies now resolve. The client restores all 13 stock
+Xiaomi keys; all 279 parameter strings match both stock ABIs. libcam_utils ARM64
+hidden methods still require review; feature_utils differs in two unused logging
+record exports. None are selected or installed. See the
+[second-group report](../../validation/2026-12-09-camera-batch2.md).

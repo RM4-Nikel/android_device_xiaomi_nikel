@@ -113,3 +113,7 @@ The [complete recipe inventory](porting-status.json) tracks the broader source
 preparation. Four new dual-ABI candidates are built in the
 [first group](candidates/README.md); pending ABI/runtime reviews are recorded
 separately from build success. No batch replacement is enabled.
+
+The [second group](../validation/2026-12-09-camera-batch2.md) adds four more
+dual-ABI client/utility candidates, preserving Xiaomi parameter strings. No new
+candidate is installed; per-library ABI review remains required.
