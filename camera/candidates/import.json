@@ -406,5 +406,80 @@
     "source": "utils/include/imagebuf/IIonImageBufferHeap.h",
     "destination": "camera/candidates/sdk/alps-mtkcam/utils/include/imagebuf/IIonImageBufferHeap.h",
     "sha256": "de30fc6263506e4bc998c866986deb7c56c91912b2f13a6ff964ed24e40d96b8"
+  },
+  {
+    "source": "middleware/v1.4/hwutils/HwMisc.cpp",
+    "destination": "camera/candidates/batch3/hwutils/middleware/v1.4/hwutils/HwMisc.cpp",
+    "sha256": "73d8e4fc13ed25207d486d991e65064320c6d5bc72cea5fd881b7f91f885eef2"
+  },
+  {
+    "source": "middleware/v1.4/hwutils/CamManager.cpp",
+    "destination": "camera/candidates/batch3/hwutils/middleware/v1.4/hwutils/CamManager.cpp",
+    "sha256": "9acbed6106b01b4405b74a9bdffd70df7bfe627bf342b85432d3cdece71ab47a"
+  },
+  {
+    "source": "middleware/v1.4/hwutils/CameraProfile.cpp",
+    "destination": "camera/candidates/batch3/hwutils/middleware/v1.4/hwutils/CameraProfile.cpp",
+    "sha256": "77a0dec8bebcd567fbad8228383453b24c5641f91315a7016e869bcc9019161d"
+  },
+  {
+    "source": "middleware/v1.4/hwutils/HwInfoHelper.cpp",
+    "destination": "camera/candidates/batch3/hwutils/middleware/v1.4/hwutils/HwInfoHelper.cpp",
+    "sha256": "e42d978493a6dad64afac8aa156348a866e41d4e38b12567992929b724fb57ff"
+  },
+  {
+    "source": "middleware/v1.4/hwutils/HwTransform.cpp",
+    "destination": "camera/candidates/batch3/hwutils/middleware/v1.4/hwutils/HwTransform.cpp",
+    "sha256": "229ee49ca35489504401d3765b29573e55827500d5af1a3bf3e21b0ece1f6b85"
+  },
+  {
+    "source": "aaa/source/IPv1.1/dngInfo/dngInfoImp.cpp",
+    "destination": "camera/candidates/batch3/dng/aaa/source/IPv1.1/dngInfo/dngInfoImp.cpp",
+    "sha256": "7139c0ddb32e72d37444615f69c377c339c25cbd51b011a7861c92edb583939b"
+  },
+  {
+    "source": "feature/core/effectHalBase/1.0/BasicParameters.cpp",
+    "destination": "camera/candidates/batch3/effectbase/feature/core/effectHalBase/1.0/BasicParameters.cpp",
+    "sha256": "ae048cb2b3cf86404f28c99d79de670d6d7e27227b81e67cb362a717dea4fc1e"
+  },
+  {
+    "source": "feature/core/effectHalBase/1.0/EffectHalBase.cpp",
+    "destination": "camera/candidates/batch3/effectbase/feature/core/effectHalBase/1.0/EffectHalBase.cpp",
+    "sha256": "e399ee200528e0af8c95ef8e806145223289fc715301294819e6785672ede14f"
+  },
+  {
+    "source": "feature/core/effectHalBase/1.0/EffectHalClient.cpp",
+    "destination": "camera/candidates/batch3/effectbase/feature/core/effectHalBase/1.0/EffectHalClient.cpp",
+    "sha256": "3ecb745afb6b4ba923407e2ef4cbc3ff10ea1de2840a88a41a309ac3ac55bbe9"
+  },
+  {
+    "source": "feature/core/effectHalBase/1.0/EffectHalVersion.cpp",
+    "destination": "camera/candidates/batch3/effectbase/feature/core/effectHalBase/1.0/EffectHalVersion.cpp",
+    "sha256": "759a84fbc60e40ba9e7124a90b0d1d1f47f3a7184863ececf477a7a12d60d294"
+  },
+  {
+    "source": "feature/core/effectHalBase/1.0/EffectRequest.cpp",
+    "destination": "camera/candidates/batch3/effectbase/feature/core/effectHalBase/1.0/EffectRequest.cpp",
+    "sha256": "74486cd0e32948e39d10df49f4f6df26a66f80135e5a3e9f02c941436d9f2c7e"
+  },
+  {
+    "source": "feature/core/effectHalBase/1.0/IEffectFactory.cpp",
+    "destination": "camera/candidates/batch3/effectbase/feature/core/effectHalBase/1.0/IEffectFactory.cpp",
+    "sha256": "1d50fa1af172c28bc32c7bcdfe4e4ff8033537bfb55b57ef471f782e2d432ea2"
+  },
+  {
+    "source": "feature/core/effectHalBase/1.0/IEffectHalClient.cpp",
+    "destination": "camera/candidates/batch3/effectbase/feature/core/effectHalBase/1.0/IEffectHalClient.cpp",
+    "sha256": "9d36ade4ae2bd706a43faf1b395f7ccef88b01dd541cfb86fec2d3bfe6e8e77d"
+  },
+  {
+    "source": "feature/core/effectHalBase/1.0/IEffectListener.cpp",
+    "destination": "camera/candidates/batch3/effectbase/feature/core/effectHalBase/1.0/IEffectListener.cpp",
+    "sha256": "207960949962cee90295907df433da4a31e6cc597b6fc63bf09a0e4869da1490"
+  },
+  {
+    "source": "feature/core/effectFactory/EffectFactory.cpp",
+    "destination": "camera/candidates/batch3/factory/feature/core/effectFactory/EffectFactory.cpp",
+    "sha256": "a80aad07589f9eaf8fabe40f5c9b9854b9d020b13826506d3fe218a5452b0aa7"
   }
 ]

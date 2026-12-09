@@ -1,0 +1,25 @@
+{
+  "hwutils": [
+    "batch3/hwutils/middleware/v1.4/hwutils/HwMisc.cpp",
+    "batch3/hwutils/middleware/v1.4/hwutils/CamManager.cpp",
+    "batch3/hwutils/middleware/v1.4/hwutils/CameraProfile.cpp",
+    "batch3/hwutils/middleware/v1.4/hwutils/HwInfoHelper.cpp",
+    "batch3/hwutils/middleware/v1.4/hwutils/HwTransform.cpp"
+  ],
+  "dng": [
+    "batch3/dng/aaa/source/IPv1.1/dngInfo/dngInfoImp.cpp"
+  ],
+  "effectbase": [
+    "batch3/effectbase/feature/core/effectHalBase/1.0/BasicParameters.cpp",
+    "batch3/effectbase/feature/core/effectHalBase/1.0/EffectHalBase.cpp",
+    "batch3/effectbase/feature/core/effectHalBase/1.0/EffectHalClient.cpp",
+    "batch3/effectbase/feature/core/effectHalBase/1.0/EffectHalVersion.cpp",
+    "batch3/effectbase/feature/core/effectHalBase/1.0/EffectRequest.cpp",
+    "batch3/effectbase/feature/core/effectHalBase/1.0/IEffectFactory.cpp",
+    "batch3/effectbase/feature/core/effectHalBase/1.0/IEffectHalClient.cpp",
+    "batch3/effectbase/feature/core/effectHalBase/1.0/IEffectListener.cpp"
+  ],
+  "factory": [
+    "batch3/factory/feature/core/effectFactory/EffectFactory.cpp"
+  ]
+}

@@ -367,7 +367,7 @@
     },
     {
       "module": "libcam.hal3a.v3.dng",
-      "status": "not_attempted",
+      "status": "batch_3_preparation",
       "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
       "recipes": [
         {
@@ -872,7 +872,7 @@
     },
     {
       "module": "libcam_hwutils",
-      "status": "not_attempted",
+      "status": "batch_3_preparation",
       "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
       "recipes": [
         {
@@ -1069,7 +1069,7 @@
     },
     {
       "module": "libeffecthal.base",
-      "status": "not_attempted",
+      "status": "batch_3_preparation",
       "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
       "recipes": [
         {
@@ -1211,7 +1211,7 @@
     },
     {
       "module": "libfeatureio.featurefactory",
-      "status": "not_attempted",
+      "status": "batch_3_preparation",
       "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
       "recipes": [
         {
