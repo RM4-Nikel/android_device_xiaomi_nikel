@@ -55,6 +55,12 @@ PRODUCT_PACKAGES += gps.mt6797
 PRODUCT_COPY_FILES_OVERRIDES += system/lib/hw/gps.mt6797.so system/lib64/hw/gps.mt6797.so
 endif
 
+# Explicit controlled camera test only; default products retain stock halsensor.
+ifeq ($(NIKEL_BUILD_HALSENSOR_RUNTIME_CANDIDATE),true)
+PRODUCT_PACKAGES += libcam.halsensor nikel_cam_b6meta32_candidate nikel_cam_b6meta64_candidate
+PRODUCT_COPY_FILES_OVERRIDES += system/lib/libcam.halsensor.so system/lib64/libcam.halsensor.so
+endif
+
 ifneq ($(wildcard vendor/xiaomi/nikel/nikel-vendor.mk),)
 PRODUCT_PACKAGES += libcurl libtinyxml
 PRODUCT_PACKAGES += libtinycompress librilutils libtinyalsa
