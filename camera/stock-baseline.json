@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-09",
+  "files": [
+    {
+      "path": "lib/hw/camera.mt6797.so",
+      "sha256": "704d544c012fc386325d15f86502bae1012f1a01e660cecd1e03df198b00ad27",
+      "bytes": 42804
+    },
+    {
+      "path": "lib/libcameracustom.so",
+      "sha256": "b99dc2c96bf64b176f1abc20c5e4f8444a1b3af961890faaa3418a7f26b020a5",
+      "bytes": 20795700
+    },
+    {
+      "path": "lib/libcam.halsensor.so",
+      "sha256": "1d90c8ff4321697288a9da17a6ea18852ff2fefeebe443defa4a68a04a20ad77",
+      "bytes": 431724
+    },
+    {
+      "path": "lib/libcam.hal3a.v3.so",
+      "sha256": "51c5ae2587bb2664445ffdca2400e94057798c87b2628fce6c468414996bb5c6",
+      "bytes": 892160
+    },
+    {
+      "path": "lib/libcam.hal3a.v3.nvram.so",
+      "sha256": "fc1a05608a2d7477a4bd955646249f6ef4c2bb8a1af401b697bc14b154fe3d84",
+      "bytes": 55512
+    },
+    {
+      "path": "lib/libcam.hal3a.v3.lsctbl.so",
+      "sha256": "0faedb9fef88e2855f38e1127481e6ae7356db63458f0572115e1329a953b5f8",
+      "bytes": 30260
+    },
+    {
+      "path": "lib/libcam.metadataprovider.so",
+      "sha256": "44e88e67d30e7ae30109540e1908d3568cc1d53b8514846d7b581dc28c21b327",
+      "bytes": 1009256
+    },
+    {
+      "path": "lib/libcam.metadata.so",
+      "sha256": "92a7c38c64f41d3bed3f924febaffbec3f7fb119fca42f02ba40e957b849689e",
+      "bytes": 83504
+    },
+    {
+      "path": "lib/libcamdrv_isp.so",
+      "sha256": "efb1cd5eff245821a23f58e42630d8aa21c66491f7c8e273427e94713d20a935",
+      "bytes": 105680
+    },
+    {
+      "path": "lib/libcam_utils.so",
+      "sha256": "1f2003a59b1ae28ae2db02c215204f003acd4a97326fc7de1f46aa7b3c27668b",
+      "bytes": 124520
+    },
+    {
+      "path": "lib64/hw/camera.mt6797.so",
+      "sha256": "a155669bda8744fba7dab617ad744fd1cbd094a996513676e2bf8db005f77583",
+      "bytes": 51368
+    },
+    {
+      "path": "lib64/libcameracustom.so",
+      "sha256": "34fbcb27374d32bef2b3230ebd6c32568c1453d8e475f5ba54f7b0c5fd154905",
+      "bytes": 20917768
+    },
+    {
+      "path": "lib64/libcam.halsensor.so",
+      "sha256": "8773ecabf758a4f567c6d060296a95def26e9d21ce3f4dc41309235b2f51e740",
+      "bytes": 599848
+    },
+    {
+      "path": "lib64/libcam.hal3a.v3.so",
+      "sha256": "28f687fb5cdc5e033964b263db1793f4266112d34d74344eccfc1254b78b5a76",
+      "bytes": 1555912
+    },
+    {
+      "path": "lib64/libcam.hal3a.v3.nvram.so",
+      "sha256": "9fdaaa522361920fec78c5eb9aa0c58146a6cb7f3f6fbd5d7544f21a5abf11e6",
+      "bytes": 76216
+    },
+    {
+      "path": "lib64/libcam.hal3a.v3.lsctbl.so",
+      "sha256": "956b35ceb8ffc31d381c7addfeeea942ddf3cf8b977036e4a67f6af8228ebb40",
+      "bytes": 34520
+    },
+    {
+      "path": "lib64/libcam.metadataprovider.so",
+      "sha256": "663ccc20152ec16926393549f1c8d73ca1ce2b7ae2274977180c5bc14622f820",
+      "bytes": 1419040
+    },
+    {
+      "path": "lib64/libcam.metadata.so",
+      "sha256": "104dd1ef8734028deb275065521287f3974d6d0ca276eddb618315aad7cc6e98",
+      "bytes": 128728
+    },
+    {
+      "path": "lib64/libcamdrv_isp.so",
+      "sha256": "019165917065e2f64ab9b3b47e51099fcb87cc109a35cbb800e2198cc6a76fba",
+      "bytes": 142736
+    },
+    {
+      "path": "lib64/libcam_utils.so",
+      "sha256": "41d2aaba444c5993c73ec01e2f3f32dc97d9f76c5760b450bb93cc5936a8494b",
+      "bytes": 239400
+    }
+  ],
+  "rollback": "Private copies under camera-research/2026-12-09-halsensor-candidate/rollback in the user workspace; originals remain in vendor/xiaomi/nikel.",
+  "scope": "Candidate only; no runtime selection, kernel, OTP, tuning or metadata changes.",
+  "design": "ALPS sensor controller with exact stock metadata constructors from a separately named private provider. The provider remains proprietary; this is not a fully source-only camera stack."
+}
