@@ -956,7 +956,7 @@
     {
       "module": "libcam_utils",
       "status": "built_hidden_methods_need_review",
-      "note": "Both ABIs build with ION/Gralloc and no missing consumer imports/exports. ARM32 tables match; ARM64 hidden ImageBufferHeap/format signatures differ and need relocation-aware review.",
+      "note": "Both ABIs build with ION/Gralloc and no missing consumer imports/exports. ARM32 tables match; ARM64 hidden ImageBufferHeap/format signatures differ and need relocation-aware review. Five additional ALPS format vtables remain; hardware support is not established.",
       "recipes": [
         {
           "module": "libcam_utils",
@@ -1353,7 +1353,7 @@
     {
       "module": "libmtkcamera_client",
       "status": "built_static_compatible",
-      "note": "Both ABIs resolve required imports; restored all 13 Xiaomi keys. All 279 string objects and helper constructor bytes/field offsets match stock.",
+      "note": "Both ABIs resolve required imports; restored all 13 Xiaomi keys. All 279 string objects and helper constructor bytes/field offsets match stock. Nine additional ALPS parameter keys remain; no new feature support is claimed.",
       "recipes": [
         {
           "module": "libmtkcamera_client",

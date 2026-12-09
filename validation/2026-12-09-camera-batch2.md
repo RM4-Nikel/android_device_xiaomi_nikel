@@ -32,7 +32,7 @@ in these logs mean copying to a host staging directory, never the phone.
 
 | Module | ARM32 | ARM64 |
 | --- | --- | --- |
-| libmtkcamera_client | Required imports resolved; export set restored | Same |
+| libmtkcamera_client | Required imports resolved; all stock exports retained | Same |
 | libcam_utils | Required imports resolved; exports/tables match | Imports/exports match; hidden functions need review |
 | libcam1_utils | Required imports, exports and resolved tables match | Same |
 | libcam.feature_utils | Required imports and tables match | Same |
@@ -43,7 +43,10 @@ from stock ARM32 and ARM64, verified equal between ABIs, then declared in the
 candidate-local header and defined in source. These cover HDR/HHT, beauty,
 watermarks and preview rotation. They preserve parameter names, not implementations
 of those features. All 279 MtkCameraParameters string objects now match stock
-byte-for-byte in each ABI, not just the added keys.
+byte-for-byte in each ABI, not just the added keys. ALPS additionally exports nine
+parameter-key strings absent in stock (EIS/MZAF/post-view/stereo variants); they
+were not removed or treated as newly validated features. Export sets are thus
+not identical, despite all stock parameter strings being preserved.
 
 The MtkCamMsgExtDataHelper constructor bytes match stock in both ABIs. Field
 accesses agree at 0/4/8/12/16/20 on ARM32 and 0/8/16/24/32/40 on ARM64; object
@@ -52,7 +55,9 @@ This does not prove every class/object layout or runtime Binder behavior.
 
 All eight candidates have no unresolved strong imports or missing required
 vendor-consumer API/dependency libraries against the existing ROM closure.
-libcam_utils retains all stock exports. Its ARM64 hidden function signatures in
+libcam_utils retains all stock exports. It additionally exports five format
+vtables for RGB48 and unpacked Bayer variants. These additional declarations
+do not establish hardware support or authorize enabling new camera modes. Its ARM64 hidden function signatures in
 ImageBufferHeap and six image-format classes differ in initial PC-relative
 instructions; table sizes and named slot order match. Full function/data-reference
 comparison remains necessary; the short signatures are not treated as proof of
