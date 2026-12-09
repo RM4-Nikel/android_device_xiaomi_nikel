@@ -5,7 +5,8 @@ sys.dont_write_bytecode=True
 from elf_reader import load
 root=Path(sys.argv[1]);out=Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=True)
 built=root/'out-nikel-exif-candidate/target/product/nikel/system';vendor=root/'vendor/xiaomi/nikel/proprietary';runtime=root/'out-nikel-alps/target/product/nikel/system';rows=[]
-for name in ['libcamdrv_imem','libcam.exif.v3','libcam.utils.sensorlistener','libcam.metadata']:
+names=sys.argv[3:] or ['libcamdrv_imem','libcam.exif.v3','libcam.utils.sensorlistener','libcam.metadata']
+for name in names:
  for abi in ['lib','lib64']:
   cp=built/abi/(name+'.nikel_candidate.so')
   if not cp.exists():rows.append({'module':name,'abi':abi,'status':'not_built'});continue
@@ -30,5 +31,5 @@ for name in ['libcamdrv_imem','libcam.exif.v3','libcam.utils.sensorlistener','li
 (out/'abi-results.json').write_text(json.dumps(rows,indent=2)+'\n')
 print('Offline inspection complete; static_checked does not imply runtime compatibility')
 
-if any(r.get("missing_consumer_imports") or r.get("unresolved_imports") or r.get("missing_dependencies") for r in rows):
+if any(r.get("status")=="not_built" or r.get("missing_consumer_imports") or r.get("unresolved_imports") or r.get("missing_dependencies") for r in rows):
  raise SystemExit("REJECT: missing ABI requirements; candidates must not be installed as a batch")
