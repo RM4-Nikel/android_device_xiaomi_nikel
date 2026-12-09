@@ -90,3 +90,9 @@ this was absent in normal Camera. Rear AF callback succeeded; the user confirmed
 withdrew the front darkness/softness concern after checking ordinary Camera. See the [phone report](../validation/2026-12-09-camera-halsensor-phone.md). The source controller does not reproduce
 all private stock HWSync methods. Static checks do not establish every camera mode
 or full ABI equivalence. See the [build report](../validation/2026-12-09-camera-halsensor-candidate.md).
+
+## Next source candidate
+
+The [next-library audit](../validation/2026-12-09-camera-next-library.md) selects
+`libcam.exif` for a future isolated build. It is not compiled or enabled yet;
+stock EXIF, B6 tuning/metadata and kernel OTP remain unchanged.
