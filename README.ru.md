@@ -6,6 +6,11 @@
 Продукт сборки — `lineage_nikel`, архитектуры — ARM64 и ARM32.
 Дерево развивается поэтапно, с отдельными коммитами для подсистем.
 
+Отдельный кандидат `libcam.halsensor` из ALPS собран для обеих ABI с сохранением
+стоковых B6-метаданных, tuning и OTP в ядре. Он **не установлен и не включён в
+ZIP**. [Границы переноса и сборка](camera/README.md),
+[отчёт статической проверки](validation/2026-12-09-camera-halsensor-candidate.md).
+
 Последний полный ZIP — `lineage-13.0-20261209-UNOFFICIAL-nikel.zip`, сборка
 `28eea3e4f6`: исходные lights/vibrator/sensors/power/GPS/IR/audio, приватные пути
 стокового parser и рабочее ядро с исправлением resume. Установлен через TWRP

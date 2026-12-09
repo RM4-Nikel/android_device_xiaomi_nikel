@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-09",
+  "status": "built_candidate_not_installed",
+  "source_commit": "91444b785b4c5e9b082f663c9d83d5f67119db2f",
+  "source_cpp_units": 12,
+  "sdk_headers": 56,
+  "stock_phone_backups": {
+    "files": 20,
+    "all_match_vendor_and_local_rollback": true
+  },
+  "architectures": [
+    {
+      "abi": "lib",
+      "candidate_sha256": "c5303f33f4b9e5303ff94e03763dd611854efc3fec49ebdc8a27db93b4204945",
+      "candidate_bytes": 161484,
+      "provider_sha256": "45df3a0ffeca30fdd55f39011940add4b2d3955bbd7c62b64b2ba44e205b83de",
+      "provider_symbolic_self_binding": true,
+      "provider_changed_allocated_sections": [
+        ".dynstr",
+        ".dynamic"
+      ],
+      "stock_metadata_factory_exports_retained": 124,
+      "stock_consumer_modules": 24,
+      "required_consumer_symbols": 3,
+      "missing_consumer_symbols": [],
+      "unresolved_imports": [],
+      "missing_dependencies": [],
+      "stock_exports_not_in_candidate": [
+        "_ZN12HWSyncDrvImp13doSyncRoutineEPv",
+        "_ZN12HWSyncDrvImp18checkNeedSync_INITEv",
+        "_ZN5NSCam11NSHalSensor12showCustInfoEv"
+      ]
+    },
+    {
+      "abi": "lib64",
+      "candidate_sha256": "f174f2fd5902844966172a3226af6b7dca5de1c6f618efc06973dcf49bec5894",
+      "candidate_bytes": 202656,
+      "provider_sha256": "59822dea5e2a1e3715834b0f96c22e3a8d7e51f916f5d03151aaab9bd5a474f5",
+      "provider_symbolic_self_binding": true,
+      "provider_changed_allocated_sections": [
+        ".dynstr",
+        ".dynamic"
+      ],
+      "stock_metadata_factory_exports_retained": 124,
+      "stock_consumer_modules": 24,
+      "required_consumer_symbols": 3,
+      "missing_consumer_symbols": [],
+      "unresolved_imports": [],
+      "missing_dependencies": [],
+      "stock_exports_not_in_candidate": [
+        "_ZN12HWSyncDrvImp13doSyncRoutineEPv",
+        "_ZN12HWSyncDrvImp18checkNeedSync_INITEv",
+        "_ZN5NSCam11NSHalSensor12showCustInfoEv"
+      ]
+    }
+  ],
+  "runtime_selection_changed": false,
+  "kernel_OTP_changed": false,
+  "stock_tuning_changed": false,
+  "full_ZIP_built": false,
+  "phone_installation_performed": false,
+  "limitations": [
+    "No Android loader or camera runtime test of the candidate has been performed.",
+    "This remains a hybrid controller: stock metadata factories, libcameracustom, 3A/ISP processing and stock kernel B6 OTP remain required.",
+    "124 metadata factory symbols stay in the private stock provider, not the source candidate export table.",
+    "ALPS private HWSyncDrvImp vtable differs by one virtual method from stock. Public HWSyncDrv/IHalSensorList slot ordering matches; DT_SYMBOLIC plus RTLD_LOCAL prevents provider self references from binding candidate private classes.",
+    "The three other missing stock exports have no direct imports among the checked 24 stock vendor consumers; dynamic/private callers outside that scope are not proven compatible.",
+    "No claim is made about dual-camera synchronization, every camera mode, or full drop-in ABI equivalence."
+  ]
+}

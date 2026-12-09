@@ -1,0 +1,80 @@
+# ALPS sensor-controller candidate for Nikel
+
+Status: ARM32 and ARM64 candidates built and statically checked on 2026-12-09.
+Not installed, not selected by the product, and not included in a full ZIP.
+
+## Implementation boundary
+
+`hal/src` contains the 12 ALPS MT6797 sensor-controller C++ units. The SDK is
+limited to the 56 headers actually used by both fixed-flag builds. Original
+MediaTek notices are retained. No kernel sensor driver, OTP algorithm or sensor
+tuning tables are compiled here.
+
+The source controller keeps stock `libcameracustom`, `libcam.metadata`,
+`libcam_utils`, `libcamdrv_isp` and the existing 3A stack. Stock B6 metadata
+factories are embedded in the original `libcam.halsensor.so`, so they are loaded
+explicitly from a separate `libcam.b6meta.so`. This provider is still proprietary;
+this is not a completely source-built camera stack.
+
+`metadata-provider/prepare.py` accepts only the audited stock hashes. It changes
+only the bounded SONAME string and one unused dynamic-table slot to add
+`DT_SYMBOLIC`. A following `DT_NULL` is retained; section sizes, code, metadata,
+relocations and exports are unchanged. `RTLD_LOCAL` keeps the provider out of the
+global lookup group, while `DT_SYMBOLIC` makes its internal references bind to
+its own definitions before the source HAL. This matters because the stock and
+ALPS private HWSync classes differ. The provider stays loaded for process lifetime.
+Only its metadata factories are called; its sensor/HWSync singleton APIs are not
+used by the metadata bridge. Missing provider loading fails metadata construction.
+
+Nikel B6 OTP WB is already applied by the kernel on sensor open. The source HAL
+adds no OTP multiplier. Existing engineering OTP commands are only passed through
+when explicitly requested; normal metadata construction does not issue them.
+Keep the original kernel and B6 default tuning, metadata, 3A and NVRAM.
+
+## Build
+
+From the CM13 root, use the existing Java 8 and Python 2 compatibility environment:
+
+```sh
+export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+export ANDROID_JAVA_HOME="$JAVA_HOME"
+export PATH="/home/ma3axata/nikel-validation/python2-bin:$JAVA_HOME/bin:$PATH"
+bash device/xiaomi/nikel/camera/build-candidate.sh
+```
+
+The opt-in flag is `NIKEL_BUILD_HALSENSOR_CANDIDATE=true`; the script uses
+`OUT_DIR=out-nikel-halsensor-candidate`. It builds:
+
+- `libcam.halsensor.nikel_candidate` and its `_32` target;
+- `nikel_cam_b6meta32_candidate` and `nikel_cam_b6meta64_candidate`.
+
+Host outputs are under `out-nikel-halsensor-candidate/target/product/nikel/system/`:
+`lib/` and `lib64/` each contain `libcam.halsensor.nikel_candidate.so` and
+`libcam.b6meta.so`. A build log saying `Install:` means copying into this host
+output directory, not installing on the phone. There is no product opt-in for
+replacing the canonical HAL and no installation command in the build script.
+
+## Verification and rollback
+
+```sh
+python3 device/xiaomi/nikel/camera/tests/check-provider.py vendor/xiaomi/nikel/proprietary
+python3 device/xiaomi/nikel/camera/tests/check-elf.py "$PWD" /tmp/nikel-camera-check
+```
+
+The ELF checker uses the host's existing `pyelftools`. It checks dependencies
+against the latest `out-nikel-alps` system and stock vendor files, both ABI
+consumer imports, provider symbol preservation and unchanged allocated sections
+other than `.dynstr` / `.dynamic`. It copies the four candidates into its report
+directory. Provider tests reject corrupted, wrong-ABI and already patched inputs.
+
+Twenty original libraries were copied both from vendor and from the connected
+phone to the private workspace checkpoint. All hashes match `stock-baseline.json`.
+Phone access was read-only; originals, product selection and kernel are untouched.
+Use the original stock `libcam.halsensor.so` for rollback, never the renamed provider.
+Private checkpoints live under `camera-research/2026-12-09-halsensor-candidate/`
+in the user's workspace; binaries and raw device logs are not committed.
+
+Runtime loader behavior, previews, capture/video and sensor switching still need
+an explicitly authorized phone test. The source controller does not reproduce
+all private stock HWSync methods. Static checks do not establish every camera mode
+or full ABI equivalence. See the [build report](../validation/2026-12-09-camera-halsensor-candidate.md).
