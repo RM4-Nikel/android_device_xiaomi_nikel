@@ -1,0 +1,233 @@
+{
+  "dependency_units": {
+    "obj": 12,
+    "obj_arm": 12
+  },
+  "note": "Union of actual GCC dependencies for all 12 C++ units in both ABIs with the fixed candidate flags; unused SDK headers excluded.",
+  "headers": [
+    {
+      "path": "camera/hal/sdk/custom/mt6797/CFG_Camera_File_Max_Size.h",
+      "sha256": "b3ec91c0b5b2d978f51d52e66efc35607dd455322b4f9ee6f58469c999ed1c44"
+    },
+    {
+      "path": "camera/hal/sdk/custom/mt6797/MediaTypes.h",
+      "sha256": "669c9eb9510e746f99b3b3976022f72b46cf72a353a0a21a2b113636204286f8"
+    },
+    {
+      "path": "camera/hal/sdk/custom/mt6797/camera_custom_AEPlinetable.h",
+      "sha256": "203e00ae687e4f5fadd4ebb72f9543fbf2db255a3e5b1a1fb45174a8a90b6cfd"
+    },
+    {
+      "path": "camera/hal/sdk/custom/mt6797/camera_custom_imgsensor_cfg.h",
+      "sha256": "b419f0c1cad9a79f4ee6c483990db6c50ac12f2716de4448b69b984ac5f70ace"
+    },
+    {
+      "path": "camera/hal/sdk/custom/mt6797/camera_custom_nvram.h",
+      "sha256": "e85321f71d8373916afe591fc9d7e47d395ccf2893980c8f8187013622a82d24"
+    },
+    {
+      "path": "camera/hal/sdk/custom/mt6797/camera_custom_sensor.h",
+      "sha256": "0384704c48508aded6b3f76c838bd8c809e8d5d2c9d926cf5407c08018a5e7e6"
+    },
+    {
+      "path": "camera/hal/sdk/custom/mt6797/camera_custom_tsf_tbl.h",
+      "sha256": "f1cd8d94b9733a217cb25f21acb37741f0b050f82fd0aab5afba123523cb91ab"
+    },
+    {
+      "path": "camera/hal/sdk/custom/mt6797/camera_custom_types.h",
+      "sha256": "8f9234da6107e1c459636bf54b97f34305110cc3e1e3f0b60369ec52b7f34ac8"
+    },
+    {
+      "path": "camera/hal/sdk/custom/mt6797/debug_exif/cam/dbg_cam_common_param.h",
+      "sha256": "d8723c880b309041c95cc94dfa34c0a2d563ccbc408e4dd25356e483373b6b55"
+    },
+    {
+      "path": "camera/hal/sdk/custom/mt6797/debug_exif/cam/dbg_cam_mf_param.h",
+      "sha256": "51d176fe4c707f497d7beb86fec933ccde985b78e5b77bd9e11e7a1961706428"
+    },
+    {
+      "path": "camera/hal/sdk/custom/mt6797/debug_exif/cam/dbg_cam_n3d_param.h",
+      "sha256": "930202a39773e2d31e41c853aef3fdfb7520df17c1c74954152db72d86d332dc"
+    },
+    {
+      "path": "camera/hal/sdk/custom/mt6797/debug_exif/cam/dbg_cam_param.h",
+      "sha256": "ac39ff9c2d5647c5193823912d24bf36538b529e651142b2328a7b49a90dd31e"
+    },
+    {
+      "path": "camera/hal/sdk/custom/mt6797/debug_exif/cam/dbg_cam_reservea_param.h",
+      "sha256": "53d93aef45db451b66e93e35580934106658cc0958ccb0ceacefcd6b748114d9"
+    },
+    {
+      "path": "camera/hal/sdk/custom/mt6797/debug_exif/cam/dbg_cam_reserveb_param.h",
+      "sha256": "cb4f1ca993151ff2e583896ecbf97d4563e1c1df4ccb4c560403d4c6b8d8e51d"
+    },
+    {
+      "path": "camera/hal/sdk/custom/mt6797/debug_exif/cam/dbg_cam_reservec_param.h",
+      "sha256": "9f877b52a801b110014714ea191888432378a0763c64d296e0957204521e8ec6"
+    },
+    {
+      "path": "camera/hal/sdk/custom/mt6797/debug_exif/cam/dbg_cam_sensor_param.h",
+      "sha256": "8fa9b03bcc9d30999d3a431a657f5cbd525e6c4f316fe7d431ccde26736e481a"
+    },
+    {
+      "path": "camera/hal/sdk/custom/mt6797/debug_exif/cam/dbg_n3d_ae_param.h",
+      "sha256": "42fefecce61b5a4402f303e8e36b09fc09dfea0dc1fd05704873f4200d323713"
+    },
+    {
+      "path": "camera/hal/sdk/custom/mt6797/debug_exif/cam/dbg_n3d_awb_param.h",
+      "sha256": "cc5560c1a3b639c6ef5d0439202c615a898b790d66cf6beba291dd2521f732b1"
+    },
+    {
+      "path": "camera/hal/sdk/custom/mt6797/debug_exif/dbg_id_param.h",
+      "sha256": "605a7bfaace27a5cd572f0f8d9bb6d4b5ff9ab4ab627a98b6e9750d23fb0ffc5"
+    },
+    {
+      "path": "camera/hal/sdk/custom/mt6797/ispif.h",
+      "sha256": "228eb1ad4c2b027b499aeb8e4bffc27b8dbae91437007f8522abace0a08267b3"
+    },
+    {
+      "path": "camera/hal/sdk/hardware/graphics_mtk_defs.h",
+      "sha256": "1cafb0211a6dc6d589bdd9c5d5d3e6339117055fa66f57b2b6802c2844d15d52"
+    },
+    {
+      "path": "camera/hal/sdk/mtkcam/common/include/BasicTypes.h",
+      "sha256": "8c0a9312d0b41b35ad8edb090add3dc6daf6a19a22c2032381fe7c4d1fbd67c9"
+    },
+    {
+      "path": "camera/hal/sdk/mtkcam/common/include/BuiltinTypes.h",
+      "sha256": "df9fcdb1488130cc985f465e33c7f8812bc474e13857564efda5ff96e12106a3"
+    },
+    {
+      "path": "camera/hal/sdk/mtkcam/common/include/Errors.h",
+      "sha256": "a7dd35b8ba793482556f984b7f002cca132158ebfa4b9a8d00756561f4685df2"
+    },
+    {
+      "path": "camera/hal/sdk/mtkcam/common/include/IHalSensor.h",
+      "sha256": "1e1eaf304a0870a8e5e5fd37feffa06b857a2f13de3c2637f2e62378861b57f8"
+    },
+    {
+      "path": "camera/hal/sdk/mtkcam/common/include/IImageBuffer.h",
+      "sha256": "d8033921d0f84d525750e552a81696dd1f9b92fde69f320d71b63ad430757bba"
+    },
+    {
+      "path": "camera/hal/sdk/mtkcam/common/include/ImageFormat.h",
+      "sha256": "ca20c601dcfc6037a0eebbd4468f3f743d6728c6c31fa6b99a1c92bb6f4ba9b9"
+    },
+    {
+      "path": "camera/hal/sdk/mtkcam/common/include/Log.h",
+      "sha256": "c84fa48bb05d3b6adf1d361824a656c7e07c0f9ed7f6fc6fa2c6b6286e095fa4"
+    },
+    {
+      "path": "camera/hal/sdk/mtkcam/common/include/Modes.h",
+      "sha256": "7a1811a67214a8309d15ce61d78eed186ea96651510fc139332313d39591a475"
+    },
+    {
+      "path": "camera/hal/sdk/mtkcam/common/include/Trace.h",
+      "sha256": "68e9242b5993848b702decf90ed6385ca115f3e38dd9554b37765330d0636f50"
+    },
+    {
+      "path": "camera/hal/sdk/mtkcam/common/include/TypeManip.h",
+      "sha256": "b5c50432548038f1edb70591209dff301205fc48fbdb02d3f5670215fd01d1e9"
+    },
+    {
+      "path": "camera/hal/sdk/mtkcam/common/include/UITypes.h",
+      "sha256": "b1f083ed22a6da3e51354cf6dd5c4da95804366f850fa68e5b94b90799c5eb57"
+    },
+    {
+      "path": "camera/hal/sdk/mtkcam/common/include/common.h",
+      "sha256": "42dcb816869c77105005421eb3275b4cecd601b64295330103edad9ec6c80271"
+    },
+    {
+      "path": "camera/hal/sdk/mtkcam/common/include/exif/IBaseCamExif.h",
+      "sha256": "48082c931fef8437bca2a9e9018f80a8ae374bdf499d38a344c528f90bb7eb8d"
+    },
+    {
+      "path": "camera/hal/sdk/mtkcam/common/include/metadata/IMetadata.h",
+      "sha256": "2d7da0a63df55326a2583f0c293365c1fce55e436634b33dc5013bf2d8d8e314"
+    },
+    {
+      "path": "camera/hal/sdk/mtkcam/common/include/metadata/client/mtk_metadata_tag.h",
+      "sha256": "f7756d42d54e79f6811a6d34c4b608d40f296e984edaea29222a16a7b586fa3b"
+    },
+    {
+      "path": "camera/hal/sdk/mtkcam/drv/include/mt6797/Sen/hwsync_drv.h",
+      "sha256": "ecf07b62b27925ba9cc5c65bc26187b7649778a7a28bcb3b2551ad8fcf633db5"
+    },
+    {
+      "path": "camera/hal/sdk/mtkcam/drv/include/mt6797/drv/isp_drv.h",
+      "sha256": "ab34d01e6aec74fe7e0f425113bab5922d8a9d226675bdaae3dec9f4e41b9a16"
+    },
+    {
+      "path": "camera/hal/sdk/mtkcam/drv/include/mt6797/drv/isp_drv_stddef.h",
+      "sha256": "a86d2dcba03d104fbf9fc8c287deb806ba89e19bb305dc2c1a11a66e1e6260cb"
+    },
+    {
+      "path": "camera/hal/sdk/mtkcam/drv/include/mt6797/drv/isp_reg.h",
+      "sha256": "5af1966321d7b2c9bda888a7fe61f65f9cfa9a0f6e490cbe58e5177b9d2536ad"
+    },
+    {
+      "path": "camera/hal/sdk/mtkcam/drv/src/isp/mt6797/inc/drv_log.h",
+      "sha256": "f75288c28f432eb83f71b9e9cea31003b8a3fc71d762a567119318fcd45054b6"
+    },
+    {
+      "path": "camera/hal/sdk/mtkcam/middleware/v1.4/include/v1/config/PriorityDefs.h",
+      "sha256": "9d34e74cb3d5f84f9e61967ae68547bf79339671c2d3ee326f13954ccef2f917"
+    },
+    {
+      "path": "camera/hal/sdk/mtkcam/utils/include/Format.h",
+      "sha256": "44d40a578f767be80f9c0c028aa445963e835104a86d068133bbb41cc944627b"
+    },
+    {
+      "path": "camera/hal/sdk/mtkcam/utils/include/Misc.h",
+      "sha256": "2ca59ba098a109e6924194dd7318b4ee4784ca755a72f3e795b82bef7b46b99a"
+    },
+    {
+      "path": "camera/hal/sdk/mtkcam/utils/include/Profile.h",
+      "sha256": "3ed521de2ddcd48eac47ef9a6401a920d8881b49f7802941f53e211cf106ff7e"
+    },
+    {
+      "path": "camera/hal/sdk/mtkcam/utils/include/Property.h",
+      "sha256": "1638aa807c50a81a616027df8407da80600aa83c0552bdfcc89fdefac67d5d08"
+    },
+    {
+      "path": "camera/hal/sdk/mtkcam/utils/include/Time.h",
+      "sha256": "012cb4b04f9c70d299c303c9bd4bf3be52fd7218791f6ff5073913b8fec1429e"
+    },
+    {
+      "path": "camera/hal/sdk/mtkcam/utils/include/common.h",
+      "sha256": "5741ca84f973d7a0272a8d0813e2de12bfe9e62d4447b3b99120df05abdc8ec3"
+    },
+    {
+      "path": "camera/hal/sdk/uapi/camera_isp.h",
+      "sha256": "45f7439a6f4877bc180b23566b028964a85cecd98d30e89be8d5fd933a3347f0"
+    },
+    {
+      "path": "camera/hal/sdk/uapi/kd_camera_feature.h",
+      "sha256": "fb8c5e23cc36817c9423b8a2325ca536f44798717bb78631de9a4f3276a6d6ff"
+    },
+    {
+      "path": "camera/hal/sdk/uapi/kd_camera_feature_enum.h",
+      "sha256": "15cc99e206641ccbdfb270e334d0b713b230feaaf852254ac89a3cc47b499437"
+    },
+    {
+      "path": "camera/hal/sdk/uapi/kd_camera_feature_id.h",
+      "sha256": "9e5b6e7cefdf291ea1550b5d88253a1b0ba4786b31facee9ece20c97eae2d2ae"
+    },
+    {
+      "path": "camera/hal/sdk/uapi/kd_imgsensor.h",
+      "sha256": "5d24e2c82fd061feb82a94ee0470392d7950478456661dd143693a177c77e2be"
+    },
+    {
+      "path": "camera/hal/sdk/uapi/kd_imgsensor_define.h",
+      "sha256": "23649dcdfb250660a92b84f7ad5a81bbc8f278b1cbb75266f71d3942deba82ee"
+    },
+    {
+      "path": "camera/hal/sdk/uapi/linux/mman-proprietary.h",
+      "sha256": "30590d37f81858dc4ef79f40ca4ddf53a3f0a1f7ddc2c69308b9777918cbe4c4"
+    },
+    {
+      "path": "camera/hal/sdk/uapi/linux/rtpm_prio.h",
+      "sha256": "7ed179345f7cce28dbe5aa162573c23e1d74de3e6cc58eb634455dc91b4c97ce"
+    }
+  ]
+}
