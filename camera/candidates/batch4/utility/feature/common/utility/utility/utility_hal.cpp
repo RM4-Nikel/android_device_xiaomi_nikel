@@ -381,7 +381,7 @@ createJpegImgWithThumbnail(NSCamHW::ImgBufInfo const &rYuvImgBufInfo, UTILITY_HA
     CAM_LOGD("jpgBuff.size %d jpgBuff.virtAddr 0x%x  jpgBuff.phyAddr 0x%x", jpgBuff.size, (MUINT32)jpgBuff.virtAddr,(MUINT32)jpgBuff.phyAddr);
 
     NSCamHW::ImgInfo    rJpegImgInfo(eImgFmt_JPEG, rYuvImgBufInfo.u4ImgWidth, rYuvImgBufInfo.u4ImgHeight);
-    NSCamHW::BufInfo    rJpegBufInfo((int)jpgBuff.size,(MUINT32)jpgBuff.virtAddr, (MUINT32)jpgBuff.phyAddr, jpgBuff.memID);
+    NSCamHW::BufInfo    rJpegBufInfo((int)jpgBuff.size,(MUINTPTR)jpgBuff.virtAddr, (MUINT32)jpgBuff.phyAddr, jpgBuff.memID);
     NSCamHW::ImgBufInfo   rJpegImgBufInfo(rJpegImgInfo, rJpegBufInfo, stride);
 
     ret = createJpegImg(rYuvImgBufInfo, quality, MFALSE, rJpegImgBufInfo, u4JpegSize);
@@ -422,7 +422,7 @@ createPanoJpegImg(MVOID*   pMPImageInfo
     UTILITY_HAL_IMEM_BUF_INFO jpgBuff;
 
     NSCamHW::ImgInfo    rYuvImgInfo(eImgFmt_NV21, u4SrcWidth , u4SrcHeight);
-    NSCamHW::BufInfo    rYuvBufInfo(srcBuff.size, (MUINT32)srcBuff.virtAddr, 0, srcBuff.memID);
+    NSCamHW::BufInfo    rYuvBufInfo(srcBuff.size, (MUINTPTR)srcBuff.virtAddr, 0, srcBuff.memID);
     NSCamHW::ImgBufInfo   rYuvImgBufInfo(rYuvImgInfo, rYuvBufInfo, u4Stride);
     jpgBuff.size=Jpgbufsize;
     jpgBuff.virtAddr=JpgbufvirtAddr;

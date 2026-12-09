@@ -777,12 +777,16 @@
   {
     "source": "feature/common/utility/utility/MyDefs.h",
     "destination": "camera/candidates/batch4/utility/feature/common/utility/utility/MyDefs.h",
-    "sha256": "4c782a40d6274042128ab5560f2dcde08b5efab31a1ef351aba618c61e9cac8f"
+    "sha256": "4c782a40d6274042128ab5560f2dcde08b5efab31a1ef351aba618c61e9cac8f",
+    "adapted_sha256": "a69226ce7047d8258ed5f46ff092e5dc2f21f0cd8c60a599a1b293c20942cee5",
+    "adaptation": "Preserve native-width virtual addresses in internal BufInfo constructor; public HAL signatures unchanged."
   },
   {
     "source": "feature/common/utility/utility/utility_hal.cpp",
     "destination": "camera/candidates/batch4/utility/feature/common/utility/utility/utility_hal.cpp",
-    "sha256": "d76711f5d1de03626be8b03e19660f3493233ff8511df48c05389227f164df1f"
+    "sha256": "d76711f5d1de03626be8b03e19660f3493233ff8511df48c05389227f164df1f",
+    "adapted_sha256": "0f7ca1362b13c619182a89fca3907bbf1927736364bda7113e3de694822271d8",
+    "adaptation": "Avoid narrowing internal JPEG/YUV buffer virtual addresses to 32 bits; public legacy JPEG address parameters unchanged."
   },
   {
     "source": "feature/common/utility/utility/utility_hal.h",
@@ -864,7 +868,9 @@
     "source_root": "ALPS mtkcam",
     "source": "feature/common/utility/utility/MyDefs.h",
     "destination": "camera/candidates/sdk/alps-mtkcam/feature/common/utility/utility/MyDefs.h",
-    "sha256": "4c782a40d6274042128ab5560f2dcde08b5efab31a1ef351aba618c61e9cac8f"
+    "sha256": "4c782a40d6274042128ab5560f2dcde08b5efab31a1ef351aba618c61e9cac8f",
+    "adapted_sha256": "a69226ce7047d8258ed5f46ff092e5dc2f21f0cd8c60a599a1b293c20942cee5",
+    "adaptation": "Preserve native-width virtual addresses in internal BufInfo constructor; public HAL signatures unchanged."
   },
   {
     "source_root": "ALPS mtkcam",

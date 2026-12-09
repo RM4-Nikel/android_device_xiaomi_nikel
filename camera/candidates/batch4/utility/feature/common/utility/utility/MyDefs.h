@@ -141,7 +141,7 @@ public:     //// fields.
 public:     //// constructors.
     BufInfo(
         MUINT32 const _u4BufSize = 0,
-        MUINT32 const _u4BufVA = 0,
+        MUINTPTR const _u4BufVA = 0,
         MUINT32 const _u4BufPA = 0,
         MINT32  const _i4MemID = -1,
         MINT32  const _i4BufSecu = 0,
