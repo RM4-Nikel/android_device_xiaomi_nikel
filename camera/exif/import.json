@@ -143,5 +143,10 @@
     "source": "custom/common/hal/inc/camera_custom_exif.h",
     "destination": "camera/exif/sdk/custom/common/camera_custom_exif.h",
     "sha256": "0edd68f29428b039fa214795d8689aebcb6e9652871cba6eabd51c7247f2f278"
+  },
+  {
+    "source": "custom/mt6797/hal/inc/debug_exif/dbg_id_param.h",
+    "destination": "camera/exif/sdk/custom/mt6797/debug_exif/dbg_id_param.h",
+    "sha256": "605a7bfaace27a5cd572f0f8d9bb6d4b5ff9ab4ab627a98b6e9750d23fb0ffc5"
   }
 ]
