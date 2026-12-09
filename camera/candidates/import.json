@@ -78,5 +78,20 @@
     "source": "common/metadata/conversion/TypeConvert.mtkMetadata.cpp",
     "destination": "camera/candidates/metadata/conversion/TypeConvert.mtkMetadata.cpp",
     "sha256": "3e20912c9a50506aadc9a480aa6bbc7765a12d1be877ac71836103202fe7309e"
+  },
+  {
+    "source": "utils/SensorListener/SensorListenerImp.h",
+    "destination": "camera/candidates/sdk/utils/SensorListener/SensorListenerImp.h",
+    "sha256": "d4e7971f50a5db409b3294c35b9c160c379e6bf77dc1a42950ce1e28a6bef9f0"
+  },
+  {
+    "source": "utils/include/SensorListener.h",
+    "destination": "camera/candidates/sdk/utils/include/SensorListener.h",
+    "sha256": "428dc6d70942935119d5b6243be914e683d44e70e5919dd9cf90d7b2cc40448b"
+  },
+  {
+    "source": "middleware/common/include/v1/camutils/CamMisc.h",
+    "destination": "camera/candidates/sdk/middleware/common/include/v1/camutils/CamMisc.h",
+    "sha256": "8c50c01ea3f6fcfc92cbcd9f1ef56811f7089997d5cb9f33e37df29a616d0958"
   }
 ]
