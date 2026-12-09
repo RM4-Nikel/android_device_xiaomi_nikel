@@ -55,7 +55,8 @@ PRODUCT_PACKAGES += gps.mt6797
 PRODUCT_COPY_FILES_OVERRIDES += system/lib/hw/gps.mt6797.so system/lib64/hw/gps.mt6797.so
 endif
 
-# Explicit controlled camera test only; default products retain stock halsensor.
+# The source controller passed ordinary Camera tests with stock B6 metadata.
+NIKEL_BUILD_HALSENSOR_RUNTIME_CANDIDATE ?= $(NIKEL_BUILD_ALPS_LIBRARIES)
 ifeq ($(NIKEL_BUILD_HALSENSOR_RUNTIME_CANDIDATE),true)
 PRODUCT_PACKAGES += libcam.halsensor nikel_cam_b6meta32_candidate nikel_cam_b6meta64_candidate
 PRODUCT_COPY_FILES_OVERRIDES += system/lib/libcam.halsensor.so system/lib64/libcam.halsensor.so

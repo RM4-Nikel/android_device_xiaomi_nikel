@@ -1,5 +1,5 @@
 LOCAL_PATH := $(call my-dir)
-ifeq ($(NIKEL_BUILD_HALSENSOR_CANDIDATE),true)
+ifneq ($(filter true,$(NIKEL_BUILD_HALSENSOR_CANDIDATE) $(NIKEL_BUILD_HALSENSOR_RUNTIME_CANDIDATE)),)
 NIKEL_CAM_META_GEN := $(call intermediates-dir-for,ETC,nikel_cam_b6meta_candidate)
 NIKEL_CAM_META_TOOL := $(LOCAL_PATH)/prepare.py
 $(NIKEL_CAM_META_GEN)/lib/libcam.b6meta.so: PRIVATE_TOOL := $(NIKEL_CAM_META_TOOL)
