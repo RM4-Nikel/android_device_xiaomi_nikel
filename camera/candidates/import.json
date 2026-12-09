@@ -483,5 +483,275 @@
     "source": "feature/core/effectFactory/EffectFactory.cpp",
     "destination": "camera/candidates/batch3/factory/feature/core/effectFactory/EffectFactory.cpp",
     "sha256": "a80aad07589f9eaf8fabe40f5c9b9854b9d020b13826506d3fe218a5452b0aa7"
+  },
+  {
+    "source": "mt6797/hal/inc/aaa/aaa_log.h",
+    "source_root": "ALPS custom declarations only",
+    "destination": "camera/candidates/sdk/alps-custom/mt6797/hal/inc/aaa/aaa_log.h",
+    "sha256": "16df024cd8506e445bda0dfff486cc04879d47b5d7d6f7f49df5d52cd4436ca7"
+  },
+  {
+    "source": "mt6797/hal/inc/aaa/aaa_types.h",
+    "source_root": "ALPS custom declarations only",
+    "destination": "camera/candidates/sdk/alps-custom/mt6797/hal/inc/aaa/aaa_types.h",
+    "sha256": "c4cdc0742fc3ef47b44886361214faab4a3e63aef5f58ef4065c0f09d46ea1aa"
+  },
+  {
+    "source": "mt6797/hal/inc/aaa/ae_feature.h",
+    "source_root": "ALPS custom declarations only",
+    "destination": "camera/candidates/sdk/alps-custom/mt6797/hal/inc/aaa/ae_feature.h",
+    "sha256": "46c60259493fc7e55af2c9d516cb6e699ec47830aacf38543e87a50b08d91bb0"
+  },
+  {
+    "source": "mt6797/hal/inc/aaa/ae_param.h",
+    "source_root": "ALPS custom declarations only",
+    "destination": "camera/candidates/sdk/alps-custom/mt6797/hal/inc/aaa/ae_param.h",
+    "sha256": "8ebc02bfa01e5ca7703535e37ed320aab7e8cbf545f668a3bde9a0568b958e85"
+  },
+  {
+    "source": "mt6797/hal/inc/aaa/af_param.h",
+    "source_root": "ALPS custom declarations only",
+    "destination": "camera/candidates/sdk/alps-custom/mt6797/hal/inc/aaa/af_param.h",
+    "sha256": "64b226c721d7bbac357e67b7526f3e9fe20478507ec9142f299fe18b236d7106"
+  },
+  {
+    "source": "mt6797/hal/inc/aaa/awb_feature.h",
+    "source_root": "ALPS custom declarations only",
+    "destination": "camera/candidates/sdk/alps-custom/mt6797/hal/inc/aaa/awb_feature.h",
+    "sha256": "805565caa4399dda791838abc1caa9399cc270a3d216533d151e202584f4fafa"
+  },
+  {
+    "source": "mt6797/hal/inc/aaa/awb_param.h",
+    "source_root": "ALPS custom declarations only",
+    "destination": "camera/candidates/sdk/alps-custom/mt6797/hal/inc/aaa/awb_param.h",
+    "sha256": "316d173d54a6081146cbe0191730a28682b479b54b54792a4bd898a9d376f500"
+  },
+  {
+    "source": "mt6797/hal/inc/aaa/flash_feature.h",
+    "source_root": "ALPS custom declarations only",
+    "destination": "camera/candidates/sdk/alps-custom/mt6797/hal/inc/aaa/flash_feature.h",
+    "sha256": "05b3221d26ecc62ef03f5db8e4e3ceb57db08e7c40293ba8b062675f8cd53e79"
+  },
+  {
+    "source": "mt6797/hal/inc/aaa/flash_param.h",
+    "source_root": "ALPS custom declarations only",
+    "destination": "camera/candidates/sdk/alps-custom/mt6797/hal/inc/aaa/flash_param.h",
+    "sha256": "ccc1c091731805788cbcec7c5631230fa6ec068487045c871c9604fc46048be6"
+  },
+  {
+    "source": "mt6797/hal/inc/isp_tuning/isp_tuning.h",
+    "source_root": "ALPS custom declarations only",
+    "destination": "camera/candidates/sdk/alps-custom/mt6797/hal/inc/isp_tuning/isp_tuning.h",
+    "sha256": "d03a3a85d974035347add49779741607a7e8fb4e5f190908a8482e644cea09d3"
+  },
+  {
+    "source": "mt6797/hal/inc/isp_tuning/isp_tuning_cam_info.h",
+    "source_root": "ALPS custom declarations only",
+    "destination": "camera/candidates/sdk/alps-custom/mt6797/hal/inc/isp_tuning/isp_tuning_cam_info.h",
+    "sha256": "353600795c36d658e564db2967cf32ea43f094c0593a81501ad415522698febc"
+  },
+  {
+    "source": "aaa/include/IPv1.1/Hal3/ILscBuf.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/aaa/include/IPv1.1/Hal3/ILscBuf.h",
+    "sha256": "fe5cc4297d53c3fae3c8a3c8edd0ef2e98aa77eab76b6e7e1ba843a01bf1307c"
+  },
+  {
+    "source": "aaa/include/IPv1.1/Hal3/ILscTbl.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/aaa/include/IPv1.1/Hal3/ILscTbl.h",
+    "sha256": "eab42fb0151b4974d120767fb3548e0fab25998e99ed053cf852caa28bf121c8"
+  },
+  {
+    "source": "aaa/include/IPv1.1/Hal3/aaa_utils.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/aaa/include/IPv1.1/Hal3/aaa_utils.h",
+    "sha256": "4f6071c63f8168631effa2e8aa9f41b8f0cb51eec78306b3d9db57602f83e479"
+  },
+  {
+    "source": "aaa/include/IPv1.1/Hal3/dngInfo.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/aaa/include/IPv1.1/Hal3/dngInfo.h",
+    "sha256": "d616f5c93b37986d20be2b0fd5c314dfa613c1fe82b51e95f072b74592ddd9c7"
+  },
+  {
+    "source": "aaa/include/IPv1.1/nvbuf_util.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/aaa/include/IPv1.1/nvbuf_util.h",
+    "sha256": "93010f30c80c7adcde58d6ea689dceed8781e1bfbba48d5a8d11eb360341fdb5"
+  },
+  {
+    "source": "common/include/IHalSensor.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/common/include/IHalSensor.h",
+    "sha256": "1e1eaf304a0870a8e5e5fd37feffa06b857a2f13de3c2637f2e62378861b57f8"
+  },
+  {
+    "source": "common/include/metadata/IMetadataProvider.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/common/include/metadata/IMetadataProvider.h",
+    "sha256": "10f30f5720810a0c71169dbae23f6ad4e40f9eee6fdbd25e087ef66e8bed5dc4"
+  },
+  {
+    "source": "common/include/metadata/client/mtk_metadata_tag.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/common/include/metadata/client/mtk_metadata_tag.h",
+    "sha256": "f7756d42d54e79f6811a6d34c4b608d40f296e984edaea29222a16a7b586fa3b"
+  },
+  {
+    "source": "drv/include/mt6797/drv/isp_drv_stddef.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/drv/include/mt6797/drv/isp_drv_stddef.h",
+    "sha256": "a86d2dcba03d104fbf9fc8c287deb806ba89e19bb305dc2c1a11a66e1e6260cb"
+  },
+  {
+    "source": "drv/include/mt6797/imageio/Dip_Notify_datatype.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/drv/include/mt6797/imageio/Dip_Notify_datatype.h",
+    "sha256": "feb2c7d300a109fefd1c0440f5d0b64f58cf2fa59b1fbc89b0dc74c399d03650"
+  },
+  {
+    "source": "drv/include/mt6797/imageio/ispio_pipe_ports.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/drv/include/mt6797/imageio/ispio_pipe_ports.h",
+    "sha256": "725c9bf38e15ebb68d36cb03971e283b700e7c4d76b5895648725a37b158bdb6"
+  },
+  {
+    "source": "drv/include/mt6797/imageio/ispio_pipe_scenario.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/drv/include/mt6797/imageio/ispio_pipe_scenario.h",
+    "sha256": "438ff82ee81f3d60fef3be94304a1f721b192a2b20fe472d03798c3543242167"
+  },
+  {
+    "source": "drv/include/mt6797/imageio/ispio_stddef.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/drv/include/mt6797/imageio/ispio_stddef.h",
+    "sha256": "6075c4c6833b653a6c01dbfb2399836886892b8fa38580cc511c6e92cbd02796"
+  },
+  {
+    "source": "drv/include/mt6797/imageio/ispio_utility.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/drv/include/mt6797/imageio/ispio_utility.h",
+    "sha256": "80a658b15b525334d22d220418f032a53607c347d35fded0b50541a87c446464"
+  },
+  {
+    "source": "feature/common/fb/cfb_effecthal_pp/include/FaceBeautyEffectHal.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/feature/common/fb/cfb_effecthal_pp/include/FaceBeautyEffectHal.h",
+    "sha256": "ae69ca3af7181bdc812a34e5d36a893d5f8a7da5f7957a01e8ebe14ed1d06922"
+  },
+  {
+    "source": "feature/common/fb/cfb_effecthal_pp/include/IFaceBeautySDKHal.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/feature/common/fb/cfb_effecthal_pp/include/IFaceBeautySDKHal.h",
+    "sha256": "a8d2bc83ea7b5a87587801cec97453e3d689a4a87ac105aff6f8182afb7ab9eb"
+  },
+  {
+    "source": "feature/common/fb/cfb_effecthal_pp/include/SDKFaceBeauty.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/feature/common/fb/cfb_effecthal_pp/include/SDKFaceBeauty.h",
+    "sha256": "58fde8bab9cedb2c2bcf4141dbd294d55155d7af8209db11ca1686dc5b2c35f9"
+  },
+  {
+    "source": "feature/common/jpg/include/JPGEffectHal.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/feature/common/jpg/include/JPGEffectHal.h",
+    "sha256": "328181a52c85c40f18e7153fe6c54999f1c44519d14fda23ff81ea0bec85e7b7"
+  },
+  {
+    "source": "feature/common/jpg/include/SDK_JPG.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/feature/common/jpg/include/SDK_JPG.h",
+    "sha256": "bfbe96a8a2c941774e89f53b87c8d8e2f8d2a2419a44030782f1ba418b95ca7d"
+  },
+  {
+    "source": "feature/include/effectHalBase/1.0/mmsdk/BasicParameters.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/feature/include/effectHalBase/1.0/mmsdk/BasicParameters.h",
+    "sha256": "0a1a69b91a81ecaa7b22f32cf22fd64aba119e4a407bd8e17169a47245687919"
+  },
+  {
+    "source": "feature/include/effectHalBase/1.0/mmsdk/EffectHalBase.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/feature/include/effectHalBase/1.0/mmsdk/EffectHalBase.h",
+    "sha256": "188409eda529112a01ef08e9e59471bf034f2813a76e200c8da3d92225fd03bc"
+  },
+  {
+    "source": "feature/include/effectHalBase/1.0/mmsdk/EffectRequest.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/feature/include/effectHalBase/1.0/mmsdk/EffectRequest.h",
+    "sha256": "b40ac58fccc2c611a619babcc1daf818363df45d05145e04aace3efefe917478"
+  },
+  {
+    "source": "feature/include/effectHalBase/1.0/mmsdk/IEffectHal.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/feature/include/effectHalBase/1.0/mmsdk/IEffectHal.h",
+    "sha256": "1fba03b3e2f1519e29cc28366f7cbba6e3e44f42335bb35b0f0c997eda5da850"
+  },
+  {
+    "source": "feature/include/effectHalBase/1.0/mmsdk/IEffectListener.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/feature/include/effectHalBase/1.0/mmsdk/IEffectListener.h",
+    "sha256": "2ffc09e38a11b2da5db3199ab61e2dc4313ed916d4ad947454438b01c18e155b"
+  },
+  {
+    "source": "include/mt6797/ispio_sw_scenario.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/include/mt6797/ispio_sw_scenario.h",
+    "sha256": "1e9c6f87d9c9177c343429209e88532f10278ffb6f28e32c078de761a0119b12"
+  },
+  {
+    "source": "middleware/v1.4/include/hwutils/CamManager.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/v1.4/include/hwutils/CamManager.h",
+    "sha256": "5e57ceb622424266068bf46fd2ea1272f3127c8854ed093cdc20eb37eb067bbe"
+  },
+  {
+    "source": "middleware/v1.4/include/hwutils/CameraProfile.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/v1.4/include/hwutils/CameraProfile.h",
+    "sha256": "9f0942013a6824bbef45235aaad730d588323abba68229301dc2e8f6c60c68f0"
+  },
+  {
+    "source": "middleware/v1.4/include/hwutils/CameraProfile_common.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/v1.4/include/hwutils/CameraProfile_common.h",
+    "sha256": "1f9cc1bc4049a67a594fbcf44cc2a44861d20e4982d19b5d541d0cc1c8912e11"
+  },
+  {
+    "source": "middleware/v1.4/include/hwutils/CameraProfile_v1.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/v1.4/include/hwutils/CameraProfile_v1.h",
+    "sha256": "a84523df67b89adb86c2fa58e47dd9f28ba3c06f3e7adaaf7aac310d00955f22"
+  },
+  {
+    "source": "middleware/v1.4/include/hwutils/HwInfoHelper.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/v1.4/include/hwutils/HwInfoHelper.h",
+    "sha256": "71300761e44be731a23234a0f9c6393d7800070813b29c1c6a4e3a6d2251fec5"
+  },
+  {
+    "source": "middleware/v1.4/include/hwutils/HwMisc.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/v1.4/include/hwutils/HwMisc.h",
+    "sha256": "4438c614acec2f42d7d44c1c845ab739da002b889ff4f26c11d544167beda11f"
+  },
+  {
+    "source": "middleware/v1.4/include/hwutils/HwTransform.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/v1.4/include/hwutils/HwTransform.h",
+    "sha256": "c78e4087088af9f60dde9b58accf7bc182336b576724c08e926aae54ba82d340"
+  },
+  {
+    "source": "utils/include/mmp/Profile.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/utils/include/mmp/Profile.h",
+    "sha256": "8e34de38aadfab4abe344e8d243725281d119ea7a32e3b44da4256f81aa8da4c"
+  },
+  {
+    "source": "utils/include/mmp/mmp.h",
+    "source_root": "ALPS mtkcam",
+    "destination": "camera/candidates/sdk/alps-mtkcam/utils/include/mmp/mmp.h",
+    "sha256": "8f849c8d8be3030fe490f980469b43916d6a024cf56d4ed0807d504900a18903"
   }
 ]
