@@ -1,0 +1,15 @@
+{
+  "KEY_WATERMARK": "xiaomi-time-watermark",
+  "KEY_MORPHO_HDR": "mi-hdr",
+  "KEY_MORPHO_HHT": "night-shot",
+  "KEY_AGE_WATERMARK": "xiaomi-face-watermark",
+  "KEY_XIAOMI_BEAUTY": "xiaomi-still-beautify-values",
+  "KEY_WATERMARK_VALUE": "xiaomi-time-watermark-value",
+  "KEY_MORPHO_HHT_ANTI_MOTION": "night-anti-motion",
+  "KEY_XIAOMI_BEAUTY_SLIM_FACE": "xiaomi-beauty-slim-face",
+  "KEY_XIAOMI_PREVIEW_ROTATION": "xiaomi-preview-rotation",
+  "KEY_XIAOMI_BEAUTY_SKIN_COLOR": "xiaomi-beauty-skin-color",
+  "KEY_XIAOMI_BEAUTY_ENLARGE_EYE": "xiaomi-beauty-enlarge-eye",
+  "KEY_XIAOMI_BEAUTY_SKIN_SMOOTH": "xiaomi-beauty-skin-smooth",
+  "KEY_XIAOMI_MULTI_FACE_BEAUTIFY": "xiaomi-multi-face-beautify"
+}

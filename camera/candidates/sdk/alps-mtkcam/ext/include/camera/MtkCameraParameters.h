@@ -557,6 +557,22 @@ public:
     //post-view callback
     static const char KEY_POST_VIEW_FMT[];
 
+public:
+    // Nikel Xiaomi parameter keys; literal bytes verified in both stock ABIs.
+    static const char KEY_WATERMARK[];
+    static const char KEY_MORPHO_HDR[];
+    static const char KEY_MORPHO_HHT[];
+    static const char KEY_AGE_WATERMARK[];
+    static const char KEY_XIAOMI_BEAUTY[];
+    static const char KEY_WATERMARK_VALUE[];
+    static const char KEY_MORPHO_HHT_ANTI_MOTION[];
+    static const char KEY_XIAOMI_BEAUTY_SLIM_FACE[];
+    static const char KEY_XIAOMI_PREVIEW_ROTATION[];
+    static const char KEY_XIAOMI_BEAUTY_SKIN_COLOR[];
+    static const char KEY_XIAOMI_BEAUTY_ENLARGE_EYE[];
+    static const char KEY_XIAOMI_BEAUTY_SKIN_SMOOTH[];
+    static const char KEY_XIAOMI_MULTI_FACE_BEAUTIFY[];
+
 public:     ////    on/off => FIXME: should be replaced with TRUE[]
     static const char ON[];
     static const char OFF[];

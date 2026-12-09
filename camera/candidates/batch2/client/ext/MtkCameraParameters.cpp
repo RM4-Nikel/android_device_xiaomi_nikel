@@ -541,4 +541,19 @@ const char MtkCameraParameters::KEY_MZAF_ENABLE[] = "mzaf-enable";
 const char MtkCameraParameters::KEY_POST_VIEW_FMT[] = "post-view-fmt";
 
 
+// Preserve the stock Xiaomi extension ABI; no feature algorithms are replaced.
+const char MtkCameraParameters::KEY_WATERMARK[] = "xiaomi-time-watermark";
+const char MtkCameraParameters::KEY_MORPHO_HDR[] = "mi-hdr";
+const char MtkCameraParameters::KEY_MORPHO_HHT[] = "night-shot";
+const char MtkCameraParameters::KEY_AGE_WATERMARK[] = "xiaomi-face-watermark";
+const char MtkCameraParameters::KEY_XIAOMI_BEAUTY[] = "xiaomi-still-beautify-values";
+const char MtkCameraParameters::KEY_WATERMARK_VALUE[] = "xiaomi-time-watermark-value";
+const char MtkCameraParameters::KEY_MORPHO_HHT_ANTI_MOTION[] = "night-anti-motion";
+const char MtkCameraParameters::KEY_XIAOMI_BEAUTY_SLIM_FACE[] = "xiaomi-beauty-slim-face";
+const char MtkCameraParameters::KEY_XIAOMI_PREVIEW_ROTATION[] = "xiaomi-preview-rotation";
+const char MtkCameraParameters::KEY_XIAOMI_BEAUTY_SKIN_COLOR[] = "xiaomi-beauty-skin-color";
+const char MtkCameraParameters::KEY_XIAOMI_BEAUTY_ENLARGE_EYE[] = "xiaomi-beauty-enlarge-eye";
+const char MtkCameraParameters::KEY_XIAOMI_BEAUTY_SKIN_SMOOTH[] = "xiaomi-beauty-skin-smooth";
+const char MtkCameraParameters::KEY_XIAOMI_MULTI_FACE_BEAUTIFY[] = "xiaomi-multi-face-beautify";
+
 }; // namespace android
