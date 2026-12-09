@@ -137,7 +137,16 @@ convert(const camera_metadata *pMetadata, IMetadata &rDstBuffer) const
         CAM_LOGV(" android (tag: 0x%x, type: %d), data count: %d, mtk (tag: 0x%x, name: %s, type: %d)", android_entry.tag, android_type, android_entry.count, mtk_tag, getTagInfo()->getName(mtk_tag), mtk_type);
 
         //(3.2) types are equal ==> normal copy.
-        if (android_type == mtk_type)
+        if (mtk_type == TYPE_MUINT64 && android_type == TYPE_INT64)
+        {
+            for (size_t j=0;j<android_entry.count;++j) {
+                MUINT64 value; memcpy(&value, &android_entry.data.i64[j], sizeof(value));
+                MtkEntry.push_back(value, Type2Type<MUINT64>());
+            }
+        }
+        else if ((mtk_type <= TYPE_MINT64 && android_type == mtk_type)
+              || (mtk_type == TYPE_MDOUBLE && android_type == TYPE_DOUBLE)
+              || (mtk_type == TYPE_MRational && android_type == TYPE_RATIONAL))
         {
             for (unsigned int j = 0; j < android_entry.count * camera_metadata_type_size[android_entry.type]; j+=camera_metadata_type_size[android_entry.type]) {
                 ARRAY_TO_ENTRY(MtkEntry, &android_entry.data.u8[j], android_entry.type);

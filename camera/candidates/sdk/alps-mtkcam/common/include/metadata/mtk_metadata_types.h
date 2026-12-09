@@ -50,6 +50,7 @@ enum MTK_TYPE_ENUM {
     TYPE_MINT32, //= TYPE_INT32,  // Signed 32-bit integer (int32_t)
     TYPE_MFLOAT,// = TYPE_FLOAT,  // 32-bit float (float)
     TYPE_MINT64,// = TYPE_INT64,  // Signed 64-bit integer (int64_t)
+    TYPE_MUINT64, // Stock Nikel extension: type 4, before double.
     TYPE_MDOUBLE,// = TYPE_DOUBLE, // 64-bit float (double)
     TYPE_MRational, //= TYPE_RATIONAL,// A 64-bit fraction (camera_metadata_rational_t)
     // -- MTK -- //
@@ -70,6 +71,7 @@ template <> struct Type2TypeEnum<MUINT8   >{ enum { typeEnum = TYPE_MUINT8 };   
 template <> struct Type2TypeEnum<MINT32   >{ enum { typeEnum = TYPE_MINT32 };   };
 template <> struct Type2TypeEnum<MFLOAT   >{ enum { typeEnum = TYPE_MFLOAT };   };
 template <> struct Type2TypeEnum<MINT64   >{ enum { typeEnum = TYPE_MINT64 };   };
+template <> struct Type2TypeEnum<MUINT64   >{ enum { typeEnum = TYPE_MUINT64 };   };
 template <> struct Type2TypeEnum<MDOUBLE  >{ enum { typeEnum = TYPE_MDOUBLE };  };
 template <> struct Type2TypeEnum<MRational>{ enum { typeEnum = TYPE_MRational };};
 template <> struct Type2TypeEnum<MPoint   >{ enum { typeEnum = TYPE_MPoint };   };

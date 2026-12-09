@@ -222,6 +222,11 @@ print(const IMetadata &rMetadata, const MUINT32 tag, const MUINT32 type) const
             }
         }
         break;
+        case TYPE_MUINT64:
+        {
+            IMetadata::IEntry entry = rMetadata.entryFor(tag);
+            for(size_t i=0;i<entry.count();++i) str += String8::format("%" PRIu64 " ", entry.itemAt(i, Type2Type<MUINT64>()));
+        } break;
         case TYPE_MDOUBLE:
         {
             IMetadata::IEntry entry = rMetadata.entryFor(tag);

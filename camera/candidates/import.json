@@ -47,12 +47,16 @@
   {
     "source": "common/metadata/metadata/Metadata.cpp",
     "destination": "camera/candidates/metadata/metadata/Metadata.cpp",
-    "sha256": "48922030f87b2ae80eaffd29de65c5f19f73b1994561322ed845455c859d6981"
+    "sha256": "48922030f87b2ae80eaffd29de65c5f19f73b1994561322ed845455c859d6981",
+    "adapted_sha256": "793492f7058258a99ee8b90fa792b12fffcc497395208353cecaafd72d6d4a2e",
+    "adaptation": "Nikel unsigned-64 metadata ABI extension; original provenance hash retained"
   },
   {
     "source": "common/metadata/metadata/MetadataTagSet.cpp",
     "destination": "camera/candidates/metadata/metadata/MetadataTagSet.cpp",
-    "sha256": "7ac44cc922316ac437bd250c306f5f9a21b2c73691de0fd1719134f5270dff2d"
+    "sha256": "7ac44cc922316ac437bd250c306f5f9a21b2c73691de0fd1719134f5270dff2d",
+    "adapted_sha256": "c0e91cc3880058e9d5f9dfcc8b5dd4d3ce511920f073d4c3a3a365a1920cc3bc",
+    "adaptation": "Nikel unsigned-64 metadata ABI extension; original provenance hash retained"
   },
   {
     "source": "common/metadata/conversion/MetadataConverter.h",
@@ -67,17 +71,23 @@
   {
     "source": "common/metadata/conversion/MetadataConverter.cpp",
     "destination": "camera/candidates/metadata/conversion/MetadataConverter.cpp",
-    "sha256": "90f6783c868b0c4ff0a2bf8ac7757283d184747cad5ae6ca4eaedbb74d57d0f0"
+    "sha256": "90f6783c868b0c4ff0a2bf8ac7757283d184747cad5ae6ca4eaedbb74d57d0f0",
+    "adapted_sha256": "68083c1673ed2dcaed2f03e29e980baf513ee98f459648ce849cf5481518e561",
+    "adaptation": "Nikel unsigned-64 metadata ABI extension; original provenance hash retained"
   },
   {
     "source": "common/metadata/conversion/TypeConvert.androidMetadata.cpp",
     "destination": "camera/candidates/metadata/conversion/TypeConvert.androidMetadata.cpp",
-    "sha256": "38c78c7bb6073d967cae7ac0716c52be751fb8d61aa2fed86ce6942ddc1734e8"
+    "sha256": "38c78c7bb6073d967cae7ac0716c52be751fb8d61aa2fed86ce6942ddc1734e8",
+    "adapted_sha256": "b386fd456de79c2cab223bd2618a0a5d93ad7ebd630cb37a95e40f4af652700a",
+    "adaptation": "Nikel unsigned-64 metadata ABI extension; original provenance hash retained"
   },
   {
     "source": "common/metadata/conversion/TypeConvert.mtkMetadata.cpp",
     "destination": "camera/candidates/metadata/conversion/TypeConvert.mtkMetadata.cpp",
-    "sha256": "3e20912c9a50506aadc9a480aa6bbc7765a12d1be877ac71836103202fe7309e"
+    "sha256": "3e20912c9a50506aadc9a480aa6bbc7765a12d1be877ac71836103202fe7309e",
+    "adapted_sha256": "3cf21273918126b9a59f91ddd75bc311062e4d0cf8c18e279868e9ec4b4d0154",
+    "adaptation": "Nikel unsigned-64 metadata ABI extension; original provenance hash retained"
   },
   {
     "source": "utils/SensorListener/SensorListenerImp.h",
@@ -117,6 +127,15 @@
   {
     "source": "common/include/metadata/mtk_metadata_types.h",
     "destination": "camera/candidates/sdk/alps-mtkcam/common/include/metadata/mtk_metadata_types.h",
-    "sha256": "87abc86719720a056575e3c3370b627f7bf09ae562cdd99c53a69dfc6402bf34"
+    "sha256": "87abc86719720a056575e3c3370b627f7bf09ae562cdd99c53a69dfc6402bf34",
+    "adapted_sha256": "2f4595ea2d8b27075cfe8717e055d9bf2bad10dae5c691dce6cdcd72ac2fcf40",
+    "adaptation": "Nikel unsigned-64 metadata ABI extension; original provenance hash retained"
+  },
+  {
+    "source": "common/include/metadata/IMetadata.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/common/include/metadata/IMetadata.h",
+    "sha256": "2d7da0a63df55326a2583f0c293365c1fce55e436634b33dc5013bf2d8d8e314",
+    "adapted_sha256": "5ade9461b086ed580e52e85ef8a440af14eb656e7ac4154da0f671fdd95b2004",
+    "adaptation": "Nikel unsigned-64 metadata ABI extension; original provenance hash retained"
   }
 ]

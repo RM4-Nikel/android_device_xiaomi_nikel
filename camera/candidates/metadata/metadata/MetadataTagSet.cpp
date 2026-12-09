@@ -369,6 +369,10 @@ dumpMetadataEntry(IMetadata::IEntry const& entry, android::String8& rs8Log)
             MINT64 const& v = entry.itemAt(i, Type2Type<MINT64>());
             rs8Log += String8::format("%lld ", v);
             }break;
+        case TYPE_MUINT64:{
+            MUINT64 const& v = entry.itemAt(i, Type2Type<MUINT64>());
+            rs8Log += String8::format("%llu ", (unsigned long long)v);
+            }break;
         case TYPE_MDOUBLE:{
             MDOUBLE const& v = entry.itemAt(i, Type2Type<MDOUBLE>());
             rs8Log += String8::format("%lf ", v);

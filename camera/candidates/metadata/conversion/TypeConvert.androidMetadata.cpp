@@ -123,6 +123,7 @@ if (getTagInfo()->getType(_mtk_tag_) == TYPE_##_type_) { \
     ASSIGN_ENTRY_TO_VOID_PTR(MINT32, _mtk_tag_, _android_tag_, _dst_buffer_, _src_entry_, _data_count_); \
     ASSIGN_ENTRY_TO_VOID_PTR(MFLOAT, _mtk_tag_, _android_tag_, _dst_buffer_, _src_entry_, _data_count_); \
     ASSIGN_ENTRY_TO_VOID_PTR(MINT64, _mtk_tag_, _android_tag_, _dst_buffer_, _src_entry_, _data_count_); \
+    ASSIGN_ENTRY_TO_VOID_PTR(MUINT64, _mtk_tag_, _android_tag_, _dst_buffer_, _src_entry_, _data_count_); \
     ASSIGN_ENTRY_TO_VOID_PTR(MDOUBLE, _mtk_tag_, _android_tag_, _dst_buffer_, _src_entry_, _data_count_); \
     ASSIGN_ENTRY_TO_VOID_PTR(MRational, _mtk_tag_, _android_tag_, _dst_buffer_, _src_entry_, _data_count_);
 

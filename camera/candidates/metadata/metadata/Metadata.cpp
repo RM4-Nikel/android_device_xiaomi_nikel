@@ -149,6 +149,7 @@ public:     ////                    Operations.
     IMETADATA_IENTRY_OPS_DECLARATION(MINT32)
     IMETADATA_IENTRY_OPS_DECLARATION(MFLOAT)
     IMETADATA_IENTRY_OPS_DECLARATION(MINT64)
+    IMETADATA_IENTRY_OPS_DECLARATION(MUINT64)
     IMETADATA_IENTRY_OPS_DECLARATION(MDOUBLE)
     IMETADATA_IENTRY_OPS_DECLARATION(MRational)
     IMETADATA_IENTRY_OPS_DECLARATION(MPoint)
@@ -173,6 +174,8 @@ public:     ////                    Operations.
         mStorage_MFLOAT._Ops : \
     _Type == TYPE_MINT64 ? \
         mStorage_MINT64._Ops : \
+    _Type == TYPE_MUINT64 ? \
+        mStorage_MUINT64._Ops : \
     _Type == TYPE_MDOUBLE ? \
         mStorage_MDOUBLE._Ops : \
     _Type == TYPE_MRational ? \
@@ -196,6 +199,8 @@ public:     ////                    Operations.
         mStorage_MFLOAT._Ops(_Val) : \
     _Type == TYPE_MINT64 ? \
         mStorage_MINT64._Ops(_Val) : \
+    _Type == TYPE_MUINT64 ? \
+        mStorage_MUINT64._Ops(_Val) : \
     _Type == TYPE_MDOUBLE ? \
         mStorage_MDOUBLE._Ops(_Val) : \
     _Type == TYPE_MRational ? \
@@ -219,6 +224,8 @@ public:     ////                    Operations.
         (mStorage_MFLOAT _Ops _Src.mStorage_MFLOAT); \
     else if(_Type == TYPE_MINT64) \
         (mStorage_MINT64 _Ops _Src.mStorage_MINT64); \
+    else if(_Type == TYPE_MUINT64) \
+        (mStorage_MUINT64 _Ops _Src.mStorage_MUINT64); \
     else if(_Type == TYPE_MDOUBLE) \
         (mStorage_MDOUBLE _Ops _Src.mStorage_MDOUBLE); \
     else if(_Type == TYPE_MRational) \
@@ -247,6 +254,7 @@ Implementor(Tag_t tag)
     STORAGE_DECLARATION(MINT32)
     STORAGE_DECLARATION(MFLOAT)
     STORAGE_DECLARATION(MINT64)
+    STORAGE_DECLARATION(MUINT64)
     STORAGE_DECLARATION(MDOUBLE)
     STORAGE_DECLARATION(MRational)
     STORAGE_DECLARATION(MPoint)
@@ -271,6 +279,7 @@ Implementor(IMetadata::IEntry::Implementor const& other)
     STORAGE_DECLARATION(MINT32)
     STORAGE_DECLARATION(MFLOAT)
     STORAGE_DECLARATION(MINT64)
+    STORAGE_DECLARATION(MUINT64)
     STORAGE_DECLARATION(MDOUBLE)
     STORAGE_DECLARATION(MRational)
     STORAGE_DECLARATION(MPoint)
@@ -531,6 +540,7 @@ IMETADATA_IENTRY_OPS_DECLARATION(MUINT8)
 IMETADATA_IENTRY_OPS_DECLARATION(MINT32)
 IMETADATA_IENTRY_OPS_DECLARATION(MFLOAT)
 IMETADATA_IENTRY_OPS_DECLARATION(MINT64)
+IMETADATA_IENTRY_OPS_DECLARATION(MUINT64)
 IMETADATA_IENTRY_OPS_DECLARATION(MDOUBLE)
 IMETADATA_IENTRY_OPS_DECLARATION(MRational)
 IMETADATA_IENTRY_OPS_DECLARATION(MPoint)
@@ -820,6 +830,9 @@ print(int type, Vector< T > &storage, android::String8 &str)
             for ( size_t i = 0; i < storage.size(); ++i )
                 str += android::String8::format("%lld ", (MINT64)storage[i]);
         } break;
+        case TYPE_MUINT64: {
+            for (size_t i=0;i<storage.size();++i) str += android::String8::format("%llu ", (unsigned long long)storage[i]);
+        } break;
         case TYPE_MDOUBLE: {
             for ( size_t i = 0; i < storage.size(); ++i )
                 str += android::String8::format("%lf ", (MDOUBLE)storage[i]);
@@ -928,6 +941,7 @@ if ( TYPE_##_type_ == _src_entry_.type() ) {\
     NORMAL_PRINT_TO_STRING(MINT32,  _src_entry_, _dst_string_); \
     NORMAL_PRINT_TO_STRING(MFLOAT,  _src_entry_, _dst_string_); \
     NORMAL_PRINT_TO_STRING(MINT64,  _src_entry_, _dst_string_); \
+    NORMAL_PRINT_TO_STRING(MUINT64,  _src_entry_, _dst_string_); \
     NORMAL_PRINT_TO_STRING(MDOUBLE, _src_entry_, _dst_string_); \
     SPECIAL_PRINT_TO_STRING(MRational, MINT32, _src_entry_, _dst_string_); \
     SPECIAL_PRINT_TO_STRING(MRect,     MINT32, _src_entry_, _dst_string_); \
@@ -1004,6 +1018,9 @@ Convert2Entry(int type, IMetadata::IEntry& entry, char*& pch, MINT32 count)
                 T data = atoll( getNextToken(pch) );
                 entry.push_back(data, Type2Type< T >());
             }
+        } break;
+        case TYPE_MUINT64: {
+            for (MINT32 i=0;i<count;++i) { T value = strtoull(getNextToken(pch), NULL, 10); entry.push_back(value, Type2Type<T>()); }
         } break;
         case TYPE_IMetadata: {
         } break;
@@ -1085,6 +1102,7 @@ if ( TYPE_##_type_ == _real_type_ ) { \
     NORMAL_STRING_TO_ENTRY(MINT32,     _type_, _src_entry_, _pch_, _count_); \
     NORMAL_STRING_TO_ENTRY(MFLOAT,     _type_, _src_entry_, _pch_, _count_); \
     NORMAL_STRING_TO_ENTRY(MINT64,     _type_, _src_entry_, _pch_, _count_); \
+    NORMAL_STRING_TO_ENTRY(MUINT64,     _type_, _src_entry_, _pch_, _count_); \
     NORMAL_STRING_TO_ENTRY(MDOUBLE,    _type_, _src_entry_, _pch_, _count_); \
     NORMAL_STRING_TO_ENTRY2(MRational, _type_, _src_entry_, _pch_, _count_); \
     SPECIAL_STRING_TO_ENTRY(MRect,     _type_,  _src_entry_, _pch_, _count_); \
