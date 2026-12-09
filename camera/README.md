@@ -1,7 +1,8 @@
 # ALPS sensor-controller candidate for Nikel
 
-Status: ARM32 and ARM64 candidates built and statically checked on 2026-12-09.
-Not installed, not selected by the product, and not included in a full ZIP.
+Status: ARM32 and ARM64 candidates built and installed for controlled phone tests
+on 2026-12-09. Normal Camera front video recording and playback are user-confirmed.
+Default product selection is unchanged; this HAL is not in the latest full ZIP.
 
 ## Implementation boundary
 
@@ -51,8 +52,11 @@ The opt-in flag is `NIKEL_BUILD_HALSENSOR_CANDIDATE=true`; the script uses
 Host outputs are under `out-nikel-halsensor-candidate/target/product/nikel/system/`:
 `lib/` and `lib64/` each contain `libcam.halsensor.nikel_candidate.so` and
 `libcam.b6meta.so`. A build log saying `Install:` means copying into this host
-output directory, not installing on the phone. There is no product opt-in for
-replacing the canonical HAL and no installation command in the build script.
+output directory, not installing on the phone. For the canonical-SONAME phone variant, set
+`NIKEL_BUILD_HALSENSOR_RUNTIME_CANDIDATE=true` and build `libcam.halsensor`,
+`libcam.halsensor_32` and both provider modules. The conditional product copy
+overrides prevent stock copies from replacing the source module. The build script
+does not install anything on the phone.
 
 ## Verification and rollback
 
@@ -69,12 +73,16 @@ directory. Provider tests reject corrupted, wrong-ABI and already patched inputs
 
 Twenty original libraries were copied both from vendor and from the connected
 phone to the private workspace checkpoint. All hashes match `stock-baseline.json`.
-Phone access was read-only; originals, product selection and kernel are untouched.
+The later authorized phone test replaced only the controller and added the private
+metadata providers. Original backups and the kernel were preserved.
 Use the original stock `libcam.halsensor.so` for rollback, never the renamed provider.
 Private checkpoints live under `camera-research/2026-12-09-halsensor-candidate/`
 in the user's workspace; binaries and raw device logs are not committed.
 
-Runtime loader behavior, previews, capture/video and sensor switching still need
-an explicitly authorized phone test. The source controller does not reproduce
+Both cameras produced photos and videos in the public-API probe. Normal Camera
+front video preview, recording and playback passed the user test, including tilt.
+The probe alone showed temporal split frames with both stock and ALPS controllers;
+this was absent in normal Camera. Rear AF callback succeeded, but visual rear
+sharpness is still unconfirmed. See the [phone report](../validation/2026-12-09-camera-halsensor-phone.md). The source controller does not reproduce
 all private stock HWSync methods. Static checks do not establish every camera mode
 or full ABI equivalence. See the [build report](../validation/2026-12-09-camera-halsensor-candidate.md).
