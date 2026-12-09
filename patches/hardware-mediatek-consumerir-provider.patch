@@ -1,0 +1,13 @@
+--- a/consumerir/Android.mk
++++ b/consumerir/Android.mk
+@@ -1,3 +1,4 @@
++ifneq ($(NIKEL_BUILD_CONSUMERIR_FROM_SOURCE),true)
+ # Copyright (C) 2013 The Android Open Source Project
+ #
+ # Licensed under the Apache License, Version 2.0 (the "License");
+@@ -26,3 +27,5 @@
+ include $(BUILD_SHARED_LIBRARY)
+ endif
+ endif
++
++endif # device-owned Nikel consumer IR

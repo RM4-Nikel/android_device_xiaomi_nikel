@@ -10,6 +10,17 @@ PRODUCT_COPY_FILES_OVERRIDES += \
     system/lib64/libgralloc_extra.so
 endif
 
+# The device-owned IR adapter matches Nikel's stock raw-duration driver.
+ifeq ($(NIKEL_BUILD_ALPS_LIBRARIES),true)
+NIKEL_BUILD_CONSUMERIR_FROM_SOURCE ?= true
+endif
+ifeq ($(NIKEL_BUILD_CONSUMERIR_FROM_SOURCE),true)
+PRODUCT_PACKAGES += consumerir.mt6797
+PRODUCT_COPY_FILES_OVERRIDES += \
+    system/lib/hw/consumerir.mt6797.so \
+    system/lib64/hw/consumerir.mt6797.so
+endif
+
 ifeq ($(NIKEL_BUILD_ALPS_LIBRARIES),true)
 NIKEL_ALPS_LIBRARIES := \
     libantradio \
