@@ -673,6 +673,8 @@ String8 AudioALSAStreamOut::getParameters(const String8 &keys)
     return keyValuePairs;
 #endif
 #endif
+    // CM13 basic-package builds may enable neither MTK query branch.
+    return returnParam.toString();
 }
 
 
