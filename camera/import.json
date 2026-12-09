@@ -1,0 +1,18 @@
+{
+  "source_root": "ALPS vendor/mediatek/proprietary/hardware/mtkcam/drv/src/sensor/mt6797",
+  "copied_cpp": [
+    "HalSensor.control.cpp",
+    "HalSensor.cpp",
+    "HalSensorList.buildStaticInfo.cpp",
+    "HalSensorList.cpp",
+    "HalSensorList.enumList.cpp",
+    "HalSensorList.getInfo.cpp",
+    "HalSensorList.openList.cpp",
+    "hwsync_drv.Thread.cpp",
+    "hwsync_drv.cpp",
+    "hwsync_drv.init.cpp",
+    "imgsensor_drv.cpp",
+    "seninf_drv.cpp"
+  ],
+  "note": "Original copyright headers retained. No kernel sensor code or tuning/custom metadata tables imported. Android.mk is device-owned and opt-in."
+}
