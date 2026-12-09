@@ -1,0 +1,147 @@
+[
+  {
+    "source": "hardware/mtkcam/common/exif/camera/CamExif.cpp",
+    "destination": "camera/exif/src/camera/CamExif.cpp",
+    "sha256": "c9d55bf461df9d5523d1991b93064cc522e1c387e5cd8a3fc943550b5af86560"
+  },
+  {
+    "source": "hardware/mtkcam/common/exif/camera/CamExif.Debug.cpp",
+    "destination": "camera/exif/src/camera/CamExif.Debug.cpp",
+    "sha256": "b1a2f351ab392bbf0619e58f79d866d192b24c9a0590edc3227316669e5332b2"
+  },
+  {
+    "source": "hardware/mtkcam/common/exif/camera/DbgInfoContainer.cpp",
+    "destination": "camera/exif/src/camera/DbgInfoContainer.cpp",
+    "sha256": "55524df9995b559ea98f96bb2d37bb2e5d112f6f56af3e98df82b96601d8581d"
+  },
+  {
+    "source": "hardware/mtkcam/common/exif/common/exif_make.cpp",
+    "destination": "camera/exif/src/common/exif_make.cpp",
+    "sha256": "34939332a833f51f6617309a6002acc1b13fa21622d0baee3b4435fae8019335"
+  },
+  {
+    "source": "hardware/mtkcam/common/exif/common/exif_hdr.cpp",
+    "destination": "camera/exif/src/common/exif_hdr.cpp",
+    "sha256": "4fb3a4eba93822cc144922a1ce92b02e08682485d396f76e0b26f3820897e9f8"
+  },
+  {
+    "source": "hardware/mtkcam/common/exif/common/exif_ifdmisc.cpp",
+    "destination": "camera/exif/src/common/exif_ifdmisc.cpp",
+    "sha256": "81ac2cb37bd8c0fac7e27f63f4dd8228db10457d1a755b75f6a2699f84fa0dc1"
+  },
+  {
+    "source": "hardware/mtkcam/common/exif/common/exif_misc.cpp",
+    "destination": "camera/exif/src/common/exif_misc.cpp",
+    "sha256": "c40f89f6bb8ffe64046c03108af7694bb9851fe193f06211f1effa69154f632e"
+  },
+  {
+    "source": "hardware/mtkcam/common/exif/common/exif_ifdinit.cpp",
+    "destination": "camera/exif/src/common/exif_ifdinit.cpp",
+    "sha256": "232846c72b6ea68405148e822a7b1cd76bc3b65193a2f092e7f2bc4218347c50"
+  },
+  {
+    "source": "hardware/mtkcam/common/exif/common/exif_log.h",
+    "destination": "camera/exif/src/common/exif_log.h",
+    "sha256": "14b87215b452cebaf391d41a19aea187914c34b1cbee812f1076dd0500b93630"
+  },
+  {
+    "source": "hardware/mtkcam/common/exif/common/exif_errcode.h",
+    "destination": "camera/exif/src/common/exif_errcode.h",
+    "sha256": "73e739d0937192b3562fb16163f2f7aa1484dfbbc83087348505254de6ad6479"
+  },
+  {
+    "source": "hardware/mtkcam/common/exif/common/Exif.h",
+    "destination": "camera/exif/src/common/Exif.h",
+    "sha256": "e70017e757707b91f1b70330f289cdcdbe89971eb9dae09c6f5c08ce598fdbda"
+  },
+  {
+    "source": "hardware/mtkcam/common/exif/common/exif_ifdlist.cpp",
+    "destination": "camera/exif/src/common/exif_ifdlist.cpp",
+    "sha256": "265b3a61c0b24d2d50e2afc1aa6a59d9bebc326ec477f61ec16d7196b640bb68"
+  },
+  {
+    "source": "hardware/mtkcam/common/exif/common/IBaseExif.h",
+    "destination": "camera/exif/src/common/IBaseExif.h",
+    "sha256": "b246e56b1dce7a19b920dd2fe017694394e32cf8747202d98c67db1ebe888c32"
+  },
+  {
+    "source": "hardware/mtkcam/common/exif/common/exif_type.h",
+    "destination": "camera/exif/src/common/exif_type.h",
+    "sha256": "28e92db3c27b51bf4ed391aac3daab416a76c874cc41df47fd8b5159258e8bc8"
+  },
+  {
+    "source": "hardware/mtkcam/common/exif/common/exif_sdflags.h",
+    "destination": "camera/exif/src/common/exif_sdflags.h",
+    "sha256": "53da4127689fb6a52da637f2ecbe65eaa6f645913aab5d50092be58c578056b4"
+  },
+  {
+    "source": "hardware/mtkcam/common/include/exif/IDbgInfoContainer.h",
+    "destination": "camera/exif/sdk/common/include/exif/IDbgInfoContainer.h",
+    "sha256": "971afca2051fc705791f8587c54d5ebead3425066af8fb7d748f3a56eebb5c0e"
+  },
+  {
+    "source": "hardware/mtkcam/common/include/exif/CamExif.h",
+    "destination": "camera/exif/sdk/common/include/exif/CamExif.h",
+    "sha256": "74e450f82376bc6fec5afd11195d02faeecf2ea29088a11e273b2e32274bbcc1"
+  },
+  {
+    "source": "hardware/mtkcam/common/include/exif/StdExif.h",
+    "destination": "camera/exif/sdk/common/include/exif/StdExif.h",
+    "sha256": "8d9c05cd8f0ff037878f71e8a0760577faa2430aff78b7a42546c108c8df7164"
+  },
+  {
+    "source": "hardware/mtkcam/common/include/exif/IBaseCamExif.h",
+    "destination": "camera/exif/sdk/common/include/exif/IBaseCamExif.h",
+    "sha256": "48082c931fef8437bca2a9e9018f80a8ae374bdf499d38a344c528f90bb7eb8d"
+  },
+  {
+    "source": "custom/mt6797/hal/inc/debug_exif/aaa/dbg_ae_param.h",
+    "destination": "camera/exif/sdk/custom/mt6797/debug_exif/aaa/dbg_ae_param.h",
+    "sha256": "9b375c21c4adb7932340a0b35bcb0fb7b98739ea0d581958b9e7f2754c8786d2"
+  },
+  {
+    "source": "custom/mt6797/hal/inc/debug_exif/aaa/dbg_af_param.h",
+    "destination": "camera/exif/sdk/custom/mt6797/debug_exif/aaa/dbg_af_param.h",
+    "sha256": "aa55c2b831f49a0acf9bac7c3e84dbc301d9ae4c9f2ad9b844bb0be7e680ad75"
+  },
+  {
+    "source": "custom/mt6797/hal/inc/debug_exif/aaa/dbg_isp_param.h",
+    "destination": "camera/exif/sdk/custom/mt6797/debug_exif/aaa/dbg_isp_param.h",
+    "sha256": "955aa8ed31ffd0e21535196988bc9275892421bbed7f17a5c75e746168d5a3be"
+  },
+  {
+    "source": "custom/mt6797/hal/inc/debug_exif/aaa/dbg_flicker_param.h",
+    "destination": "camera/exif/sdk/custom/mt6797/debug_exif/aaa/dbg_flicker_param.h",
+    "sha256": "6555711240413a3421ac4a0faa3096793f7f04a89849a9958049351222951772"
+  },
+  {
+    "source": "custom/mt6797/hal/inc/debug_exif/aaa/dbg_flash_param.h",
+    "destination": "camera/exif/sdk/custom/mt6797/debug_exif/aaa/dbg_flash_param.h",
+    "sha256": "d69e22608108e1a6d8c4e6c0d31fe2156e8d4eab82304a81a1613c73b6e7e1f2"
+  },
+  {
+    "source": "custom/mt6797/hal/inc/debug_exif/aaa/dbg_aaa_param.h",
+    "destination": "camera/exif/sdk/custom/mt6797/debug_exif/aaa/dbg_aaa_param.h",
+    "sha256": "942479cc3197342adda7fb856af7512d1489de5ac2889592e7c969d0a86be73a"
+  },
+  {
+    "source": "custom/mt6797/hal/inc/debug_exif/aaa/dbg_shading_param.h",
+    "destination": "camera/exif/sdk/custom/mt6797/debug_exif/aaa/dbg_shading_param.h",
+    "sha256": "aae4f87a46314310eb801a12f58282db8a637f7ea0ff84d1ebe5b9b90524a4f0"
+  },
+  {
+    "source": "custom/mt6797/hal/inc/debug_exif/aaa/dbg_awb_param.h",
+    "destination": "camera/exif/sdk/custom/mt6797/debug_exif/aaa/dbg_awb_param.h",
+    "sha256": "8c1753e620574a68f070ab49d7fc40700b272feb98ce4676cdc4194fc610cf97"
+  },
+  {
+    "source": "custom/mt6797/hal/inc/debug_exif/eis/dbg_eis_param.h",
+    "destination": "camera/exif/sdk/custom/mt6797/debug_exif/eis/dbg_eis_param.h",
+    "sha256": "330b5d90b1262433bc45f83a15adda6cd8a8749e558c0a2418801716e85497ff"
+  },
+  {
+    "source": "custom/common/hal/inc/camera_custom_exif.h",
+    "destination": "camera/exif/sdk/custom/common/camera_custom_exif.h",
+    "sha256": "0edd68f29428b039fa214795d8689aebcb6e9652871cba6eabd51c7247f2f278"
+  }
+]
