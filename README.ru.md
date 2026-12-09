@@ -456,3 +456,5 @@ primary HAL и сгенерированные копии parser с приват�
 [Подключение в продукт, приватные пути и проверка телефона](validation/2026-12-09-audio-integration.md).
 [Проверки на телефоне, ограничения и откат](validation/2026-12-09-audio-hal-runtime.md).
 [Аудит, сборка, артефакты и ограничения](validation/2026-12-09-audio-hal.md).
+
+`patches/hardware-mediatek-audio-parser-provider.patch` → `hardware/mediatek`: предотвращает перезапись private parser исходным модулем при полной ALPS-сборке.

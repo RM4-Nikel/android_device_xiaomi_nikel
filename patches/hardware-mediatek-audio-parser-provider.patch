@@ -1,0 +1,14 @@
+--- a/audio_param_parser/Android.mk
++++ b/audio_param_parser/Android.mk
+@@ -24,6 +24,11 @@
+     $(LOCAL_PATH)/include
+ LOCAL_SHARED_LIBRARIES := libicuuc libutils libcutils libbinder libmedia libaudiocustparam
+ LOCAL_STATIC_LIBRARIES := libxml2
++# Private stock-parser install copies own the canonical System paths.
++# Keep this optional source module available for linking, but never clobber them.
++ifeq ($(NIKEL_AUDIO_PRIVATE_TUNING),true)
++LOCAL_UNINSTALLABLE_MODULE := true
++endif
+ include $(BUILD_SHARED_LIBRARY)
+ 
+ # The stock copy supplies the Nikel-specific NVRAM interface at runtime.

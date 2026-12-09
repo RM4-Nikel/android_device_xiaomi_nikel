@@ -420,3 +420,5 @@ default; no broad shared-storage permission is required.
 [Product integration, private paths and phone regression](validation/2026-12-09-audio-integration.md).
 [Phone checks, remaining limits and rollback](validation/2026-12-09-audio-hal-runtime.md).
 [Audit, build, artifacts and limitations](validation/2026-12-09-audio-hal.md).
+
+`patches/hardware-mediatek-audio-parser-provider.patch` → `hardware/mediatek`: prevents the optional source parser from overwriting the private provider during a full ALPS build.

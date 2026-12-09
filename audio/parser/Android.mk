@@ -1,5 +1,10 @@
 LOCAL_PATH := $(call my-dir)
 ifeq ($(NIKEL_AUDIO_PRIVATE_TUNING),true)
+ifeq ($(NIKEL_BUILD_ALPS_LIBRARIES),true)
+ifeq ($(findstring NIKEL_AUDIO_PRIVATE_TUNING,$(shell cat hardware/mediatek/audio_param_parser/Android.mk)),)
+$(error Apply device/xiaomi/nikel/patches/hardware-mediatek-audio-parser-provider.patch to hardware/mediatek first)
+endif
+endif
 NIKEL_AUDIO_PARSER_GEN := $(call intermediates-dir-for,ETC,nikel_audio_parser_private)
 NIKEL_AUDIO_PARSER_TOOL := $(LOCAL_PATH)/patch-paths.py
 
