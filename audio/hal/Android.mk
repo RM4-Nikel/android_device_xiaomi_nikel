@@ -15,7 +15,7 @@ LOCAL_MODULE_RELATIVE_PATH := hw
 LOCAL_MULTILIB := both
 LOCAL_ARM_MODE := arm
 LOCAL_CLANG := false
-LOCAL_CFLAGS := -DMTK_AUDIO_TUNING_TOOL_V2_PHASE=2 -DLPDK_AUDIO_USE -DUPLINK_LOW_LATENCY -DDOWNLINK_LOW_LATENCY -DMTK_INCALL_MODE_REFACTORY_SUPPORT -DSW_BTCVSD_ENABLE -DMTK_SUPPORT_AUDIO_DEVICE_API3 -DMTK_SUPPORT_BTCVSD_ALSA -DPLAYBACK_USE_24BITS_ONLY -DRECORD_INPUT_24BITS -DMTK_FM_SUPPORT_WFD_OUTPUT -DMTK_SPH_MAGICLARITY_SHAPEFIR_SUPPORT -DMTK_BASIC_PACKAGE -DMTK_HD_AUDIO_ARCHITECTURE -DMTK_AUDIO_HIERARCHICAL_PARAM_SUPPORT -DMTK_AUDIO_GAIN_TABLE -DMTK_NEW_VOL_CONTROL -D__MTK_ENABLE_MD1__ -DMTK_C2K_SUPPORT -DMTK_ECCCI_C2K -DMTK_AURISYS_PHONE_CALL_SUPPORT -DMTK_WB_SPEECH_SUPPORT -DWITH_A2DP -DMTK_AUDIO_HD_REC_SUPPORT -DFM_DIGITAL_IN_SUPPORT -DMTK_TTY_SUPPORT
+LOCAL_CFLAGS := -DMTK_AUDIO_BLOUD_CUSTOMPARAMETER_V5 -DMTK_AUDIO_TUNING_TOOL_V2_PHASE=2 -DLPDK_AUDIO_USE -DUPLINK_LOW_LATENCY -DDOWNLINK_LOW_LATENCY -DMTK_INCALL_MODE_REFACTORY_SUPPORT -DSW_BTCVSD_ENABLE -DMTK_SUPPORT_AUDIO_DEVICE_API3 -DMTK_SUPPORT_BTCVSD_ALSA -DPLAYBACK_USE_24BITS_ONLY -DRECORD_INPUT_24BITS -DMTK_FM_SUPPORT_WFD_OUTPUT -DMTK_SPH_MAGICLARITY_SHAPEFIR_SUPPORT -DMTK_BASIC_PACKAGE -DMTK_HD_AUDIO_ARCHITECTURE -DMTK_AUDIO_HIERARCHICAL_PARAM_SUPPORT -DMTK_AUDIO_GAIN_TABLE -DMTK_NEW_VOL_CONTROL -D__MTK_ENABLE_MD1__ -DMTK_C2K_SUPPORT -DMTK_ECCCI_C2K -DMTK_AURISYS_PHONE_CALL_SUPPORT -DMTK_WB_SPEECH_SUPPORT -DWITH_A2DP -DMTK_AUDIO_HD_REC_SUPPORT -DFM_DIGITAL_IN_SUPPORT -DMTK_TTY_SUPPORT
 LOCAL_CPPFLAGS := -Wno-error
 LOCAL_SRC_FILES := \
     hardware/audio/common/aud_drv/audio_hw_hal.cpp \
@@ -112,8 +112,8 @@ LOCAL_SRC_FILES := \
     hardware/audio/common/V3/speech_driver/SpeechDriverOpenDSP.cpp
 LOCAL_C_INCLUDES := \
     $(LOCAL_PATH)/hardware/audio/common/include \
-    $(LOCAL_PATH)/hardware/audio/common/V3/include \
     $(LOCAL_PATH)/hardware/audio/mt6797/include \
+    $(LOCAL_PATH)/hardware/audio/common/V3/include \
     $(LOCAL_PATH)/external/nvram/libnvram \
     $(LOCAL_PATH)/external/AudioCompensationFilter \
     $(LOCAL_PATH)/external/AudioComponentEngine \
@@ -139,7 +139,7 @@ LOCAL_C_INCLUDES := \
     $(LOCAL_PATH)/custom/nb6797_6c_m/cgen/cfgdefault \
     $(LOCAL_PATH)/custom/nb6797_6c_m/cgen/cfgfileinc \
     $(LOCAL_PATH)/custom/nb6797_6c_m/hal/audioflinger/audio
-LOCAL_C_INCLUDES += hardware/libhardware/include hardware/libhardware_legacy/include frameworks/av/include external/tinyxml external/tinyalsa/include external/tinycompress/include $(call include-path-for,audio-utils) $(call include-path-for,audio-effects)
+LOCAL_C_INCLUDES += $(LOCAL_PATH)/hardware/include/c2k $(LOCAL_PATH)/custom/common/cgen $(LOCAL_PATH)/custom/nb6797_6c_m/cgen $(LOCAL_PATH)/uapi $(LOCAL_PATH)/hardware/ccci/include hardware/libhardware/include hardware/libhardware_legacy/include frameworks/av/include external/tinyxml external/tinyalsa/include external/tinycompress/include $(call include-path-for,audio-utils) $(call include-path-for,audio-effects)
 LOCAL_SHARED_LIBRARIES := liblog libmedia libcutils libutils libbinder libhardware_legacy libhardware libdl libpowermanager libaudioutils libtinyalsa libtinycompress libtinyxml
 LOCAL_STATIC_LIBRARIES := libmedia_helper libnikel_audio_fft_candidate
 # Link-only stock processing dependencies. Keep product/runtime selection unchanged.
