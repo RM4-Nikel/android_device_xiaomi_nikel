@@ -26,8 +26,11 @@ this phone had no such directories/files before the diagnostic.
 
 `NIKEL_AUDIO_PRIVATE_TUNING` defaults to the source-primary selection. Two
 explicit install-copy modules package the generated libraries at canonical
-system/lib and system/lib64 paths, avoiding collision with the optional
-source-built parser's linker module. Stock settings logic must remain selected;
+system/lib and system/lib64 paths. Full ALPS builds additionally require
+`patches/hardware-mediatek-audio-parser-provider.patch` on hardware/mediatek:
+without it, the optional source module defines a later conflicting install rule
+even when absent from PRODUCT_PACKAGES. The patch omits that inactive module
+entirely while the private provider is selected, including its debug destinations. Stock settings logic must remain selected;
 contradictory support-library flags fail before the build.
 
 For the bounded-change and hash-rejection checks against real vendor inputs:

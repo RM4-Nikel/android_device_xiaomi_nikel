@@ -76,3 +76,13 @@ ordinary provider name. Earlier extended A2DP/SCO and recording checks are in
 all repeated for this path-only support-library change. Wired headset/FM and
 long-term stability remain outside the confirmed scope.
 A complete ROM ZIP has not been rebuilt during this integration step.
+
+
+## Full-ROM follow-up
+
+The later full ALPS build exposed an imported-source install-rule collision not
+covered by the isolated-target build. The device now requires
+patches/hardware-mediatek-audio-parser-provider.patch on hardware/mediatek to
+omit the inactive source parser whenever the private provider owns its paths.
+The corrected complete ZIP was verified and installed without wiping Data;
+see [full-ROM validation](2026-12-09-all-hal-zip.md).

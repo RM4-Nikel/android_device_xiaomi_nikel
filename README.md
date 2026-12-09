@@ -6,6 +6,14 @@ Device tree for LineageOS 13.0 based on Android 6.0.1, targeting MediaTek MT6797
 The build product is `lineage_nikel`, with ARM64 and ARM32 support.
 Development proceeds incrementally, with separate commits for each subsystem.
 
+The latest full ZIP is `lineage-13.0-20261209-UNOFFICIAL-nikel.zip`, build
+`28eea3e4f6`. It includes source lights/vibrator/sensors/power/GPS/IR/audio,
+private stock-parser paths and the working step-resume kernel. Installed through
+TWRP without wiping Data; backlight, vibration, repeat speaker audio, sensor
+streams, Wi-Fi and an incoming two-way call were confirmed. The short GPS test
+received satellite updates but no new fix.
+[Build, archive, rollback and phone report](validation/2026-12-09-all-hal-zip.md).
+
 The full ZIP was installed through TWRP 3.2.1-1 without wiping Data on
 2026-12-08. Boot, Wi-Fi at 5 GHz, internet, LTE registration and an ordinary
 voice call with audio in both directions were confirmed on the phone. DSP and
@@ -359,7 +367,7 @@ cycles), with normal user-confirmed wake. The subsequent stock-kernel step
 resume correction passed another ~139-second unplugged test: success=2,
 failed_resume=0; accel/gyro/magnetometer/orientation streams survived wake.
 Long-term battery drain is untested.
-Working Boot/default HAL backups are preserved; the last full ZIP lacks power.
+Working Boot/default HAL backups are preserved; the December 9 full ZIP includes power.
 [Audit/build](validation/2026-12-08-power.md) and
 [installation, runtime tests and rollback](validation/2026-12-08-power-runtime.md).
 
@@ -375,8 +383,9 @@ ELF/dependency checks. The distinct candidate name keeps stock gps.mt6797 select
 Working stock backups are preserved. It is now installed on the test phone:
 three request/start cycles, satellite callbacks and stop passed with stock mnld.
 The subsequent window test confirmed 58 fresh fixes in 60 seconds, reported
-accuracy 2.4–5.5 m and data age 1–28 ms. Normal product selection still uses stock;
-controlled TTFF and outdoor navigation remain untested.
+accuracy 2.4–5.5 m and data age 1–28 ms. ALPS product builds now select gps.mt6797 from these sources;
+`NIKEL_BUILD_GPS_FROM_SOURCE=false` keeps stock. Controlled TTFF and outdoor
+navigation remain untested.
 [Initial audit](validation/2026-12-08-gps-hal-audit.md) and
 [adaptation, build, verification and rollback](validation/2026-12-08-gps-hal-candidate.md).
 
@@ -406,7 +415,7 @@ ROM root. Outputs are `audio.primary.nikel_candidate.so` under the separate
 `out-nikel-audio-candidate` tree; normal firmware still selects the stock HAL.
 ELF entry points, dependency files and the candidate's strong imports pass
 static checks. Installed HALs and working support files are backed up.
-The candidate is now installed on the test phone: speaker, microphone, A2DP,
+The source HAL was validated on the test phone: speaker, microphone, A2DP,
 two-way ordinary/SCO calls and the return from SCO to A2DP were confirmed.
 Two PCM startup fixes passed regression checks; six DSP on/off cycles completed
 with a stable mediaserver. An initial missing ringtone did not reproduce in repeated incoming calls.
