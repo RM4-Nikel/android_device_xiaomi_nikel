@@ -93,5 +93,30 @@
     "source": "middleware/common/include/v1/camutils/CamMisc.h",
     "destination": "camera/candidates/sdk/middleware/common/include/v1/camutils/CamMisc.h",
     "sha256": "8c50c01ea3f6fcfc92cbcd9f1ef56811f7089997d5cb9f33e37df29a616d0958"
+  },
+  {
+    "source": "common/include/metadata/IMetadataConverter.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/common/include/metadata/IMetadataConverter.h",
+    "sha256": "8787a650c9c3b07988c0413ef515c2c4e4c3c72ccfacc71a0e71dcbc7d3e549c"
+  },
+  {
+    "source": "common/include/metadata/IMetadataTagSet.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/common/include/metadata/IMetadataTagSet.h",
+    "sha256": "5da8eeaec2c543f9b781408d13fd36f1a7cb7a3a8ba0f0aa0e3981f01921d4ee"
+  },
+  {
+    "source": "common/include/metadata/client/TagMap.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/common/include/metadata/client/TagMap.h",
+    "sha256": "24bd1f107395132f12403e83625c80eb4c1b5ba9a71a1b513ead6e38717fe110"
+  },
+  {
+    "source": "common/include/metadata/client/mtk_metadata_tag_info.inl",
+    "destination": "camera/candidates/sdk/alps-mtkcam/common/include/metadata/client/mtk_metadata_tag_info.inl",
+    "sha256": "49aa95385b5881a2ad10bbed64068cd4e232f0bba8b65b1b8864943d58da10c1"
+  },
+  {
+    "source": "common/include/metadata/mtk_metadata_types.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/common/include/metadata/mtk_metadata_types.h",
+    "sha256": "87abc86719720a056575e3c3370b627f7bf09ae562cdd99c53a69dfc6402bf34"
   }
 ]
