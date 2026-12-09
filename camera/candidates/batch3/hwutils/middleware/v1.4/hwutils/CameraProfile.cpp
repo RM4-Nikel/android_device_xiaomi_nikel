@@ -41,7 +41,7 @@
 #define BUILD_PLATFORM_CPTEVENTINFO_V1      gCPTEventInfo_V1
 //#define BUILD_PLATFORM_CPTEVENTINFO_V3      gCPTEventInfo_V3
 #include <hwutils/CameraProfile.h>
-#include <Profile.h>
+#include <mmp/Profile.h>
 
 
 /******************************************************************************

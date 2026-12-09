@@ -420,7 +420,9 @@
   {
     "source": "middleware/v1.4/hwutils/CameraProfile.cpp",
     "destination": "camera/candidates/batch3/hwutils/middleware/v1.4/hwutils/CameraProfile.cpp",
-    "sha256": "77a0dec8bebcd567fbad8228383453b24c5641f91315a7016e869bcc9019161d"
+    "sha256": "77a0dec8bebcd567fbad8228383453b24c5641f91315a7016e869bcc9019161d",
+    "adapted_sha256": "903189ccc3e8649beb50782430b0d101951bf64e67848aadfd4876230dc0a843",
+    "adaptation": "Qualify MMP Profile header to avoid collision with general utility Profile.h"
   },
   {
     "source": "middleware/v1.4/hwutils/HwInfoHelper.cpp",
