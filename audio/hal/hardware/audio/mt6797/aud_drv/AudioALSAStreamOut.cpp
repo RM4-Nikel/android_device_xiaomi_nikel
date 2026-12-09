@@ -320,6 +320,15 @@ status_t AudioALSAStreamOut::setVolume(float left, float right)
 
 ssize_t AudioALSAStreamOut::write(const void *buffer, size_t bytes)
 {
+    // AudioFlinger primes a cold FastMixer with a zero-length write.
+    // No PCM payload is available for filters, conversion or the driver yet.
+    if (bytes == 0) {
+        return 0;
+    }
+    if (buffer == NULL) {
+        return BAD_VALUE;
+    }
+
     ALOGV("%s(), buffer = %p, bytes = %d, flags %d", __FUNCTION__, buffer, bytes, mStreamAttributeSource.mAudioOutputFlags);
 
     if (mStandby && mSuspendCount == 0)
