@@ -43,6 +43,23 @@
 #include "MyUtils.h"
 //
 #include <dlfcn.h>
+#include <pthread.h>
+
+namespace {
+pthread_once_t providerOnce = PTHREAD_ONCE_INIT;
+void* metadataProvider = NULL;
+void openStockMetadataProvider() {
+#if defined(__LP64__)
+    const char* path = "/system/lib64/libcam.b6meta.so";
+#else
+    const char* path = "/system/lib/libcam.b6meta.so";
+#endif
+    // Keep only the metadata provider loaded; never call its sensor singleton.
+    metadataProvider = ::dlopen(path, RTLD_NOW | RTLD_LOCAL);
+    if (!metadataProvider) ALOGE("Nikel stock camera metadata unavailable: %s", ::dlerror());
+}
+}
+
 //
 #ifdef MTK_SUB2_IMGSENSOR
 extern SensorStaticInfo sensorStaticInfo[4];
@@ -88,12 +105,12 @@ typedef MBOOL (*PFN_T)(
     //
     PFN_T pfn;
     MBOOL ret = MTRUE;
-    String8 const s8LibPath = String8::format("libcam.halsensor.so");
-    void *handle = ::dlopen(s8LibPath.string(), RTLD_GLOBAL);
+    pthread_once(&providerOnce, openStockMetadataProvider);
+    void *handle = metadataProvider;
     if ( ! handle )
     {
         char const *err_str = ::dlerror();
-        MY_LOGW("dlopen library=%s %s", s8LibPath.string(), err_str?err_str:"unknown");
+        MY_LOGE("stock metadata provider: %s", err_str?err_str:"unavailable");
         ret = MFALSE;
         goto lbExit;
     }
@@ -108,11 +125,7 @@ typedef MBOOL (*PFN_T)(
     MY_LOGW_IF(!ret, "%s fail", s8Symbol.string());
     //
 lbExit:
-    if ( handle )
-    {
-        ::dlclose(handle);
-        handle = NULL;
-    }
+    // Provider lifetime is process-wide; metadata may retain provider-owned data.
     return  ret;
 }
 
@@ -141,6 +154,8 @@ impBuildStaticInfo(
     IMetadata&      rMetadata
 )
 {
+    pthread_once(&providerOnce, openStockMetadataProvider);
+    if (!metadataProvider) return MFALSE;
     for (int i = 0; NULL != kStaticMetadataTypeNames[i]; i++)
     {
         char const*const pTypeName = kStaticMetadataTypeNames[i];
