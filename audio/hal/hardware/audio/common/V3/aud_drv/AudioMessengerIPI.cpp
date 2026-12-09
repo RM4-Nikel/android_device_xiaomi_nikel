@@ -1,3 +1,5 @@
+#include <fcntl.h>
+#include <sys/ioctl.h>
 #include "AudioMessengerIPI.h"
 
 #include "AudioLock.h"
