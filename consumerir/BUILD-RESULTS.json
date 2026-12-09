@@ -1,0 +1,44 @@
+{
+  "lib": {
+    "bytes": 14044,
+    "sha256": "63b16a7fd08916273ad22a94834ae1fdf808e19c246852970fd2920534dcba75",
+    "elf_class": 32,
+    "HMI": true,
+    "needed": [
+      "liblog.so",
+      "libc++.so",
+      "libdl.so",
+      "libc.so",
+      "libm.so"
+    ],
+    "working_dependency_closure": [
+      "libc++.so",
+      "libc.so",
+      "libdl.so",
+      "liblog.so",
+      "libm.so"
+    ],
+    "missing_strong_symbols": []
+  },
+  "lib64": {
+    "bytes": 10240,
+    "sha256": "89d96bab69a5130c5af792290b7d9cb5b693c63d0e289eaa93d646a500b5adc0",
+    "elf_class": 64,
+    "HMI": true,
+    "needed": [
+      "liblog.so",
+      "libc++.so",
+      "libdl.so",
+      "libc.so",
+      "libm.so"
+    ],
+    "working_dependency_closure": [
+      "libc++.so",
+      "libc.so",
+      "libdl.so",
+      "liblog.so",
+      "libm.so"
+    ],
+    "missing_strong_symbols": []
+  }
+}

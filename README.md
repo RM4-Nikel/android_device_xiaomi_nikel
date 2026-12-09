@@ -383,3 +383,15 @@ controlled TTFF and outdoor navigation remain untested.
 [Phone installation, indoor results and rollback](validation/2026-12-08-gps-hal-runtime.md).
 
 [Confirmed source-HAL GPS fixes at the window](validation/2026-12-09-gps-hal-window.md).
+
+## Consumer IR HAL from ALPS
+
+The device-owned consumerir/ adapter matches the Nikel stock raw-duration driver;
+this differs from the generic ALPS bitmap format. Dedicated /dev/irtx labeling
+and scoped system_server policy fix the initial permission denial. Skyworth
+32E3 Opera TV responded to both VOL+ and VOL- at 38 kHz; working HAL/Boot and
+pre-change rollback copies are preserved. The temporary test app was removed.
+ALPS builds select the corrected provider after applying
+`patches/hardware-mediatek-consumerir-provider.patch` to the existing import;
+standalone flag: `NIKEL_BUILD_CONSUMERIR_FROM_SOURCE=true`. Both ABI targets build.
+[Evidence, builds, phone validation and rollback](validation/2026-12-09-consumerir.md).

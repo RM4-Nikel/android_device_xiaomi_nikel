@@ -418,3 +418,15 @@ step_counter повторный сон около 139 секунд прошёл 
 [Установка, комнатные замеры и откат](validation/2026-12-08-gps-hal-runtime.md).
 
 [Подтверждение GPS-фиксов у окна](validation/2026-12-09-gps-hal-window.md).
+
+## Consumer IR HAL из ALPS
+
+Адаптер consumerir/ передаёт стоковому драйверу Nikel массив длительностей,
+а не generic ALPS bitmap. Отдельная метка /dev/irtx и узкая политика для
+system_server исправляют исходный отказ доступа. На Skyworth 32E3 Opera TV
+подтверждены VOL+ и VOL- с несущей 38 кГц. Проверенные HAL/Boot и предыдущие
+копии для отката сохранены; временное приложение удалено.
+Сборка ALPS выбирает исправленный HAL после применения
+`patches/hardware-mediatek-consumerir-provider.patch` к существующему импорту;
+отдельный флаг — `NIKEL_BUILD_CONSUMERIR_FROM_SOURCE=true`. Обе ABI собираются.
+[Причины отказов, сборка, проверка и откат](validation/2026-12-09-consumerir.md).
