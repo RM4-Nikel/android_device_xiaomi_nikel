@@ -1,7 +1,11 @@
 LOCAL_PATH := $(call my-dir)
-ifeq ($(NIKEL_BUILD_EXIF_CANDIDATE),true)
+ifneq ($(filter true,$(NIKEL_BUILD_EXIF_CANDIDATE) $(NIKEL_BUILD_EXIF_RUNTIME_CANDIDATE)),)
 include $(CLEAR_VARS)
+ifeq ($(NIKEL_BUILD_EXIF_RUNTIME_CANDIDATE),true)
+LOCAL_MODULE := libcam.exif
+else
 LOCAL_MODULE := libcam.exif.nikel_candidate
+endif
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error

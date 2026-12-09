@@ -205,3 +205,9 @@ ifeq ($(NIKEL_BUILD_POWER_FROM_SOURCE),true)
 PRODUCT_PACKAGES += power.mt6797
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.nikel.power_hal=1
 endif
+
+# Controlled EXIF phone test; default products retain the stock serializer.
+ifeq ($(NIKEL_BUILD_EXIF_RUNTIME_CANDIDATE),true)
+PRODUCT_PACKAGES += libcam.exif
+PRODUCT_COPY_FILES_OVERRIDES += system/lib/libcam.exif.so system/lib64/libcam.exif.so
+endif

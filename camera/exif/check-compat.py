@@ -5,6 +5,7 @@ from pathlib import Path
 from elftools.elf.elffile import ELFFile
 root=Path(sys.argv[1]);out=Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=True)
 vendor=root/'vendor/xiaomi/nikel/proprietary';build=root/'out-nikel-exif-candidate/target/product/nikel/system';runtime=root/'out-nikel-alps/target/product/nikel/system'
+candidate_name=sys.argv[3] if len(sys.argv)>3 else 'libcam.exif.nikel_candidate.so'
 cache={}
 def packed(data):
  assert data[:4]==b'APS2';pos=4
@@ -64,7 +65,7 @@ def load(p):
  cache[p]=result;return result
 rows=[]
 for abi in ('lib','lib64'):
- stock=load(vendor/abi/'libcam.exif.so');candidate=load(build/abi/'libcam.exif.nikel_candidate.so');assert candidate['elfclass']==(32 if abi=='lib' else 64)
+ stock=load(vendor/abi/'libcam.exif.so');candidate=load(build/abi/candidate_name);assert candidate['elfclass']==(32 if abi=='lib' else 64)
  required=set();consumers=[]
  for p in (vendor/abi).rglob('*.so'):
   try:x=load(p)
