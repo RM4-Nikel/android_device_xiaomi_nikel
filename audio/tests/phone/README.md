@@ -18,11 +18,11 @@ adb shell pm grant org.nikel.audioprobe android.permission.RECORD_AUDIO
 adb shell am broadcast -n org.nikel.audioprobe/.Probe --es phase record
 ```
 
-`tone`: six seconds of440Hz PCM16 mono at16kHz, STREAM_MUSIC, track gain0.35.
+`tone`: six seconds of 440 Hz PCM16 mono at 16 kHz, STREAM_MUSIC, track gain 0.35.
 `ringstream`: the same signal on STREAM_RING.
 `ringtone`: seven seconds of the selected default ringtone via Ringtone API.
 `record`: sixteen seconds from MIC followed by playback, with per-second levels.
-Recording and replay can hold the broadcast for about34 seconds. Check logs under
+Recording and replay can hold the broadcast for about 34 seconds. Check logs under
 NikelAudioProbe and obtain physical confirmation: advancing playback counters
 alone do not prove audible output. Confirm the current audio route separately.
 The recording playback stream is explicitly MUSIC, regardless of earlier phases.

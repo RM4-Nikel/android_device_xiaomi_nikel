@@ -406,5 +406,11 @@ ROM root. Outputs are `audio.primary.nikel_candidate.so` under the separate
 `out-nikel-audio-candidate` tree; normal firmware still selects the stock HAL.
 ELF entry points, dependency files and the candidate's strong imports pass
 static checks. Installed HALs and working support files are backed up.
-The candidate has not been installed or tested for playback, recording or calls.
+The candidate is now installed on the test phone: speaker, microphone, A2DP,
+two-way ordinary/SCO calls and the return from SCO to A2DP were confirmed.
+Two PCM startup fixes passed regression checks; six DSP on/off cycles completed
+with a stable mediaserver. An initial missing ringtone did not reproduce in two
+repeat incoming calls; optional custom-tuning watch retries remain in the log.
+Normal ZIP selection still uses stock audio.
+[Phone checks, remaining limits and rollback](validation/2026-12-09-audio-hal-runtime.md).
 [Audit, build, artifacts and limitations](validation/2026-12-09-audio-hal.md).
