@@ -409,8 +409,14 @@ static checks. Installed HALs and working support files are backed up.
 The candidate is now installed on the test phone: speaker, microphone, A2DP,
 two-way ordinary/SCO calls and the return from SCO to A2DP were confirmed.
 Two PCM startup fixes passed regression checks; six DSP on/off cycles completed
-with a stable mediaserver. An initial missing ringtone did not reproduce in two
-repeat incoming calls; optional custom-tuning watch retries remain in the log.
-Normal ZIP selection still uses stock audio.
+with a stable mediaserver. An initial missing ringtone did not reproduce in repeated incoming calls.
+The subsequent integration relocates only the stock parser's custom-directory
+literals to private audio data; the watcher retries are now absent, including
+a post-update incoming call. ALPS product builds now select the ordinary source
+primary provider and generated private parser copies automatically.
+Set `NIKEL_BUILD_AUDIO_FROM_SOURCE=false NIKEL_AUDIO_PRIVATE_TUNING=false` to retain
+the original stock providers. Existing stock support-library logic remains the
+default; no broad shared-storage permission is required.
+[Product integration, private paths and phone regression](validation/2026-12-09-audio-integration.md).
 [Phone checks, remaining limits and rollback](validation/2026-12-09-audio-hal-runtime.md).
 [Audit, build, artifacts and limitations](validation/2026-12-09-audio-hal.md).

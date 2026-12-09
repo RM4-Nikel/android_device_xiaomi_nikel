@@ -3,6 +3,8 @@
 from pathlib import Path
 from io import BytesIO
 import importlib.util
+import sys
+sys.dont_write_bytecode = True
 from elftools.elf.elffile import ELFFile
 
 root = Path(__file__).resolve().parents[5]

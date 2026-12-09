@@ -67,7 +67,12 @@ The confirmed scope is the exercised routes; long-term daily-use stability and
 untested hardware configurations are not implied.
 
 
-## Remaining diagnostic
+## Remaining diagnostic at this checkpoint
+
+The tuning-watch retry described below was subsequently resolved by relocating
+the stock parser's custom directory literals, without changing its code or adding
+storage permissions. See [the integration checkpoint](2026-12-09-audio-integration.md).
+
 
 The stock parser still logs retries while watching the optional custom tuning
 folder on shared storage (`/sdcard/.audio_param/` in the reference SDK). Factory
