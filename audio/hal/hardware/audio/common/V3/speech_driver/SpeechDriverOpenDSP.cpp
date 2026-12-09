@@ -39,8 +39,8 @@ static const char PROPERTY_KEY_PRODUCT_NAME[PROPERTY_KEY_MAX] = "ro.product.mode
 static const char PROPERTY_KEY_PCM_DUMP_ON[PROPERTY_KEY_MAX] = "persist.af.aurisys.pcm_dump_on";
 
 
-#define AURISYS_PHONE_LIB_PATH "/system/lib/libfvaudio.so"
-#define DEFAULT_PARAM_PATH     "/system/etc/FV-SAM-MTK2.dat"
+#define AURISYS_PHONE_LIB_PATH "libfvaudio_call.so"
+#define DEFAULT_PARAM_PATH     "/system/etc/aurisys_param/b6a/FV-SAM-MTK2_call.dat"
 #define DEFAULT_PRODUCT_NAME   "demo_phone"
 
 #define DUMP_DSP_PCM_DATA_PATH "/sdcard/mtklog/aurisys_dump/"
