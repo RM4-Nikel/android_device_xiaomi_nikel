@@ -1,0 +1,82 @@
+{
+  "photos": [
+    {
+      "role": "rear_photo",
+      "jpeg_dimensions": [
+        4160,
+        3120
+      ],
+      "exif_dimensions": [
+        4160,
+        3120
+      ],
+      "orientation": 1,
+      "iso": 371,
+      "exposure_seconds": 0.029996,
+      "f_number": 2.0,
+      "focal_length_mm": 3.5,
+      "make_model_correct": true,
+      "timestamp_present": true,
+      "missing_stock_exif_tags": [],
+      "full_jpeg_decode": true,
+      "inherited_stock_quirk": false
+    },
+    {
+      "role": "front_photo",
+      "jpeg_dimensions": [
+        1920,
+        2560
+      ],
+      "exif_dimensions": [
+        1920,
+        2560
+      ],
+      "orientation": 0,
+      "iso": 221,
+      "exposure_seconds": 0.030008,
+      "f_number": 2.0,
+      "focal_length_mm": 3.5,
+      "make_model_correct": true,
+      "timestamp_present": true,
+      "missing_stock_exif_tags": [],
+      "full_jpeg_decode": true,
+      "inherited_stock_quirk": true
+    },
+    {
+      "role": "video_snapshot",
+      "jpeg_dimensions": [
+        1920,
+        1088
+      ],
+      "exif_dimensions": [
+        1920,
+        1080
+      ],
+      "orientation": 1,
+      "iso": 863,
+      "exposure_seconds": 0.033329,
+      "f_number": 2.0,
+      "focal_length_mm": 3.5,
+      "make_model_correct": true,
+      "timestamp_present": true,
+      "missing_stock_exif_tags": [],
+      "full_jpeg_decode": true,
+      "inherited_stock_quirk": true
+    }
+  ],
+  "unchanged_process_pids": {
+    "surfaceflinger": 335,
+    "mediaserver": 349,
+    "system_server": 815
+  },
+  "fatal_signal_count": 0,
+  "java_fatal_count": 0,
+  "unresolved_symbol_count": 0,
+  "loader_failure_count": 0,
+  "scope": "Installed files read back; ordinary Camera photos checked; ARM64 installed/static checked but execution not independently established",
+  "stock_behavior_comparison": {
+    "front_orientation_0": true,
+    "snapshot_jpeg1088_exif1080": true
+  },
+  "no_new_regression_found": true
+}

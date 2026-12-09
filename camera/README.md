@@ -95,6 +95,7 @@ or full ABI equivalence. See the [build report](../validation/2026-12-09-camera-
 
 The [next-library audit](../validation/2026-12-09-camera-next-library.md) selects
 `libcam.exif` for an isolated build. Both ABI candidates now build and pass static
-export/import/vtable checks plus host APP1 fixtures. They are not enabled or
-installed; stock EXIF, B6 tuning/metadata and kernel OTP remain unchanged. See
+export/import/vtable checks plus host APP1 fixtures. The canonical variant is now installed and passed ordinary Camera photo/EXIF
+checks. It is not selected by default or included in the latest ZIP; B6 tuning,
+metadata and kernel OTP remain unchanged. See
 [EXIF build and limits](exif/README.md).

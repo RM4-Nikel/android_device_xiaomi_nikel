@@ -14,7 +14,9 @@ See the [new ZIP report](validation/2026-12-09-camera-alps-zip.md). See [candida
 [static validation](validation/2026-12-09-camera-halsensor-candidate.md).
 
 An isolated ALPS EXIF candidate now builds for both ABIs and passes static ABI
-and host serializer checks; it is **not installed or selected**. See the
+and host serializer checks. The canonical variant is **installed for testing**
+and passed ordinary Camera photo/EXIF checks; it is not selected in default
+products or included in the latest ZIP. See the
 [EXIF report](validation/2026-12-09-camera-exif-candidate.md).
 
 The previous phone-validated full ZIP is `lineage-13.0-20261209-UNOFFICIAL-nikel.zip`, build
