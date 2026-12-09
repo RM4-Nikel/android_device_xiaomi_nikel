@@ -1,0 +1,279 @@
+{
+  "mode": "offline audit only; no build or phone access",
+  "abis": [
+    {
+      "abi": "lib",
+      "stock_sha256": "987bb51267f212727656e35b833c5c877e034f17ae4b516232c59a2a279ab79d",
+      "exports": 37,
+      "direct_vendor_consumers": [
+        {
+          "path": "lib/libcam.jni.lomohaljni.so",
+          "imports": []
+        },
+        {
+          "path": "lib/libcam.hal3a.v3.so",
+          "imports": [
+            "_ZN7IMemDrv14createInstanceEv"
+          ]
+        },
+        {
+          "path": "lib/libcamdrv_tuning_mgr.so",
+          "imports": [
+            "_ZN7IMemDrv14createInstanceEv"
+          ]
+        },
+        {
+          "path": "lib/libcam.iopipe.so",
+          "imports": [
+            "_ZN7IMemDrv14createInstanceEv"
+          ]
+        },
+        {
+          "path": "lib/libcamdrv_isp.so",
+          "imports": [
+            "_ZN7IMemDrv14createInstanceEv"
+          ]
+        },
+        {
+          "path": "lib/libcamalgo.so",
+          "imports": [
+            "_ZN7IMemDrv14createInstanceEv"
+          ]
+        },
+        {
+          "path": "lib/libcamdrv_twin.so",
+          "imports": [
+            "_ZN7IMemDrv14createInstanceEv"
+          ]
+        },
+        {
+          "path": "lib/libcam.camadapter.so",
+          "imports": [
+            "_Z19globalcacheFlushAllv"
+          ]
+        },
+        {
+          "path": "lib/libimageio_plat_drv.so",
+          "imports": [
+            "_ZN7IMemDrv14createInstanceEv"
+          ]
+        }
+      ],
+      "needed": [
+        "liblog.so",
+        "libcutils.so",
+        "libstdc++.so",
+        "libm4u.so",
+        "libion.so",
+        "libion_mtk.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "stock_vtables": {
+        "_ZTV7IMemDrv": {
+          "bytes": 56,
+          "slots": [
+            "NULL",
+            "NULL",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual"
+          ]
+        },
+        "_ZTV10IMemDrvImp": {
+          "bytes": 68,
+          "slots": [
+            "_ZN10IMemDrvImpD1Ev",
+            "_ZN10IMemDrvImpD0Ev",
+            "_ZN10IMemDrvImp15destroyInstanceEv",
+            "_ZN10IMemDrvImp4initEv",
+            "_ZN10IMemDrvImp6uninitEv",
+            "_ZN10IMemDrvImp5resetEv",
+            "_ZN10IMemDrvImp12allocVirtBufEP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp11freeVirtBufEP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp10mapPhyAddrEP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp12unmapPhyAddrEP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp16cacheSyncbyRangeE19IMEM_CACHECTRL_ENUMP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp13cacheFlushAllEv",
+            "_ZN10IMemDrvImp15doIonCacheFlushEi18eIONCacheFlushType",
+            "_ZN10IMemDrvImp14allocM4UMemoryEjjPji",
+            "_ZN10IMemDrvImp13freeM4UMemoryEjjji"
+          ]
+        }
+      },
+      "IMEM_BUF_INFO_target_abi_layout": {
+        "offsets": {
+          "size": 0,
+          "memID": 4,
+          "virtAddr": 8,
+          "phyAddr": 12,
+          "bufSecu": 16,
+          "bufCohe": 20,
+          "useNoncache": 24
+        },
+        "sizeof_inferred": 28,
+        "alignment": 4
+      },
+      "source_virtual_method_order_matches_stock": true,
+      "ioctl_from_target_uapi": {
+        "ION_IOC_ALLOC": "0xc0144900",
+        "ION_IOC_FREE": "0xc0044901",
+        "ION_IOC_SHARE": "0xc0084904",
+        "ION_IOC_IMPORT": "0xc0084905",
+        "ION_IOC_CUSTOM": "0xc0084906"
+      }
+    },
+    {
+      "abi": "lib64",
+      "stock_sha256": "e3f9ab9bb74f4b542aa520b1fd27491f7caecf0d94f2f3ab296e3335dc505c5e",
+      "exports": 35,
+      "direct_vendor_consumers": [
+        {
+          "path": "lib64/libcam.jni.lomohaljni.so",
+          "imports": []
+        },
+        {
+          "path": "lib64/libcam.hal3a.v3.so",
+          "imports": [
+            "_ZN7IMemDrv14createInstanceEv"
+          ]
+        },
+        {
+          "path": "lib64/libcamdrv_tuning_mgr.so",
+          "imports": [
+            "_ZN7IMemDrv14createInstanceEv"
+          ]
+        },
+        {
+          "path": "lib64/libcam.iopipe.so",
+          "imports": [
+            "_ZN7IMemDrv14createInstanceEv"
+          ]
+        },
+        {
+          "path": "lib64/libcamdrv_isp.so",
+          "imports": [
+            "_ZN7IMemDrv14createInstanceEv"
+          ]
+        },
+        {
+          "path": "lib64/libcamalgo.so",
+          "imports": [
+            "_ZN7IMemDrv14createInstanceEv"
+          ]
+        },
+        {
+          "path": "lib64/libcamdrv_twin.so",
+          "imports": [
+            "_ZN7IMemDrv14createInstanceEv"
+          ]
+        },
+        {
+          "path": "lib64/libcam.camadapter.so",
+          "imports": [
+            "_Z19globalcacheFlushAllv"
+          ]
+        },
+        {
+          "path": "lib64/libimageio_plat_drv.so",
+          "imports": [
+            "_ZN7IMemDrv14createInstanceEv"
+          ]
+        }
+      ],
+      "needed": [
+        "liblog.so",
+        "libcutils.so",
+        "libstdc++.so",
+        "libm4u.so",
+        "libion.so",
+        "libion_mtk.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "stock_vtables": {
+        "_ZTV10IMemDrvImp": {
+          "bytes": 136,
+          "slots": [
+            "_ZN10IMemDrvImpD1Ev",
+            "_ZN10IMemDrvImpD0Ev",
+            "_ZN10IMemDrvImp15destroyInstanceEv",
+            "_ZN10IMemDrvImp4initEv",
+            "_ZN10IMemDrvImp6uninitEv",
+            "_ZN10IMemDrvImp5resetEv",
+            "_ZN10IMemDrvImp12allocVirtBufEP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp11freeVirtBufEP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp10mapPhyAddrEP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp12unmapPhyAddrEP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp16cacheSyncbyRangeE19IMEM_CACHECTRL_ENUMP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp13cacheFlushAllEv",
+            "_ZN10IMemDrvImp15doIonCacheFlushEi18eIONCacheFlushType",
+            "_ZN10IMemDrvImp14allocM4UMemoryEmjPji",
+            "_ZN10IMemDrvImp13freeM4UMemoryEmjji"
+          ]
+        },
+        "_ZTV7IMemDrv": {
+          "bytes": 112,
+          "slots": [
+            "NULL",
+            "NULL",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual"
+          ]
+        }
+      },
+      "IMEM_BUF_INFO_target_abi_layout": {
+        "offsets": {
+          "size": 0,
+          "memID": 4,
+          "virtAddr": 8,
+          "phyAddr": 16,
+          "bufSecu": 24,
+          "bufCohe": 28,
+          "useNoncache": 32
+        },
+        "sizeof_inferred": 40,
+        "alignment": 8
+      },
+      "source_virtual_method_order_matches_stock": true,
+      "ioctl_from_target_uapi": {
+        "ION_IOC_ALLOC": "0xc0204900",
+        "ION_IOC_FREE": "0xc0044901",
+        "ION_IOC_SHARE": "0xc0084904",
+        "ION_IOC_IMPORT": "0xc0084905",
+        "ION_IOC_CUSTOM": "0xc0104906"
+      }
+    }
+  ],
+  "m4u_port_headers_byte_identical": true,
+  "CAM_IMGI_port": 61,
+  "multimedia_heap_mask": 1024,
+  "cache_flush_all_threshold_bytes": 52428800,
+  "stock_vendor_baseline_unchanged": 20,
+  "kernel_source_scope": "ALPS reference source only; correspondence to installed prebuilt stock kernel not established",
+  "not_proven": [
+    "compiled candidate ABI",
+    "complete private object layout",
+    "runtime fault injection",
+    "installed kernel ioctl implementation equality"
+  ]
+}

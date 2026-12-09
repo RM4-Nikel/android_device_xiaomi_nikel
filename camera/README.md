@@ -99,3 +99,10 @@ export/import/vtable checks plus host APP1 fixtures. The canonical variant is no
 checks. It is not selected by default or included in the latest ZIP; B6 tuning,
 metadata and kernel OTP remain unchanged. See
 [EXIF build and limits](exif/README.md).
+
+## IMEM audit
+
+The [libcamdrv_imem audit](../validation/2026-12-09-camera-imem-audit.md) compares
+stock ABI, buffer structures, ION/M4U requests and ownership against MT6797 ALPS.
+No IMEM build or installation has been performed. Normal paths are close, but
+inherited error-handling hazards and generated ABI require further checks.
