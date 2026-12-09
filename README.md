@@ -395,3 +395,16 @@ ALPS builds select the corrected provider after applying
 `patches/hardware-mediatek-consumerir-provider.patch` to the existing import;
 standalone flag: `NIKEL_BUILD_CONSUMERIR_FROM_SOURCE=true`. Both ABI targets build.
 [Evidence, builds, phone validation and rollback](validation/2026-12-09-consumerir.md).
+
+## Audio HAL source candidate
+
+An isolated ALPS MT6797 primary audio HAL now builds for ARM32 and ARM64.
+It retains stock processing libraries and has separate Aurisys asset, CM13
+parameter-return and IPI include fixes. Build with the existing JDK8/Python2
+environment using `bash device/xiaomi/nikel/audio/build-candidate.sh` from the
+ROM root. Outputs are `audio.primary.nikel_candidate.so` under the separate
+`out-nikel-audio-candidate` tree; normal firmware still selects the stock HAL.
+ELF entry points, dependency files and the candidate's strong imports pass
+static checks. Installed HALs and working support files are backed up.
+The candidate has not been installed or tested for playback, recording or calls.
+[Audit, build, artifacts and limitations](validation/2026-12-09-audio-hal.md).
