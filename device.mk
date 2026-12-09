@@ -48,6 +48,13 @@ endif
 
 include device/xiaomi/nikel/audio-compat.mk
 
+# The source GPS adapter was validated with the stock mnld and at the window.
+NIKEL_BUILD_GPS_FROM_SOURCE ?= $(NIKEL_BUILD_ALPS_LIBRARIES)
+ifeq ($(NIKEL_BUILD_GPS_FROM_SOURCE),true)
+PRODUCT_PACKAGES += gps.mt6797
+PRODUCT_COPY_FILES_OVERRIDES += system/lib/hw/gps.mt6797.so system/lib64/hw/gps.mt6797.so
+endif
+
 ifneq ($(wildcard vendor/xiaomi/nikel/nikel-vendor.mk),)
 PRODUCT_PACKAGES += libcurl libtinyxml
 PRODUCT_PACKAGES += libtinycompress librilutils libtinyalsa
