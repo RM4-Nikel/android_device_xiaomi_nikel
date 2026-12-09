@@ -287,5 +287,120 @@
     "source": "feature/common/utils/BufAllocUtil.h",
     "destination": "camera/candidates/batch2/featureutils/feature/common/utils/BufAllocUtil.h",
     "sha256": "3776ff4a21aa11d017a4cf75cdde2e803d9cab6ea47c4f25818f5e84678e7eb1"
+  },
+  {
+    "source": "common/include/IHalMemory.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/common/include/IHalMemory.h",
+    "sha256": "055b18853bc4965ac559226ebf0838250831bda12bc1a81da9e5413c45f87f26"
+  },
+  {
+    "source": "common/include/IPlatform.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/common/include/IPlatform.h",
+    "sha256": "a3a26bd995a8e4068754d60f27e983dcef87a1629f3210b3b5ddacc986aa0fba"
+  },
+  {
+    "source": "common/include/device/device1.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/common/include/device/device1.h",
+    "sha256": "1201482071ab252b704311391827d1e086449e257e019ff065b78397442cc036"
+  },
+  {
+    "source": "common/include/exif/StdExif.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/common/include/exif/StdExif.h",
+    "sha256": "8d9c05cd8f0ff037878f71e8a0760577faa2430aff78b7a42546c108c8df7164"
+  },
+  {
+    "source": "ext/include/camera/MtkCamera.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/ext/include/camera/MtkCamera.h",
+    "sha256": "898767ff75371b6464efba329b7a5ca1326c38fb7520da08aa4b15ec39fbd711"
+  },
+  {
+    "source": "ext/include/camera/MtkCameraParameters.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/ext/include/camera/MtkCameraParameters.h",
+    "sha256": "e4fb8a86819e5aa7f2d393871f717448bc4a894567681ed2fafb051c77d44357"
+  },
+  {
+    "source": "feature/include/common/utils/ImageBufferUtils.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/feature/include/common/utils/ImageBufferUtils.h",
+    "sha256": "5c5bfc64aeea5bcc0a612f9d11f460eb80291e9ce6acd890f5a6b1da4f701ea1"
+  },
+  {
+    "source": "middleware/common/include/v1/camutils/CamFormatTransform.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v1/camutils/CamFormatTransform.h",
+    "sha256": "6870cdf35740e2be0f49c8c78b63a1d3d2de2b368f8c614247f85b8770dbc941"
+  },
+  {
+    "source": "middleware/common/include/v1/camutils/CamInfo.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v1/camutils/CamInfo.h",
+    "sha256": "c891d31a4944faf18916415017b926be6770f45d89feff2dcf17627535ca0d99"
+  },
+  {
+    "source": "middleware/common/include/v1/camutils/CamProfile.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v1/camutils/CamProfile.h",
+    "sha256": "0e6cd93453afb0baa9cb73243bccd632396ce0c45c4ef1aee7de8193722f23e9"
+  },
+  {
+    "source": "middleware/common/include/v1/camutils/IBuffer.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v1/camutils/IBuffer.h",
+    "sha256": "cba253ef8eeeb4c31242beeb3bfde46522e1b5483717aa5357ce76905ef57e0f"
+  },
+  {
+    "source": "middleware/common/include/v1/camutils/ICameraBuffer.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v1/camutils/ICameraBuffer.h",
+    "sha256": "13fbe21f60b00e3e110a5c2de83fd3d357703afc090b49de35be0f8004b50a93"
+  },
+  {
+    "source": "middleware/common/include/v1/camutils/IImgBufQueue.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v1/camutils/IImgBufQueue.h",
+    "sha256": "c9626eb4b37d5cc50aa78d501f410dcfe8c786512182fb1df6ce48eb5bd0220b"
+  },
+  {
+    "source": "middleware/common/include/v1/camutils/ImgBufQueue.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v1/camutils/ImgBufQueue.h",
+    "sha256": "03a90baf7d6421de3bba066713732107a8c581d8f73154bbf0133c61a6c0f5e6"
+  },
+  {
+    "source": "middleware/v1.4/include/metadata/mtk_platform_metadata_tag.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/v1.4/include/metadata/mtk_platform_metadata_tag.h",
+    "sha256": "428a2c24faa8103c25776c44882b1af1dbbec25378dfd9ed95cd2884a5d1e252"
+  },
+  {
+    "source": "utils/include/DebugScanLine.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/utils/include/DebugScanLine.h",
+    "sha256": "fa79b975bd84b31a06142c24336eb9e17c303a9711d531a8edec437c91b3dc66"
+  },
+  {
+    "source": "utils/include/ImageBufferHeap.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/utils/include/ImageBufferHeap.h",
+    "sha256": "5d1a435b04f97ec2aee26f56d17f81d86424b2b3f79dbb6ebaeac14de4134715"
+  },
+  {
+    "source": "utils/include/Sync.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/utils/include/Sync.h",
+    "sha256": "6a686f391ecc452f0236f3c5b4fb3d96b087a19be46fada177cca208e6a849ac"
+  },
+  {
+    "source": "utils/include/imagebuf/BaseImageBufferHeap.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/utils/include/imagebuf/BaseImageBufferHeap.h",
+    "sha256": "dc989b75dc1f08e44dea9789ec3f37097b97fc94258f77236c5e5c3d83e62a0f"
+  },
+  {
+    "source": "utils/include/imagebuf/IDummyImageBufferHeap.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/utils/include/imagebuf/IDummyImageBufferHeap.h",
+    "sha256": "99ecb2d91239435cbebb771afa59fa4bb73daa7aa156ecc0a0fd2cc7e6320755"
+  },
+  {
+    "source": "utils/include/imagebuf/IGrallocImageBufferHeap.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/utils/include/imagebuf/IGrallocImageBufferHeap.h",
+    "sha256": "865e24be234e88de434c686d3991a0ad6c05d26fbb2b3168c27086325ab0e9dd"
+  },
+  {
+    "source": "utils/include/imagebuf/IGraphicImageBufferHeap.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/utils/include/imagebuf/IGraphicImageBufferHeap.h",
+    "sha256": "edc3efd158e877942f40148ec25deea1a57eb75829adff860b8cfe1400ebc035"
+  },
+  {
+    "source": "utils/include/imagebuf/IIonImageBufferHeap.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/utils/include/imagebuf/IIonImageBufferHeap.h",
+    "sha256": "de30fc6263506e4bc998c866986deb7c56c91912b2f13a6ff964ed24e40d96b8"
   }
 ]
