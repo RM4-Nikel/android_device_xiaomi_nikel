@@ -60,3 +60,12 @@ Xiaomi keys; all 279 parameter strings match both stock ABIs. libcam_utils ARM64
 hidden methods still require review; feature_utils differs in two unused logging
 record exports. None are selected or installed. See the
 [second-group report](../../validation/2026-12-09-camera-batch2.md).
+
+## Third group
+
+`build-batch3.sh` builds libcam_hwutils, libcam.hal3a.v3.dng,
+libeffecthal.base and libfeatureio.featurefactory for both ABIs. All stock exports
+are retained and required imports/dependencies resolve. Hidden methods in hwutils
+and featurefactory still need review; DNG needs a B6 NVRAM/LSC layout audit.
+No production replacement is enabled. There are now 34 unattempted inventory
+module names. See the [third-group report](../../validation/2026-12-09-camera-batch3.md).

@@ -117,3 +117,7 @@ separately from build success. No batch replacement is enabled.
 The [second group](../validation/2026-12-09-camera-batch2.md) adds four more
 dual-ABI client/utility candidates, preserving Xiaomi parameter strings. No new
 candidate is installed; per-library ABI review remains required.
+
+The [third group](../validation/2026-12-09-camera-batch3.md) adds dual-ABI
+hardware helpers, DNG and effect framework candidates. Hidden method and B6
+NVRAM/LSC review gates are recorded before any future runtime test.

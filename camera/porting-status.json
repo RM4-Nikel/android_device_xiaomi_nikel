@@ -367,8 +367,8 @@
     },
     {
       "module": "libcam.hal3a.v3.dng",
-      "status": "batch_3_preparation",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "built_both_abi_pending_nvram_layout_audit",
+      "note": "Stock exports and checked virtual slots match. Reads stock ISP/shading/3A through NvBufUtil; B6 NVRAM/LSC layout compatibility remains unverified.",
       "recipes": [
         {
           "module": "libcam.hal3a.v3.dng",
@@ -380,7 +380,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "b6_nvram_lsc_structure_audit"
     },
     {
       "module": "libcam.hal3a.v3.lsctbl",
@@ -872,8 +872,8 @@
     },
     {
       "module": "libcam_hwutils",
-      "status": "batch_3_preparation",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "built_both_abi_pending_hidden_method_review",
+      "note": "All stock exports retained, required imports and dependencies resolve. ARM64 AutoCPTLog hidden destructor signatures differ; no runtime approval. Extra getDualPDAFSupported export.",
       "recipes": [
         {
           "module": "libcam_hwutils",
@@ -889,7 +889,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "hidden_method_and_layout_audit"
     },
     {
       "module": "libcam_mmp",
@@ -1069,8 +1069,8 @@
     },
     {
       "module": "libeffecthal.base",
-      "status": "batch_3_preparation",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "built_both_abi_static_checked",
+      "note": "Stock exports and inspected virtual slots match, required imports/dependencies resolve. Static checks do not establish parcel/private layout or runtime behavior.",
       "recipes": [
         {
           "module": "libeffecthal.base",
@@ -1098,7 +1098,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "parcel_layout_and_controlled_runtime_review"
     },
     {
       "module": "libeffecthal.cfb",
@@ -1211,8 +1211,8 @@
     },
     {
       "module": "libfeatureio.featurefactory",
-      "status": "batch_3_preparation",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "built_both_abi_pending_hidden_method_review",
+      "note": "Stock exports and named virtual slots match. Hidden EffectFactory thunk signatures differ in both ABIs; needs disassembly review.",
       "recipes": [
         {
           "module": "libfeatureio.featurefactory",
@@ -1224,7 +1224,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "hidden_thunk_and_factory_behavior_audit"
     },
     {
       "module": "libhdrproc",
