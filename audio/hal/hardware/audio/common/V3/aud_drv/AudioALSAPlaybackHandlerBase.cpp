@@ -109,13 +109,8 @@ status_t AudioALSAPlaybackHandlerBase::openPcmDriver(const unsigned int device)
         pcm_close(mPcm);
         mPcm = NULL;
     }
-    else
-    {
-        if (pcm_start(mPcm) != 0)
-        {
-            ALOGE("%s(), pcm_start(%p) fail due to %s", __FUNCTION__, mPcm, pcm_get_error(mPcm));
-        }
-    }
+    // PCM_OUT is prepared and started by tinyalsa pcm_write() after frames
+    // have been queued. Starting an empty buffer causes an immediate XRUN.
 
     ALOGD("-%s(), mPcm = %p", __FUNCTION__, mPcm);
     ASSERT(mPcm != NULL);
