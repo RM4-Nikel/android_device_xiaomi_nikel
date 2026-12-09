@@ -69,3 +69,13 @@ are retained and required imports/dependencies resolve. Hidden methods in hwutil
 and featurefactory still need review; DNG needs a B6 NVRAM/LSC layout audit.
 No production replacement is enabled. There are now 34 unattempted inventory
 module names. See the [third-group report](../../validation/2026-12-09-camera-batch3.md).
+
+## Fourth group
+
+`build-batch4.sh` builds libeffecthal.jpg, libcam.featureio.pipe.utility,
+libcam.featureio.pipe.panorama and libcam.feature.ot for ARM32/ARM64. All eight
+export sets match stock exactly and required imports/dependencies resolve.
+JPEG ARM64 hidden destructors remain under review. Utility's internal VA narrowing
+is fixed, but its public 32-bit JPEG address contract still needs review. No
+production replacement is selected; 30 inventory module names remain unattempted.
+See the [fourth-group report](../../validation/2026-12-09-camera-batch4.md).

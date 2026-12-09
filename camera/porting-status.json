@@ -146,8 +146,8 @@
     },
     {
       "module": "libcam.feature.ot",
-      "status": "batch_4_preparation",
-      "note": "Separate dual-ABI candidate preparation; no production replacement.",
+      "status": "built_both_abi_static_checked",
+      "note": "Stock exports and inspected virtual tables match; required imports/dependencies resolve. Stock camalgo/cameracustom/DP retained; private algorithm/DP layout and runtime tracking untested.",
       "recipes": [
         {
           "module": "libcam.feature.ot",
@@ -161,7 +161,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "algorithm_dp_layout_and_tracking_runtime_review"
     },
     {
       "module": "libcam.feature_utils",
@@ -184,8 +184,8 @@
     },
     {
       "module": "libcam.featureio.pipe.panorama",
-      "status": "batch_4_preparation",
-      "note": "Separate dual-ABI candidate preparation; no production replacement.",
+      "status": "built_both_abi_static_checked",
+      "note": "Stock exports and inspected virtual tables match; required imports/dependencies resolve. Stock camalgo/3A/halsensor/SensorListener retained; algorithm structures and runtime panorama behavior untested.",
       "recipes": [
         {
           "module": "libcam.featureio.pipe.panorama",
@@ -197,12 +197,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "algorithm_structure_and_panorama_runtime_review"
     },
     {
       "module": "libcam.featureio.pipe.utility",
-      "status": "batch_4_preparation",
-      "note": "Separate dual-ABI candidate preparation; no production replacement.",
+      "status": "built_both_abi_static_checked",
+      "note": "Stock exports and inspected virtual tables match. Internal native-width VA truncation fixed; public panorama JPEG address arguments remain 32-bit for stock ABI. No runtime approval.",
       "recipes": [
         {
           "module": "libcam.featureio.pipe.utility",
@@ -214,7 +214,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "legacy_address_contract_and_exif_buffer_audit"
     },
     {
       "module": "libcam.hal3a.v3",
@@ -1122,8 +1122,8 @@
     },
     {
       "module": "libeffecthal.jpg",
-      "status": "batch_4_preparation",
-      "note": "Separate dual-ABI candidate preparation; no production replacement.",
+      "status": "built_both_abi_pending_hidden_method_review",
+      "note": "Stock exports match exactly; required imports and dependencies resolve. ARM64 Mhal_jpg/SDK_jpg hidden destructor signatures differ; runtime JPEG/buffer tests not performed.",
       "recipes": [
         {
           "module": "libeffecthal.jpg",
@@ -1136,7 +1136,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "hidden_destructor_and_jpeg_buffer_audit"
     },
     {
       "module": "libfeature.face",

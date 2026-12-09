@@ -1,0 +1,1209 @@
+{
+  "scope": "Offline ELF inspection only; no installation or runtime approval",
+  "results": [
+    {
+      "module": "libeffecthal.jpg",
+      "abi": "lib",
+      "status": "static_checked",
+      "sha256": "8065de0e42df83e7d521fc34ad5bf7375febfd24a3a459c5ce09bf5f9bc086ac",
+      "needed": [
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libstdc++.so",
+        "libcamera_client.so",
+        "libbinder.so",
+        "libgui.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so",
+        "libcam.exif.v3.so",
+        "libcam.iopipe.so",
+        "libcam_utils.so",
+        "libcam.feature_utils.so",
+        "libeffecthal.base.so"
+      ],
+      "missing_consumer_imports": [],
+      "unresolved_imports": [],
+      "missing_dependencies": [],
+      "missing_stock_exports": [],
+      "extra_exports": [],
+      "virtual_tables": {
+        "_ZTVN5NSCam8Mhal_jpgE": {
+          "stock": {
+            "bytes": 28,
+            "slots": [
+              "_ZN5NSCam7SDK_jpg4initEv",
+              "INLINE:10b50446",
+              "_ZN5NSCam8Mhal_jpg4initEv",
+              "_ZN5NSCam8Mhal_jpg16SDKcreateJpegImgEPNS_12IImageBufferES2_P10ExifParams",
+              "_ZNK5NSCam8Mhal_jpg10ImgProcessEPKNS_12IImageBufferEjjNS_12EImageFormatES3_jjS4_j"
+            ]
+          },
+          "candidate": {
+            "bytes": 28,
+            "slots": [
+              "_ZN5NSCam7SDK_jpg4initEv",
+              "INLINE:10b50446",
+              "_ZN5NSCam8Mhal_jpg4initEv",
+              "_ZN5NSCam8Mhal_jpg16SDKcreateJpegImgEPNS_12IImageBufferES2_P10ExifParams",
+              "_ZNK5NSCam8Mhal_jpg10ImgProcessEPKNS_12IImageBufferEjjNS_12EImageFormatES3_jjS4_j"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTVN5NSCam15BasicParametersE": {
+          "stock": {
+            "bytes": 32,
+            "slots": [
+              "INLINE:38b50546",
+              "INLINE:10b50446",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZN7android7RefBase15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv"
+            ]
+          },
+          "candidate": {
+            "bytes": 32,
+            "slots": [
+              "INLINE:38b50546",
+              "INLINE:10b50446",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZN7android7RefBase15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTVN5NSCam12JPGEffectHalE": {
+          "stock": {
+            "bytes": 132,
+            "slots": [
+              "_ZN5NSCam12JPGEffectHalD1Ev",
+              "_ZN5NSCam12JPGEffectHalD0Ev",
+              "_ZN5NSCam13EffectHalBase4initEv",
+              "_ZN5NSCam13EffectHalBase6uninitEv",
+              "_ZN5NSCam13EffectHalBase9configureEv",
+              "_ZN5NSCam13EffectHalBase11unconfigureEv",
+              "_ZN5NSCam13EffectHalBase5startEv",
+              "_ZN5NSCam13EffectHalBase5abortEPKNS_15BasicParametersE",
+              "_ZNK5NSCam13EffectHalBase14getNameVersionERNS_16EffectHalVersionE",
+              "_ZN5NSCam13EffectHalBase17setEffectListenerERKN7android2wpINS_15IEffectListenerEEE",
+              "_ZN5NSCam13EffectHalBase12setParameterERN7android7String8ES3_",
+              "_ZN5NSCam13EffectHalBase13setParametersEN7android2spINS_15BasicParametersEEE",
+              "_ZNK5NSCam13EffectHalBase21getCaptureRequirementEPNS_15BasicParametersERN7android6VectorIS1_EE",
+              "_ZN5NSCam13EffectHalBase7prepareEv",
+              "_ZN5NSCam13EffectHalBase7releaseEv",
+              "_ZN5NSCam13EffectHalBase19updateEffectRequestEN7android2spINS_13EffectRequestEEE",
+              "_ZN5NSCam12JPGEffectHal22allParameterConfiguredEv",
+              "_ZN5NSCam12JPGEffectHal8initImplEv",
+              "_ZN5NSCam12JPGEffectHal10uninitImplEv",
+              "_ZN5NSCam12JPGEffectHal11prepareImplEv",
+              "_ZN5NSCam12JPGEffectHal11releaseImplEv",
+              "_ZNK5NSCam12JPGEffectHal18getNameVersionImplERNS_16EffectHalVersionE",
+              "_ZNK5NSCam12JPGEffectHal25getCaptureRequirementImplEPNS_15BasicParametersERN7android6VectorIS1_EE",
+              "_ZN5NSCam12JPGEffectHal16setParameterImplERN7android7String8ES3_",
+              "_ZN5NSCam12JPGEffectHal17setParametersImplEN7android2spINS_15BasicParametersEEE",
+              "_ZN5NSCam12JPGEffectHal9startImplEPy",
+              "_ZN5NSCam12JPGEffectHal9abortImplERNS_15BasicParametersEPKS1_",
+              "_ZN5NSCam12JPGEffectHal23updateEffectRequestImplEN7android2spINS_13EffectRequestEEE",
+              "_ZN5NSCam12JPGEffectHal5doJPGEv",
+              "_ZN5NSCam12JPGEffectHal11setCallbackEv",
+              "_ZN5NSCam12JPGEffectHal12JPGSDKCbFuncEv"
+            ]
+          },
+          "candidate": {
+            "bytes": 132,
+            "slots": [
+              "_ZN5NSCam12JPGEffectHalD1Ev",
+              "_ZN5NSCam12JPGEffectHalD0Ev",
+              "_ZN5NSCam13EffectHalBase4initEv",
+              "_ZN5NSCam13EffectHalBase6uninitEv",
+              "_ZN5NSCam13EffectHalBase9configureEv",
+              "_ZN5NSCam13EffectHalBase11unconfigureEv",
+              "_ZN5NSCam13EffectHalBase5startEv",
+              "_ZN5NSCam13EffectHalBase5abortEPKNS_15BasicParametersE",
+              "_ZNK5NSCam13EffectHalBase14getNameVersionERNS_16EffectHalVersionE",
+              "_ZN5NSCam13EffectHalBase17setEffectListenerERKN7android2wpINS_15IEffectListenerEEE",
+              "_ZN5NSCam13EffectHalBase12setParameterERN7android7String8ES3_",
+              "_ZN5NSCam13EffectHalBase13setParametersEN7android2spINS_15BasicParametersEEE",
+              "_ZNK5NSCam13EffectHalBase21getCaptureRequirementEPNS_15BasicParametersERN7android6VectorIS1_EE",
+              "_ZN5NSCam13EffectHalBase7prepareEv",
+              "_ZN5NSCam13EffectHalBase7releaseEv",
+              "_ZN5NSCam13EffectHalBase19updateEffectRequestEN7android2spINS_13EffectRequestEEE",
+              "_ZN5NSCam12JPGEffectHal22allParameterConfiguredEv",
+              "_ZN5NSCam12JPGEffectHal8initImplEv",
+              "_ZN5NSCam12JPGEffectHal10uninitImplEv",
+              "_ZN5NSCam12JPGEffectHal11prepareImplEv",
+              "_ZN5NSCam12JPGEffectHal11releaseImplEv",
+              "_ZNK5NSCam12JPGEffectHal18getNameVersionImplERNS_16EffectHalVersionE",
+              "_ZNK5NSCam12JPGEffectHal25getCaptureRequirementImplEPNS_15BasicParametersERN7android6VectorIS1_EE",
+              "_ZN5NSCam12JPGEffectHal16setParameterImplERN7android7String8ES3_",
+              "_ZN5NSCam12JPGEffectHal17setParametersImplEN7android2spINS_15BasicParametersEEE",
+              "_ZN5NSCam12JPGEffectHal9startImplEPy",
+              "_ZN5NSCam12JPGEffectHal9abortImplERNS_15BasicParametersEPKS1_",
+              "_ZN5NSCam12JPGEffectHal23updateEffectRequestImplEN7android2spINS_13EffectRequestEEE",
+              "_ZN5NSCam12JPGEffectHal5doJPGEv",
+              "_ZN5NSCam12JPGEffectHal11setCallbackEv",
+              "_ZN5NSCam12JPGEffectHal12JPGSDKCbFuncEv"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTVN5NSCam7SDK_jpgE": {
+          "stock": {
+            "bytes": 28,
+            "slots": [
+              "_ZN5NSCam7SDK_jpg4initEv",
+              "INLINE:10b50446",
+              "_ZN5NSCam7SDK_jpg4initEv",
+              "_ZN5NSCam7SDK_jpg6uninitEv",
+              "_ZN5NSCam7SDK_jpg9JPG_applyEPNS_12IImageBufferES2_P10ExifParams"
+            ]
+          },
+          "candidate": {
+            "bytes": 28,
+            "slots": [
+              "_ZN5NSCam7SDK_jpg4initEv",
+              "INLINE:10b50446",
+              "_ZN5NSCam7SDK_jpg4initEv",
+              "_ZN5NSCam7SDK_jpg6uninitEv",
+              "_ZN5NSCam7SDK_jpg9JPG_applyEPNS_12IImageBufferES2_P10ExifParams"
+            ]
+          },
+          "equal": true
+        }
+      },
+      "consumers": [
+        {
+          "path": "lib/libfeatureio.featurefactory.so",
+          "imports": [
+            "_ZN5NSCam12JPGEffectHalC1Ev"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "libeffecthal.jpg",
+      "abi": "lib64",
+      "status": "static_checked",
+      "sha256": "8eeef30210c53c3f38ac510c9d82d37ace5f4366d9b7022db68aec871788ceca",
+      "needed": [
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libstdc++.so",
+        "libcamera_client.so",
+        "libbinder.so",
+        "libgui.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so",
+        "libcam.exif.v3.so",
+        "libcam.iopipe.so",
+        "libcam_utils.so",
+        "libcam.feature_utils.so",
+        "libeffecthal.base.so"
+      ],
+      "missing_consumer_imports": [],
+      "unresolved_imports": [],
+      "missing_dependencies": [],
+      "missing_stock_exports": [],
+      "extra_exports": [],
+      "virtual_tables": {
+        "_ZTVN5NSCam8Mhal_jpgE": {
+          "stock": {
+            "bytes": 56,
+            "slots": [
+              "INLINE:c0035fd6c0035fd6",
+              "INLINE:59feff1758feff17",
+              "_ZN5NSCam8Mhal_jpg4initEv",
+              "_ZN5NSCam8Mhal_jpg16SDKcreateJpegImgEPNS_12IImageBufferES2_P10ExifParams",
+              "_ZNK5NSCam8Mhal_jpg10ImgProcessEPKNS_12IImageBufferEjjNS_12EImageFormatES3_jjS4_j"
+            ]
+          },
+          "candidate": {
+            "bytes": 56,
+            "slots": [
+              "INLINE:c0035fd600008052",
+              "INLINE:d6f8ff17810000d0",
+              "_ZN5NSCam8Mhal_jpg4initEv",
+              "_ZN5NSCam8Mhal_jpg16SDKcreateJpegImgEPNS_12IImageBufferES2_P10ExifParams",
+              "_ZNK5NSCam8Mhal_jpg10ImgProcessEPKNS_12IImageBufferEjjNS_12EImageFormatES3_jjS4_j"
+            ]
+          },
+          "equal": false
+        },
+        "_ZTVN5NSCam12JPGEffectHalE": {
+          "stock": {
+            "bytes": 264,
+            "slots": [
+              "_ZN5NSCam12JPGEffectHalD1Ev",
+              "_ZN5NSCam12JPGEffectHalD0Ev",
+              "_ZN5NSCam13EffectHalBase4initEv",
+              "_ZN5NSCam13EffectHalBase6uninitEv",
+              "_ZN5NSCam13EffectHalBase9configureEv",
+              "_ZN5NSCam13EffectHalBase11unconfigureEv",
+              "_ZN5NSCam13EffectHalBase5startEv",
+              "_ZN5NSCam13EffectHalBase5abortEPKNS_15BasicParametersE",
+              "_ZNK5NSCam13EffectHalBase14getNameVersionERNS_16EffectHalVersionE",
+              "_ZN5NSCam13EffectHalBase17setEffectListenerERKN7android2wpINS_15IEffectListenerEEE",
+              "_ZN5NSCam13EffectHalBase12setParameterERN7android7String8ES3_",
+              "_ZN5NSCam13EffectHalBase13setParametersEN7android2spINS_15BasicParametersEEE",
+              "_ZNK5NSCam13EffectHalBase21getCaptureRequirementEPNS_15BasicParametersERN7android6VectorIS1_EE",
+              "_ZN5NSCam13EffectHalBase7prepareEv",
+              "_ZN5NSCam13EffectHalBase7releaseEv",
+              "_ZN5NSCam13EffectHalBase19updateEffectRequestEN7android2spINS_13EffectRequestEEE",
+              "_ZN5NSCam12JPGEffectHal22allParameterConfiguredEv",
+              "_ZN5NSCam12JPGEffectHal8initImplEv",
+              "_ZN5NSCam12JPGEffectHal10uninitImplEv",
+              "_ZN5NSCam12JPGEffectHal11prepareImplEv",
+              "_ZN5NSCam12JPGEffectHal11releaseImplEv",
+              "_ZNK5NSCam12JPGEffectHal18getNameVersionImplERNS_16EffectHalVersionE",
+              "_ZNK5NSCam12JPGEffectHal25getCaptureRequirementImplEPNS_15BasicParametersERN7android6VectorIS1_EE",
+              "_ZN5NSCam12JPGEffectHal16setParameterImplERN7android7String8ES3_",
+              "_ZN5NSCam12JPGEffectHal17setParametersImplEN7android2spINS_15BasicParametersEEE",
+              "_ZN5NSCam12JPGEffectHal9startImplEPm",
+              "_ZN5NSCam12JPGEffectHal9abortImplERNS_15BasicParametersEPKS1_",
+              "_ZN5NSCam12JPGEffectHal23updateEffectRequestImplEN7android2spINS_13EffectRequestEEE",
+              "_ZN5NSCam12JPGEffectHal5doJPGEv",
+              "_ZN5NSCam12JPGEffectHal11setCallbackEv",
+              "_ZN5NSCam12JPGEffectHal12JPGSDKCbFuncEv"
+            ]
+          },
+          "candidate": {
+            "bytes": 264,
+            "slots": [
+              "_ZN5NSCam12JPGEffectHalD1Ev",
+              "_ZN5NSCam12JPGEffectHalD0Ev",
+              "_ZN5NSCam13EffectHalBase4initEv",
+              "_ZN5NSCam13EffectHalBase6uninitEv",
+              "_ZN5NSCam13EffectHalBase9configureEv",
+              "_ZN5NSCam13EffectHalBase11unconfigureEv",
+              "_ZN5NSCam13EffectHalBase5startEv",
+              "_ZN5NSCam13EffectHalBase5abortEPKNS_15BasicParametersE",
+              "_ZNK5NSCam13EffectHalBase14getNameVersionERNS_16EffectHalVersionE",
+              "_ZN5NSCam13EffectHalBase17setEffectListenerERKN7android2wpINS_15IEffectListenerEEE",
+              "_ZN5NSCam13EffectHalBase12setParameterERN7android7String8ES3_",
+              "_ZN5NSCam13EffectHalBase13setParametersEN7android2spINS_15BasicParametersEEE",
+              "_ZNK5NSCam13EffectHalBase21getCaptureRequirementEPNS_15BasicParametersERN7android6VectorIS1_EE",
+              "_ZN5NSCam13EffectHalBase7prepareEv",
+              "_ZN5NSCam13EffectHalBase7releaseEv",
+              "_ZN5NSCam13EffectHalBase19updateEffectRequestEN7android2spINS_13EffectRequestEEE",
+              "_ZN5NSCam12JPGEffectHal22allParameterConfiguredEv",
+              "_ZN5NSCam12JPGEffectHal8initImplEv",
+              "_ZN5NSCam12JPGEffectHal10uninitImplEv",
+              "_ZN5NSCam12JPGEffectHal11prepareImplEv",
+              "_ZN5NSCam12JPGEffectHal11releaseImplEv",
+              "_ZNK5NSCam12JPGEffectHal18getNameVersionImplERNS_16EffectHalVersionE",
+              "_ZNK5NSCam12JPGEffectHal25getCaptureRequirementImplEPNS_15BasicParametersERN7android6VectorIS1_EE",
+              "_ZN5NSCam12JPGEffectHal16setParameterImplERN7android7String8ES3_",
+              "_ZN5NSCam12JPGEffectHal17setParametersImplEN7android2spINS_15BasicParametersEEE",
+              "_ZN5NSCam12JPGEffectHal9startImplEPm",
+              "_ZN5NSCam12JPGEffectHal9abortImplERNS_15BasicParametersEPKS1_",
+              "_ZN5NSCam12JPGEffectHal23updateEffectRequestImplEN7android2spINS_13EffectRequestEEE",
+              "_ZN5NSCam12JPGEffectHal5doJPGEv",
+              "_ZN5NSCam12JPGEffectHal11setCallbackEv",
+              "_ZN5NSCam12JPGEffectHal12JPGSDKCbFuncEv"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTVN5NSCam15BasicParametersE": {
+          "stock": {
+            "bytes": 64,
+            "slots": [
+              "INLINE:fd7bbea9810000f0",
+              "INLINE:fd7bbea9810000f0",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZN7android7RefBase15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv"
+            ]
+          },
+          "candidate": {
+            "bytes": 64,
+            "slots": [
+              "INLINE:fd7bbea9810000f0",
+              "INLINE:fd7bbea9810000f0",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZN7android7RefBase15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTVN5NSCam7SDK_jpgE": {
+          "stock": {
+            "bytes": 56,
+            "slots": [
+              "INLINE:c0035fd600008052",
+              "INLINE:58feff17a1000090",
+              "_ZN5NSCam7SDK_jpg4initEv",
+              "_ZN5NSCam7SDK_jpg6uninitEv",
+              "_ZN5NSCam7SDK_jpg9JPG_applyEPNS_12IImageBufferES2_P10ExifParams"
+            ]
+          },
+          "candidate": {
+            "bytes": 56,
+            "slots": [
+              "INLINE:c0035fd6fd7bbea9",
+              "INLINE:8dfeff17fd7bbea9",
+              "_ZN5NSCam7SDK_jpg4initEv",
+              "_ZN5NSCam7SDK_jpg6uninitEv",
+              "_ZN5NSCam7SDK_jpg9JPG_applyEPNS_12IImageBufferES2_P10ExifParams"
+            ]
+          },
+          "equal": false
+        }
+      },
+      "consumers": [
+        {
+          "path": "lib64/libfeatureio.featurefactory.so",
+          "imports": [
+            "_ZN5NSCam12JPGEffectHalC1Ev"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "libcam.featureio.pipe.utility",
+      "abi": "lib",
+      "status": "static_checked",
+      "sha256": "2cc0f047bc7d7ddd1b8a51735deb3f07620cf7d8d6d0aaabb2cbf7ded4c560f4",
+      "needed": [
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libstdc++.so",
+        "libcamera_client.so",
+        "libbinder.so",
+        "libgui.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so",
+        "libcam.hal3a.v3.so",
+        "libJpgEncPipe.so",
+        "libcam.exif.v3.so",
+        "libmtkcamera_client.so"
+      ],
+      "missing_consumer_imports": [],
+      "unresolved_imports": [],
+      "missing_dependencies": [],
+      "missing_stock_exports": [],
+      "extra_exports": [],
+      "virtual_tables": {
+        "_ZTV10halUTILITY": {
+          "stock": {
+            "bytes": 36,
+            "slots": [
+              "_ZN10halUTILITY15destroyInstanceEv",
+              "_ZN10halUTILITYD1Ev",
+              "_ZN10halUTILITYD0Ev",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "_ZN10halUTILITY17createPanoJpegImgEPvS0_iijijjRjj",
+              "_ZN10halUTILITY14makeExifHeaderEjPhjS0_RjjjjjPv"
+            ]
+          },
+          "candidate": {
+            "bytes": 36,
+            "slots": [
+              "_ZN10halUTILITY15destroyInstanceEv",
+              "_ZN10halUTILITYD1Ev",
+              "_ZN10halUTILITYD0Ev",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "_ZN10halUTILITY17createPanoJpegImgEPvS0_iijijjRjj",
+              "_ZN10halUTILITY14makeExifHeaderEjPhjS0_RjjjjjPv"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV14halUTILITYBase": {
+          "stock": {
+            "bytes": 36,
+            "slots": [
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual"
+            ]
+          },
+          "candidate": {
+            "bytes": 36,
+            "slots": [
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual"
+            ]
+          },
+          "equal": true
+        }
+      },
+      "consumers": [
+        {
+          "path": "lib/libcam.client.so",
+          "imports": [
+            "_ZN14halUTILITYBase14createInstanceEv"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "libcam.featureio.pipe.utility",
+      "abi": "lib64",
+      "status": "static_checked",
+      "sha256": "744c8de39d100a38c444d8350c88c2ab13cccf423a2752373a5ce1bced05794d",
+      "needed": [
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libstdc++.so",
+        "libcamera_client.so",
+        "libbinder.so",
+        "libgui.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so",
+        "libcam.hal3a.v3.so",
+        "libJpgEncPipe.so",
+        "libcam.exif.v3.so",
+        "libmtkcamera_client.so"
+      ],
+      "missing_consumer_imports": [],
+      "unresolved_imports": [],
+      "missing_dependencies": [],
+      "missing_stock_exports": [],
+      "extra_exports": [],
+      "virtual_tables": {
+        "_ZTV10halUTILITY": {
+          "stock": {
+            "bytes": 72,
+            "slots": [
+              "_ZN10halUTILITY15destroyInstanceEv",
+              "_ZN10halUTILITYD1Ev",
+              "_ZN10halUTILITYD0Ev",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "_ZN10halUTILITY17createPanoJpegImgEPvS0_iijijjRjj",
+              "_ZN10halUTILITY14makeExifHeaderEjPhjS0_RjjjjjPv"
+            ]
+          },
+          "candidate": {
+            "bytes": 72,
+            "slots": [
+              "_ZN10halUTILITY15destroyInstanceEv",
+              "_ZN10halUTILITYD1Ev",
+              "_ZN10halUTILITYD0Ev",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "_ZN10halUTILITY17createPanoJpegImgEPvS0_iijijjRjj",
+              "_ZN10halUTILITY14makeExifHeaderEjPhjS0_RjjjjjPv"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV14halUTILITYBase": {
+          "stock": {
+            "bytes": 72,
+            "slots": [
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual"
+            ]
+          },
+          "candidate": {
+            "bytes": 72,
+            "slots": [
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual"
+            ]
+          },
+          "equal": true
+        }
+      },
+      "consumers": [
+        {
+          "path": "lib64/libcam.client.so",
+          "imports": [
+            "_ZN14halUTILITYBase14createInstanceEv"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "libcam.featureio.pipe.panorama",
+      "abi": "lib",
+      "status": "static_checked",
+      "sha256": "754e215c5fa66765699497c6041468adbb5638d139392501197523bb1ab04120",
+      "needed": [
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libstdc++.so",
+        "libcamera_client.so",
+        "libbinder.so",
+        "libgui.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so",
+        "libcam.hal3a.v3.so",
+        "libcamalgo.so",
+        "libcam.halsensor.so",
+        "libcam.utils.sensorlistener.so"
+      ],
+      "missing_consumer_imports": [],
+      "unresolved_imports": [],
+      "missing_dependencies": [],
+      "missing_stock_exports": [],
+      "extra_exports": [],
+      "virtual_tables": {
+        "_ZTV11halAUTORAMA": {
+          "stock": {
+            "bytes": 72,
+            "slots": [
+              "_ZN11halAUTORAMA15destroyInstanceEv",
+              "_ZN11halAUTORAMAD1Ev",
+              "_ZN11halAUTORAMAD0Ev",
+              "_ZN11halAUTORAMA16mHalAutoramaInitE22MTKPipeAutoramaEnvInfo20MTKPipeMotionEnvInfo",
+              "_ZN11halAUTORAMA18mHalAutoramaUninitEv",
+              "_ZN11halAUTORAMA21mHalAutoramaGetResultEP25MTKPipeAutoramaResultInfo",
+              "_ZN11halAUTORAMA22mHalAutoramaCalcStitchEPvi30MTKPIPEAUTORAMA_DIRECTION_ENUM",
+              "_ZN11halAUTORAMA20mHalAutoramaDoStitchEv",
+              "_ZN11halAUTORAMA20mHalAutoramaDoMotionEPjS0_",
+              "_ZN11halAUTORAMA22mHalAutoramaGetWokSizeEiiiRi",
+              "_ZN11halAUTORAMA10doNotifyCbEiiii",
+              "UNRESOLVED",
+              "NULL",
+              "_ZThn40_N11halAUTORAMAD1Ev",
+              "_ZThn40_N11halAUTORAMAD0Ev",
+              "_ZThn40_N11halAUTORAMA10doNotifyCbEiiii"
+            ]
+          },
+          "candidate": {
+            "bytes": 72,
+            "slots": [
+              "_ZN11halAUTORAMA15destroyInstanceEv",
+              "_ZN11halAUTORAMAD1Ev",
+              "_ZN11halAUTORAMAD0Ev",
+              "_ZN11halAUTORAMA16mHalAutoramaInitE22MTKPipeAutoramaEnvInfo20MTKPipeMotionEnvInfo",
+              "_ZN11halAUTORAMA18mHalAutoramaUninitEv",
+              "_ZN11halAUTORAMA21mHalAutoramaGetResultEP25MTKPipeAutoramaResultInfo",
+              "_ZN11halAUTORAMA22mHalAutoramaCalcStitchEPvi30MTKPIPEAUTORAMA_DIRECTION_ENUM",
+              "_ZN11halAUTORAMA20mHalAutoramaDoStitchEv",
+              "_ZN11halAUTORAMA20mHalAutoramaDoMotionEPjS0_",
+              "_ZN11halAUTORAMA22mHalAutoramaGetWokSizeEiiiRi",
+              "_ZN11halAUTORAMA10doNotifyCbEiiii",
+              "UNRESOLVED",
+              "NULL",
+              "_ZThn40_N11halAUTORAMAD1Ev",
+              "_ZThn40_N11halAUTORAMAD0Ev",
+              "_ZThn40_N11halAUTORAMA10doNotifyCbEiiii"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV14halAUTORAMATmp": {
+          "stock": {
+            "bytes": 48,
+            "slots": [
+              "_ZN14halAUTORAMATmp15destroyInstanceEv",
+              "_ZN14halAUTORAMATmp15destroyInstanceEv",
+              "INLINE:10b50446",
+              "INLINE:84b001a8",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047"
+            ]
+          },
+          "candidate": {
+            "bytes": 48,
+            "slots": [
+              "_ZN14halAUTORAMATmp15destroyInstanceEv",
+              "_ZN14halAUTORAMATmp15destroyInstanceEv",
+              "INLINE:10b50446",
+              "INLINE:84b001a8",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTVN6NS3Av38IHal3ACbE": {
+          "stock": {
+            "bytes": 20,
+            "slots": [
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual"
+            ]
+          },
+          "candidate": {
+            "bytes": 20,
+            "slots": [
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV15halAUTORAMABase": {
+          "stock": {
+            "bytes": 48,
+            "slots": [
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "INLINE:84b001a8",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047"
+            ]
+          },
+          "candidate": {
+            "bytes": 48,
+            "slots": [
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "INLINE:84b001a8",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047"
+            ]
+          },
+          "equal": true
+        }
+      },
+      "consumers": [
+        {
+          "path": "lib/libcam.client.so",
+          "imports": [
+            "_ZN15halAUTORAMABase14createInstanceE19HalAUTORAMAObject_s"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "libcam.featureio.pipe.panorama",
+      "abi": "lib64",
+      "status": "static_checked",
+      "sha256": "c8834bb2a3bb07213b7b3c3f9bc9953599e1a7e5b2cdffad7b5109df2bf561a7",
+      "needed": [
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libstdc++.so",
+        "libcamera_client.so",
+        "libbinder.so",
+        "libgui.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so",
+        "libcam.hal3a.v3.so",
+        "libcamalgo.so",
+        "libcam.halsensor.so",
+        "libcam.utils.sensorlistener.so"
+      ],
+      "missing_consumer_imports": [],
+      "unresolved_imports": [],
+      "missing_dependencies": [],
+      "missing_stock_exports": [],
+      "extra_exports": [],
+      "virtual_tables": {
+        "_ZTV11halAUTORAMA": {
+          "stock": {
+            "bytes": 144,
+            "slots": [
+              "_ZN11halAUTORAMA15destroyInstanceEv",
+              "_ZN11halAUTORAMAD1Ev",
+              "_ZN11halAUTORAMAD0Ev",
+              "_ZN11halAUTORAMA16mHalAutoramaInitE22MTKPipeAutoramaEnvInfo20MTKPipeMotionEnvInfo",
+              "_ZN11halAUTORAMA18mHalAutoramaUninitEv",
+              "_ZN11halAUTORAMA21mHalAutoramaGetResultEP25MTKPipeAutoramaResultInfo",
+              "_ZN11halAUTORAMA22mHalAutoramaCalcStitchEPvi30MTKPIPEAUTORAMA_DIRECTION_ENUM",
+              "_ZN11halAUTORAMA20mHalAutoramaDoStitchEv",
+              "_ZN11halAUTORAMA20mHalAutoramaDoMotionEPjS0_",
+              "_ZN11halAUTORAMA22mHalAutoramaGetWokSizeEiiiRi",
+              "_ZN11halAUTORAMA10doNotifyCbEilll",
+              "UNRESOLVED",
+              "NULL",
+              "_ZThn48_N11halAUTORAMAD1Ev",
+              "_ZThn48_N11halAUTORAMAD0Ev",
+              "_ZThn48_N11halAUTORAMA10doNotifyCbEilll"
+            ]
+          },
+          "candidate": {
+            "bytes": 144,
+            "slots": [
+              "_ZN11halAUTORAMA15destroyInstanceEv",
+              "_ZN11halAUTORAMAD1Ev",
+              "_ZN11halAUTORAMAD0Ev",
+              "_ZN11halAUTORAMA16mHalAutoramaInitE22MTKPipeAutoramaEnvInfo20MTKPipeMotionEnvInfo",
+              "_ZN11halAUTORAMA18mHalAutoramaUninitEv",
+              "_ZN11halAUTORAMA21mHalAutoramaGetResultEP25MTKPipeAutoramaResultInfo",
+              "_ZN11halAUTORAMA22mHalAutoramaCalcStitchEPvi30MTKPIPEAUTORAMA_DIRECTION_ENUM",
+              "_ZN11halAUTORAMA20mHalAutoramaDoStitchEv",
+              "_ZN11halAUTORAMA20mHalAutoramaDoMotionEPjS0_",
+              "_ZN11halAUTORAMA22mHalAutoramaGetWokSizeEiiiRi",
+              "_ZN11halAUTORAMA10doNotifyCbEilll",
+              "UNRESOLVED",
+              "NULL",
+              "_ZThn48_N11halAUTORAMAD1Ev",
+              "_ZThn48_N11halAUTORAMAD0Ev",
+              "_ZThn48_N11halAUTORAMA10doNotifyCbEilll"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV14halAUTORAMATmp": {
+          "stock": {
+            "bytes": 96,
+            "slots": [
+              "_ZN14halAUTORAMATmp15destroyInstanceEv",
+              "INLINE:c0035fd6c0035fd6",
+              "INLINE:8cffff17810000d0",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6"
+            ]
+          },
+          "candidate": {
+            "bytes": 96,
+            "slots": [
+              "_ZN14halAUTORAMATmp15destroyInstanceEv",
+              "INLINE:c0035fd6c0035fd6",
+              "INLINE:8cffff17810000d0",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTVN6NS3Av38IHal3ACbE": {
+          "stock": {
+            "bytes": 40,
+            "slots": [
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual"
+            ]
+          },
+          "candidate": {
+            "bytes": 40,
+            "slots": [
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV15halAUTORAMABase": {
+          "stock": {
+            "bytes": 96,
+            "slots": [
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6"
+            ]
+          },
+          "candidate": {
+            "bytes": 96,
+            "slots": [
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6"
+            ]
+          },
+          "equal": true
+        }
+      },
+      "consumers": [
+        {
+          "path": "lib64/libcam.client.so",
+          "imports": [
+            "_ZN15halAUTORAMABase14createInstanceE19HalAUTORAMAObject_s"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "libcam.feature.ot",
+      "abi": "lib",
+      "status": "static_checked",
+      "sha256": "3f948a412cbd75be9477906ff74aa922cfc0ab586cc54be212156c1683a033fb",
+      "needed": [
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libstdc++.so",
+        "libcamera_client.so",
+        "libbinder.so",
+        "libgui.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so",
+        "libdpframework.so",
+        "libcamalgo.so",
+        "libcameracustom.so"
+      ],
+      "missing_consumer_imports": [],
+      "unresolved_imports": [],
+      "missing_dependencies": [],
+      "missing_stock_exports": [],
+      "extra_exports": [],
+      "virtual_tables": {
+        "_ZTV15IObjectTracking": {
+          "stock": {
+            "bytes": 40,
+            "slots": [
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZN7android7RefBase15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual"
+            ]
+          },
+          "candidate": {
+            "bytes": 40,
+            "slots": [
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZN7android7RefBase15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV9halOTBase": {
+          "stock": {
+            "bytes": 40,
+            "slots": [
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual"
+            ]
+          },
+          "candidate": {
+            "bytes": 40,
+            "slots": [
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV14ObjectTracking": {
+          "stock": {
+            "bytes": 40,
+            "slots": [
+              "_ZN14ObjectTrackingD1Ev",
+              "_ZN14ObjectTrackingD0Ev",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZN7android7RefBase15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv",
+              "_ZN14ObjectTracking4InitERKN5NSCam5MSizeERKNS0_6MPointE",
+              "_ZN14ObjectTracking3RunEPKhS1_S1_PN5NSCam5MRectE"
+            ]
+          },
+          "candidate": {
+            "bytes": 40,
+            "slots": [
+              "_ZN14ObjectTrackingD1Ev",
+              "_ZN14ObjectTrackingD0Ev",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZN7android7RefBase15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv",
+              "_ZN14ObjectTracking4InitERKN5NSCam5MSizeERKNS0_6MPointE",
+              "_ZN14ObjectTracking3RunEPKhS1_S1_PN5NSCam5MRectE"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV5halOT": {
+          "stock": {
+            "bytes": 40,
+            "slots": [
+              "_ZN5halOT15destroyInstanceEv",
+              "_ZN5halOTD1Ev",
+              "_ZN5halOTD0Ev",
+              "_ZN5halOT9halOTInitEjjjj",
+              "_ZN5halOT7halOTDoEPhii",
+              "_ZN5halOT11halOTUninitEv",
+              "_ZN5halOT14halOTGetResultEP21MtkCameraFaceMetadata",
+              "_ZN5halOT17halOTBufferCreateEPhS0_h"
+            ]
+          },
+          "candidate": {
+            "bytes": 40,
+            "slots": [
+              "_ZN5halOT15destroyInstanceEv",
+              "_ZN5halOTD1Ev",
+              "_ZN5halOTD0Ev",
+              "_ZN5halOT9halOTInitEjjjj",
+              "_ZN5halOT7halOTDoEPhii",
+              "_ZN5halOT11halOTUninitEv",
+              "_ZN5halOT14halOTGetResultEP21MtkCameraFaceMetadata",
+              "_ZN5halOT17halOTBufferCreateEPhS0_h"
+            ]
+          },
+          "equal": true
+        }
+      },
+      "consumers": [
+        {
+          "path": "lib/libcam.client.so",
+          "imports": [
+            "_ZN9halOTBase14createInstanceE13HalOTObject_e"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "libcam.feature.ot",
+      "abi": "lib64",
+      "status": "static_checked",
+      "sha256": "36538eca532cde5f02d88692c5fbddcd146659f1e5d0934c674ab1ff05927fed",
+      "needed": [
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libstdc++.so",
+        "libcamera_client.so",
+        "libbinder.so",
+        "libgui.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so",
+        "libdpframework.so",
+        "libcamalgo.so",
+        "libcameracustom.so"
+      ],
+      "missing_consumer_imports": [],
+      "unresolved_imports": [],
+      "missing_dependencies": [],
+      "missing_stock_exports": [],
+      "extra_exports": [],
+      "virtual_tables": {
+        "_ZTV15IObjectTracking": {
+          "stock": {
+            "bytes": 80,
+            "slots": [
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZN7android7RefBase15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual"
+            ]
+          },
+          "candidate": {
+            "bytes": 80,
+            "slots": [
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZN7android7RefBase15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV9halOTBase": {
+          "stock": {
+            "bytes": 80,
+            "slots": [
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual"
+            ]
+          },
+          "candidate": {
+            "bytes": 80,
+            "slots": [
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV14ObjectTracking": {
+          "stock": {
+            "bytes": 80,
+            "slots": [
+              "_ZN14ObjectTrackingD1Ev",
+              "_ZN14ObjectTrackingD0Ev",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZN7android7RefBase15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv",
+              "_ZN14ObjectTracking4InitERKN5NSCam5MSizeERKNS0_6MPointE",
+              "_ZN14ObjectTracking3RunEPKhS1_S1_PN5NSCam5MRectE"
+            ]
+          },
+          "candidate": {
+            "bytes": 80,
+            "slots": [
+              "_ZN14ObjectTrackingD1Ev",
+              "_ZN14ObjectTrackingD0Ev",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZN7android7RefBase15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv",
+              "_ZN14ObjectTracking4InitERKN5NSCam5MSizeERKNS0_6MPointE",
+              "_ZN14ObjectTracking3RunEPKhS1_S1_PN5NSCam5MRectE"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV5halOT": {
+          "stock": {
+            "bytes": 80,
+            "slots": [
+              "_ZN5halOT15destroyInstanceEv",
+              "_ZN5halOTD1Ev",
+              "_ZN5halOTD0Ev",
+              "_ZN5halOT9halOTInitEjjjj",
+              "_ZN5halOT7halOTDoEPhii",
+              "_ZN5halOT11halOTUninitEv",
+              "_ZN5halOT14halOTGetResultEP21MtkCameraFaceMetadata",
+              "_ZN5halOT17halOTBufferCreateEPhS0_h"
+            ]
+          },
+          "candidate": {
+            "bytes": 80,
+            "slots": [
+              "_ZN5halOT15destroyInstanceEv",
+              "_ZN5halOTD1Ev",
+              "_ZN5halOTD0Ev",
+              "_ZN5halOT9halOTInitEjjjj",
+              "_ZN5halOT7halOTDoEPhii",
+              "_ZN5halOT11halOTUninitEv",
+              "_ZN5halOT14halOTGetResultEP21MtkCameraFaceMetadata",
+              "_ZN5halOT17halOTBufferCreateEPhS0_h"
+            ]
+          },
+          "equal": true
+        }
+      },
+      "consumers": [
+        {
+          "path": "lib64/libcam.client.so",
+          "imports": [
+            "_ZN9halOTBase14createInstanceE13HalOTObject_e"
+          ]
+        }
+      ]
+    }
+  ],
+  "protected_vendor_baseline_files_unchanged": 20,
+  "provenance_verified": true,
+  "source_units": 9,
+  "new_local_headers": 30,
+  "compiler_dependency_files_without_external_alps_paths": 18,
+  "phone_accessed": false,
+  "runtime_selection_changed": false,
+  "pushed": false
+}

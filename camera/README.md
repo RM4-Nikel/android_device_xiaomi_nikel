@@ -121,3 +121,7 @@ candidate is installed; per-library ABI review remains required.
 The [third group](../validation/2026-12-09-camera-batch3.md) adds dual-ABI
 hardware helpers, DNG and effect framework candidates. Hidden method and B6
 NVRAM/LSC review gates are recorded before any future runtime test.
+
+The [fourth group](../validation/2026-12-09-camera-batch4.md) prepares JPEG,
+utility, panorama and object tracking wrappers for both ABIs, retaining stock
+algorithms and B6 data. Runtime and private layout reviews remain separate gates.
