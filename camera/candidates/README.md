@@ -1,0 +1,52 @@
+# Camera source candidates and staged promotion
+
+The requested full camera migration is tracked in
+[`../porting-status.json`](../porting-status.json). The inventory finds 54 stock
+module names in 72 literal ALPS mtkcam recipes; this is not 54 verified MT6797
+ports. Alternate platform recipes, conditional sources and proprietary algorithm
+dependencies must be resolved per module. Forty-two module names have not yet
+been attempted; four B6/3A/NVRAM boundaries require separate audits.
+
+## First group
+
+All four separately named libraries build for ARM32/ARM64:
+
+- libcamdrv_imem.nikel_candidate: required imports and resolved virtual tables match.
+- libcam.exif.v3.nikel_candidate: imports match; ARM64 hidden ExifIdMap destructor
+  instruction signatures differ and require full relocation-aware review.
+- libcam.utils.sensorlistener.nikel_candidate: imports match; ARM64 hidden thread
+  destructor instruction signatures require review.
+- libcam.metadata.nikel_candidate: missing unsigned-64 ABI was fixed in local
+  headers/source, including stock type numbering and conversion dispatch.
+  Required imports and IEntry/Implementor tables now match. Default tag tables,
+  hidden tagset destructors, serialization roundtrips and runtime still need checks.
+
+No new candidate is installed or selected in PRODUCT_PACKAGES. All normal source
+and provider selections remain unchanged. Source metadata transport must not be
+confused with permission to replace B6 static factories/tuning or generic NVRAM.
+
+From prepared CM13 root with Java 8/Python 2 wrapper:
+
+```sh
+bash device/xiaomi/nikel/camera/candidates/build-batch1.sh
+python3 device/xiaomi/nikel/camera/candidates/check-abi.py "$PWD" /tmp/nikel-batch1-check
+```
+
+OUT_DIR remains the isolated out-nikel-exif-candidate. Install messages refer to
+host output directories. Candidate SONAMEs intentionally differ from production;
+prepare and verify a canonical-SONAME variant before a controlled runtime test.
+The checker rejects missing strong imports/dependencies. Hidden instruction
+signature differences are reported, not silently declared compatible: PC-relative
+address changes can cause such differences, but size/exports alone cannot clear them.
+
+Before promotion: retain exact current library and Boot rollback; test ONE library,
+check logs, both cameras, photos/video/EXIF and relevant buffer/sensor behavior;
+fix failures separately or restore the known good file. Do not install the batch.
+The first runtime queue entry is IMEM after its known fault-path audit and an
+explicit controlled test. No implicit phone root/security change is permitted.
+
+Original notices and provenance hashes are retained in import.json. Entries with
+adapted_sha256 record Nikel-specific changes separately from original ALPS bytes.
+Private artifacts, original rollback and logs are under workspace
+camera-research/2026-12-09-camera-batch1/. See the
+[batch report](../../validation/2026-12-09-camera-batch1.md).

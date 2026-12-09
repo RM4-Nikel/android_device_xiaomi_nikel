@@ -15,7 +15,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libcam.camshot",
@@ -31,7 +32,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libcam.client",
@@ -45,7 +47,8 @@
           "sources": [],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libcam.device1",
@@ -62,7 +65,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libcam.device3",
@@ -79,7 +83,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libcam.exif",
@@ -108,7 +113,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "already_working"
     },
     {
       "module": "libcam.exif.v3",
@@ -135,7 +141,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "ABI_review_then_single_library_phone_test"
     },
     {
       "module": "libcam.feature.ot",
@@ -153,7 +160,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libcam.feature_utils",
@@ -171,7 +179,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libcam.featureio.pipe.panorama",
@@ -187,7 +196,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libcam.featureio.pipe.utility",
@@ -203,7 +213,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libcam.hal3a.v3",
@@ -351,7 +362,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "B6_boundary_audit"
     },
     {
       "module": "libcam.hal3a.v3.dng",
@@ -367,7 +379,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libcam.hal3a.v3.lsctbl",
@@ -383,7 +396,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "B6_boundary_audit"
     },
     {
       "module": "libcam.hal3a.v3.nvram",
@@ -401,7 +415,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "B6_boundary_audit"
     },
     {
       "module": "libcam.halsensor",
@@ -417,7 +432,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "already_working"
     },
     {
       "module": "libcam.iopipe",
@@ -431,7 +447,8 @@
           "sources": [],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libcam.jni.lomohaljni",
@@ -447,7 +464,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libcam.legacypipeline",
@@ -489,12 +507,13 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libcam.metadata",
-      "status": "built_abi_rejected",
-      "note": "Both ABIs build but lack stock MUINT64 push_back/itemAt and three virtual slots. Keep stock until the unsigned-64 extension and type numbering are adapted and checked.",
+      "status": "built_imports_and_entry_abi_fixed_needs_tagset_review",
+      "note": "Both ABIs now satisfy consumer imports; MUINT64=4 and MDOUBLE=5 added in candidate-local headers. IEntry/Implementor virtual slots match. Tagset hidden destructors/table content and runtime roundtrips still require review.",
       "recipes": [
         {
           "module": "libcam.metadata",
@@ -510,7 +529,8 @@
           "sources": [],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "ABI_review_then_single_library_phone_test"
     },
     {
       "module": "libcam.metadataprovider",
@@ -524,7 +544,8 @@
           "sources": [],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "B6_boundary_audit"
     },
     {
       "module": "libcam.paramsmgr",
@@ -540,7 +561,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libcam.utils",
@@ -556,7 +578,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libcam.utils.cpuctrl",
@@ -581,7 +604,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "already_working"
     },
     {
       "module": "libcam.utils.sensorlistener",
@@ -606,7 +630,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "ABI_review_then_single_library_phone_test"
     },
     {
       "module": "libcam.vhdr",
@@ -623,7 +648,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libcam1_utils",
@@ -664,7 +690,8 @@
           "sources": [],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libcam3_app",
@@ -699,7 +726,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libcam3_hwnode",
@@ -741,7 +769,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libcam3_hwpipeline",
@@ -760,7 +789,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libcam3_pipeline",
@@ -799,7 +829,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libcam3_utils",
@@ -836,7 +867,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libcam_hwutils",
@@ -856,7 +888,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libcam_mmp",
@@ -897,7 +930,8 @@
           "sources": [],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "already_working"
     },
     {
       "module": "libcam_platform",
@@ -916,7 +950,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libcam_utils",
@@ -952,7 +987,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libcamdrv_imem",
@@ -969,7 +1005,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "ABI_review_then_single_library_phone_test"
     },
     {
       "module": "libcamdrv_isp",
@@ -991,7 +1028,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libcamdrv_tuning_mgr",
@@ -1007,7 +1045,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libcamdrv_twin",
@@ -1025,7 +1064,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libeffecthal.base",
@@ -1057,7 +1097,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libeffecthal.cfb",
@@ -1076,7 +1117,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libeffecthal.jpg",
@@ -1093,7 +1135,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libfeature.face",
@@ -1109,7 +1152,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libfeature_cfb",
@@ -1126,7 +1170,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libfeature_eis",
@@ -1143,7 +1188,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libfeature_vfb",
@@ -1160,7 +1206,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libfeatureio.featurefactory",
@@ -1176,7 +1223,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libhdrproc",
@@ -1210,7 +1258,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libimageio",
@@ -1226,7 +1275,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libimageio_plat_drv",
@@ -1243,7 +1293,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libimageio_plat_pipe",
@@ -1262,7 +1313,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libmtkcam.featurepipe.streaming",
@@ -1295,7 +1347,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     },
     {
       "module": "libmtkcamera_client",
@@ -1311,7 +1364,8 @@
           ],
           "status": "not_yet_attempted"
         }
-      ]
+      ],
+      "next_phase": "source_recipe_and_dependency_closure"
     }
   ],
   "sequence": [

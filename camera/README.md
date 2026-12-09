@@ -106,3 +106,10 @@ The [libcamdrv_imem audit](../validation/2026-12-09-camera-imem-audit.md) compar
 stock ABI, buffer structures, ION/M4U requests and ownership against MT6797 ALPS.
 No IMEM build or installation has been performed. Normal paths are close, but
 inherited error-handling hazards and generated ABI require further checks.
+
+## Camera migration inventory
+
+The [complete recipe inventory](porting-status.json) tracks the broader source
+preparation. Four new dual-ABI candidates are built in the
+[first group](candidates/README.md); pending ABI/runtime reviews are recorded
+separately from build success. No batch replacement is enabled.

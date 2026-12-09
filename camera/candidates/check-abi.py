@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
 import sys,json,collections,shutil
+sys.dont_write_bytecode=True
 from elf_reader import load
 root=Path(sys.argv[1]);out=Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=True)
 built=root/'out-nikel-exif-candidate/target/product/nikel/system';vendor=root/'vendor/xiaomi/nikel/proprietary';runtime=root/'out-nikel-alps/target/product/nikel/system';rows=[]

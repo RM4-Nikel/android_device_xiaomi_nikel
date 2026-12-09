@@ -1,0 +1,1971 @@
+[
+  {
+    "module": "libcamdrv_imem",
+    "abi": "lib",
+    "sha256": "0b8d4ee1cd447741fa5d6af17f244acf539e4a0c946a6457da6e291c71cefa96",
+    "missing_consumer_imports": [],
+    "unresolved_imports": [],
+    "missing_dependencies": [],
+    "missing_stock_exports": [],
+    "virtual_tables": {
+      "_ZTV7IMemDrv": {
+        "stock": {
+          "bytes": 56,
+          "slots": [
+            "NULL",
+            "NULL",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual"
+          ]
+        },
+        "candidate": {
+          "bytes": 56,
+          "slots": [
+            "NULL",
+            "NULL",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTV10IMemDrvImp": {
+        "stock": {
+          "bytes": 68,
+          "slots": [
+            "_ZN10IMemDrvImpD1Ev",
+            "_ZN10IMemDrvImpD0Ev",
+            "_ZN10IMemDrvImp15destroyInstanceEv",
+            "_ZN10IMemDrvImp4initEv",
+            "_ZN10IMemDrvImp6uninitEv",
+            "_ZN10IMemDrvImp5resetEv",
+            "_ZN10IMemDrvImp12allocVirtBufEP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp11freeVirtBufEP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp10mapPhyAddrEP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp12unmapPhyAddrEP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp16cacheSyncbyRangeE19IMEM_CACHECTRL_ENUMP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp13cacheFlushAllEv",
+            "_ZN10IMemDrvImp15doIonCacheFlushEi18eIONCacheFlushType",
+            "_ZN10IMemDrvImp14allocM4UMemoryEjjPji",
+            "_ZN10IMemDrvImp13freeM4UMemoryEjjji"
+          ]
+        },
+        "candidate": {
+          "bytes": 68,
+          "slots": [
+            "_ZN10IMemDrvImpD1Ev",
+            "_ZN10IMemDrvImpD0Ev",
+            "_ZN10IMemDrvImp15destroyInstanceEv",
+            "_ZN10IMemDrvImp4initEv",
+            "_ZN10IMemDrvImp6uninitEv",
+            "_ZN10IMemDrvImp5resetEv",
+            "_ZN10IMemDrvImp12allocVirtBufEP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp11freeVirtBufEP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp10mapPhyAddrEP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp12unmapPhyAddrEP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp16cacheSyncbyRangeE19IMEM_CACHECTRL_ENUMP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp13cacheFlushAllEv",
+            "_ZN10IMemDrvImp15doIonCacheFlushEi18eIONCacheFlushType",
+            "_ZN10IMemDrvImp14allocM4UMemoryEjjPji",
+            "_ZN10IMemDrvImp13freeM4UMemoryEjjji"
+          ]
+        },
+        "equal": true
+      }
+    }
+  },
+  {
+    "module": "libcamdrv_imem",
+    "abi": "lib64",
+    "sha256": "941814be4b5c20892e30d4a5842a9729ba57900fc04b1c31bb2e27249c1c8cb7",
+    "missing_consumer_imports": [],
+    "unresolved_imports": [],
+    "missing_dependencies": [],
+    "missing_stock_exports": [],
+    "virtual_tables": {
+      "_ZTV10IMemDrvImp": {
+        "stock": {
+          "bytes": 136,
+          "slots": [
+            "_ZN10IMemDrvImpD1Ev",
+            "_ZN10IMemDrvImpD0Ev",
+            "_ZN10IMemDrvImp15destroyInstanceEv",
+            "_ZN10IMemDrvImp4initEv",
+            "_ZN10IMemDrvImp6uninitEv",
+            "_ZN10IMemDrvImp5resetEv",
+            "_ZN10IMemDrvImp12allocVirtBufEP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp11freeVirtBufEP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp10mapPhyAddrEP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp12unmapPhyAddrEP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp16cacheSyncbyRangeE19IMEM_CACHECTRL_ENUMP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp13cacheFlushAllEv",
+            "_ZN10IMemDrvImp15doIonCacheFlushEi18eIONCacheFlushType",
+            "_ZN10IMemDrvImp14allocM4UMemoryEmjPji",
+            "_ZN10IMemDrvImp13freeM4UMemoryEmjji"
+          ]
+        },
+        "candidate": {
+          "bytes": 136,
+          "slots": [
+            "_ZN10IMemDrvImpD1Ev",
+            "_ZN10IMemDrvImpD0Ev",
+            "_ZN10IMemDrvImp15destroyInstanceEv",
+            "_ZN10IMemDrvImp4initEv",
+            "_ZN10IMemDrvImp6uninitEv",
+            "_ZN10IMemDrvImp5resetEv",
+            "_ZN10IMemDrvImp12allocVirtBufEP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp11freeVirtBufEP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp10mapPhyAddrEP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp12unmapPhyAddrEP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp16cacheSyncbyRangeE19IMEM_CACHECTRL_ENUMP13IMEM_BUF_INFO",
+            "_ZN10IMemDrvImp13cacheFlushAllEv",
+            "_ZN10IMemDrvImp15doIonCacheFlushEi18eIONCacheFlushType",
+            "_ZN10IMemDrvImp14allocM4UMemoryEmjPji",
+            "_ZN10IMemDrvImp13freeM4UMemoryEmjji"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTV7IMemDrv": {
+        "stock": {
+          "bytes": 112,
+          "slots": [
+            "NULL",
+            "NULL",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual"
+          ]
+        },
+        "candidate": {
+          "bytes": 112,
+          "slots": [
+            "NULL",
+            "NULL",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual"
+          ]
+        },
+        "equal": true
+      }
+    }
+  },
+  {
+    "module": "libcam.exif.v3",
+    "abi": "lib",
+    "sha256": "5b905065771bff5a51e6d662ce7349a06883c3ee3922c2a29fa84e3edac268de",
+    "missing_consumer_imports": [],
+    "unresolved_imports": [],
+    "missing_dependencies": [],
+    "missing_stock_exports": [],
+    "virtual_tables": {
+      "_ZTV9ExifUtils": {
+        "stock": {
+          "bytes": 204,
+          "slots": [
+            "_ZN9ExifUtilsD1Ev",
+            "_ZN9ExifUtilsD0Ev",
+            "_ZN9ExifUtils12exifApp1MakeEP15exifImageInfo_sP14exifAPP1Info_sPj",
+            "_ZN9ExifUtils12exifAppnMakeEjPhS0_jPjj",
+            "_ZN9ExifUtils4initEj",
+            "_ZN9ExifUtils6uninitEv",
+            "_ZNK9ExifUtils15exifApp1SizeGetEv",
+            "_ZN9ExifUtils12ifdValueInitEv",
+            "_ZN9ExifUtils17ifdZeroIFDValInitEP9ifdNode_tP13zeroIFDList_t",
+            "_ZN9ExifUtils17ifdExifIFDValInitEP9ifdNode_tP13exifIFDList_t",
+            "_ZN9ExifUtils16ifdGpsIFDValInitEP9ifdNode_tP12gpsIFDList_t",
+            "_ZN9ExifUtils18ifdFirstIFDValInitEP9ifdNode_tP14firstIFDList_t",
+            "_ZN9ExifUtils17ifdItopIFDValInitEP9ifdNode_tP13itopIFDList_t",
+            "_ZN9ExifUtils11ifdListInitEv",
+            "_ZN9ExifUtils13ifdListUninitEv",
+            "_ZN9ExifUtils16ifdListNodeAllocEj",
+            "_ZN9ExifUtils17ifdListNodeInsertEjP9ifdNode_tPv",
+            "_ZN9ExifUtils17ifdListNodeModifyEttPv",
+            "_ZN9ExifUtils17ifdListNodeDeleteEjt",
+            "_ZN9ExifUtils18ifdListNodeInfoGetEttPP9ifdNode_tPj",
+            "_ZN9ExifUtils18idfListHeadNodeGetEj",
+            "_ZN9ExifUtils18ifdListHeadNodeSetEjP9ifdNode_t",
+            "INLINE:40687047",
+            "INLINE:80687047",
+            "INLINE:c0687047",
+            "INLINE:00697047",
+            "INLINE:40697047",
+            "_ZNK9ExifUtils13ifdListSizeofEv",
+            "_ZN9ExifUtils16ifdListValBufGetEj",
+            "_ZN9ExifUtils19ifdListValBufSizeofEj",
+            "_ZN9ExifUtils17ifdListNodeCntGetEj",
+            "_ZN9ExifUtils13exifAPP1WriteEPhPj",
+            "_ZN9ExifUtils12exifSOIWriteEPhPj",
+            "INLINE:c0697047",
+            "INLINE:c1617047",
+            "_ZN9ExifUtils8mySwap16Et",
+            "_ZN9ExifUtils8mySwap32Ej",
+            "_ZN9ExifUtils15mySwap16ByOrderEtt",
+            "_ZN9ExifUtils15mySwap32ByOrderEtj",
+            "_ZN9ExifUtils6read16EPv",
+            "_ZN9ExifUtils6read32EPv",
+            "_ZN9ExifUtils7write16EPvt",
+            "_ZN9ExifUtils7write32EPvj",
+            "_ZN9ExifUtils10exifMemcmpEPhS0_j",
+            "_ZNK9ExifUtils14exifApp1SizeofEv",
+            "_ZN9ExifUtils18exifIFDValueSizeofEtj",
+            "_ZN9ExifUtils12exifErrPrintEPhj",
+            "INLINE:80697047",
+            "_ZN9ExifUtils13exifTagUpdateEP15exifImageInfo_sP14exifAPP1Info_s"
+          ]
+        },
+        "candidate": {
+          "bytes": 204,
+          "slots": [
+            "_ZN9ExifUtilsD1Ev",
+            "_ZN9ExifUtilsD0Ev",
+            "_ZN9ExifUtils12exifApp1MakeEP15exifImageInfo_sP14exifAPP1Info_sPj",
+            "_ZN9ExifUtils12exifAppnMakeEjPhS0_jPjj",
+            "_ZN9ExifUtils4initEj",
+            "_ZN9ExifUtils6uninitEv",
+            "_ZNK9ExifUtils15exifApp1SizeGetEv",
+            "_ZN9ExifUtils12ifdValueInitEv",
+            "_ZN9ExifUtils17ifdZeroIFDValInitEP9ifdNode_tP13zeroIFDList_t",
+            "_ZN9ExifUtils17ifdExifIFDValInitEP9ifdNode_tP13exifIFDList_t",
+            "_ZN9ExifUtils16ifdGpsIFDValInitEP9ifdNode_tP12gpsIFDList_t",
+            "_ZN9ExifUtils18ifdFirstIFDValInitEP9ifdNode_tP14firstIFDList_t",
+            "_ZN9ExifUtils17ifdItopIFDValInitEP9ifdNode_tP13itopIFDList_t",
+            "_ZN9ExifUtils11ifdListInitEv",
+            "_ZN9ExifUtils13ifdListUninitEv",
+            "_ZN9ExifUtils16ifdListNodeAllocEj",
+            "_ZN9ExifUtils17ifdListNodeInsertEjP9ifdNode_tPv",
+            "_ZN9ExifUtils17ifdListNodeModifyEttPv",
+            "_ZN9ExifUtils17ifdListNodeDeleteEjt",
+            "_ZN9ExifUtils18ifdListNodeInfoGetEttPP9ifdNode_tPj",
+            "_ZN9ExifUtils18idfListHeadNodeGetEj",
+            "_ZN9ExifUtils18ifdListHeadNodeSetEjP9ifdNode_t",
+            "INLINE:40687047",
+            "INLINE:80687047",
+            "INLINE:c0687047",
+            "INLINE:00697047",
+            "INLINE:40697047",
+            "_ZNK9ExifUtils13ifdListSizeofEv",
+            "_ZN9ExifUtils16ifdListValBufGetEj",
+            "_ZN9ExifUtils19ifdListValBufSizeofEj",
+            "_ZN9ExifUtils17ifdListNodeCntGetEj",
+            "_ZN9ExifUtils13exifAPP1WriteEPhPj",
+            "_ZN9ExifUtils12exifSOIWriteEPhPj",
+            "INLINE:c0697047",
+            "INLINE:c1617047",
+            "_ZN9ExifUtils8mySwap16Et",
+            "_ZN9ExifUtils8mySwap32Ej",
+            "_ZN9ExifUtils15mySwap16ByOrderEtt",
+            "_ZN9ExifUtils15mySwap32ByOrderEtj",
+            "_ZN9ExifUtils6read16EPv",
+            "_ZN9ExifUtils6read32EPv",
+            "_ZN9ExifUtils7write16EPvt",
+            "_ZN9ExifUtils7write32EPvj",
+            "_ZN9ExifUtils10exifMemcmpEPhS0_j",
+            "_ZNK9ExifUtils14exifApp1SizeofEv",
+            "_ZN9ExifUtils18exifIFDValueSizeofEtj",
+            "_ZN9ExifUtils12exifErrPrintEPhj",
+            "INLINE:80697047",
+            "_ZN9ExifUtils13exifTagUpdateEP15exifImageInfo_sP14exifAPP1Info_s"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTV17IDbgInfoContainer": {
+        "stock": {
+          "bytes": 28,
+          "slots": [
+            "NULL",
+            "NULL",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual"
+          ]
+        },
+        "candidate": {
+          "bytes": 28,
+          "slots": [
+            "NULL",
+            "NULL",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTV9ExifIdMap": {
+        "stock": {
+          "bytes": 24,
+          "slots": [
+            "INLINE:38b50546",
+            "INLINE:10b50446",
+            "INLINE:73b50446",
+            "INLINE:f7b502ad"
+          ]
+        },
+        "candidate": {
+          "bytes": 24,
+          "slots": [
+            "INLINE:38b50546",
+            "INLINE:10b50446",
+            "INLINE:73b50446",
+            "INLINE:f7b502ad"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTV12IBaseCamExif": {
+        "stock": {
+          "bytes": 24,
+          "slots": [
+            "NULL",
+            "NULL",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual"
+          ]
+        },
+        "candidate": {
+          "bytes": 24,
+          "slots": [
+            "NULL",
+            "NULL",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTV9IBaseExif": {
+        "stock": {
+          "bytes": 36,
+          "slots": [
+            "NULL",
+            "NULL",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual"
+          ]
+        },
+        "candidate": {
+          "bytes": 36,
+          "slots": [
+            "NULL",
+            "NULL",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTV7StdExif": {
+        "stock": {
+          "bytes": 24,
+          "slots": [
+            "_ZN7StdExifD1Ev",
+            "_ZN7StdExifD0Ev",
+            "INLINE:01207047",
+            "_ZN7StdExif11sendCommandEiiji"
+          ]
+        },
+        "candidate": {
+          "bytes": 24,
+          "slots": [
+            "_ZN7StdExifD1Ev",
+            "_ZN7StdExifD0Ev",
+            "INLINE:01207047",
+            "_ZN7StdExif11sendCommandEiiji"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTV16DbgInfoContainer": {
+        "stock": {
+          "bytes": 28,
+          "slots": [
+            "_ZN16DbgInfoContainerD1Ev",
+            "_ZN16DbgInfoContainerD0Ev",
+            "_ZN16DbgInfoContainer11queryMemoryEjji",
+            "_ZNK16DbgInfoContainer9setToExifEP12IBaseCamExif",
+            "_ZNK16DbgInfoContainer6copyToEP17IDbgInfoContainer"
+          ]
+        },
+        "candidate": {
+          "bytes": 28,
+          "slots": [
+            "_ZN16DbgInfoContainerD1Ev",
+            "_ZN16DbgInfoContainerD0Ev",
+            "_ZN16DbgInfoContainer11queryMemoryEjji",
+            "_ZNK16DbgInfoContainer9setToExifEP12IBaseCamExif",
+            "_ZNK16DbgInfoContainer6copyToEP17IDbgInfoContainer"
+          ]
+        },
+        "equal": true
+      }
+    }
+  },
+  {
+    "module": "libcam.exif.v3",
+    "abi": "lib64",
+    "sha256": "e52cd5e8f883e5779f9eae58c98d24d28f54a49b201655296e2d570c8a9b049c",
+    "missing_consumer_imports": [],
+    "unresolved_imports": [],
+    "missing_dependencies": [],
+    "missing_stock_exports": [],
+    "virtual_tables": {
+      "_ZTV9ExifUtils": {
+        "stock": {
+          "bytes": 408,
+          "slots": [
+            "_ZN9ExifUtilsD1Ev",
+            "_ZN9ExifUtilsD0Ev",
+            "_ZN9ExifUtils12exifApp1MakeEP15exifImageInfo_sP14exifAPP1Info_sPj",
+            "_ZN9ExifUtils12exifAppnMakeEjPhS0_jPjj",
+            "_ZN9ExifUtils4initEj",
+            "_ZN9ExifUtils6uninitEv",
+            "_ZNK9ExifUtils15exifApp1SizeGetEv",
+            "_ZN9ExifUtils12ifdValueInitEv",
+            "_ZN9ExifUtils17ifdZeroIFDValInitEP9ifdNode_tP13zeroIFDList_t",
+            "_ZN9ExifUtils17ifdExifIFDValInitEP9ifdNode_tP13exifIFDList_t",
+            "_ZN9ExifUtils16ifdGpsIFDValInitEP9ifdNode_tP12gpsIFDList_t",
+            "_ZN9ExifUtils18ifdFirstIFDValInitEP9ifdNode_tP14firstIFDList_t",
+            "_ZN9ExifUtils17ifdItopIFDValInitEP9ifdNode_tP13itopIFDList_t",
+            "_ZN9ExifUtils11ifdListInitEv",
+            "_ZN9ExifUtils13ifdListUninitEv",
+            "_ZN9ExifUtils16ifdListNodeAllocEj",
+            "_ZN9ExifUtils17ifdListNodeInsertEjP9ifdNode_tPv",
+            "_ZN9ExifUtils17ifdListNodeModifyEttPv",
+            "_ZN9ExifUtils17ifdListNodeDeleteEjt",
+            "_ZN9ExifUtils18ifdListNodeInfoGetEttPP9ifdNode_tPm",
+            "_ZN9ExifUtils18idfListHeadNodeGetEj",
+            "_ZN9ExifUtils18ifdListHeadNodeSetEjP9ifdNode_t",
+            "INLINE:000440f9c0035fd6",
+            "INLINE:000840f9c0035fd6",
+            "INLINE:000c40f9c0035fd6",
+            "INLINE:001040f9c0035fd6",
+            "INLINE:001440f9c0035fd6",
+            "_ZNK9ExifUtils13ifdListSizeofEv",
+            "_ZN9ExifUtils16ifdListValBufGetEj",
+            "_ZN9ExifUtils19ifdListValBufSizeofEj",
+            "_ZN9ExifUtils17ifdListNodeCntGetEj",
+            "_ZN9ExifUtils13exifAPP1WriteEPhPj",
+            "_ZN9ExifUtils12exifSOIWriteEPhPj",
+            "INLINE:001c40f9c0035fd6",
+            "INLINE:011c00f9c0035fd6",
+            "_ZN9ExifUtils8mySwap16Et",
+            "_ZN9ExifUtils8mySwap32Ej",
+            "_ZN9ExifUtils15mySwap16ByOrderEtt",
+            "_ZN9ExifUtils15mySwap32ByOrderEtj",
+            "_ZN9ExifUtils6read16EPv",
+            "_ZN9ExifUtils6read32EPv",
+            "_ZN9ExifUtils7write16EPvt",
+            "_ZN9ExifUtils7write32EPvj",
+            "_ZN9ExifUtils10exifMemcmpEPhS0_j",
+            "_ZNK9ExifUtils14exifApp1SizeofEv",
+            "_ZN9ExifUtils18exifIFDValueSizeofEtj",
+            "_ZN9ExifUtils12exifErrPrintEPhj",
+            "INLINE:003040b9c0035fd6",
+            "_ZN9ExifUtils13exifTagUpdateEP15exifImageInfo_sP14exifAPP1Info_s"
+          ]
+        },
+        "candidate": {
+          "bytes": 408,
+          "slots": [
+            "_ZN9ExifUtilsD1Ev",
+            "_ZN9ExifUtilsD0Ev",
+            "_ZN9ExifUtils12exifApp1MakeEP15exifImageInfo_sP14exifAPP1Info_sPj",
+            "_ZN9ExifUtils12exifAppnMakeEjPhS0_jPjj",
+            "_ZN9ExifUtils4initEj",
+            "_ZN9ExifUtils6uninitEv",
+            "_ZNK9ExifUtils15exifApp1SizeGetEv",
+            "_ZN9ExifUtils12ifdValueInitEv",
+            "_ZN9ExifUtils17ifdZeroIFDValInitEP9ifdNode_tP13zeroIFDList_t",
+            "_ZN9ExifUtils17ifdExifIFDValInitEP9ifdNode_tP13exifIFDList_t",
+            "_ZN9ExifUtils16ifdGpsIFDValInitEP9ifdNode_tP12gpsIFDList_t",
+            "_ZN9ExifUtils18ifdFirstIFDValInitEP9ifdNode_tP14firstIFDList_t",
+            "_ZN9ExifUtils17ifdItopIFDValInitEP9ifdNode_tP13itopIFDList_t",
+            "_ZN9ExifUtils11ifdListInitEv",
+            "_ZN9ExifUtils13ifdListUninitEv",
+            "_ZN9ExifUtils16ifdListNodeAllocEj",
+            "_ZN9ExifUtils17ifdListNodeInsertEjP9ifdNode_tPv",
+            "_ZN9ExifUtils17ifdListNodeModifyEttPv",
+            "_ZN9ExifUtils17ifdListNodeDeleteEjt",
+            "_ZN9ExifUtils18ifdListNodeInfoGetEttPP9ifdNode_tPm",
+            "_ZN9ExifUtils18idfListHeadNodeGetEj",
+            "_ZN9ExifUtils18ifdListHeadNodeSetEjP9ifdNode_t",
+            "INLINE:000440f9c0035fd6",
+            "INLINE:000840f9c0035fd6",
+            "INLINE:000c40f9c0035fd6",
+            "INLINE:001040f9c0035fd6",
+            "INLINE:001440f9c0035fd6",
+            "_ZNK9ExifUtils13ifdListSizeofEv",
+            "_ZN9ExifUtils16ifdListValBufGetEj",
+            "_ZN9ExifUtils19ifdListValBufSizeofEj",
+            "_ZN9ExifUtils17ifdListNodeCntGetEj",
+            "_ZN9ExifUtils13exifAPP1WriteEPhPj",
+            "_ZN9ExifUtils12exifSOIWriteEPhPj",
+            "INLINE:001c40f9c0035fd6",
+            "INLINE:011c00f9c0035fd6",
+            "_ZN9ExifUtils8mySwap16Et",
+            "_ZN9ExifUtils8mySwap32Ej",
+            "_ZN9ExifUtils15mySwap16ByOrderEtt",
+            "_ZN9ExifUtils15mySwap32ByOrderEtj",
+            "_ZN9ExifUtils6read16EPv",
+            "_ZN9ExifUtils6read32EPv",
+            "_ZN9ExifUtils7write16EPvt",
+            "_ZN9ExifUtils7write32EPvj",
+            "_ZN9ExifUtils10exifMemcmpEPhS0_j",
+            "_ZNK9ExifUtils14exifApp1SizeofEv",
+            "_ZN9ExifUtils18exifIFDValueSizeofEtj",
+            "_ZN9ExifUtils12exifErrPrintEPhj",
+            "INLINE:003040b9c0035fd6",
+            "_ZN9ExifUtils13exifTagUpdateEP15exifImageInfo_sP14exifAPP1Info_s"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTV17IDbgInfoContainer": {
+        "stock": {
+          "bytes": 56,
+          "slots": [
+            "NULL",
+            "NULL",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual"
+          ]
+        },
+        "candidate": {
+          "bytes": 56,
+          "slots": [
+            "NULL",
+            "NULL",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTV9ExifIdMap": {
+        "stock": {
+          "bytes": 48,
+          "slots": [
+            "INLINE:fd7bbda9410000f0",
+            "INLINE:fd7bbda9410000f0",
+            "INLINE:fd7bbca9fd030091",
+            "INLINE:fd7bbba9fd030091"
+          ]
+        },
+        "candidate": {
+          "bytes": 48,
+          "slots": [
+            "INLINE:fd7bbda9c10000f0",
+            "INLINE:fd7bbda9c10000f0",
+            "INLINE:fd7bbca9fd030091",
+            "INLINE:fd7bbba9fd030091"
+          ]
+        },
+        "equal": false
+      },
+      "_ZTV12IBaseCamExif": {
+        "stock": {
+          "bytes": 48,
+          "slots": [
+            "NULL",
+            "NULL",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual"
+          ]
+        },
+        "candidate": {
+          "bytes": 48,
+          "slots": [
+            "NULL",
+            "NULL",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTV9IBaseExif": {
+        "stock": {
+          "bytes": 72,
+          "slots": [
+            "NULL",
+            "NULL",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual"
+          ]
+        },
+        "candidate": {
+          "bytes": 72,
+          "slots": [
+            "NULL",
+            "NULL",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTV7StdExif": {
+        "stock": {
+          "bytes": 48,
+          "slots": [
+            "_ZN7StdExifD1Ev",
+            "_ZN7StdExifD0Ev",
+            "INLINE:20008052c0035fd6",
+            "_ZN7StdExif11sendCommandEiimi"
+          ]
+        },
+        "candidate": {
+          "bytes": 48,
+          "slots": [
+            "_ZN7StdExifD1Ev",
+            "_ZN7StdExifD0Ev",
+            "INLINE:20008052c0035fd6",
+            "_ZN7StdExif11sendCommandEiimi"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTV16DbgInfoContainer": {
+        "stock": {
+          "bytes": 56,
+          "slots": [
+            "_ZN16DbgInfoContainerD1Ev",
+            "_ZN16DbgInfoContainerD0Ev",
+            "_ZN16DbgInfoContainer11queryMemoryEjmi",
+            "_ZNK16DbgInfoContainer9setToExifEP12IBaseCamExif",
+            "_ZNK16DbgInfoContainer6copyToEP17IDbgInfoContainer"
+          ]
+        },
+        "candidate": {
+          "bytes": 56,
+          "slots": [
+            "_ZN16DbgInfoContainerD1Ev",
+            "_ZN16DbgInfoContainerD0Ev",
+            "_ZN16DbgInfoContainer11queryMemoryEjmi",
+            "_ZNK16DbgInfoContainer9setToExifEP12IBaseCamExif",
+            "_ZNK16DbgInfoContainer6copyToEP17IDbgInfoContainer"
+          ]
+        },
+        "equal": true
+      }
+    }
+  },
+  {
+    "module": "libcam.utils.sensorlistener",
+    "abi": "lib",
+    "sha256": "b7a62cbf76f14f4e6a6359d7e73f0ccda37133a3b8972aab1514b32a1a74e172",
+    "missing_consumer_imports": [],
+    "unresolved_imports": [],
+    "missing_dependencies": [],
+    "missing_stock_exports": [
+      "_ZNK7android6VectorINS_8String16EE10do_destroyEPvj",
+      "_ZNK7android6VectorINS_8String16EE12do_constructEPvj",
+      "_ZNK7android6VectorINS_8String16EE15do_move_forwardEPvPKvj",
+      "_ZNK7android6VectorINS_8String16EE16do_move_backwardEPvPKvj",
+      "_ZNK7android6VectorINS_8String16EE7do_copyEPvPKvj",
+      "_ZNK7android6VectorINS_8String16EE8do_splatEPvPKvj",
+      "_ZNSt3__118__tree_left_rotateIPNS_16__tree_node_baseIPvEEEEvT_",
+      "_ZNSt3__119__tree_right_rotateIPNS_16__tree_node_baseIPvEEEEvT_",
+      "_ZNSt3__127__tree_balance_after_insertIPNS_16__tree_node_baseIPvEEEEvT_S5_",
+      "_ZNSt3__16__treeINS_12__value_typeIN7android8String16EPNS2_13SensorManagerEEENS_19__map_value_compareIS3_S6_NS_4lessIS3_EELb1EEENS_9allocatorIS6_EEE15__insert_uniqueINS_4pairIS3_S5_EEEENSF_INS_15__tree_iteratorIS6_PNS_11__tree_nodeIS6_PvEEiEEbEEOT_",
+      "_ZTVN7android6VectorINS_8String16EEE"
+    ],
+    "virtual_tables": {
+      "_ZTV17SensorListenerImp": {
+        "stock": {
+          "bytes": 48,
+          "slots": [
+            "_ZN17SensorListenerImpD1Ev",
+            "_ZN17SensorListenerImpD0Ev",
+            "_ZN17SensorListenerImp15destroyInstanceEv",
+            "_ZN17SensorListenerImp11setListenerEPFv12ASensorEventE",
+            "_ZN17SensorListenerImp12enableSensorEN14SensorListener14SensorTypeEnumEj",
+            "_ZN17SensorListenerImp13disableSensorEN14SensorListener14SensorTypeEnumE",
+            "_ZN17SensorListenerImp4initEv",
+            "_ZN17SensorListenerImp6uninitEv",
+            "_ZN17SensorListenerImp9getEventsEv",
+            "_ZN17SensorListenerImp9isSupportEv"
+          ]
+        },
+        "candidate": {
+          "bytes": 48,
+          "slots": [
+            "_ZN17SensorListenerImpD1Ev",
+            "_ZN17SensorListenerImpD0Ev",
+            "_ZN17SensorListenerImp15destroyInstanceEv",
+            "_ZN17SensorListenerImp11setListenerEPFv12ASensorEventE",
+            "_ZN17SensorListenerImp12enableSensorEN14SensorListener14SensorTypeEnumEj",
+            "_ZN17SensorListenerImp13disableSensorEN14SensorListener14SensorTypeEnumE",
+            "_ZN17SensorListenerImp4initEv",
+            "_ZN17SensorListenerImp6uninitEv",
+            "_ZN17SensorListenerImp9getEventsEv",
+            "_ZN17SensorListenerImp9isSupportEv"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTV23SensorListenerImpThread": {
+        "stock": {
+          "bytes": 88,
+          "slots": [
+            "NULL",
+            "INLINE:02210022",
+            "INLINE:10b50446",
+            "_ZN7android6Thread3runEPKcij",
+            "_ZN7android6Thread11requestExitEv",
+            "INLINE:1fb50024",
+            "INLINE:07b50022",
+            "NULL",
+            "NULL",
+            "NULL",
+            "NULL",
+            "UNRESOLVED",
+            "UNRESOLVED",
+            "NULL",
+            "INLINE:036853f8",
+            "INLINE:036853f8",
+            "_ZN7android7RefBase10onFirstRefEv",
+            "_ZN7android7RefBase15onLastStrongRefEPKv",
+            "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+            "_ZN7android7RefBase13onLastWeakRefEPKv"
+          ]
+        },
+        "candidate": {
+          "bytes": 88,
+          "slots": [
+            "NULL",
+            "INLINE:02210022",
+            "INLINE:10b50446",
+            "_ZN7android6Thread3runEPKcij",
+            "_ZN7android6Thread11requestExitEv",
+            "INLINE:1fb50024",
+            "INLINE:07b50022",
+            "NULL",
+            "NULL",
+            "NULL",
+            "NULL",
+            "UNRESOLVED",
+            "UNRESOLVED",
+            "NULL",
+            "INLINE:036853f8",
+            "INLINE:036853f8",
+            "_ZN7android7RefBase10onFirstRefEv",
+            "_ZN7android7RefBase15onLastStrongRefEPKv",
+            "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+            "_ZN7android7RefBase13onLastWeakRefEPKv"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTV14SensorListener": {
+        "stock": {
+          "bytes": 32,
+          "slots": [
+            "NULL",
+            "NULL",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual"
+          ]
+        },
+        "candidate": {
+          "bytes": 32,
+          "slots": [
+            "NULL",
+            "NULL",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual"
+          ]
+        },
+        "equal": true
+      }
+    }
+  },
+  {
+    "module": "libcam.utils.sensorlistener",
+    "abi": "lib64",
+    "sha256": "f4133cb0f7378f0da119351cd766081bb424a44d7b9d311b66abab9ab992431d",
+    "missing_consumer_imports": [],
+    "unresolved_imports": [],
+    "missing_dependencies": [],
+    "missing_stock_exports": [
+      "_ZNK7android6VectorINS_8String16EE10do_destroyEPvm",
+      "_ZNK7android6VectorINS_8String16EE12do_constructEPvm",
+      "_ZNK7android6VectorINS_8String16EE15do_move_forwardEPvPKvm",
+      "_ZNK7android6VectorINS_8String16EE16do_move_backwardEPvPKvm",
+      "_ZNK7android6VectorINS_8String16EE7do_copyEPvPKvm",
+      "_ZNK7android6VectorINS_8String16EE8do_splatEPvPKvm",
+      "_ZNSt3__118__tree_left_rotateIPNS_16__tree_node_baseIPvEEEEvT_",
+      "_ZNSt3__119__tree_right_rotateIPNS_16__tree_node_baseIPvEEEEvT_",
+      "_ZNSt3__127__tree_balance_after_insertIPNS_16__tree_node_baseIPvEEEEvT_S5_",
+      "_ZNSt3__16__treeINS_12__value_typeIN7android8String16EPNS2_13SensorManagerEEENS_19__map_value_compareIS3_S6_NS_4lessIS3_EELb1EEENS_9allocatorIS6_EEE15__insert_uniqueINS_4pairIS3_S5_EEEENSF_INS_15__tree_iteratorIS6_PNS_11__tree_nodeIS6_PvEElEEbEEOT_",
+      "_ZTVN7android6VectorINS_8String16EEE"
+    ],
+    "virtual_tables": {
+      "_ZTV17SensorListenerImp": {
+        "stock": {
+          "bytes": 96,
+          "slots": [
+            "_ZN17SensorListenerImpD1Ev",
+            "_ZN17SensorListenerImpD0Ev",
+            "_ZN17SensorListenerImp15destroyInstanceEv",
+            "_ZN17SensorListenerImp11setListenerEPFv12ASensorEventE",
+            "_ZN17SensorListenerImp12enableSensorEN14SensorListener14SensorTypeEnumEj",
+            "_ZN17SensorListenerImp13disableSensorEN14SensorListener14SensorTypeEnumE",
+            "_ZN17SensorListenerImp4initEv",
+            "_ZN17SensorListenerImp6uninitEv",
+            "_ZN17SensorListenerImp9getEventsEv",
+            "_ZN17SensorListenerImp9isSupportEv"
+          ]
+        },
+        "candidate": {
+          "bytes": 96,
+          "slots": [
+            "_ZN17SensorListenerImpD1Ev",
+            "_ZN17SensorListenerImpD0Ev",
+            "_ZN17SensorListenerImp15destroyInstanceEv",
+            "_ZN17SensorListenerImp11setListenerEPFv12ASensorEventE",
+            "_ZN17SensorListenerImp12enableSensorEN14SensorListener14SensorTypeEnumEj",
+            "_ZN17SensorListenerImp13disableSensorEN14SensorListener14SensorTypeEnumE",
+            "_ZN17SensorListenerImp4initEv",
+            "_ZN17SensorListenerImp6uninitEv",
+            "_ZN17SensorListenerImp9getEventsEv",
+            "_ZN17SensorListenerImp9isSupportEv"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTV23SensorListenerImpThread": {
+        "stock": {
+          "bytes": 176,
+          "slots": [
+            "NULL",
+            "INLINE:fd7bbea9820000f0",
+            "INLINE:fd7bbea9820000f0",
+            "_ZN7android6Thread3runEPKcim",
+            "_ZN7android6Thread11requestExitEv",
+            "INLINE:fd7bbea902008052",
+            "INLINE:fd7bbfa9020080d2",
+            "NULL",
+            "NULL",
+            "NULL",
+            "NULL",
+            "UNRESOLVED",
+            "UNRESOLVED",
+            "NULL",
+            "INLINE:100040f911825ef8",
+            "INLINE:100040f911825ef8",
+            "_ZN7android7RefBase10onFirstRefEv",
+            "_ZN7android7RefBase15onLastStrongRefEPKv",
+            "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+            "_ZN7android7RefBase13onLastWeakRefEPKv"
+          ]
+        },
+        "candidate": {
+          "bytes": 176,
+          "slots": [
+            "NULL",
+            "INLINE:fd7bbea9820000d0",
+            "INLINE:fd7bbea9820000d0",
+            "_ZN7android6Thread3runEPKcim",
+            "_ZN7android6Thread11requestExitEv",
+            "INLINE:fd7bbea902008052",
+            "INLINE:fd7bbfa9020080d2",
+            "NULL",
+            "NULL",
+            "NULL",
+            "NULL",
+            "UNRESOLVED",
+            "UNRESOLVED",
+            "NULL",
+            "INLINE:100040f911825ef8",
+            "INLINE:100040f911825ef8",
+            "_ZN7android7RefBase10onFirstRefEv",
+            "_ZN7android7RefBase15onLastStrongRefEPKv",
+            "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+            "_ZN7android7RefBase13onLastWeakRefEPKv"
+          ]
+        },
+        "equal": false
+      },
+      "_ZTV14SensorListener": {
+        "stock": {
+          "bytes": 64,
+          "slots": [
+            "NULL",
+            "NULL",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual"
+          ]
+        },
+        "candidate": {
+          "bytes": 64,
+          "slots": [
+            "NULL",
+            "NULL",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual"
+          ]
+        },
+        "equal": true
+      }
+    }
+  },
+  {
+    "module": "libcam.metadata",
+    "abi": "lib",
+    "sha256": "9edccccd02b7bf6a76be62dab4eafec947d8188492f7f2599a1a128491859b5a",
+    "missing_consumer_imports": [],
+    "unresolved_imports": [],
+    "missing_dependencies": [],
+    "missing_stock_exports": [],
+    "virtual_tables": {
+      "_ZTVN5NSCam15IMetadataTagSet11ImplementorE": {
+        "stock": {
+          "bytes": 40,
+          "slots": [
+            "INLINE:38b50446",
+            "INLINE:10b50446",
+            "INLINE:73b50023",
+            "INLINE:73b50023",
+            "INLINE:2de9f043",
+            "INLINE:f7b51746",
+            "INLINE:0b1e13b5",
+            "INLINE:0b1e13b5"
+          ]
+        },
+        "candidate": {
+          "bytes": 40,
+          "slots": [
+            "INLINE:38b50446",
+            "INLINE:10b50446",
+            "INLINE:73b50023",
+            "INLINE:73b50023",
+            "INLINE:2de9f043",
+            "INLINE:f7b51746",
+            "INLINE:0b1e13b5",
+            "INLINE:0b1e13b5"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTV24DefaultMetadataTagSetImp": {
+        "stock": {
+          "bytes": 20,
+          "slots": [
+            "INLINE:054b10b5",
+            "INLINE:10b50446",
+            "_ZNK24DefaultMetadataTagSetImp9getTagSetEv"
+          ]
+        },
+        "candidate": {
+          "bytes": 20,
+          "slots": [
+            "INLINE:054b10b5",
+            "INLINE:10b50446",
+            "_ZNK24DefaultMetadataTagSetImp9getTagSetEv"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTVN5NSCam9IMetadata6IEntry11ImplementorE": {
+        "stock": {
+          "bytes": 192,
+          "slots": [
+            "_ZN5NSCam9IMetadata6IEntry11ImplementorD1Ev",
+            "_ZN5NSCam9IMetadata6IEntry11ImplementorD0Ev",
+            "_ZNK5NSCam9IMetadata6IEntry11Implementor3tagEv",
+            "_ZNK5NSCam9IMetadata6IEntry11Implementor4typeEv",
+            "_ZNK5NSCam9IMetadata6IEntry11Implementor7isEmptyEv",
+            "_ZNK5NSCam9IMetadata6IEntry11Implementor5countEv",
+            "_ZNK5NSCam9IMetadata6IEntry11Implementor8capacityEv",
+            "_ZN5NSCam9IMetadata6IEntry11Implementor11setCapacityEj",
+            "_ZN5NSCam9IMetadata6IEntry11Implementor5clearEv",
+            "_ZN5NSCam9IMetadata6IEntry11Implementor8removeAtEj",
+            "INLINE:03460022",
+            "INLINE:0c3006f0",
+            "INLINE:00690844",
+            "INLINE:01232030",
+            "INLINE:203006f0",
+            "INLINE:406a00eb",
+            "INLINE:03460222",
+            "INLINE:343006f0",
+            "INLINE:806b00eb",
+            "INLINE:03460322",
+            "INLINE:483006f0",
+            "INLINE:c06c00eb",
+            "INLINE:03460422",
+            "INLINE:5c3006f0",
+            "INLINE:006e00eb",
+            "INLINE:03460522",
+            "INLINE:703006f0",
+            "INLINE:406f00eb",
+            "INLINE:03460622",
+            "INLINE:843006f0",
+            "INLINE:d0f88800",
+            "INLINE:03460722",
+            "INLINE:983006f0",
+            "INLINE:d0f89c00",
+            "INLINE:03460822",
+            "INLINE:ac3006f0",
+            "INLINE:d0f8b000",
+            "INLINE:03460922",
+            "INLINE:c03006f0",
+            "INLINE:d0f8c400",
+            "INLINE:03460a22",
+            "INLINE:d43006f0",
+            "INLINE:d0f8d800",
+            "INLINE:03460b22",
+            "INLINE:e83006f0",
+            "INLINE:d0f8ec30"
+          ]
+        },
+        "candidate": {
+          "bytes": 192,
+          "slots": [
+            "_ZN5NSCam9IMetadata6IEntry11ImplementorD1Ev",
+            "_ZN5NSCam9IMetadata6IEntry11ImplementorD0Ev",
+            "_ZNK5NSCam9IMetadata6IEntry11Implementor3tagEv",
+            "_ZNK5NSCam9IMetadata6IEntry11Implementor4typeEv",
+            "_ZNK5NSCam9IMetadata6IEntry11Implementor7isEmptyEv",
+            "_ZNK5NSCam9IMetadata6IEntry11Implementor5countEv",
+            "_ZNK5NSCam9IMetadata6IEntry11Implementor8capacityEv",
+            "_ZN5NSCam9IMetadata6IEntry11Implementor11setCapacityEj",
+            "_ZN5NSCam9IMetadata6IEntry11Implementor5clearEv",
+            "_ZN5NSCam9IMetadata6IEntry11Implementor8removeAtEj",
+            "INLINE:03460022",
+            "INLINE:0c3006f0",
+            "INLINE:00690844",
+            "INLINE:01232030",
+            "INLINE:203006f0",
+            "INLINE:406a00eb",
+            "INLINE:03460222",
+            "INLINE:343006f0",
+            "INLINE:806b00eb",
+            "INLINE:03460322",
+            "INLINE:483006f0",
+            "INLINE:c06c00eb",
+            "INLINE:03460422",
+            "INLINE:5c3006f0",
+            "INLINE:006e00eb",
+            "INLINE:03460522",
+            "INLINE:703006f0",
+            "INLINE:406f00eb",
+            "INLINE:03460622",
+            "INLINE:843006f0",
+            "INLINE:d0f88800",
+            "INLINE:03460722",
+            "INLINE:983006f0",
+            "INLINE:d0f89c00",
+            "INLINE:03460822",
+            "INLINE:ac3006f0",
+            "INLINE:d0f8b000",
+            "INLINE:03460922",
+            "INLINE:c03006f0",
+            "INLINE:d0f8c400",
+            "INLINE:03460a22",
+            "INLINE:d43006f0",
+            "INLINE:d0f8d800",
+            "INLINE:03460b22",
+            "INLINE:e83006f0",
+            "INLINE:d0f8ec30"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTVN5NSCam9IMetadata6MemoryE": {
+        "stock": {
+          "bytes": 40,
+          "slots": [
+            "INLINE:054b10b5",
+            "INLINE:10b50446",
+            "_ZNK7android6VectorIhE12do_constructEPvj",
+            "_ZNK7android6VectorIhE10do_destroyEPvj",
+            "_ZNK7android6VectorIhE7do_copyEPvPKvj",
+            "_ZNK7android6VectorIhE8do_splatEPvPKvj",
+            "_ZNK7android6VectorIhE15do_move_forwardEPvPKvj",
+            "_ZNK7android6VectorIhE16do_move_backwardEPvPKvj"
+          ]
+        },
+        "candidate": {
+          "bytes": 40,
+          "slots": [
+            "INLINE:054b10b5",
+            "INLINE:10b50446",
+            "_ZNK7android6VectorIhE12do_constructEPvj",
+            "_ZNK7android6VectorIhE10do_destroyEPvj",
+            "_ZNK7android6VectorIhE7do_copyEPvPKvj",
+            "_ZNK7android6VectorIhE8do_splatEPvPKvj",
+            "_ZNK7android6VectorIhE15do_move_forwardEPvPKvj",
+            "_ZNK7android6VectorIhE16do_move_backwardEPvPKvj"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTV7TagInfo": {
+        "stock": {
+          "bytes": 72,
+          "slots": [
+            "NULL",
+            "INLINE:02210022",
+            "INLINE:10b50446",
+            "NULL",
+            "NULL",
+            "NULL",
+            "NULL",
+            "UNRESOLVED",
+            "UNRESOLVED",
+            "NULL",
+            "INLINE:036853f8",
+            "INLINE:036853f8",
+            "_ZN7android7RefBase10onFirstRefEv",
+            "_ZN7android7RefBase15onLastStrongRefEPKv",
+            "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+            "_ZN7android7RefBase13onLastWeakRefEPKv"
+          ]
+        },
+        "candidate": {
+          "bytes": 72,
+          "slots": [
+            "NULL",
+            "INLINE:02210022",
+            "INLINE:10b50446",
+            "NULL",
+            "NULL",
+            "NULL",
+            "NULL",
+            "UNRESOLVED",
+            "UNRESOLVED",
+            "NULL",
+            "INLINE:036853f8",
+            "INLINE:036853f8",
+            "_ZN7android7RefBase10onFirstRefEv",
+            "_ZN7android7RefBase15onLastStrongRefEPKv",
+            "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+            "_ZN7android7RefBase13onLastWeakRefEPKv"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTVN5NSCam18IMetadataConverterE": {
+        "stock": {
+          "bytes": 96,
+          "slots": [
+            "NULL",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "NULL",
+            "NULL",
+            "NULL",
+            "NULL",
+            "NULL",
+            "NULL",
+            "UNRESOLVED",
+            "UNRESOLVED",
+            "NULL",
+            "NULL",
+            "NULL",
+            "_ZN7android7RefBase10onFirstRefEv",
+            "_ZN7android7RefBase15onLastStrongRefEPKv",
+            "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+            "_ZN7android7RefBase13onLastWeakRefEPKv"
+          ]
+        },
+        "candidate": {
+          "bytes": 96,
+          "slots": [
+            "NULL",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "__cxa_pure_virtual",
+            "NULL",
+            "NULL",
+            "NULL",
+            "NULL",
+            "NULL",
+            "NULL",
+            "UNRESOLVED",
+            "UNRESOLVED",
+            "NULL",
+            "NULL",
+            "NULL",
+            "_ZN7android7RefBase10onFirstRefEv",
+            "_ZN7android7RefBase15onLastStrongRefEPKv",
+            "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+            "_ZN7android7RefBase13onLastWeakRefEPKv"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTVN5NSCam9IMetadata6IEntryE": {
+        "stock": {
+          "bytes": 192,
+          "slots": [
+            "_ZN5NSCam9IMetadata6IEntryD1Ev",
+            "_ZN5NSCam9IMetadata6IEntryD0Ev",
+            "_ZNK5NSCam9IMetadata6IEntry3tagEv",
+            "_ZNK5NSCam9IMetadata6IEntry4typeEv",
+            "_ZNK5NSCam9IMetadata6IEntry7isEmptyEv",
+            "_ZNK5NSCam9IMetadata6IEntry5countEv",
+            "_ZNK5NSCam9IMetadata6IEntry8capacityEv",
+            "_ZN5NSCam9IMetadata6IEntry11setCapacityEj",
+            "_ZN5NSCam9IMetadata6IEntry5clearEv",
+            "_ZN5NSCam9IMetadata6IEntry8removeAtEj",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKhNS_9Type2TypeIhEE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeIhEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeIhEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKiNS_9Type2TypeIiEE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeIiEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeIiEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKfNS_9Type2TypeIfEE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeIfEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeIfEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKxNS_9Type2TypeIxEE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeIxEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeIxEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKyNS_9Type2TypeIyEE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeIyEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeIyEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKdNS_9Type2TypeIdEE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeIdEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeIdEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKNS_9MRationalENS_9Type2TypeIS2_EE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeINS_9MRationalEEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeINS_9MRationalEEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKNS_6MPointENS_9Type2TypeIS2_EE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeINS_6MPointEEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeINS_6MPointEEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKNS_5MSizeENS_9Type2TypeIS2_EE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeINS_5MSizeEEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeINS_5MSizeEEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKNS_5MRectENS_9Type2TypeIS2_EE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeINS_5MRectEEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeINS_5MRectEEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKS0_NS_9Type2TypeIS0_EE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeIS0_EE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeIS0_EE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKNS0_6MemoryENS_9Type2TypeIS2_EE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeINS0_6MemoryEEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeINS0_6MemoryEEE"
+          ]
+        },
+        "candidate": {
+          "bytes": 192,
+          "slots": [
+            "_ZN5NSCam9IMetadata6IEntryD1Ev",
+            "_ZN5NSCam9IMetadata6IEntryD0Ev",
+            "_ZNK5NSCam9IMetadata6IEntry3tagEv",
+            "_ZNK5NSCam9IMetadata6IEntry4typeEv",
+            "_ZNK5NSCam9IMetadata6IEntry7isEmptyEv",
+            "_ZNK5NSCam9IMetadata6IEntry5countEv",
+            "_ZNK5NSCam9IMetadata6IEntry8capacityEv",
+            "_ZN5NSCam9IMetadata6IEntry11setCapacityEj",
+            "_ZN5NSCam9IMetadata6IEntry5clearEv",
+            "_ZN5NSCam9IMetadata6IEntry8removeAtEj",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKhNS_9Type2TypeIhEE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeIhEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeIhEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKiNS_9Type2TypeIiEE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeIiEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeIiEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKfNS_9Type2TypeIfEE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeIfEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeIfEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKxNS_9Type2TypeIxEE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeIxEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeIxEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKyNS_9Type2TypeIyEE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeIyEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeIyEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKdNS_9Type2TypeIdEE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeIdEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeIdEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKNS_9MRationalENS_9Type2TypeIS2_EE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeINS_9MRationalEEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeINS_9MRationalEEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKNS_6MPointENS_9Type2TypeIS2_EE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeINS_6MPointEEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeINS_6MPointEEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKNS_5MSizeENS_9Type2TypeIS2_EE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeINS_5MSizeEEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeINS_5MSizeEEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKNS_5MRectENS_9Type2TypeIS2_EE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeINS_5MRectEEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeINS_5MRectEEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKS0_NS_9Type2TypeIS0_EE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeIS0_EE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeIS0_EE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKNS0_6MemoryENS_9Type2TypeIS2_EE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeINS0_6MemoryEEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeINS0_6MemoryEEE"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTVN5NSCam9IMetadata11ImplementorE": {
+        "stock": {
+          "bytes": 64,
+          "slots": [
+            "_ZN5NSCam9IMetadata11ImplementorD1Ev",
+            "_ZN5NSCam9IMetadata11ImplementorD0Ev",
+            "_ZNK5NSCam9IMetadata11Implementor7isEmptyEv",
+            "_ZNK5NSCam9IMetadata11Implementor5countEv",
+            "_ZN5NSCam9IMetadata11Implementor5clearEv",
+            "_ZN5NSCam9IMetadata11Implementor6removeEj",
+            "_ZN5NSCam9IMetadata11Implementor4sortEv",
+            "_ZN5NSCam9IMetadata11Implementor6updateEjRKNS0_6IEntryE",
+            "_ZN5NSCam9IMetadata11Implementor12editEntryForEj",
+            "_ZNK5NSCam9IMetadata11Implementor8entryForEj",
+            "_ZN5NSCam9IMetadata11Implementor11editEntryAtEj",
+            "_ZNK5NSCam9IMetadata11Implementor7entryAtEj",
+            "_ZN5NSCam9IMetadata11Implementor7flattenERN7android7String8E",
+            "_ZN5NSCam9IMetadata11Implementor9unflattenERN7android7String8E"
+          ]
+        },
+        "candidate": {
+          "bytes": 64,
+          "slots": [
+            "_ZN5NSCam9IMetadata11ImplementorD1Ev",
+            "_ZN5NSCam9IMetadata11ImplementorD0Ev",
+            "_ZNK5NSCam9IMetadata11Implementor7isEmptyEv",
+            "_ZNK5NSCam9IMetadata11Implementor5countEv",
+            "_ZN5NSCam9IMetadata11Implementor5clearEv",
+            "_ZN5NSCam9IMetadata11Implementor6removeEj",
+            "_ZN5NSCam9IMetadata11Implementor4sortEv",
+            "_ZN5NSCam9IMetadata11Implementor6updateEjRKNS0_6IEntryE",
+            "_ZN5NSCam9IMetadata11Implementor12editEntryForEj",
+            "_ZNK5NSCam9IMetadata11Implementor8entryForEj",
+            "_ZN5NSCam9IMetadata11Implementor11editEntryAtEj",
+            "_ZNK5NSCam9IMetadata11Implementor7entryAtEj",
+            "_ZN5NSCam9IMetadata11Implementor7flattenERN7android7String8E",
+            "_ZN5NSCam9IMetadata11Implementor9unflattenERN7android7String8E"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTVN5NSCam15IMetadataTagSetE": {
+        "stock": {
+          "bytes": 40,
+          "slots": [
+            "_ZN5NSCam15IMetadataTagSetD1Ev",
+            "_ZN5NSCam15IMetadataTagSetD0Ev",
+            "_ZNK5NSCam15IMetadataTagSet7getTypeEj",
+            "_ZNK5NSCam15IMetadataTagSet7getNameEj",
+            "_ZN5NSCam15IMetadataTagSet6addTagEjPKci",
+            "_ZN5NSCam15IMetadataTagSet9addTagMapEjj",
+            "_ZNK5NSCam15IMetadataTagSet9getMtkTagEj",
+            "_ZNK5NSCam15IMetadataTagSet13getAndroidTagEj"
+          ]
+        },
+        "candidate": {
+          "bytes": 40,
+          "slots": [
+            "_ZN5NSCam15IMetadataTagSetD1Ev",
+            "_ZN5NSCam15IMetadataTagSetD0Ev",
+            "_ZNK5NSCam15IMetadataTagSet7getTypeEj",
+            "_ZNK5NSCam15IMetadataTagSet7getNameEj",
+            "_ZN5NSCam15IMetadataTagSet6addTagEjPKci",
+            "_ZN5NSCam15IMetadataTagSet9addTagMapEjj",
+            "_ZNK5NSCam15IMetadataTagSet9getMtkTagEj",
+            "_ZNK5NSCam15IMetadataTagSet13getAndroidTagEj"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTVN5NSCam22IDefaultMetadataTagSetE": {
+        "stock": {
+          "bytes": 20,
+          "slots": [
+            "NULL",
+            "NULL",
+            "__cxa_pure_virtual"
+          ]
+        },
+        "candidate": {
+          "bytes": 20,
+          "slots": [
+            "NULL",
+            "NULL",
+            "__cxa_pure_virtual"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTVN5NSCam9IMetadataE": {
+        "stock": {
+          "bytes": 64,
+          "slots": [
+            "_ZN5NSCam9IMetadataD1Ev",
+            "_ZN5NSCam9IMetadataD0Ev",
+            "_ZNK5NSCam9IMetadata7isEmptyEv",
+            "_ZNK5NSCam9IMetadata5countEv",
+            "_ZN5NSCam9IMetadata5clearEv",
+            "_ZN5NSCam9IMetadata6removeEj",
+            "_ZN5NSCam9IMetadata4sortEv",
+            "_ZN5NSCam9IMetadata6updateEjRKNS0_6IEntryE",
+            "_ZN5NSCam9IMetadata12editEntryForEj",
+            "_ZNK5NSCam9IMetadata8entryForEj",
+            "_ZN5NSCam9IMetadata11editEntryAtEj",
+            "_ZNK5NSCam9IMetadata7entryAtEj",
+            "_ZN5NSCam9IMetadata7flattenERN7android7String8E",
+            "_ZN5NSCam9IMetadata9unflattenERN7android7String8E"
+          ]
+        },
+        "candidate": {
+          "bytes": 64,
+          "slots": [
+            "_ZN5NSCam9IMetadataD1Ev",
+            "_ZN5NSCam9IMetadataD0Ev",
+            "_ZNK5NSCam9IMetadata7isEmptyEv",
+            "_ZNK5NSCam9IMetadata5countEv",
+            "_ZN5NSCam9IMetadata5clearEv",
+            "_ZN5NSCam9IMetadata6removeEj",
+            "_ZN5NSCam9IMetadata4sortEv",
+            "_ZN5NSCam9IMetadata6updateEjRKNS0_6IEntryE",
+            "_ZN5NSCam9IMetadata12editEntryForEj",
+            "_ZNK5NSCam9IMetadata8entryForEj",
+            "_ZN5NSCam9IMetadata11editEntryAtEj",
+            "_ZNK5NSCam9IMetadata7entryAtEj",
+            "_ZN5NSCam9IMetadata7flattenERN7android7String8E",
+            "_ZN5NSCam9IMetadata9unflattenERN7android7String8E"
+          ]
+        },
+        "equal": true
+      }
+    }
+  },
+  {
+    "module": "libcam.metadata",
+    "abi": "lib64",
+    "sha256": "0ccef2ad75b10e231e78d0230bb133c97e8a18c3c18f6f611f6b084332c9fefa",
+    "missing_consumer_imports": [],
+    "unresolved_imports": [],
+    "missing_dependencies": [],
+    "missing_stock_exports": [],
+    "virtual_tables": {
+      "_ZTVN5NSCam15IMetadataTagSet11ImplementorE": {
+        "stock": {
+          "bytes": 80,
+          "slots": [
+            "INLINE:fd7bbda9e10000b0",
+            "INLINE:fd7bbda9e10000b0",
+            "INLINE:fd7bbca9fd030091",
+            "INLINE:fd7bbca9fd030091",
+            "INLINE:fd7bb9a9fd030091",
+            "INLINE:fd7bbba9fd030091",
+            "INLINE:fd7bbda9fd030091",
+            "INLINE:fd7bbda9fd030091"
+          ]
+        },
+        "candidate": {
+          "bytes": 80,
+          "slots": [
+            "INLINE:fd7bbda9e10000b0",
+            "INLINE:fd7bbda9e1000090",
+            "INLINE:fd7bbca9fd030091",
+            "INLINE:fd7bbca9fd030091",
+            "INLINE:fd7bb9a9fd030091",
+            "INLINE:fd7bbba9fd030091",
+            "INLINE:fd7bbda9fd030091",
+            "INLINE:fd7bbda9fd030091"
+          ]
+        },
+        "equal": false
+      },
+      "_ZTV24DefaultMetadataTagSetImp": {
+        "stock": {
+          "bytes": 40,
+          "slots": [
+            "INLINE:e10000b022f047f9",
+            "INLINE:e10000b0fd7bbea9",
+            "_ZNK24DefaultMetadataTagSetImp9getTagSetEv"
+          ]
+        },
+        "candidate": {
+          "bytes": 40,
+          "slots": [
+            "INLINE:e100009022f047f9",
+            "INLINE:e1000090fd7bbea9",
+            "_ZNK24DefaultMetadataTagSetImp9getTagSetEv"
+          ]
+        },
+        "equal": false
+      },
+      "_ZTVN5NSCam9IMetadata6IEntry11ImplementorE": {
+        "stock": {
+          "bytes": 384,
+          "slots": [
+            "_ZN5NSCam9IMetadata6IEntry11ImplementorD1Ev",
+            "_ZN5NSCam9IMetadata6IEntry11ImplementorD0Ev",
+            "_ZNK5NSCam9IMetadata6IEntry11Implementor3tagEv",
+            "_ZNK5NSCam9IMetadata6IEntry11Implementor4typeEv",
+            "_ZNK5NSCam9IMetadata6IEntry11Implementor7isEmptyEv",
+            "_ZNK5NSCam9IMetadata6IEntry11Implementor5countEv",
+            "_ZNK5NSCam9IMetadata6IEntry11Implementor8capacityEv",
+            "_ZN5NSCam9IMetadata6IEntry11Implementor11setCapacityEj",
+            "_ZN5NSCam9IMetadata6IEntry11Implementor5clearEv",
+            "_ZN5NSCam9IMetadata6IEntry11Implementor8removeAtEj",
+            "INLINE:e40300aa230080d2",
+            "INLINE:00400091e103012a",
+            "INLINE:000c40f90040218b",
+            "INLINE:e40300aa25008052",
+            "INLINE:00e00091e103012a",
+            "INLINE:002040f90048218b",
+            "INLINE:e40300aa45008052",
+            "INLINE:00800191e103012a",
+            "INLINE:003440f90048218b",
+            "INLINE:e40300aa65008052",
+            "INLINE:00200291e103012a",
+            "INLINE:004840f9004c218b",
+            "INLINE:e40300aa85008052",
+            "INLINE:00c00291e103012a",
+            "INLINE:005c40f9004c218b",
+            "INLINE:e40300aaa5008052",
+            "INLINE:00600391e103012a",
+            "INLINE:007040f9004c218b",
+            "INLINE:e40300aac5008052",
+            "INLINE:00000491e103012a",
+            "INLINE:008440f9004c218b",
+            "INLINE:e40300aae5008052",
+            "INLINE:00a00491e103012a",
+            "INLINE:009840f9004c218b",
+            "INLINE:e40300aa05018052",
+            "INLINE:00400591e103012a",
+            "INLINE:00ac40f9004c218b",
+            "INLINE:e40300aa25018052",
+            "INLINE:00e00591e103012a",
+            "INLINE:00c040f9217c7cd3",
+            "INLINE:e40300aa45018052",
+            "INLINE:00800691e103012a",
+            "INLINE:00d440f9217c7cd3",
+            "INLINE:e40300aa65018052",
+            "INLINE:00200791e103012a",
+            "INLINE:e103012a00e840f9"
+          ]
+        },
+        "candidate": {
+          "bytes": 384,
+          "slots": [
+            "_ZN5NSCam9IMetadata6IEntry11ImplementorD1Ev",
+            "_ZN5NSCam9IMetadata6IEntry11ImplementorD0Ev",
+            "_ZNK5NSCam9IMetadata6IEntry11Implementor3tagEv",
+            "_ZNK5NSCam9IMetadata6IEntry11Implementor4typeEv",
+            "_ZNK5NSCam9IMetadata6IEntry11Implementor7isEmptyEv",
+            "_ZNK5NSCam9IMetadata6IEntry11Implementor5countEv",
+            "_ZNK5NSCam9IMetadata6IEntry11Implementor8capacityEv",
+            "_ZN5NSCam9IMetadata6IEntry11Implementor11setCapacityEj",
+            "_ZN5NSCam9IMetadata6IEntry11Implementor5clearEv",
+            "_ZN5NSCam9IMetadata6IEntry11Implementor8removeAtEj",
+            "INLINE:e40300aa230080d2",
+            "INLINE:00400091e103012a",
+            "INLINE:000c40f90040218b",
+            "INLINE:e40300aa25008052",
+            "INLINE:00e00091e103012a",
+            "INLINE:002040f90048218b",
+            "INLINE:e40300aa45008052",
+            "INLINE:00800191e103012a",
+            "INLINE:003440f90048218b",
+            "INLINE:e40300aa65008052",
+            "INLINE:00200291e103012a",
+            "INLINE:004840f9004c218b",
+            "INLINE:e40300aa85008052",
+            "INLINE:00c00291e103012a",
+            "INLINE:005c40f9004c218b",
+            "INLINE:e40300aaa5008052",
+            "INLINE:00600391e103012a",
+            "INLINE:007040f9004c218b",
+            "INLINE:e40300aac5008052",
+            "INLINE:00000491e103012a",
+            "INLINE:008440f9004c218b",
+            "INLINE:e40300aae5008052",
+            "INLINE:00a00491e103012a",
+            "INLINE:009840f9004c218b",
+            "INLINE:e40300aa05018052",
+            "INLINE:00400591e103012a",
+            "INLINE:00ac40f9004c218b",
+            "INLINE:e40300aa25018052",
+            "INLINE:00e00591e103012a",
+            "INLINE:00c040f9217c7cd3",
+            "INLINE:e40300aa45018052",
+            "INLINE:00800691e103012a",
+            "INLINE:00d440f9217c7cd3",
+            "INLINE:e40300aa65018052",
+            "INLINE:00200791e103012a",
+            "INLINE:e103012a00e840f9"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTVN5NSCam9IMetadata6MemoryE": {
+        "stock": {
+          "bytes": 80,
+          "slots": [
+            "INLINE:010100f0fd7bbea9",
+            "INLINE:010100f0fd7bbea9",
+            "_ZNK7android6VectorIhE12do_constructEPvm",
+            "_ZNK7android6VectorIhE10do_destroyEPvm",
+            "_ZNK7android6VectorIhE7do_copyEPvPKvm",
+            "_ZNK7android6VectorIhE8do_splatEPvPKvm",
+            "_ZNK7android6VectorIhE15do_move_forwardEPvPKvm",
+            "_ZNK7android6VectorIhE16do_move_backwardEPvPKvm"
+          ]
+        },
+        "candidate": {
+          "bytes": 80,
+          "slots": [
+            "INLINE:010100f0fd7bbea9",
+            "INLINE:010100f0fd7bbea9",
+            "_ZNK7android6VectorIhE12do_constructEPvm",
+            "_ZNK7android6VectorIhE10do_destroyEPvm",
+            "_ZNK7android6VectorIhE7do_copyEPvPKvm",
+            "_ZNK7android6VectorIhE8do_splatEPvPKvm",
+            "_ZNK7android6VectorIhE15do_move_forwardEPvPKvm",
+            "_ZNK7android6VectorIhE16do_move_backwardEPvPKvm"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTV7TagInfo": {
+        "stock": {
+          "bytes": 144,
+          "slots": [
+            "NULL",
+            "INLINE:fd7bbea9e10000b0",
+            "INLINE:fd7bbea9e10000b0",
+            "NULL",
+            "NULL",
+            "NULL",
+            "NULL",
+            "UNRESOLVED",
+            "UNRESOLVED",
+            "NULL",
+            "INLINE:100040f911825ef8",
+            "INLINE:100040f911825ef8",
+            "_ZN7android7RefBase10onFirstRefEv",
+            "_ZN7android7RefBase15onLastStrongRefEPKv",
+            "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+            "_ZN7android7RefBase13onLastWeakRefEPKv"
+          ]
+        },
+        "candidate": {
+          "bytes": 144,
+          "slots": [
+            "NULL",
+            "INLINE:fd7bbea9e10000b0",
+            "INLINE:fd7bbea9e10000b0",
+            "NULL",
+            "NULL",
+            "NULL",
+            "NULL",
+            "UNRESOLVED",
+            "UNRESOLVED",
+            "NULL",
+            "INLINE:100040f911825ef8",
+            "INLINE:100040f911825ef8",
+            "_ZN7android7RefBase10onFirstRefEv",
+            "_ZN7android7RefBase15onLastStrongRefEPKv",
+            "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+            "_ZN7android7RefBase13onLastWeakRefEPKv"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTVN5NSCam9IMetadata6IEntryE": {
+        "stock": {
+          "bytes": 384,
+          "slots": [
+            "_ZN5NSCam9IMetadata6IEntryD1Ev",
+            "_ZN5NSCam9IMetadata6IEntryD0Ev",
+            "_ZNK5NSCam9IMetadata6IEntry3tagEv",
+            "_ZNK5NSCam9IMetadata6IEntry4typeEv",
+            "_ZNK5NSCam9IMetadata6IEntry7isEmptyEv",
+            "_ZNK5NSCam9IMetadata6IEntry5countEv",
+            "_ZNK5NSCam9IMetadata6IEntry8capacityEv",
+            "_ZN5NSCam9IMetadata6IEntry11setCapacityEj",
+            "_ZN5NSCam9IMetadata6IEntry5clearEv",
+            "_ZN5NSCam9IMetadata6IEntry8removeAtEj",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKhNS_9Type2TypeIhEE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeIhEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeIhEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKiNS_9Type2TypeIiEE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeIiEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeIiEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKfNS_9Type2TypeIfEE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeIfEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeIfEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKlNS_9Type2TypeIlEE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeIlEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeIlEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKmNS_9Type2TypeImEE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeImEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeImEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKdNS_9Type2TypeIdEE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeIdEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeIdEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKNS_9MRationalENS_9Type2TypeIS2_EE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeINS_9MRationalEEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeINS_9MRationalEEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKNS_6MPointENS_9Type2TypeIS2_EE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeINS_6MPointEEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeINS_6MPointEEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKNS_5MSizeENS_9Type2TypeIS2_EE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeINS_5MSizeEEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeINS_5MSizeEEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKNS_5MRectENS_9Type2TypeIS2_EE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeINS_5MRectEEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeINS_5MRectEEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKS0_NS_9Type2TypeIS0_EE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeIS0_EE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeIS0_EE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKNS0_6MemoryENS_9Type2TypeIS2_EE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeINS0_6MemoryEEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeINS0_6MemoryEEE"
+          ]
+        },
+        "candidate": {
+          "bytes": 384,
+          "slots": [
+            "_ZN5NSCam9IMetadata6IEntryD1Ev",
+            "_ZN5NSCam9IMetadata6IEntryD0Ev",
+            "_ZNK5NSCam9IMetadata6IEntry3tagEv",
+            "_ZNK5NSCam9IMetadata6IEntry4typeEv",
+            "_ZNK5NSCam9IMetadata6IEntry7isEmptyEv",
+            "_ZNK5NSCam9IMetadata6IEntry5countEv",
+            "_ZNK5NSCam9IMetadata6IEntry8capacityEv",
+            "_ZN5NSCam9IMetadata6IEntry11setCapacityEj",
+            "_ZN5NSCam9IMetadata6IEntry5clearEv",
+            "_ZN5NSCam9IMetadata6IEntry8removeAtEj",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKhNS_9Type2TypeIhEE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeIhEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeIhEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKiNS_9Type2TypeIiEE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeIiEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeIiEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKfNS_9Type2TypeIfEE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeIfEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeIfEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKlNS_9Type2TypeIlEE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeIlEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeIlEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKmNS_9Type2TypeImEE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeImEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeImEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKdNS_9Type2TypeIdEE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeIdEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeIdEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKNS_9MRationalENS_9Type2TypeIS2_EE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeINS_9MRationalEEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeINS_9MRationalEEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKNS_6MPointENS_9Type2TypeIS2_EE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeINS_6MPointEEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeINS_6MPointEEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKNS_5MSizeENS_9Type2TypeIS2_EE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeINS_5MSizeEEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeINS_5MSizeEEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKNS_5MRectENS_9Type2TypeIS2_EE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeINS_5MRectEEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeINS_5MRectEEE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKS0_NS_9Type2TypeIS0_EE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeIS0_EE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeIS0_EE",
+            "_ZN5NSCam9IMetadata6IEntry9push_backERKNS0_6MemoryENS_9Type2TypeIS2_EE",
+            "_ZN5NSCam9IMetadata6IEntry10editItemAtEjNS_9Type2TypeINS0_6MemoryEEE",
+            "_ZNK5NSCam9IMetadata6IEntry6itemAtEjNS_9Type2TypeINS0_6MemoryEEE"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTVN5NSCam9IMetadata11ImplementorE": {
+        "stock": {
+          "bytes": 128,
+          "slots": [
+            "_ZN5NSCam9IMetadata11ImplementorD1Ev",
+            "_ZN5NSCam9IMetadata11ImplementorD0Ev",
+            "_ZNK5NSCam9IMetadata11Implementor7isEmptyEv",
+            "_ZNK5NSCam9IMetadata11Implementor5countEv",
+            "_ZN5NSCam9IMetadata11Implementor5clearEv",
+            "_ZN5NSCam9IMetadata11Implementor6removeEj",
+            "_ZN5NSCam9IMetadata11Implementor4sortEv",
+            "_ZN5NSCam9IMetadata11Implementor6updateEjRKNS0_6IEntryE",
+            "_ZN5NSCam9IMetadata11Implementor12editEntryForEj",
+            "_ZNK5NSCam9IMetadata11Implementor8entryForEj",
+            "_ZN5NSCam9IMetadata11Implementor11editEntryAtEj",
+            "_ZNK5NSCam9IMetadata11Implementor7entryAtEj",
+            "_ZN5NSCam9IMetadata11Implementor7flattenERN7android7String8E",
+            "_ZN5NSCam9IMetadata11Implementor9unflattenERN7android7String8E"
+          ]
+        },
+        "candidate": {
+          "bytes": 128,
+          "slots": [
+            "_ZN5NSCam9IMetadata11ImplementorD1Ev",
+            "_ZN5NSCam9IMetadata11ImplementorD0Ev",
+            "_ZNK5NSCam9IMetadata11Implementor7isEmptyEv",
+            "_ZNK5NSCam9IMetadata11Implementor5countEv",
+            "_ZN5NSCam9IMetadata11Implementor5clearEv",
+            "_ZN5NSCam9IMetadata11Implementor6removeEj",
+            "_ZN5NSCam9IMetadata11Implementor4sortEv",
+            "_ZN5NSCam9IMetadata11Implementor6updateEjRKNS0_6IEntryE",
+            "_ZN5NSCam9IMetadata11Implementor12editEntryForEj",
+            "_ZNK5NSCam9IMetadata11Implementor8entryForEj",
+            "_ZN5NSCam9IMetadata11Implementor11editEntryAtEj",
+            "_ZNK5NSCam9IMetadata11Implementor7entryAtEj",
+            "_ZN5NSCam9IMetadata11Implementor7flattenERN7android7String8E",
+            "_ZN5NSCam9IMetadata11Implementor9unflattenERN7android7String8E"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTVN5NSCam15IMetadataTagSetE": {
+        "stock": {
+          "bytes": 80,
+          "slots": [
+            "_ZN5NSCam15IMetadataTagSetD1Ev",
+            "_ZN5NSCam15IMetadataTagSetD0Ev",
+            "_ZNK5NSCam15IMetadataTagSet7getTypeEj",
+            "_ZNK5NSCam15IMetadataTagSet7getNameEj",
+            "_ZN5NSCam15IMetadataTagSet6addTagEjPKci",
+            "_ZN5NSCam15IMetadataTagSet9addTagMapEjj",
+            "_ZNK5NSCam15IMetadataTagSet9getMtkTagEj",
+            "_ZNK5NSCam15IMetadataTagSet13getAndroidTagEj"
+          ]
+        },
+        "candidate": {
+          "bytes": 80,
+          "slots": [
+            "_ZN5NSCam15IMetadataTagSetD1Ev",
+            "_ZN5NSCam15IMetadataTagSetD0Ev",
+            "_ZNK5NSCam15IMetadataTagSet7getTypeEj",
+            "_ZNK5NSCam15IMetadataTagSet7getNameEj",
+            "_ZN5NSCam15IMetadataTagSet6addTagEjPKci",
+            "_ZN5NSCam15IMetadataTagSet9addTagMapEjj",
+            "_ZNK5NSCam15IMetadataTagSet9getMtkTagEj",
+            "_ZNK5NSCam15IMetadataTagSet13getAndroidTagEj"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTVN5NSCam22IDefaultMetadataTagSetE": {
+        "stock": {
+          "bytes": 40,
+          "slots": [
+            "NULL",
+            "NULL",
+            "__cxa_pure_virtual"
+          ]
+        },
+        "candidate": {
+          "bytes": 40,
+          "slots": [
+            "NULL",
+            "NULL",
+            "__cxa_pure_virtual"
+          ]
+        },
+        "equal": true
+      },
+      "_ZTVN5NSCam9IMetadataE": {
+        "stock": {
+          "bytes": 128,
+          "slots": [
+            "_ZN5NSCam9IMetadataD1Ev",
+            "_ZN5NSCam9IMetadataD0Ev",
+            "_ZNK5NSCam9IMetadata7isEmptyEv",
+            "_ZNK5NSCam9IMetadata5countEv",
+            "_ZN5NSCam9IMetadata5clearEv",
+            "_ZN5NSCam9IMetadata6removeEj",
+            "_ZN5NSCam9IMetadata4sortEv",
+            "_ZN5NSCam9IMetadata6updateEjRKNS0_6IEntryE",
+            "_ZN5NSCam9IMetadata12editEntryForEj",
+            "_ZNK5NSCam9IMetadata8entryForEj",
+            "_ZN5NSCam9IMetadata11editEntryAtEj",
+            "_ZNK5NSCam9IMetadata7entryAtEj",
+            "_ZN5NSCam9IMetadata7flattenERN7android7String8E",
+            "_ZN5NSCam9IMetadata9unflattenERN7android7String8E"
+          ]
+        },
+        "candidate": {
+          "bytes": 128,
+          "slots": [
+            "_ZN5NSCam9IMetadataD1Ev",
+            "_ZN5NSCam9IMetadataD0Ev",
+            "_ZNK5NSCam9IMetadata7isEmptyEv",
+            "_ZNK5NSCam9IMetadata5countEv",
+            "_ZN5NSCam9IMetadata5clearEv",
+            "_ZN5NSCam9IMetadata6removeEj",
+            "_ZN5NSCam9IMetadata4sortEv",
+            "_ZN5NSCam9IMetadata6updateEjRKNS0_6IEntryE",
+            "_ZN5NSCam9IMetadata12editEntryForEj",
+            "_ZNK5NSCam9IMetadata8entryForEj",
+            "_ZN5NSCam9IMetadata11editEntryAtEj",
+            "_ZNK5NSCam9IMetadata7entryAtEj",
+            "_ZN5NSCam9IMetadata7flattenERN7android7String8E",
+            "_ZN5NSCam9IMetadata9unflattenERN7android7String8E"
+          ]
+        },
+        "equal": true
+      }
+    }
+  }
+]
