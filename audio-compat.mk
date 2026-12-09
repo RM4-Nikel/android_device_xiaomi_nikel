@@ -1,5 +1,5 @@
-# Pair the stock audio HAL with its matching parameter/configuration libraries.
-# Keep the ALPS implementations opt-in until speech/modem interoperability is verified.
+# Keep matching stock parser/settings logic for the validated primary HAL.
+# The private parser variant changes only custom XML path literals.
 NIKEL_USE_STOCK_AUDIO_SUPPORT_LIBRARIES ?= true
 ifeq ($(NIKEL_USE_STOCK_AUDIO_SUPPORT_LIBRARIES),true)
 PRODUCT_PACKAGES := $(filter-out libaudio_param_parser libaudiosetting,$(PRODUCT_PACKAGES))
@@ -18,6 +18,9 @@ PRODUCT_PACKAGES += audio.primary.mt6797
 PRODUCT_COPY_FILES_OVERRIDES += system/lib/hw/audio.primary.mt6797.so system/lib64/hw/audio.primary.mt6797.so
 endif
 ifeq ($(NIKEL_AUDIO_PRIVATE_TUNING),true)
+ifneq ($(NIKEL_USE_STOCK_AUDIO_SUPPORT_LIBRARIES),true)
+$(error NIKEL_AUDIO_PRIVATE_TUNING requires NIKEL_USE_STOCK_AUDIO_SUPPORT_LIBRARIES=true)
+endif
 PRODUCT_PACKAGES += nikel_audio_parser_private32 nikel_audio_parser_private64
 PRODUCT_COPY_FILES_OVERRIDES += system/lib/libaudio_param_parser.so system/lib64/libaudio_param_parser.so
 endif
