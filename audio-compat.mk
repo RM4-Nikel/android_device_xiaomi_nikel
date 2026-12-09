@@ -8,3 +8,16 @@ PRODUCT_COPY_FILES_OVERRIDES := $(filter-out \
     system/lib/libaudiosetting.so system/lib64/libaudiosetting.so, \
     $(PRODUCT_COPY_FILES_OVERRIDES))
 endif
+
+# ALPS product builds use the phone-validated primary provider. Explicit false
+# keeps stock primary audio available for rollback/product comparisons.
+NIKEL_BUILD_AUDIO_FROM_SOURCE ?= $(NIKEL_BUILD_ALPS_LIBRARIES)
+NIKEL_AUDIO_PRIVATE_TUNING ?= $(NIKEL_BUILD_AUDIO_FROM_SOURCE)
+ifeq ($(NIKEL_BUILD_AUDIO_FROM_SOURCE),true)
+PRODUCT_PACKAGES += audio.primary.mt6797
+PRODUCT_COPY_FILES_OVERRIDES += system/lib/hw/audio.primary.mt6797.so system/lib64/hw/audio.primary.mt6797.so
+endif
+ifeq ($(NIKEL_AUDIO_PRIVATE_TUNING),true)
+PRODUCT_PACKAGES += nikel_audio_parser_private32 nikel_audio_parser_private64
+PRODUCT_COPY_FILES_OVERRIDES += system/lib/libaudio_param_parser.so system/lib64/libaudio_param_parser.so
+endif
