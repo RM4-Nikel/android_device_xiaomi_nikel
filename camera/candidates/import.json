@@ -753,5 +753,75 @@
     "source_root": "ALPS mtkcam",
     "destination": "camera/candidates/sdk/alps-mtkcam/utils/include/mmp/mmp.h",
     "sha256": "8f849c8d8be3030fe490f980469b43916d6a024cf56d4ed0807d504900a18903"
+  },
+  {
+    "source": "feature/common/jpg/JPG1.0/JPGEffectHal.cpp",
+    "destination": "camera/candidates/batch4/jpg/feature/common/jpg/JPG1.0/JPGEffectHal.cpp",
+    "sha256": "0ecfe76fa16bbb3136ef21240feb7e2f4a44d4dd76a4798f051dfcdd9fcfaeb3"
+  },
+  {
+    "source": "feature/common/jpg/JPG1.0/JPG.h",
+    "destination": "camera/candidates/batch4/jpg/feature/common/jpg/JPG1.0/JPG.h",
+    "sha256": "482b781a9a5dfd159047a857e6981d658522d269e4c89a75fb2458d44d007985"
+  },
+  {
+    "source": "feature/common/jpg/JPG1.0/JPG.cpp",
+    "destination": "camera/candidates/batch4/jpg/feature/common/jpg/JPG1.0/JPG.cpp",
+    "sha256": "12079655188e14da21d073bf05dbcc5c9e5659f02d89918f88dab9fafd353c22"
+  },
+  {
+    "source": "feature/common/utility/utility_hal_base.cpp",
+    "destination": "camera/candidates/batch4/utility/feature/common/utility/utility_hal_base.cpp",
+    "sha256": "97f5c0c1d4c0568e0a5cd7d14faa10992f6d50a861966416813fff5dc8ea1636"
+  },
+  {
+    "source": "feature/common/utility/utility/MyDefs.h",
+    "destination": "camera/candidates/batch4/utility/feature/common/utility/utility/MyDefs.h",
+    "sha256": "4c782a40d6274042128ab5560f2dcde08b5efab31a1ef351aba618c61e9cac8f"
+  },
+  {
+    "source": "feature/common/utility/utility/utility_hal.cpp",
+    "destination": "camera/candidates/batch4/utility/feature/common/utility/utility/utility_hal.cpp",
+    "sha256": "d76711f5d1de03626be8b03e19660f3493233ff8511df48c05389227f164df1f"
+  },
+  {
+    "source": "feature/common/utility/utility/utility_hal.h",
+    "destination": "camera/candidates/batch4/utility/feature/common/utility/utility/utility_hal.h",
+    "sha256": "ba53f8dea19ad50dd1a909c39e68665de181c86996b7bbd53c615eaf6ddcef34"
+  },
+  {
+    "source": "feature/common/autorama/autorama_hal_base.cpp",
+    "destination": "camera/candidates/batch4/panorama/feature/common/autorama/autorama_hal_base.cpp",
+    "sha256": "ccd9c5184cfb438586e74a5026da2eb186202c703da6e78cc4214341bfe2f45b"
+  },
+  {
+    "source": "feature/common/autorama/autorama/autorama_hal.h",
+    "destination": "camera/candidates/batch4/panorama/feature/common/autorama/autorama/autorama_hal.h",
+    "sha256": "67da48e98410a455b2f07b91a8f9a29fdc2c668aa75eb838d83ce8b15109a610"
+  },
+  {
+    "source": "feature/common/autorama/autorama/autorama_hal.cpp",
+    "destination": "camera/candidates/batch4/panorama/feature/common/autorama/autorama/autorama_hal.cpp",
+    "sha256": "d0aaf70d2a483da76085154f25503f589dd4c400085f0a1228f9876fa543dc78"
+  },
+  {
+    "source": "feature/common/ObjectTracking/ot_hal.cpp",
+    "destination": "camera/candidates/batch4/ot/feature/common/ObjectTracking/ot_hal.cpp",
+    "sha256": "048c6dab1fd6ce8e54609439334d6b205b16211c93a35f4ec15f3d6db28757c5"
+  },
+  {
+    "source": "feature/common/ObjectTracking/ot_hal.h",
+    "destination": "camera/candidates/batch4/ot/feature/common/ObjectTracking/ot_hal.h",
+    "sha256": "c2a306b8d75d8df759a8ab697fedcac2f3ddb7918d390b829825c10d7b543fba"
+  },
+  {
+    "source": "feature/common/ObjectTracking/ObjectTracking.cpp",
+    "destination": "camera/candidates/batch4/ot/feature/common/ObjectTracking/ObjectTracking.cpp",
+    "sha256": "c886a4f54e5198a1d4e65da3e478477a96c27f92b3a6dde76b747126dbe11533"
+  },
+  {
+    "source": "feature/common/ObjectTracking/ot_hal_base.cpp",
+    "destination": "camera/candidates/batch4/ot/feature/common/ObjectTracking/ot_hal_base.cpp",
+    "sha256": "d96013ea5095037cb2f4ca02063972d8ab3544bf15a2e6ba05f08cd7555103aa"
   }
 ]

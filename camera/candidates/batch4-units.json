@@ -1,0 +1,19 @@
+{
+  "libeffecthal.jpg": [
+    "batch4/jpg/feature/common/jpg/JPG1.0/JPGEffectHal.cpp",
+    "batch4/jpg/feature/common/jpg/JPG1.0/JPG.cpp"
+  ],
+  "libcam.featureio.pipe.utility": [
+    "batch4/utility/feature/common/utility/utility_hal_base.cpp",
+    "batch4/utility/feature/common/utility/utility/utility_hal.cpp"
+  ],
+  "libcam.featureio.pipe.panorama": [
+    "batch4/panorama/feature/common/autorama/autorama_hal_base.cpp",
+    "batch4/panorama/feature/common/autorama/autorama/autorama_hal.cpp"
+  ],
+  "libcam.feature.ot": [
+    "batch4/ot/feature/common/ObjectTracking/ot_hal.cpp",
+    "batch4/ot/feature/common/ObjectTracking/ObjectTracking.cpp",
+    "batch4/ot/feature/common/ObjectTracking/ot_hal_base.cpp"
+  ]
+}

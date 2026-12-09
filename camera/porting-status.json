@@ -146,8 +146,8 @@
     },
     {
       "module": "libcam.feature.ot",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "batch_4_preparation",
+      "note": "Separate dual-ABI candidate preparation; no production replacement.",
       "recipes": [
         {
           "module": "libcam.feature.ot",
@@ -161,7 +161,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libcam.feature_utils",
@@ -184,8 +184,8 @@
     },
     {
       "module": "libcam.featureio.pipe.panorama",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "batch_4_preparation",
+      "note": "Separate dual-ABI candidate preparation; no production replacement.",
       "recipes": [
         {
           "module": "libcam.featureio.pipe.panorama",
@@ -197,12 +197,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libcam.featureio.pipe.utility",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "batch_4_preparation",
+      "note": "Separate dual-ABI candidate preparation; no production replacement.",
       "recipes": [
         {
           "module": "libcam.featureio.pipe.utility",
@@ -214,7 +214,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libcam.hal3a.v3",
@@ -1122,8 +1122,8 @@
     },
     {
       "module": "libeffecthal.jpg",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "batch_4_preparation",
+      "note": "Separate dual-ABI candidate preparation; no production replacement.",
       "recipes": [
         {
           "module": "libeffecthal.jpg",
@@ -1136,7 +1136,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libfeature.face",
