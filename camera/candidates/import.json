@@ -823,5 +823,185 @@
     "source": "feature/common/ObjectTracking/ot_hal_base.cpp",
     "destination": "camera/candidates/batch4/ot/feature/common/ObjectTracking/ot_hal_base.cpp",
     "sha256": "d96013ea5095037cb2f4ca02063972d8ab3544bf15a2e6ba05f08cd7555103aa"
+  },
+  {
+    "source_root": "ALPS custom declarations only",
+    "source": "mt6797/hal/inc/camera_custom_ot.h",
+    "destination": "camera/candidates/sdk/alps-custom/mt6797/hal/inc/camera_custom_ot.h",
+    "sha256": "cb177236302be2b91fcf2d99adeef5710cd6a19c2424ec19f380718b41ab73c1"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "aaa/include/IPv1.1/Hal3/IHal3A.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/aaa/include/IPv1.1/Hal3/IHal3A.h",
+    "sha256": "e3a552effd7624f26e8e464b51c4bbacdf75a7effa5f100845be1ba17165666d"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "aaa/include/IPv1.1/Hal3/aaa_hal_common.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/aaa/include/IPv1.1/Hal3/aaa_hal_common.h",
+    "sha256": "9e2a57515d8d3f5db9867bc2bfd927d5088b81ea15c6d7bc287ca2c91a5e935c"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "drv/include/mt6797/iopipe/SImager/ISImager.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/drv/include/mt6797/iopipe/SImager/ISImager.h",
+    "sha256": "72f9f2957da8bcb077802e4d694f6187ddfd0bb06fff5a1375a590ae251fcf71"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "drv/include/mt6797/iopipe/SImager/ISImagerDataTypes.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/drv/include/mt6797/iopipe/SImager/ISImagerDataTypes.h",
+    "sha256": "057efec9727e3a190afbd145c8e5654944ff875193a9cdb4a5be094116d77fad"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "feature/common/ObjectTracking/ot_hal.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/feature/common/ObjectTracking/ot_hal.h",
+    "sha256": "c2a306b8d75d8df759a8ab697fedcac2f3ddb7918d390b829825c10d7b543fba"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "feature/common/utility/utility/MyDefs.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/feature/common/utility/utility/MyDefs.h",
+    "sha256": "4c782a40d6274042128ab5560f2dcde08b5efab31a1ef351aba618c61e9cac8f"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "feature/common/utility/utility/utility_hal.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/feature/common/utility/utility/utility_hal.h",
+    "sha256": "ba53f8dea19ad50dd1a909c39e68665de181c86996b7bbd53c615eaf6ddcef34"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "feature/common/utils/BufAllocUtil.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/feature/common/utils/BufAllocUtil.h",
+    "sha256": "3776ff4a21aa11d017a4cf75cdde2e803d9cab6ea47c4f25818f5e84678e7eb1"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "feature/include/common/ObjectTracking/IObjectTracking.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/feature/include/common/ObjectTracking/IObjectTracking.h",
+    "sha256": "fff2b7497f0391cc35a87e824889e92ad7d2faf32fd62a3e40a9c1fa43bceef2"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "feature/include/common/ObjectTracking/ot_hal_base.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/feature/include/common/ObjectTracking/ot_hal_base.h",
+    "sha256": "ceef74a57487061db37d1ce13fd41ef4ce8f2445cd1ee9c636b65a8669ff4929"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "feature/include/common/autorama/autorama_hal_base.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/feature/include/common/autorama/autorama_hal_base.h",
+    "sha256": "dabcb2aef541bf2e043fb372a5430d3f84b5534bf415a093e122b95eb1f2759e"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "feature/include/common/utility/utility_hal_base.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/feature/include/common/utility/utility_hal_base.h",
+    "sha256": "812f235edbf958df74e1ef522aa346ed62d4f5f8c4a72df4cebb6478dba8a982"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "include/algorithm/mt6797/libautopano/AppAutorama.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/include/algorithm/mt6797/libautopano/AppAutorama.h",
+    "sha256": "b6189406a03f93d336bf0e2aedaa985effe3f65e9fc4c99d99e7124e0197f3b3"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "include/algorithm/mt6797/libautopano/MTKAutorama.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/include/algorithm/mt6797/libautopano/MTKAutorama.h",
+    "sha256": "5aac47729a680682cefc3e1f57b2a62eb3413e02829a6d45a7af4b7c193d3aa4"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "include/algorithm/mt6797/libautopano/MTKAutoramaErrCode.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/include/algorithm/mt6797/libautopano/MTKAutoramaErrCode.h",
+    "sha256": "69572398aeee1eef8256c629e44ae146bb2d11281127b45c50ef12620ae856dd"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "include/algorithm/mt6797/libautopano/MTKAutoramaType.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/include/algorithm/mt6797/libautopano/MTKAutoramaType.h",
+    "sha256": "25f0a752e9f100422fa7f7d509bb23c5d82d99ad3b8a256803dd1724665fe6ca"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "include/algorithm/mt6797/libfdft/faces.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/include/algorithm/mt6797/libfdft/faces.h",
+    "sha256": "c87d3e1f32b54b4d8fc57c226cd547471577b2a46058f09caf7cf58a3a0289ac"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "include/algorithm/mt6797/libmotion/MTKMotion.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/include/algorithm/mt6797/libmotion/MTKMotion.h",
+    "sha256": "156d3096dd720465eda6326ea812c1a58032f48fdf2c63eb2c5fd3b200335e7b"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "include/algorithm/mt6797/libmotion/MTKMotionErrCode.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/include/algorithm/mt6797/libmotion/MTKMotionErrCode.h",
+    "sha256": "0f28a06fcff06c0e15786f0559c1cf547363988e0eef8e30481d6321a0a261ee"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "include/algorithm/mt6797/libmotion/MTKMotionType.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/include/algorithm/mt6797/libmotion/MTKMotionType.h",
+    "sha256": "f37ab7b73e5a1c3442758fd755e6c478ca345e9c198988a8c47cbd675311c30e"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "include/algorithm/mt6797/libot/MTKOT.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/include/algorithm/mt6797/libot/MTKOT.h",
+    "sha256": "b83b668320fa5afc254e2fae7a47b422dd44d97bfd59d1f354615db257517535"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "include/algorithm/mt6797/libot/MTKOTErrCode.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/include/algorithm/mt6797/libot/MTKOTErrCode.h",
+    "sha256": "17e9de91e80634588eecc0ea8b92b94e006428599619a30c44c94d48e38f97d2"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "include/algorithm/mt6797/libot/MTKOTType.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/include/algorithm/mt6797/libot/MTKOTType.h",
+    "sha256": "d42f9ac23fcef17f4c42f4883fe01176a8e110c2bb546128ebff0c0d739bb537"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "middleware/common/include/v1/IParamsManager.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v1/IParamsManager.h",
+    "sha256": "1f18749028da014c2c194bec259a612b9a9ce4e645a5cefaa021e4f55c6511f9"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "middleware/v1.4/include/v1/config/PriorityDefs.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/v1.4/include/v1/config/PriorityDefs.h",
+    "sha256": "9d34e74cb3d5f84f9e61967ae68547bf79339671c2d3ee326f13954ccef2f917"
+  },
+  {
+    "source_root": "ALPS vendor/nb MT6797 JpgEncPipe declarations",
+    "source": "include/enc/jpeg_hal.h",
+    "destination": "camera/candidates/sdk/alps-JpgEncPipe/include/enc/jpeg_hal.h",
+    "sha256": "9e2af9a3b97e925411b66173c7e4ef43cda13932bb771aa0f6ba2030c46331b8"
+  },
+  {
+    "source_root": "ALPS vendor/nb MT6797 DP declarations",
+    "source": "include/DpBlitStream.h",
+    "destination": "camera/candidates/sdk/alps-dpframework/include/DpBlitStream.h",
+    "sha256": "2c3218ed94fb767ee6d80df37f0813a7cb501b43d224e9dec89cafffdb71f613"
+  },
+  {
+    "source_root": "ALPS vendor/nb MT6797 DP declarations",
+    "source": "include/DpConfig.h",
+    "destination": "camera/candidates/sdk/alps-dpframework/include/DpConfig.h",
+    "sha256": "d9f57ae1bca96d1d2594ffa59f1976b8d88f64a702825610fda8c40a90887a43"
+  },
+  {
+    "source_root": "ALPS vendor/nb MT6797 DP declarations",
+    "source": "include/DpDataType.h",
+    "destination": "camera/candidates/sdk/alps-dpframework/include/DpDataType.h",
+    "sha256": "dff4dcfcecff80e6e2fbc8e6672b47162abfb4eaa167006fa8598412f0694799"
   }
 ]
