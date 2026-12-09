@@ -137,5 +137,155 @@
     "sha256": "2d7da0a63df55326a2583f0c293365c1fce55e436634b33dc5013bf2d8d8e314",
     "adapted_sha256": "5ade9461b086ed580e52e85ef8a440af14eb656e7ac4154da0f671fdd95b2004",
     "adaptation": "Nikel unsigned-64 metadata ABI extension; original provenance hash retained"
+  },
+  {
+    "source": "ext/MtkCamera.cpp",
+    "destination": "camera/candidates/batch2/client/ext/MtkCamera.cpp",
+    "sha256": "1cc26d4e2b63c555fd9e992c6e30c7fd7956ca859498546e277293d826b8cb92"
+  },
+  {
+    "source": "ext/MtkCameraParameters.cpp",
+    "destination": "camera/candidates/batch2/client/ext/MtkCameraParameters.cpp",
+    "sha256": "b9645cc94264694b5d59514ea3a6146816f2fc52d6efeb6a76f9ed44477cbf72"
+  },
+  {
+    "source": "utils/Misc.cpp",
+    "destination": "camera/candidates/batch2/utils/utils/Misc.cpp",
+    "sha256": "51f995c900d67d698702e90657d0e9e37abf60f757dd2609923fb3d80e7b5e7a"
+  },
+  {
+    "source": "utils/Format.cpp",
+    "destination": "camera/candidates/batch2/utils/utils/Format.cpp",
+    "sha256": "06910c7064680082185b6fe1359fffb89dcb6eba0bca70c3a6542a5c61b20fc0"
+  },
+  {
+    "source": "utils/Profile.cpp",
+    "destination": "camera/candidates/batch2/utils/utils/Profile.cpp",
+    "sha256": "6f620276820abffd7167b0dc0dd4c97392ee78c124332f66fa61f6521208b9c1"
+  },
+  {
+    "source": "utils/Property.cpp",
+    "destination": "camera/candidates/batch2/utils/utils/Property.cpp",
+    "sha256": "216c307efa2669c1c8b4961230c3762a5fdaf4947275d985ec8c78ca8f076b9f"
+  },
+  {
+    "source": "utils/Sync.cpp",
+    "destination": "camera/candidates/batch2/utils/utils/Sync.cpp",
+    "sha256": "41a067df4f4fd4c3c66e91a210f18427419bb38ddf7bfbf30f04306bbfa6da5b"
+  },
+  {
+    "source": "utils/DebugScanLine.cpp",
+    "destination": "camera/candidates/batch2/utils/utils/DebugScanLine.cpp",
+    "sha256": "e66150074d8f34d5e41f1487ed3a13fb3af8d99478a34805b17142d3e8a77abd"
+  },
+  {
+    "source": "utils/Time.cpp",
+    "destination": "camera/candidates/batch2/utils/utils/Time.cpp",
+    "sha256": "8be0b70f8fd252655dc5a44d7e41887a3abb4cbbaa39599f651c28bc21b30666"
+  },
+  {
+    "source": "utils/ImageBuffer/BaseImageBuffer.cpp",
+    "destination": "camera/candidates/batch2/utils/utils/ImageBuffer/BaseImageBuffer.cpp",
+    "sha256": "1b4fc9adc6fb1e6dd4de56d97e7184cfbbb00401e9976b1c5ac1b9fbc7fa3882"
+  },
+  {
+    "source": "utils/ImageBuffer/BaseImageBufferHeap.cpp",
+    "destination": "camera/candidates/batch2/utils/utils/ImageBuffer/BaseImageBufferHeap.cpp",
+    "sha256": "3161ac4467c54de72858e14ac463cb3442489971d53d7281622d9ab7dd43e7b7"
+  },
+  {
+    "source": "utils/ImageBuffer/ImageBufferAllocator.cpp",
+    "destination": "camera/candidates/batch2/utils/utils/ImageBuffer/ImageBufferAllocator.cpp",
+    "sha256": "b641ffb6caed31c183d81d6ed4e3f12b522763117f40157c15dde5c37680ed9b"
+  },
+  {
+    "source": "utils/ImageBuffer/GrallocImageBufferHeap.cpp",
+    "destination": "camera/candidates/batch2/utils/utils/ImageBuffer/GrallocImageBufferHeap.cpp",
+    "sha256": "73ba005c9e02521fc06ac9001f3fc511580e6561f21cacb0d130020733fd24b6"
+  },
+  {
+    "source": "utils/ImageBuffer/GraphicImageBufferHeap.cpp",
+    "destination": "camera/candidates/batch2/utils/utils/ImageBuffer/GraphicImageBufferHeap.cpp",
+    "sha256": "260328760b426146b03161ef66a58222961cf83a695893cef9a31b9a030bceba"
+  },
+  {
+    "source": "utils/ImageBuffer/IonImageBufferHeap.cpp",
+    "destination": "camera/candidates/batch2/utils/utils/ImageBuffer/IonImageBufferHeap.cpp",
+    "sha256": "4df8ade31ae502c77efe566a0a2c6d2fb4d8780a0d8ae0fd89e9a59e37bbb892"
+  },
+  {
+    "source": "utils/ImageBuffer/ImageBufferHeap.cpp",
+    "destination": "camera/candidates/batch2/utils/utils/ImageBuffer/ImageBufferHeap.cpp",
+    "sha256": "5cd04f1c4725ad28a568cff27eb7809870b674d555c89f78f1426dd508568f3c"
+  },
+  {
+    "source": "utils/ImageBuffer/DummyImageBufferHeap.cpp",
+    "destination": "camera/candidates/batch2/utils/utils/ImageBuffer/DummyImageBufferHeap.cpp",
+    "sha256": "52d1c8347c9264945d0eeabfbf8b9a3a7dc8f07482199e98e44a120199ecb7a8"
+  },
+  {
+    "source": "utils/ImageBuffer/BaseImageBuffer.h",
+    "destination": "camera/candidates/batch2/utils/utils/ImageBuffer/BaseImageBuffer.h",
+    "sha256": "8fc5d86ccf5e59b111c8f90ce31ff31d334d9cd1e4564bf880a95eb89535cd60"
+  },
+  {
+    "source": "utils/ImageBuffer/MyUtils.h",
+    "destination": "camera/candidates/batch2/utils/utils/ImageBuffer/MyUtils.h",
+    "sha256": "c352ab109df19d4201ffdaaa1758dfbb62f13ce0bc3ee9887643676a0d418d2d"
+  },
+  {
+    "source": "utils/ImageBuffer/MallocImageBufferHeap.h",
+    "destination": "camera/candidates/batch2/utils/utils/ImageBuffer/MallocImageBufferHeap.h",
+    "sha256": "0b3566f7fbf26630e9de7b105df0030041896cbb38bcd17cf5634b715dce2a15"
+  },
+  {
+    "source": "utils/ImageBuffer/PmemImageBufferHeap.h",
+    "destination": "camera/candidates/batch2/utils/utils/ImageBuffer/PmemImageBufferHeap.h",
+    "sha256": "4b3888ab99d28e6fb50ca256a162786336d0a7d43ab97ae16cff33658bdeecea"
+  },
+  {
+    "source": "utils/MyUtils.h",
+    "destination": "camera/candidates/batch2/utils/utils/MyUtils.h",
+    "sha256": "39046136f9c24720b8f133ecb01bcbd7f887b07909ecb782005874aaf64ee1d7"
+  },
+  {
+    "source": "middleware/common/v1/common/camutils/ImgBufQueue.cpp",
+    "destination": "camera/candidates/batch2/cam1utils/middleware/common/v1/common/camutils/ImgBufQueue.cpp",
+    "sha256": "8a91410df5070cc73c86426e7b8340a2593445c2cd25a39964c4056c33ef5b64"
+  },
+  {
+    "source": "middleware/common/v1/common/camutils/CamFormatTransform.cpp",
+    "destination": "camera/candidates/batch2/cam1utils/middleware/common/v1/common/camutils/CamFormatTransform.cpp",
+    "sha256": "39f012f56e05cfdabc2b6245844795a61bf485385b7d8164c2b3736e57666f3e"
+  },
+  {
+    "source": "middleware/common/v1/common/camutils/Local.h",
+    "destination": "camera/candidates/batch2/cam1utils/middleware/common/v1/common/camutils/Local.h",
+    "sha256": "dd7503dc22e9f7da7e9c6028ce37b3bbcae22298558ea39deef1dadfbfd432b0"
+  },
+  {
+    "source": "feature/common/utils/BufAllocUtil.cpp",
+    "destination": "camera/candidates/batch2/featureutils/feature/common/utils/BufAllocUtil.cpp",
+    "sha256": "e835af35bd4a701163ac3647a09755efe24ed60252752304a301e333cc196f03"
+  },
+  {
+    "source": "feature/common/utils/MetaConvert.cpp",
+    "destination": "camera/candidates/batch2/featureutils/feature/common/utils/MetaConvert.cpp",
+    "sha256": "5eb42f943f649b4f62ff3c96e0aa8fe426718882844611e4500452b350bad50c"
+  },
+  {
+    "source": "feature/common/utils/ImageBufferUtils.cpp",
+    "destination": "camera/candidates/batch2/featureutils/feature/common/utils/ImageBufferUtils.cpp",
+    "sha256": "331935f0cfd142b11367e805e5d1ae0dc6e91f98ae7a3097457ec8adb3e7b526"
+  },
+  {
+    "source": "feature/common/utils/MetaConvert.h",
+    "destination": "camera/candidates/batch2/featureutils/feature/common/utils/MetaConvert.h",
+    "sha256": "465c70989657dfbce7c198877b4294d763fa5f1e3f2dfcd56196e40037950eac"
+  },
+  {
+    "source": "feature/common/utils/BufAllocUtil.h",
+    "destination": "camera/candidates/batch2/featureutils/feature/common/utils/BufAllocUtil.h",
+    "sha256": "3776ff4a21aa11d017a4cf75cdde2e803d9cab6ea47c4f25818f5e84678e7eb1"
   }
 ]

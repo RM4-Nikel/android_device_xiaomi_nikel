@@ -1,0 +1,32 @@
+{
+  "client": [
+    "batch2/client/ext/MtkCamera.cpp",
+    "batch2/client/ext/MtkCameraParameters.cpp"
+  ],
+  "utils": [
+    "batch2/utils/utils/Misc.cpp",
+    "batch2/utils/utils/Format.cpp",
+    "batch2/utils/utils/Profile.cpp",
+    "batch2/utils/utils/Property.cpp",
+    "batch2/utils/utils/Sync.cpp",
+    "batch2/utils/utils/DebugScanLine.cpp",
+    "batch2/utils/utils/Time.cpp",
+    "batch2/utils/utils/ImageBuffer/BaseImageBuffer.cpp",
+    "batch2/utils/utils/ImageBuffer/BaseImageBufferHeap.cpp",
+    "batch2/utils/utils/ImageBuffer/ImageBufferAllocator.cpp",
+    "batch2/utils/utils/ImageBuffer/GrallocImageBufferHeap.cpp",
+    "batch2/utils/utils/ImageBuffer/GraphicImageBufferHeap.cpp",
+    "batch2/utils/utils/ImageBuffer/IonImageBufferHeap.cpp",
+    "batch2/utils/utils/ImageBuffer/ImageBufferHeap.cpp",
+    "batch2/utils/utils/ImageBuffer/DummyImageBufferHeap.cpp"
+  ],
+  "cam1utils": [
+    "batch2/cam1utils/middleware/common/v1/common/camutils/ImgBufQueue.cpp",
+    "batch2/cam1utils/middleware/common/v1/common/camutils/CamFormatTransform.cpp"
+  ],
+  "featureutils": [
+    "batch2/featureutils/feature/common/utils/BufAllocUtil.cpp",
+    "batch2/featureutils/feature/common/utils/MetaConvert.cpp",
+    "batch2/featureutils/feature/common/utils/ImageBufferUtils.cpp"
+  ]
+}

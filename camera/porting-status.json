@@ -165,7 +165,7 @@
     },
     {
       "module": "libcam.feature_utils",
-      "status": "not_attempted",
+      "status": "batch_2_preparation",
       "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
       "recipes": [
         {
@@ -653,7 +653,7 @@
     },
     {
       "module": "libcam1_utils",
-      "status": "not_attempted",
+      "status": "batch_2_preparation",
       "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
       "recipes": [
         {
@@ -955,7 +955,7 @@
     },
     {
       "module": "libcam_utils",
-      "status": "not_attempted",
+      "status": "batch_2_preparation",
       "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
       "recipes": [
         {
@@ -1352,7 +1352,7 @@
     },
     {
       "module": "libmtkcamera_client",
-      "status": "not_attempted",
+      "status": "batch_2_preparation",
       "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
       "recipes": [
         {
