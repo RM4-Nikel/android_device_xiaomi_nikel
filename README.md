@@ -7,8 +7,8 @@ The build product is `lineage_nikel`, with ARM64 and ARM32 support.
 Development proceeds incrementally, with separate commits for each subsystem.
 
 A separate ALPS `libcam.halsensor` candidate is built for both ABIs, preserving
-stock B6 metadata/tuning and kernel OTP. It is installed for phone tests; normal Camera front recording and playback
-passed. It is **not included in the latest ZIP**. See [candidate boundary and build instructions](camera/README.md) and
+stock B6 metadata/tuning and kernel OTP. It is installed for phone tests; both cameras passed the user check in normal Camera, including rear focus
+and front recording/playback. It is **not included in the latest ZIP**. See [candidate boundary and build instructions](camera/README.md) and
 [static validation](validation/2026-12-09-camera-halsensor-candidate.md).
 
 The latest full ZIP is `lineage-13.0-20261209-UNOFFICIAL-nikel.zip`, build

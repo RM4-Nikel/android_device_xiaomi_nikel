@@ -1,7 +1,8 @@
 # ALPS sensor-controller candidate for Nikel
 
 Status: ARM32 and ARM64 candidates built and installed for controlled phone tests
-on 2026-12-09. Normal Camera front video recording and playback are user-confirmed.
+on 2026-12-09. Both cameras are user-confirmed working in normal Camera, including rear focus
+and sharpness and front video recording/playback.
 Default product selection is unchanged; this HAL is not in the latest full ZIP.
 
 ## Implementation boundary
@@ -82,7 +83,7 @@ in the user's workspace; binaries and raw device logs are not committed.
 Both cameras produced photos and videos in the public-API probe. Normal Camera
 front video preview, recording and playback passed the user test, including tilt.
 The probe alone showed temporal split frames with both stock and ALPS controllers;
-this was absent in normal Camera. Rear AF callback succeeded, but visual rear
-sharpness is still unconfirmed. See the [phone report](../validation/2026-12-09-camera-halsensor-phone.md). The source controller does not reproduce
+this was absent in normal Camera. Rear AF callback succeeded; the user confirmed rear focus and sharpness and
+withdrew the front darkness/softness concern after checking ordinary Camera. See the [phone report](../validation/2026-12-09-camera-halsensor-phone.md). The source controller does not reproduce
 all private stock HWSync methods. Static checks do not establish every camera mode
 or full ABI equivalence. See the [build report](../validation/2026-12-09-camera-halsensor-candidate.md).
