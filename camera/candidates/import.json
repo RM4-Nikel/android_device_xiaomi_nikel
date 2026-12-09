@@ -1,0 +1,82 @@
+[
+  {
+    "source": "drv/src/isp/mt6797/imem/imem_drv.cpp",
+    "destination": "camera/candidates/imem/imem_drv.cpp",
+    "sha256": "c12038f3fe5ea9102958799d734597a8775c7b612f03f662a8bc59f623d71e8f"
+  },
+  {
+    "source": "drv/src/isp/mt6797/imem/imem_drv_imp.h",
+    "destination": "camera/candidates/imem/imem_drv_imp.h",
+    "sha256": "ede039a3436e5339488c4e5993712f86bcc4b9c3e357ef506586240a36049004"
+  },
+  {
+    "source": "drv/src/isp/mt6797/imem/hwutils.cpp",
+    "destination": "camera/candidates/imem/hwutils.cpp",
+    "sha256": "7a2b4aa471b7d8009a1f99e2954171c9316bda897b43bb21f7ac5d44820a7d37"
+  },
+  {
+    "source": "drv/include/mt6797/drv/imem_drv.h",
+    "destination": "camera/candidates/sdk/imem/imem_drv.h",
+    "sha256": "ceb6d258a3ca30d7db29ebfb86479170f687b37b817101799ab17103314608cd"
+  },
+  {
+    "source": "drv/include/mt6797/drv/imem_buffer.h",
+    "destination": "camera/candidates/sdk/imem/imem_buffer.h",
+    "sha256": "8742cb79862146e052e9e912283e698867b54876c470f99d5a5676fcf4759f70"
+  },
+  {
+    "source": "drv/include/mt6797/drv/hwutils.h",
+    "destination": "camera/candidates/sdk/imem/hwutils.h",
+    "sha256": "0b6ccb7e12693642cfd0ed58a130fa6373a8c86aa66a1022fce9120e5d0299e8"
+  },
+  {
+    "source": "common/exif/v3/StdExif.cpp",
+    "destination": "camera/candidates/exif-v3/StdExif.cpp",
+    "sha256": "1b0363afb3f54e23ed6fccbf91796df9a95321dfc34bc1c7c0c111b9a04d8c4f"
+  },
+  {
+    "source": "common/exif/v3/DbgInfoContainer.cpp",
+    "destination": "camera/candidates/exif-v3/DbgInfoContainer.cpp",
+    "sha256": "55524df9995b559ea98f96bb2d37bb2e5d112f6f56af3e98df82b96601d8581d"
+  },
+  {
+    "source": "utils/SensorListener/SensorListener.cpp",
+    "destination": "camera/candidates/sensorlistener/SensorListener.cpp",
+    "sha256": "afc524fe26a15f281f5172bfcc9d0cfd474ae7cfa7bbc24f9cc19fffa12ebd26"
+  },
+  {
+    "source": "common/metadata/metadata/Metadata.cpp",
+    "destination": "camera/candidates/metadata/metadata/Metadata.cpp",
+    "sha256": "48922030f87b2ae80eaffd29de65c5f19f73b1994561322ed845455c859d6981"
+  },
+  {
+    "source": "common/metadata/metadata/MetadataTagSet.cpp",
+    "destination": "camera/candidates/metadata/metadata/MetadataTagSet.cpp",
+    "sha256": "7ac44cc922316ac437bd250c306f5f9a21b2c73691de0fd1719134f5270dff2d"
+  },
+  {
+    "source": "common/metadata/conversion/MetadataConverter.h",
+    "destination": "camera/candidates/metadata/conversion/MetadataConverter.h",
+    "sha256": "59325b74ca21ff3995c00db6df9d13c13086d0a0b3be416f513134b9fbe45ad0"
+  },
+  {
+    "source": "common/metadata/conversion/MyUtils.h",
+    "destination": "camera/candidates/metadata/conversion/MyUtils.h",
+    "sha256": "ad22e25b23b821aba593c60a5cc73aeb2fc9e8deb874d01587a54ee032277f3a"
+  },
+  {
+    "source": "common/metadata/conversion/MetadataConverter.cpp",
+    "destination": "camera/candidates/metadata/conversion/MetadataConverter.cpp",
+    "sha256": "90f6783c868b0c4ff0a2bf8ac7757283d184747cad5ae6ca4eaedbb74d57d0f0"
+  },
+  {
+    "source": "common/metadata/conversion/TypeConvert.androidMetadata.cpp",
+    "destination": "camera/candidates/metadata/conversion/TypeConvert.androidMetadata.cpp",
+    "sha256": "38c78c7bb6073d967cae7ac0716c52be751fb8d61aa2fed86ce6942ddc1734e8"
+  },
+  {
+    "source": "common/metadata/conversion/TypeConvert.mtkMetadata.cpp",
+    "destination": "camera/candidates/metadata/conversion/TypeConvert.mtkMetadata.cpp",
+    "sha256": "3e20912c9a50506aadc9a480aa6bbc7765a12d1be877ac71836103202fe7309e"
+  }
+]

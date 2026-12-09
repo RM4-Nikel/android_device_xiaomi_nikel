@@ -1,0 +1,1317 @@
+{
+  "scope": "Stock camera-related module names with literal recipes under ALPS mtkcam; not all are MT6797-active or complete",
+  "libraries": [
+    {
+      "module": "libcam.camadapter",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcam.camadapter",
+          "recipe": "middleware/v1.4/v1/adapter/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "BaseCamAdapter.Instance.cpp      BaseCamAdapter.cpp  "
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam.camshot",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcam.camshot",
+          "recipe": "middleware/v1.4/v1/camshot/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "CamShotImp.cpp      SingleShot/ISingleShotBridge.cpp      SingleShot/SingleShot.cpp      MultiShot/IMultiShotBridge.cpp      MultiShot/MultiShot.cpp      MultiShot/MShotPreviewThread.cpp      MultiShot/MShotDispatcher.cpp      CamShotUtils.cpp      SmartShot/ISmartShotBridge.cpp      StereoShot/IStereoShotBridge.cpp      StereoShot/StereoShot.cpp      buffer/BufferCallbackHandler.cpp      buffer/CallbackBufferPool.cpp  "
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam.client",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcam.client",
+          "recipe": "middleware/v1.4/v1/client/Android.mk",
+          "kind": "shared",
+          "sources": [],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam.device1",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcam.device1",
+          "recipe": "middleware/v1.4/v1/device/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "DefaultCam1Device.cpp",
+            "StereoCam1Device.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam.device3",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcam.device3",
+          "recipe": "middleware/v1.4/v3/device/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "default/Cam3DeviceImp.cpp",
+            "external/Cam3ExternalDeviceImp.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam.exif",
+      "status": "phone_checked",
+      "note": "Existing source port; preserve current working runtime and stock rollback.",
+      "recipes": [
+        {
+          "module": "libcam.exif",
+          "recipe": "legacy/exif/camera/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "CamExif.cpp",
+            "CamExif.Debug.cpp",
+            "DbgInfoContainer.cpp"
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam.exif",
+          "recipe": "common/exif/camera/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "CamExif.cpp",
+            "CamExif.Debug.cpp",
+            "DbgInfoContainer.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam.exif.v3",
+      "status": "batch_1_preparation",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcam.exif.v3",
+          "recipe": "legacy/exif/v3/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "StdExif.cpp",
+            "DbgInfoContainer.cpp"
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam.exif.v3",
+          "recipe": "common/exif/v3/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "StdExif.cpp",
+            "DbgInfoContainer.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam.feature.ot",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcam.feature.ot",
+          "recipe": "feature/common/ObjectTracking/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "ot_hal_base.cpp",
+            "ot_hal.cpp",
+            "ObjectTracking.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam.feature_utils",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcam.feature_utils",
+          "recipe": "feature/common/utils/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "BufAllocUtil.cpp",
+            "MetaConvert.cpp",
+            "ImageBufferUtils.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam.featureio.pipe.panorama",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcam.featureio.pipe.panorama",
+          "recipe": "feature/common/autorama/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "autorama_hal_base.cpp      autorama/autorama_hal.cpp    "
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam.featureio.pipe.utility",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcam.featureio.pipe.utility",
+          "recipe": "feature/common/utility/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "utility_hal_base.cpp      utility/utility_hal.cpp    "
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam.hal3a.v3",
+      "status": "preserve_stock_until_boundary_audit",
+      "note": "Do not replace B6 metadata factories, NVRAM, tuning or OTP paths with generic defaults.",
+      "recipes": [
+        {
+          "module": "libcam.hal3a.v3",
+          "recipe": "aaa/source/IPv1.1/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "Hal3AAdapter3.cpp",
+            "Hal3AAdapter3Meta.cpp",
+            "IHal3A.cpp",
+            "EventIrq/HwEventIrq.cpp",
+            "aaa_hal_if.cpp",
+            "Hal3AFlowCtrl.cpp",
+            "Hal3AFlowCtrl_SMVR.cpp",
+            "Thread3AImp.cpp",
+            "ThreadRawImp.cpp",
+            "ThreadRawSMVRImp.cpp",
+            "wrapper/Dft3AImp.cpp",
+            "wrapper/Hal3ARawImp.cpp",
+            "wrapper/Hal3ARawSMVRImp.cpp",
+            "wrapper/I3AWrapper.cpp",
+            "aaa_hal_sttCtrl.cpp",
+            "ResultBufMgr/ResultBufMgr.cpp",
+            "state_mgr/aaa_state.cpp",
+            "state_mgr/aaa_state_camera_preview.cpp",
+            "state_mgr/aaa_state_af.cpp",
+            "state_mgr/aaa_state_precapture.cpp",
+            "state_mgr/aaa_state_mgr.cpp",
+            "state_mgr_af/af_state_mgr.cpp",
+            "state_mgr_af/af_state.cpp",
+            "state_mgr_af/af_state_caf.cpp",
+            "state_mgr_af/af_state_taf.cpp",
+            "sensor_mgr/aaa_sensor_mgr.cpp",
+            "sensor_mgr/aaa_sensor_buf_mgr.cpp",
+            "nvram_mgr/nvram_drv_mgr.cpp",
+            "awb_mgr/awb_mgr.cpp",
+            "awb_mgr/awb_cct_feature.cpp",
+            "awb_mgr/awb_state.cpp",
+            "awb_mgr/awb_mgr_if.cpp",
+            "ae_mgr/ae_mgr.cpp",
+            "ae_mgr/ae_mgr_ctrl.cpp",
+            "ae_mgr/ae_mgr_pline.cpp",
+            "ae_mgr/ae_cct_feature.cpp",
+            "ae_mgr/ae_mgr_if.cpp",
+            "af_mgr/af_mgr.cpp",
+            "af_mgr/af_mgr_if.cpp",
+            "isp_mgr/isp_mgr.cpp",
+            "isp_mgr/isp_mgr_ctl.cpp",
+            "isp_mgr/isp_mgr_obc.cpp",
+            "isp_mgr/isp_mgr_dbs.cpp",
+            "isp_mgr/isp_mgr_bnr.cpp",
+            "isp_mgr/isp_mgr_lsc.cpp",
+            "isp_mgr/isp_mgr_rpg.cpp",
+            "isp_mgr/isp_mgr_pgn.cpp",
+            "isp_mgr/isp_mgr_udm.cpp",
+            "isp_mgr/isp_mgr_sl2.cpp",
+            "isp_mgr/isp_mgr_ccm.cpp",
+            "isp_mgr/isp_mgr_ggm.cpp",
+            "isp_mgr/isp_mgr_g2c.cpp",
+            "isp_mgr/isp_mgr_nbc.cpp",
+            "isp_mgr/isp_mgr_nbc2.cpp",
+            "isp_mgr/isp_mgr_pca.cpp",
+            "isp_mgr/isp_mgr_seee.cpp",
+            "isp_mgr/isp_mgr_nr3d.cpp",
+            "isp_mgr/isp_mgr_mfb.cpp",
+            "isp_mgr/isp_mgr_rmm.cpp",
+            "isp_mgr/isp_mgr_rmg.cpp",
+            "isp_mgr/isp_mgr_lce.cpp",
+            "isp_mgr/isp_mgr_mixer3.cpp",
+            "isp_mgr/isp_mgr_awb_stat.cpp",
+            "isp_mgr/isp_mgr_ae_stat.cpp",
+            "isp_mgr/isp_mgr_af_stat.cpp",
+            "isp_mgr/isp_mgr_pdo.cpp",
+            "isp_mgr/isp_mgr_flk.cpp",
+            "isp_mgr/isp_mgr_helper.cpp",
+            "isp_mgr/isp_debug.cpp",
+            "buf_mgr/IBufMgr.cpp",
+            "buf_mgr/AAOBufMgr.cpp",
+            "buf_mgr/AFOBufMgr.cpp",
+            "buf_mgr/FLKOBufMgr.cpp",
+            "buf_mgr/PDOBufMgr.cpp",
+            "buf_mgr/MVHDRBufMgr.cpp",
+            "buf_mgr/StatisticBuf.cpp",
+            "ispdrv_mgr/ispdrv_mgr.cpp",
+            "isp_tuning/isp_tuning_mgr.cpp",
+            "isp_tuning/paramctrl/paramctrl_lifetime.cpp",
+            "isp_tuning/paramctrl/paramctrl_user.cpp",
+            "isp_tuning/paramctrl/paramctrl_attributes.cpp",
+            "isp_tuning/paramctrl/paramctrl_validate.cpp",
+            "isp_tuning/paramctrl/paramctrl_per_frame.cpp",
+            "isp_tuning/paramctrl/paramctrl_frameless.cpp",
+            "isp_tuning/paramctrl/paramctrl_exif.cpp",
+            "isp_tuning/paramctrl/pca_mgr/pca_mgr.cpp",
+            "isp_tuning/paramctrl/ccm_mgr/ccm_mgr.cpp",
+            "isp_tuning/paramctrl/ggm_mgr/ggm_mgr.cpp",
+            "isp_tuning/paramctrl/gma_mgr/gma_mgr.cpp",
+            "isp_tuning/paramctrl/lce_mgr/lce_mgr.cpp",
+            "isp_tuning/capturenr/capturenr.cpp",
+            "lsc_mgr/LscBufImp.cpp",
+            "lsc_mgr/LscNvramImp.cpp",
+            "lsc_mgr/LscMgrDefault.cpp",
+            "lsc_mgr/LscMgrDefault.misc.cpp",
+            "lsc_mgr/OpenShading.cpp",
+            "lsc_mgr/TsfDft.cpp",
+            "lsc_mgr/TsfRto2.cpp",
+            "lsc_mgr/LscTsf.cpp",
+            "lsc_mgr/LscMgr.cpp",
+            "flash_mgr/flash_mgr.cpp",
+            "flash_mgr/flash_mgr_m.cpp",
+            "flash_mgr/flash_util.cpp",
+            "flash_mgr/flash_pline_tool.cpp",
+            "flash_mgr/flash_cct_quick2.cpp",
+            "flash_mgr/flash_cct.cpp",
+            "flash_mgr/flash_hal.cpp",
+            "flicker/flicker_hal.cpp",
+            "flicker/flicker_hal_base.cpp",
+            "flicker/flicker_util.cpp",
+            "Thread/ThreadSensorGainImp.cpp",
+            "Thread/ThreadSensorI2CImp.cpp",
+            "Thread/ThreadStatisticBufImp.cpp",
+            "Thread/ThreadSensorBufferModeImp.cpp",
+            "lens/gaflens_drv.cpp",
+            "lens/lens_drv.cpp",
+            "lens/mcu_drv.cpp",
+            "lens/lens_sensor_drv.cpp",
+            "strobe/flashlight_drv.cpp",
+            "strobe/strobe_drv.cpp",
+            "strobe/strobe_global_driver.cpp",
+            "pd_mgr/pd_mgr.cpp",
+            "pd_mgr/pd_mgr_if.cpp",
+            "pd_mgr/pd_mgr_pdomerge.cpp",
+            "laser_mgr/laser_drv.cpp",
+            "laser_mgr/laser_mgr_if.cpp",
+            "debug/IDebugEntry.cpp",
+            "debug/DebugUtil.cpp",
+            "Sync3A.cpp",
+            "state_mgr_n3d/aaa_state_n3d.cpp",
+            "state_mgr_n3d/aaa_state_camera_preview_n3d.cpp",
+            "state_mgr_n3d/aaa_state_af_n3d.cpp",
+            "state_mgr_n3d/aaa_state_precapture_n3d.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam.hal3a.v3.dng",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcam.hal3a.v3.dng",
+          "recipe": "aaa/source/IPv1.1/dngInfo/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "dngInfoImp.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam.hal3a.v3.lsctbl",
+      "status": "preserve_stock_until_boundary_audit",
+      "note": "Do not replace B6 metadata factories, NVRAM, tuning or OTP paths with generic defaults.",
+      "recipes": [
+        {
+          "module": "libcam.hal3a.v3.lsctbl",
+          "recipe": "aaa/source/IPv1.1/lsc_mgr/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "LscTbl.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam.hal3a.v3.nvram",
+      "status": "preserve_stock_until_boundary_audit",
+      "note": "Do not replace B6 metadata factories, NVRAM, tuning or OTP paths with generic defaults.",
+      "recipes": [
+        {
+          "module": "libcam.hal3a.v3.nvram",
+          "recipe": "aaa/source/IPv1.1/nvram/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "nvbuf_util.cpp",
+            "nvram_buf_mgr.cpp",
+            "nvram_drv.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam.halsensor",
+      "status": "phone_checked",
+      "note": "Existing source port; preserve current working runtime and stock rollback.",
+      "recipes": [
+        {
+          "module": "libcam.halsensor",
+          "recipe": "drv/src/sensor/mt6797/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "HalSensor.control.cpp      HalSensor.cpp      HalSensorList.buildStaticInfo.cpp      HalSensorList.cpp      HalSensorList.enumList.cpp      HalSensorList.getInfo.cpp      HalSensorList.openList.cpp      hwsync_drv.cpp      hwsync_drv.init.cpp      hwsync_drv.Thread.cpp      imgsensor_drv.cpp      seninf_drv.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam.iopipe",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcam.iopipe",
+          "recipe": "drv/src/isp/mt6797/iopipe/Android.mk",
+          "kind": "shared",
+          "sources": [],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam.jni.lomohaljni",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcam.jni.lomohaljni",
+          "recipe": "feature/lomo_hal_jni/source/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "lomo_hal_jni.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam.legacypipeline",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcam.legacypipeline",
+          "recipe": "middleware/v1.4/LegacyPipeline/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "LegacyPipelineBuilder.cpp",
+            "PipelineBuilderBase.cpp",
+            "PipelineBuilderPreview.cpp",
+            "PipelineBuilderCapture.cpp",
+            "LegacyPipelinePreview.cpp",
+            "LegacyPipelineCapture.cpp",
+            "ResourceContainer.cpp",
+            "request/RequestControllerImp.cpp",
+            "request/RequestControllerImp.request.cpp",
+            "request/RequestSettingBuilder.cpp",
+            "processor/StreamingProcessor.cpp",
+            "processor/ResultProcessor.cpp",
+            "processor/TimestampProcessor.cpp",
+            "buffer/StreamBufferProviderFactory.cpp",
+            "buffer/StreamBufferProviderImp.provider.cpp",
+            "buffer/PairMetadataImp.cpp",
+            "buffer/BufferPoolImp.cpp",
+            "buffer/VirtualBufferPool.cpp",
+            "buffer/Selector.cpp",
+            "buffer/zsdRequestSelector.cpp",
+            "buffer/NormalCShotSelector.cpp",
+            "LegacyPipelineUtils.cpp",
+            "mfc/LegacyPipelineMFC.cpp",
+            "mfc/PipelineBuilderMFC.cpp",
+            "mfc/buffer/Selector.cpp",
+            "PipelineBuilderFeaturePreview.cpp",
+            "PipelineBuilderFeatureCapture.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam.metadata",
+      "status": "batch_1_preparation",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcam.metadata",
+          "recipe": "legacy/metadata/Android.mk",
+          "kind": "shared",
+          "sources": [],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam.metadata",
+          "recipe": "common/metadata/Android.mk",
+          "kind": "shared",
+          "sources": [],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam.metadataprovider",
+      "status": "preserve_stock_until_boundary_audit",
+      "note": "Do not replace B6 metadata factories, NVRAM, tuning or OTP paths with generic defaults.",
+      "recipes": [
+        {
+          "module": "libcam.metadataprovider",
+          "recipe": "middleware/v1.4/metadata/Android.mk",
+          "kind": "shared",
+          "sources": [],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam.paramsmgr",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcam.paramsmgr",
+          "recipe": "middleware/v1.4/v1/common/paramsmgr/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "#-----------------------------------------------------------"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam.utils",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcam.utils",
+          "recipe": "middleware/v1.4/v1/common/camutils/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "FrameworkCBThread.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam.utils.cpuctrl",
+      "status": "in_working_alps_zip",
+      "note": "Already selected by existing ALPS build flags.",
+      "recipes": [
+        {
+          "module": "libcam.utils.cpuctrl",
+          "recipe": "legacy/utils/CpuCtrl/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "CpuCtrl.cpp"
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam.utils.cpuctrl",
+          "recipe": "utils/CpuCtrl/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "CpuCtrl.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam.utils.sensorlistener",
+      "status": "batch_1_preparation",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcam.utils.sensorlistener",
+          "recipe": "legacy/utils/SensorListener/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "SensorListener.cpp"
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam.utils.sensorlistener",
+          "recipe": "utils/SensorListener/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "SensorListener.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam.vhdr",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcam.vhdr",
+          "recipe": "feature/common/vhdr/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "$(VHDR_DIR)/vhdr_drv.cpp",
+            "$(VHDR_DIR)/vhdr_hal.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam1_utils",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcam1_utils",
+          "recipe": "middleware/common/v1/common/camutils/Android.mk",
+          "kind": "static_or_other",
+          "sources": [
+            "ImgBufQueue.cpp",
+            "CamFormatTransform.cpp"
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam1_utils",
+          "recipe": "middleware/common/v1/common/camutils/Android.mk",
+          "kind": "shared",
+          "sources": [],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam1_utils",
+          "recipe": "legacy/v1/common/camutils/Android.mk",
+          "kind": "static_or_other",
+          "sources": [
+            "ImgBufQueue.cpp",
+            "CamFormatTransform.cpp"
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam1_utils",
+          "recipe": "legacy/v1/common/camutils/Android.mk",
+          "kind": "shared",
+          "sources": [],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam3_app",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcam3_app",
+          "recipe": "middleware/common/v3/app/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "Cam3ImageStreamInfo.cpp",
+            "AppStreamBuffers.cpp",
+            "AppStreamManager.cpp",
+            "AppStreamManager.FrameHandler.cpp",
+            "AppStreamMgr.cpp",
+            "AppStreamMgr.FrameHandler.cpp"
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam3_app",
+          "recipe": "legacy/v3/app/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "Cam3ImageStreamInfo.cpp",
+            "AppStreamBuffers.cpp",
+            "AppStreamManager.cpp",
+            "AppStreamManager.FrameHandler.cpp",
+            "AppStreamMgr.cpp",
+            "AppStreamMgr.FrameHandler.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam3_hwnode",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcam3_hwnode",
+          "recipe": "middleware/v1.4/v3/hwnode/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "ScenarioControl.cpp",
+            "DummyNode.cpp",
+            "BaseNode.cpp",
+            "P1Node.cpp",
+            "p2node/P2Node.cpp",
+            "p2node/FrameUtils.cpp",
+            "p2node/proc/P2Procedure.cpp",
+            "p2node/proc/SwnrProcedure.cpp",
+            "p2node/proc/MdpProcedure.cpp",
+            "p2node/proc/PluginProcedure.cpp",
+            "JpegNode.cpp",
+            "RAW16Node.cpp",
+            "P2_utils.cpp",
+            "P2FeatureNode.cpp",
+            "HDRNode.cpp",
+            "MfllNode.cpp",
+            "MFCNode.cpp",
+            "BufferReceiveNode.cpp",
+            "StereoRootNode.cpp",
+            "DepthMapNode.cpp",
+            "BokehNode.cpp",
+            "DualImageTransformNode.cpp",
+            "TemperatureMonitor.cpp",
+            "DualYUVNode.cpp",
+            "BMDeNoiseNode.cpp",
+            "BMDepthMapNode.cpp",
+            "BMPreProcessNode.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam3_hwpipeline",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcam3_hwpipeline",
+          "recipe": "middleware/v1.4/v3/hwpipeline/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "PipelineModelMgr.cpp",
+            "PipelineModelFactory.cpp",
+            "PipelineModel_Default.cpp",
+            "PipelineModel_Hdr.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam3_pipeline",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcam3_pipeline",
+          "recipe": "middleware/common/v3/pipeline/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "PipelineDAGImp.cpp",
+            "PipelineNodeMapControlImp.cpp",
+            "PipelineFrameNodeMapControlImp.cpp",
+            "PipelineFrameControlImp.cpp",
+            "PipelineBufferSetFrameControlImp.cpp",
+            "PipelineFrameNumberGenerator.cpp",
+            "InFlightRequest.cpp",
+            "PipelineContext.cpp",
+            "PipelineContextImpl.cpp",
+            "PipelineContextBuilders.cpp"
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam3_pipeline",
+          "recipe": "legacy/v3/pipeline/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "PipelineDAGImp.cpp",
+            "PipelineNodeMapControlImp.cpp",
+            "PipelineFrameNodeMapControlImp.cpp",
+            "PipelineFrameControlImp.cpp",
+            "PipelineBufferSetFrameControlImp.cpp",
+            "PipelineFrameNumberGenerator.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam3_utils",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcam3_utils",
+          "recipe": "middleware/common/v3/utils/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "streaminfo/MetaStreamInfo.cpp",
+            "streaminfo/ImageStreamInfo.cpp",
+            "streambuf/UsersManagerImp.cpp",
+            "streambuf/StreamBuffers.cpp",
+            "streambuf/StreamBufferSetControlImp.cpp",
+            "streambuf/StreamBufferPoolImpl.cpp",
+            "streambuf/StreamBufferProvider.cpp"
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam3_utils",
+          "recipe": "legacy/v3/utils/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "streaminfo/MetaStreamInfo.cpp",
+            "streaminfo/ImageStreamInfo.cpp",
+            "streambuf/UsersManagerImp.cpp",
+            "streambuf/StreamBuffers.cpp",
+            "streambuf/StreamBufferSetControlImp.cpp",
+            "streambuf/StreamBufferPoolImpl.cpp",
+            "FeatureMgr/FeatureMgr.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam_hwutils",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcam_hwutils",
+          "recipe": "middleware/v1.4/hwutils/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "HwMisc.cpp",
+            "CamManager.cpp",
+            "CameraProfile.cpp",
+            "HwInfoHelper.cpp",
+            "HwTransform.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam_mmp",
+      "status": "in_working_alps_zip",
+      "note": "Already selected by existing ALPS build flags.",
+      "recipes": [
+        {
+          "module": "libcam_mmp",
+          "recipe": "legacy/mmp/Android.mk",
+          "kind": "static_or_other",
+          "sources": [
+            "Profile.cpp",
+            "mmp.cpp"
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam_mmp",
+          "recipe": "legacy/mmp/Android.mk",
+          "kind": "shared",
+          "sources": [],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam_mmp",
+          "recipe": "utils/mmp/Android.mk",
+          "kind": "static_or_other",
+          "sources": [
+            "Profile.cpp",
+            "mmp.cpp"
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam_mmp",
+          "recipe": "utils/mmp/Android.mk",
+          "kind": "shared",
+          "sources": [],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam_platform",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcam_platform",
+          "recipe": "middleware/v1.4/entry/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "PlatformEntry.cpp",
+            "PlatformEntry.Cam1Device.cpp",
+            "PlatformEntry.Cam3Device.cpp",
+            "PlatformEntry.Cam3ExternalDevice.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcam_utils",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcam_utils",
+          "recipe": "utils/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "Misc.cpp",
+            "Format.cpp",
+            "Profile.cpp",
+            "Property.cpp",
+            "Sync.cpp",
+            "DebugScanLine.cpp",
+            "Time.cpp"
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam_utils",
+          "recipe": "legacy/utils/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "Misc.cpp",
+            "Format.cpp",
+            "Profile.cpp",
+            "Property.cpp",
+            "Sync.cpp",
+            "DebugScanLine.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcamdrv_imem",
+      "status": "batch_1_preparation",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcamdrv_imem",
+          "recipe": "drv/src/isp/mt6797/imem/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "imem_drv.cpp",
+            "hwutils.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcamdrv_isp",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcamdrv_isp",
+          "recipe": "drv/src/isp/mt6797/isp/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "isp_drv.cpp",
+            "uni_drv.cpp",
+            "isp_drv_cam.cpp",
+            "isp_drv_camsv.cpp",
+            "isp_drv_dip.cpp",
+            "isp_drv_dip_phy.cpp",
+            "dpe_drv.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcamdrv_tuning_mgr",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcamdrv_tuning_mgr",
+          "recipe": "drv/src/isp/mt6797/tuning/mgr/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "tuning_mgr.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libcamdrv_twin",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libcamdrv_twin",
+          "recipe": "drv/src/isp/mt6797/twin/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "dual_cal.cpp",
+            "dual_isp_driver.cpp",
+            "twin_drv.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libeffecthal.base",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libeffecthal.base",
+          "recipe": "feature/core/effectHalBase/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "$(EFFECTHAL_FW_VER)/BasicParameters.cpp",
+            "$(EFFECTHAL_FW_VER)/EffectHalBase.cpp",
+            "$(EFFECTHAL_FW_VER)/EffectHalClient.cpp",
+            "$(EFFECTHAL_FW_VER)/EffectHalVersion.cpp",
+            "$(EFFECTHAL_FW_VER)/EffectRequest.cpp",
+            "$(EFFECTHAL_FW_VER)/IEffectFactory.cpp",
+            "$(EFFECTHAL_FW_VER)/IEffectHalClient.cpp",
+            "$(EFFECTHAL_FW_VER)/IEffectListener.cpp"
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libeffecthal.base",
+          "recipe": "legacy/feature/effectHalBase/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "$(call all-c-cpp-files-under, .)"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libeffecthal.cfb",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libeffecthal.cfb",
+          "recipe": "feature/common/fb/cfb_effecthal_pp/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "$(CFB_DIR)/CFBcontrol.cpp",
+            "$(CFB_DIR)/CFB.cpp",
+            "$(CFB_DIR)/FaceBeautyEffectHal.cpp",
+            "$(CFB_DIR)/FaceBeautySDKHal.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libeffecthal.jpg",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libeffecthal.jpg",
+          "recipe": "feature/common/jpg/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "$(JPG_DIR)/JPG.cpp",
+            "$(JPG_DIR)/JPGEffectHal.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libfeature.face",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libfeature.face",
+          "recipe": "feature/common/faceeffect/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "FaceEffectHal.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libfeature_cfb",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libfeature_cfb",
+          "recipe": "feature/common/fb/cfb_hal/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "cfb_hal_base.cpp",
+            "cfb_hal.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libfeature_eis",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libfeature_eis",
+          "recipe": "feature/common/eis/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "eis_hal.cpp",
+            "eis_drv.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libfeature_vfb",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libfeature_vfb",
+          "recipe": "feature/common/fb/vfb_hal/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "vfb_hal.cpp",
+            "vfb_hal_base.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libfeatureio.featurefactory",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libfeatureio.featurefactory",
+          "recipe": "feature/core/effectFactory/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "EffectFactory.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libhdrproc",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libhdrproc",
+          "recipe": "feature/common/hdr/2.0/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "HDRProc.cpp  \tHDRAlgo.cpp  \tHDRUtils.cpp  \t$(MTK_PATH_HDR_PLATFORM)/Platform.cpp  \tutils/ImageBufferUtils.cpp  \tutils/Timer.cpp"
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libhdrproc",
+          "recipe": "feature/common/hdr/2.2/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "HDRProc.cpp  \tHDRAlgo.cpp  \tHDRUtils.cpp  \thal/hdr_hal_base.cpp  \thal/hdr_hal.cpp  \t$(MTK_PATH_HDR_PLATFORM)/Platform.cpp  "
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libhdrproc",
+          "recipe": "feature/common/hdr/1.0/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "HdrProc.cpp  \tHdr.cpp  \tHDRAlgo.cpp  \tHDRUtils.cpp  \tutils/ImageBufferUtils.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libimageio",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libimageio",
+          "recipe": "drv/src/isp/mt6797/imageio/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "#-----------------------------------------------------------"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libimageio_plat_drv",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libimageio_plat_drv",
+          "recipe": "drv/src/isp/mt6797/imageio/drv/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "cam/cam_dupCmdQMgr.cpp      cam/cam_path.cpp      cam/cam_path_pass1.cpp      cam/cam_path_pass2.cpp      cam/dip_CmdQMgr.cpp      cam/dip_path.cpp      cam/isp_function.cpp      cam/isp_function_cam.buf_ctrl.cpp      cam/isp_function_cam.cpp      cam/isp_function_cam.dmax.cpp      cam/isp_function_cam.pipechk.cpp      cam/isp_function_camsv.cpp      cam/isp_function_dip.cpp      cam/twin_mgr.cpp      cam/uni_Mgr.cpp  LOCAL_SRC_FILES += crz/crz_drv.cpp",
+            "mdp/mdp_mgr.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libimageio_plat_pipe",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libimageio_plat_pipe",
+          "recipe": "drv/src/isp/mt6797/imageio/pipe/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "CamIOPipe/CamIOPipe.cpp",
+            "CamsvIOPipe/CamsvIOPipe.cpp",
+            "PostProcPipe/PostProcPipe.cpp",
+            "StatisticIOPipe/StatisticIOPipe.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libmtkcam.featurepipe.streaming",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libmtkcam.featurepipe.streaming",
+          "recipe": "feature/core/featurePipe/streaming/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "StreamingFeature_Common.cpp",
+            "StreamingFeatureTimer.cpp",
+            "StreamingFeatureData.cpp",
+            "StreamingFeatureNode.cpp",
+            "GpuWarpBase.cpp",
+            "GpuWarp_v1.cpp",
+            "P2ANode.cpp",
+            "P2A_VHDR.cpp",
+            "P2BNode.cpp",
+            "GPUNode.cpp",
+            "FDNode.cpp",
+            "VFBNode.cpp",
+            "MDPNode.cpp",
+            "EISNode.cpp",
+            "HelperNode.cpp",
+            "StreamingFeaturePipe.cpp",
+            "IStreamingFeaturePipe.cpp",
+            "P2A_3DNR.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    },
+    {
+      "module": "libmtkcamera_client",
+      "status": "not_attempted",
+      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "recipes": [
+        {
+          "module": "libmtkcamera_client",
+          "recipe": "ext/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "MtkCamera.cpp      MtkCameraParameters.cpp  #    MtkCameraProfile.cpp  #    MtkCameraMMP.cpp  "
+          ],
+          "status": "not_yet_attempted"
+        }
+      ]
+    }
+  ]
+}
