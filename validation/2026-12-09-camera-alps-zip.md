@@ -36,9 +36,28 @@ remain. The kernel/DTB payload matches the preceding working Boot exactly.
 - Updater write targets are Boot/System; no Data formatting or factory/recovery
   partition writes occur in the checked updater script.
 
-The ZIP has **not been installed on the phone**. Component testing is documented
-in the [camera phone report](2026-12-09-camera-halsensor-phone.md); it does not
-replace a boot and runtime test of this newly assembled ZIP.
+## Installation and camera acceptance
+
+The ZIP was installed through TWRP 3.2.1-1 without wiping Data. The on-phone ZIP
+SHA256 matched, updater returned 0 and reported the updated System verified.
+Installed Boot bytes and all four controller/provider hashes matched the archive.
+Android completed boot into `e49de68b7e`, with SELinux Enforcing.
+
+In ordinary Camera, the user tested both rear and front photos and videos:
+files saved and played with sound, focus was normal and no artifacts appeared.
+SurfaceFlinger PID 337, mediaserver PID 353 and system_server PID 825 remained
+unchanged between camera-test start and finish. The final captured log contained
+no `Fatal signal`, `FATAL EXCEPTION` or unresolved-symbol errors. Two camera
+devices remained enumerated. Initial boot logs contained WebView reserved-space
+and missing optional Widevine `libwvm.so` loader messages; these are not declared
+fixed or treated as camera failures. Other platform audit messages remain.
+
+Only boot and cameras were re-tested during this installation; this is not a new
+runtime validation of every other subsystem. Earlier component checks remain in
+the [camera phone report](2026-12-09-camera-halsensor-phone.md).
+Private installation logs, Boot rollback and redacted status are in the local
+release directory under `phone-install/`. Personal media and raw logs are not
+committed.
 
 Local release directory: workspace `releases/2026-12-09-camera-alps/`, containing
 the ZIP, `SHA256SUMS`, archive verification JSON, critical comparison, build log

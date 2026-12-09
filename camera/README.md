@@ -4,7 +4,8 @@ Status: ARM32 and ARM64 candidates built and installed for controlled phone test
 on 2026-12-09. Both cameras are user-confirmed working in normal Camera, including rear focus
 and sharpness and front video recording/playback.
 ALPS product builds now select this controller by default; a full ZIP was built
-and archive-verified, but has not been installed. See the
+and installed through TWRP without wiping Data. Both cameras passed normal
+Camera photo/video tests after installation. See the
 [ZIP report](../validation/2026-12-09-camera-alps-zip.md).
 
 ## Implementation boundary
