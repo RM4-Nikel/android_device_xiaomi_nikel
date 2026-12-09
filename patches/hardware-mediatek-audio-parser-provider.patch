@@ -1,14 +1,19 @@
 --- a/audio_param_parser/Android.mk
 +++ b/audio_param_parser/Android.mk
-@@ -24,6 +24,11 @@
-     $(LOCAL_PATH)/include
+@@ -2,6 +2,8 @@
+ ifeq ($(NIKEL_BUILD_ALPS_LIBRARIES),true)
+ 
+ LOCAL_PATH := $(call my-dir)
++# The private provider owns both runtime and debug library destinations.
++ifneq ($(NIKEL_AUDIO_PRIVATE_TUNING),true)
+ include $(CLEAR_VARS)
+ LOCAL_MODULE := libaudio_param_parser
+ LOCAL_MODULE_TAGS := optional
+@@ -25,6 +27,7 @@
  LOCAL_SHARED_LIBRARIES := libicuuc libutils libcutils libbinder libmedia libaudiocustparam
  LOCAL_STATIC_LIBRARIES := libxml2
-+# Private stock-parser install copies own the canonical System paths.
-+# Keep this optional source module available for linking, but never clobber them.
-+ifeq ($(NIKEL_AUDIO_PRIVATE_TUNING),true)
-+LOCAL_UNINSTALLABLE_MODULE := true
-+endif
  include $(BUILD_SHARED_LIBRARY)
++endif # optional source parser
  
  # The stock copy supplies the Nikel-specific NVRAM interface at runtime.
+ LOCAL_PATH := vendor/xiaomi/nikel/proprietary
