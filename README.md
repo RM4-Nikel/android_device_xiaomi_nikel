@@ -13,6 +13,10 @@ tests with sound, normal focus and no artifacts.
 See the [new ZIP report](validation/2026-12-09-camera-alps-zip.md). See [candidate boundary and build instructions](camera/README.md) and
 [static validation](validation/2026-12-09-camera-halsensor-candidate.md).
 
+An isolated ALPS EXIF candidate now builds for both ABIs and passes static ABI
+and host serializer checks; it is **not installed or selected**. See the
+[EXIF report](validation/2026-12-09-camera-exif-candidate.md).
+
 The previous phone-validated full ZIP is `lineage-13.0-20261209-UNOFFICIAL-nikel.zip`, build
 `28eea3e4f6`. It includes source lights/vibrator/sensors/power/GPS/IR/audio,
 private stock-parser paths and the working step-resume kernel. Installed through

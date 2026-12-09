@@ -13,6 +13,10 @@
 [Отчёт новой сборки](validation/2026-12-09-camera-alps-zip.md). [Границы переноса и сборка](camera/README.md),
 [отчёт статической проверки](validation/2026-12-09-camera-halsensor-candidate.md).
 
+Изолированный кандидат EXIF из ALPS собран для обеих ABI; статические проверки
+ABI и хостовые тесты сериализатора прошли. Он **не установлен и не включён**
+в продукт. [Отчёт EXIF](validation/2026-12-09-camera-exif-candidate.md).
+
 Предыдущий проверенный на телефоне ZIP — `lineage-13.0-20261209-UNOFFICIAL-nikel.zip`, сборка
 `28eea3e4f6`: исходные lights/vibrator/sensors/power/GPS/IR/audio, приватные пути
 стокового parser и рабочее ядро с исправлением resume. Установлен через TWRP

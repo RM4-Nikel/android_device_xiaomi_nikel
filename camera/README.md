@@ -94,5 +94,7 @@ or full ABI equivalence. See the [build report](../validation/2026-12-09-camera-
 ## Next source candidate
 
 The [next-library audit](../validation/2026-12-09-camera-next-library.md) selects
-`libcam.exif` for a future isolated build. It is not compiled or enabled yet;
-stock EXIF, B6 tuning/metadata and kernel OTP remain unchanged.
+`libcam.exif` for an isolated build. Both ABI candidates now build and pass static
+export/import/vtable checks plus host APP1 fixtures. They are not enabled or
+installed; stock EXIF, B6 tuning/metadata and kernel OTP remain unchanged. See
+[EXIF build and limits](exif/README.md).
