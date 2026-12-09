@@ -11,6 +11,8 @@ for name in names:
   cp=built/abi/(name+'.nikel_candidate.so')
   if not cp.exists():rows.append({'module':name,'abi':abi,'status':'not_built'});continue
   stock=load(vendor/abi/(name+'.so'));c=load(cp);required=set();consumers=[]
+  assert c['elfclass']==stock['elfclass']==(32 if abi=='lib' else 64), (name,abi,'wrong ELF class')
+  assert c['soname']==name+'.nikel_candidate.so', (name,abi,'wrong SONAME')
   for p in (vendor/abi).rglob('*.so'):
    try:x=load(p)
    except Exception:continue
