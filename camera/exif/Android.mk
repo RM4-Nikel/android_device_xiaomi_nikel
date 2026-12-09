@@ -13,6 +13,7 @@ LOCAL_C_INCLUDES := $(LOCAL_PATH)/src/common $(LOCAL_PATH)/sdk \
     $(LOCAL_PATH)/sdk/custom/common $(LOCAL_PATH)/sdk/custom/mt6797 \
     device/xiaomi/nikel/camera/hal/sdk/mtkcam \
     device/xiaomi/nikel/camera/hal/sdk/custom/mt6797 \
+    device/xiaomi/nikel/camera/hal/sdk/hardware \
     device/xiaomi/nikel/camera/hal/sdk/uapi
 LOCAL_SHARED_LIBRARIES := liblog libutils libcutils
 LOCAL_MODULE_TAGS := optional
