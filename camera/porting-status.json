@@ -112,8 +112,8 @@
     },
     {
       "module": "libcam.exif.v3",
-      "status": "batch_1_preparation",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "built_hidden_methods_need_review",
+      "note": "Both ABIs build and consumer imports resolve; two ARM64 hidden ExifIdMap destructor code signatures differ, possibly relocation-related.",
       "recipes": [
         {
           "module": "libcam.exif.v3",
@@ -493,8 +493,8 @@
     },
     {
       "module": "libcam.metadata",
-      "status": "batch_1_preparation",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "built_abi_rejected",
+      "note": "Both ABIs build but lack stock MUINT64 push_back/itemAt and three virtual slots. Keep stock until the unsigned-64 extension and type numbering are adapted and checked.",
       "recipes": [
         {
           "module": "libcam.metadata",
@@ -585,8 +585,8 @@
     },
     {
       "module": "libcam.utils.sensorlistener",
-      "status": "batch_1_preparation",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "built_hidden_methods_need_review",
+      "note": "Both ABIs build and consumer imports resolve; ARM64 SensorListenerImpThread hidden destructor signatures need full disassembly review.",
       "recipes": [
         {
           "module": "libcam.utils.sensorlistener",
@@ -956,8 +956,8 @@
     },
     {
       "module": "libcamdrv_imem",
-      "status": "batch_1_preparation",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "built_static_compatible",
+      "note": "Both ABIs build; required imports/dependencies and resolved stock virtual tables match. No phone test.",
       "recipes": [
         {
           "module": "libcamdrv_imem",
@@ -1313,5 +1313,13 @@
         }
       ]
     }
+  ],
+  "sequence": [
+    "Preserve current halsensor/EXIF and original rollback binaries",
+    "Build isolated candidates by dependency layers",
+    "Reject missing imports or incompatible virtual ABI before any installation",
+    "Prepare canonical SONAME only for one validated candidate",
+    "Install and test one library at a time; capture logs and preserve rollback",
+    "Promote only after camera/photo/video/EXIF tests; never switch a whole batch blindly"
   ]
 }

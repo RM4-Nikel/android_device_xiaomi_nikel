@@ -28,3 +28,6 @@ for name in ['libcamdrv_imem','libcam.exif.v3','libcam.utils.sensorlistener','li
   print(name,abi,'missing imports',len(bad_imports),'unresolved',unresolved,'vtable differences',[n for n,v in tables.items() if not v['equal']])
 (out/'abi-results.json').write_text(json.dumps(rows,indent=2)+'\n')
 print('Offline inspection complete; static_checked does not imply runtime compatibility')
+
+if any(r.get("missing_consumer_imports") or r.get("unresolved_imports") or r.get("missing_dependencies") for r in rows):
+ raise SystemExit("REJECT: missing ABI requirements; candidates must not be installed as a batch")
