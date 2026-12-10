@@ -99,6 +99,7 @@ using NSCam::v3::MfllNode;
 *   Function Prototype.
 *******************************************************************************/
 //
+bool isMorphoHdrEnabled();
 bool
 createShotInstance(
     sp<IShot>&          rpShot,
@@ -360,9 +361,10 @@ takePicture(int captureOptions)
     //
     updateShotMode();
     // The stock option is consumed by Morpho HDR, absent from this ALPS tree.
-    // Reject before changing capture state; never silently discard that option.
-    if (mCaptureOptions != 0 &&
-        (mShotMode == eShotMode_HdrShot || mShotMode == eShotMode_ZsdHdrShot))
+    // The stock default selects Morpho even when the option is zero.
+    // Reject before changing capture state instead of substituting MTK HDR.
+    if ((mShotMode == eShotMode_HdrShot || mShotMode == eShotMode_ZsdHdrShot) &&
+        isMorphoHdrEnabled())
     {
         MY_LOGE("OEM HDR capture option %d requires the missing Morpho provider", mCaptureOptions);
         return INVALID_OPERATION;

@@ -1821,8 +1821,8 @@
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/DefaultAdapter.Capture.cpp",
     "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/DefaultAdapter.Capture.cpp",
     "sha256": "feea7891892c13956e1c62f4f126201c3560ccf58fcab7c4e568b6f069db4efe",
-    "adapted_sha256": "b270df0af9c4828369f77d69063732d386e5a95f41189f956512487047bca113",
-    "adaptation": "Forward OEM takePicture(int) option to five-argument factory; reject unsupported nonzero Morpho HDR options before capture state changes."
+    "adapted_sha256": "0dc31e5e79d2ba2a027a3c4ab08231e50138d1b037110bd892ecfaaa797fabcb",
+    "adaptation": "Forward OEM takePicture(int) option to five-argument factory; reject unsupported nonzero Morpho HDR options before capture state changes. Preserve stock persist.camera.mtkhdr predicate; reject missing Morpho path even for zero options before state/cache reuse, allowing the explicit MTK branch."
   },
   {
     "source_root": "ALPS tree",
@@ -1981,8 +1981,8 @@
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ShotFactory.cpp",
     "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ShotFactory.cpp",
     "sha256": "0390cdd5e436cf207bec53dce46a2ebf09372c6e2313596124724cb91563d00f",
-    "adapted_sha256": "b9151101faf0c9c05269250c31ba332e7ee5d1b9afea20d3b21b62684121dd6c",
-    "adaptation": "Restore five-argument factory; reject unsupported OEM Morpho HDR options before cached-shot reuse and explicitly reject MFLL when disabled, rather than substituting NormalShot."
+    "adapted_sha256": "7912322131433e25b9e5b3152746fd2926fc4e1cc26b59d460221c416fdc7056",
+    "adaptation": "Restore five-argument factory; reject unsupported OEM Morpho HDR options before cached-shot reuse and explicitly reject MFLL when disabled, rather than substituting NormalShot. Preserve stock persist.camera.mtkhdr predicate; reject missing Morpho path even for zero options before state/cache reuse, allowing the explicit MTK branch."
   },
   {
     "source_root": "ALPS tree",

@@ -241,6 +241,14 @@ createInstance_VssShot(
  *      true indicates success; false indicates failure.
  *
  ******************************************************************************/
+// Recovered from stock: <= 0 selects Morpho; > 0 selects MTK HDR.
+bool isMorphoHdrEnabled()
+{
+    char value[PROPERTY_VALUE_MAX] = {0};
+    ::property_get("persist.camera.mtkhdr", value, "0");
+    return ::atoi(value) <= 0;
+}
+
 bool
 createShotInstance(
     sp<IShot>&          rpShot,
@@ -250,8 +258,8 @@ createShotInstance(
     int const           captureOptions
 )
 {
-    if (captureOptions != 0 &&
-        (u4ShotMode == eShotMode_HdrShot || u4ShotMode == eShotMode_ZsdHdrShot))
+    if ((u4ShotMode == eShotMode_HdrShot || u4ShotMode == eShotMode_ZsdHdrShot) &&
+        isMorphoHdrEnabled())
     {
         MY_LOGE("OEM HDR option %d requires the missing Morpho provider", captureOptions);
         return false;
