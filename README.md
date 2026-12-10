@@ -507,3 +507,9 @@ allocation failure and a 3A teardown crash. The scoped stock format view also
 rebuilds source feature_utils/JPEG effect for JPEG 0x115. All 34 primitive format
 contracts match stock on both ABIs. After correction, user camera tests and
 three reopens passed without new crashes. [Evidence and limits](validation/2026-12-10-camera-pair6.md).
+
+Camera pair 7 (`libcam.device1`, `libcam3_utils`) is installed for both ABIs using
+the scoped stock-format view. Both-camera photo/video checks and three reopens
+passed without media restart or new tombstones. Cancelled-producer stream-buffer
+warnings also occur with stock and were retained. Full HAL3 sessions and ARM64
+capture remain unvalidated. [Evidence and limits](validation/2026-12-10-camera-pair7.md).
