@@ -48,6 +48,9 @@ protected:  //// handle data
     MBOOL           handleJpegData(IImageBuffer* pJpeg);
     MERROR          checkStreamAndEncodeLocked(MUINT32 const requestNo);
     MERROR          postProcessing();
+    MVOID           finishCapture();
+    MBOOL CDPResize(IImageBuffer*, IImageBuffer*, MUINT32);
+    MBOOL CDPResize_simple(IImageBuffer*, IImageBuffer*, MUINT32);
 
 protected:  //// handle setting
     enum SettingType{

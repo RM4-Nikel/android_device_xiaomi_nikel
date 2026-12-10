@@ -119,7 +119,7 @@ using namespace NS3Av3;
  *
  ******************************************************************************/
 
-// Pipeline entry/callback methods are intentionally unresolved at this stage.
+// Stock-derived capture policy with checked completion and buffer ownership.
 MorphoHdrShot::
 MorphoHdrShot(
     char const*const pszShotName,
@@ -761,15 +761,19 @@ endCapture()
         pConsumer->setSelector(pSelector);
     }
     //
-    if ( !mResultMetadataSetMap.isEmpty() ) {
-        Mutex::Autolock _l(mEncJobLock);
-        mEncDoneCond.wait(mEncJobLock);
+    {
+        Mutex::Autolock job(mEncJobLock);
+        while (true) {
+            { Mutex::Autolock results(mResultMetadataSetLock);
+              if (mResultMetadataSetMap.isEmpty()) break; }
+            if (mEncDoneCond.waitRelative(mEncJobLock, 60000000000LL) != OK) break;
+        }
     }
     //
     // Futures are consumed by onCmd_capture after completion.
 
     // 2. wait pipeline done
-    mpPipeline->waitUntilDrained();
+    if (mpPipeline != NULL) mpPipeline->waitUntilDrained();
 }
 
 MVOID MorphoHdrShot::decideSettingType(MINT32& type) {
@@ -936,6 +940,7 @@ onCmd_capture()
     // 3. runtime allocate full raw buffer [optional]
     // TODO
     MINT32 runtimeAllocateCount = 0;
+    std::shared_ptr<void> cleanup(this, [this](void*) { finishCapture(); });
     mEncJob.clear();
     beginCapture( runtimeAllocateCount );
     //
@@ -1060,5 +1065,107 @@ onCmd_capture()
     for (auto& task : mvFutures) if (task.valid() && task.get() != OK) return false;
     mvFutures.clear();
     //
+    return MTRUE;
+}
+
+
+MVOID MorphoHdrShot::finishCapture() {
+    Mutex::Autolock job(mEncJobLock);
+    Vector<sp<IImageBuffer> > pending;
+    {
+        Mutex::Autolock results(mResultMetadataSetLock);
+        for (size_t i=0; i<mResultMetadataSetMap.size(); ++i)
+            if (mResultMetadataSetMap[i].selectorGetBuf != NULL)
+                pending.push_back(mResultMetadataSetMap[i].selectorGetBuf);
+        mResultMetadataSetMap.clear();
+    }
+    sp<StreamBufferProvider> provider = mpConsumer.promote();
+    sp<ISelector> selector = provider != NULL ? provider->querySelector() : NULL;
+    if (selector != NULL)
+        for (size_t i=0; i<pending.size(); ++i) selector->returnBuffer(pending[i]->getImageBufferHeap());
+    mEncDoneCond.broadcast();
+}
+MVOID MorphoHdrShot::onMetaReceived(MUINT32 requestNo, StreamId_T streamId,
+                           MBOOL errorResult, IMetadata const result) {
+    IMetadata app;
+    {
+        Mutex::Autolock lock(mResultMetadataSetLock);
+        if (mResultMetadataSetMap.indexOfKey(requestNo) < 0) return;
+        if (!errorResult) {
+            ResultSet_T& set=mResultMetadataSetMap.editValueFor(requestNo);
+            if (streamId == eSTREAMID_META_HAL_DYNAMIC_P2) set.halResultMetadata=result;
+            else if (streamId == eSTREAMID_META_APP_DYNAMIC_P2) {
+                set.appResultMetadata += result;
+                app=set.selectorAppMetadata; app+=result;
+            } else return;
+        }
+    }
+    if (errorResult) { finishCapture(); return; }
+    Mutex::Autolock job(mEncJobLock);
+    mEncJob.add(requestNo, streamId == eSTREAMID_META_HAL_DYNAMIC_P2 ?
+        EncJob::STREAM_HAL_META : EncJob::STREAM_APP_META,
+        streamId == eSTREAMID_META_HAL_DYNAMIC_P2 ? result : app);
+    checkStreamAndEncodeLocked(requestNo);
+}
+MVOID MorphoHdrShot::onDataReceived(MUINT32 requestNo, StreamId_T streamId, sp<IImageBuffer>& buffer) {
+    sp<IImageBuffer> raw;
+    {
+        Mutex::Autolock lock(mResultMetadataSetLock);
+        if (mResultMetadataSetMap.indexOfKey(requestNo) < 0) return;
+        if (streamId == eSTREAMID_IMAGE_PIPE_YUV_JPEG) {
+            raw=mResultMetadataSetMap.valueFor(requestNo).selectorGetBuf;
+            mResultMetadataSetMap.editValueFor(requestNo).selectorGetBuf=NULL;
+        }
+    }
+    if (raw != NULL) {
+        sp<StreamBufferProvider> provider=mpConsumer.promote();
+        sp<ISelector> selector=provider != NULL ? provider->querySelector() : NULL;
+        if (selector != NULL) selector->returnBuffer(raw->getImageBufferHeap());
+    }
+    if (buffer == NULL) { finishCapture(); return; }
+    if (streamId != eSTREAMID_IMAGE_PIPE_YUV_JPEG && streamId != eSTREAMID_IMAGE_PIPE_YUV_THUMBNAIL) return;
+    Mutex::Autolock job(mEncJobLock);
+    mEncJob.add(requestNo, streamId == eSTREAMID_IMAGE_PIPE_YUV_JPEG ?
+        EncJob::STREAM_IMAGE_MAIN : EncJob::STREAM_IMAGE_THUMB, buffer);
+    checkStreamAndEncodeLocked(requestNo);
+}
+MERROR MorphoHdrShot::checkStreamAndEncodeLocked(MUINT32 const) {
+    if (!mvFutures.empty() || !mEncJob.isReady()) return NAME_NOT_FOUND;
+    mvFutures.push_back(std::async(std::launch::async, [this]() -> MERROR {
+        // Completion is unconditional, including all algorithm/encoder failures.
+        std::shared_ptr<void> completion(this, [this](void*) { finishCapture(); });
+        MERROR err=postProcessing();
+        if (err != OK) return err;
+        sp<IImageBufferHeap> dst;
+        MUINT32 transform=0;
+        err=mpJpegPool->acquireFromPool(LOG_TAG, 0, dst, transform);
+        if (err != OK || dst == NULL) return err != OK ? err : NO_MEMORY;
+        // The pool owns a normal sp; do not manually decStrong an unowned reference.
+        std::shared_ptr<void> release(this, [this, dst](void*) {
+            mpJpegPool->releaseToPool(LOG_TAG, 0, dst, 0, false);
+        });
+        mEncJob.setTarget(dst);
+        sp<ExifJpegUtils> encoder=ExifJpegUtils::createInstance(getOpenId(),
+            mEncJob.HalMetadata, mEncJob.AppMetadata, dst, mEncJob.pSrc_main, mEncJob.pSrc_thumbnail);
+        if (encoder == NULL) return NO_MEMORY;
+        err=encoder->execute();
+        if (err != OK) return err;
+        sp<IImageBuffer> jpeg=dst->createImageBuffer();
+        return handleJpegData(jpeg.get()) ? OK : BAD_VALUE;
+    }));
+    return OK;
+}
+MBOOL MorphoHdrShot::handlePostViewData(MUINT8* const, MUINT32 const) { return MTRUE; }
+MBOOL MorphoHdrShot::handleJpegData(IImageBuffer* jpeg) {
+    if (!jpeg || mpShotCallback == NULL || !jpeg->lockBuf(LOG_TAG, eBUFFER_USAGE_SW_READ_MASK)) return MFALSE;
+    const size_t size=jpeg->getBitstreamSize();
+    const uint8_t* data=reinterpret_cast<const uint8_t*>(jpeg->getBufVA(0));
+    if (!data || !size || size > jpeg->getBufSizeInBytes(0)) {
+        jpeg->unlockBuf(LOG_TAG); return MFALSE;
+    }
+    mpShotCallback->onCB_Shutter(true,0);
+    mpShotCallback->onCB_RawImage(0,0,NULL);
+    mpShotCallback->onCB_CompressedImage_packed(0,size,data,0,true);
+    jpeg->unlockBuf(LOG_TAG);
     return MTRUE;
 }
