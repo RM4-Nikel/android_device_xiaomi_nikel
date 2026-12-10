@@ -671,21 +671,14 @@ getSelectorData(
 
         IMetadata resultAppMetadata;
         IMetadata resultHalMetadata;
-        IMetadata selectorAppMetadata;
+        IMetadata selectorAppMetadata = rAppSetting;
         mResultMetadataSetMap.add(mCapReqNo,ResultSet_T{mCapReqNo, resultAppMetadata, resultHalMetadata, selectorAppMetadata, pBuffer});
         queued=true;
-        sp<TimestampProcessor> pTimestampProcessor = mpPipeline->getTimestampProcessor().promote();
-        if ( pTimestampProcessor == nullptr ) {
-            MY_LOGE("TimestampProcessor is NULL!");
-            return UNKNOWN_ERROR;
-        }
-        pTimestampProcessor->onResultReceived(
-                                mCapReqNo,
-                                eSTREAMID_META_APP_DYNAMIC_P1,
-                                MFALSE,
-                                mResultMetadataSetMap.editValueFor(mCapReqNo).selectorAppMetadata
-                            );
     }
+    sp<TimestampProcessor> pTimestampProcessor = mpPipeline->getTimestampProcessor().promote();
+    if (pTimestampProcessor == nullptr) return UNKNOWN_ERROR;
+    pTimestampProcessor->onResultReceived(mCapReqNo, eSTREAMID_META_APP_DYNAMIC_P1,
+                                         MFALSE, rAppSetting);
 
 
     return OK;
@@ -958,6 +951,7 @@ onCmd_capture()
     std::shared_ptr<void> cleanup(this, [this](void*) {
         if (mpPipeline != NULL) mpPipeline->waitUntilDrainedAndFlush();
         for (auto& task : mvFutures) if (task.valid()) task.wait();
+        mvFutures.clear();
         finishCapture();
         sp<StreamBufferProvider> provider=mpConsumer.promote();
         if (provider != NULL) provider->setSelector(new ZsdSelector());
@@ -1095,47 +1089,63 @@ onCmd_capture()
 
 
 MVOID MorphoHdrShot::finishCapture() {
-    Mutex::Autolock job(mEncJobLock);
     std::vector<sp<IImageBuffer> > pending;
     {
-        Mutex::Autolock results(mResultMetadataSetLock);
-        for (size_t i=0; i<mResultMetadataSetMap.size(); ++i)
-            if (mResultMetadataSetMap[i].selectorGetBuf != NULL)
-                pending.push_back(mResultMetadataSetMap[i].selectorGetBuf);
-        mResultMetadataSetMap.clear();
+        Mutex::Autolock job(mEncJobLock);
+        {
+            Mutex::Autolock results(mResultMetadataSetLock);
+            for (size_t i=0; i<mResultMetadataSetMap.size(); ++i)
+                if (mResultMetadataSetMap[i].selectorGetBuf != NULL)
+                    pending.push_back(mResultMetadataSetMap[i].selectorGetBuf);
+            mResultMetadataSetMap.clear();
+        }
+        mEncJob.setSourceCnt(0);
+        mEncDoneCond.broadcast();
     }
     sp<StreamBufferProvider> provider = mpConsumer.promote();
     sp<ISelector> selector = provider != NULL ? provider->querySelector() : NULL;
     if (selector != NULL)
         for (size_t i=0; i<pending.size(); ++i) selector->returnBuffer(pending[i]->getImageBufferHeap());
-    mEncJob.setSourceCnt(0); // Late callbacks cannot restart an aborted/completed job.
-    mEncDoneCond.broadcast();
 }
 MVOID MorphoHdrShot::onMetaReceived(MUINT32 requestNo, StreamId_T streamId,
                            MBOOL errorResult, IMetadata const result) {
-    IMetadata app;
+    if (streamId != eSTREAMID_META_HAL_DYNAMIC_P2 && streamId != eSTREAMID_META_APP_DYNAMIC_P2) return;
     {
-        Mutex::Autolock lock(mResultMetadataSetLock);
-        if (mResultMetadataSetMap.indexOfKey(requestNo) < 0) return;
-        if (!errorResult) {
-            ResultSet_T& set=mResultMetadataSetMap.editValueFor(requestNo);
-            if (streamId == eSTREAMID_META_HAL_DYNAMIC_P2) set.halResultMetadata=result;
-            else if (streamId == eSTREAMID_META_APP_DYNAMIC_P2) {
-                set.appResultMetadata += result;
-                app=set.selectorAppMetadata; app+=result;
-            } else return;
+        // Same job -> results lock order as completion. Check membership while
+        // holding the job lock: a late callback must not repopulate EncJob.
+        Mutex::Autolock job(mEncJobLock);
+        if (!mEncJob.mSrcCnt || !mvFutures.empty()) return;
+        IMetadata app;
+        {
+            Mutex::Autolock lock(mResultMetadataSetLock);
+            if (mResultMetadataSetMap.indexOfKey(requestNo) < 0) return;
+            if (!errorResult) {
+                ResultSet_T& set=mResultMetadataSetMap.editValueFor(requestNo);
+                if (streamId == eSTREAMID_META_HAL_DYNAMIC_P2) set.halResultMetadata=result;
+                else {
+                    set.appResultMetadata += result;
+                    app=set.selectorAppMetadata; app+=result;
+                }
+            }
         }
+        if (!errorResult) {
+            mEncJob.add(requestNo, streamId == eSTREAMID_META_HAL_DYNAMIC_P2 ?
+                EncJob::STREAM_HAL_META : EncJob::STREAM_APP_META,
+                streamId == eSTREAMID_META_HAL_DYNAMIC_P2 ? result : app);
+            checkStreamAndEncodeLocked(requestNo);
+            return;
+        }
+        // Abort readiness before dropping the lock, then return pending RAW.
+        mEncJob.setSourceCnt(0);
     }
-    if (errorResult) { finishCapture(); return; }
-    Mutex::Autolock job(mEncJobLock);
-    mEncJob.add(requestNo, streamId == eSTREAMID_META_HAL_DYNAMIC_P2 ?
-        EncJob::STREAM_HAL_META : EncJob::STREAM_APP_META,
-        streamId == eSTREAMID_META_HAL_DYNAMIC_P2 ? result : app);
-    checkStreamAndEncodeLocked(requestNo);
+    finishCapture();
 }
 MVOID MorphoHdrShot::onDataReceived(MUINT32 requestNo, StreamId_T streamId, sp<IImageBuffer>& buffer) {
+    if (streamId != eSTREAMID_IMAGE_PIPE_YUV_JPEG && streamId != eSTREAMID_IMAGE_PIPE_YUV_THUMBNAIL) return;
     sp<IImageBuffer> raw;
     {
+        Mutex::Autolock job(mEncJobLock);
+        if (!mEncJob.mSrcCnt || !mvFutures.empty()) return;
         Mutex::Autolock lock(mResultMetadataSetLock);
         if (mResultMetadataSetMap.indexOfKey(requestNo) < 0) return;
         if (streamId == eSTREAMID_IMAGE_PIPE_YUV_JPEG) {
@@ -1143,17 +1153,26 @@ MVOID MorphoHdrShot::onDataReceived(MUINT32 requestNo, StreamId_T streamId, sp<I
             mResultMetadataSetMap.editValueFor(requestNo).selectorGetBuf=NULL;
         }
     }
+    // Calling the selector outside our locks avoids callback reentrancy deadlock.
     if (raw != NULL) {
         sp<StreamBufferProvider> provider=mpConsumer.promote();
         sp<ISelector> selector=provider != NULL ? provider->querySelector() : NULL;
         if (selector != NULL) selector->returnBuffer(raw->getImageBufferHeap());
     }
-    if (buffer == NULL) { finishCapture(); return; }
-    if (streamId != eSTREAMID_IMAGE_PIPE_YUV_JPEG && streamId != eSTREAMID_IMAGE_PIPE_YUV_THUMBNAIL) return;
-    Mutex::Autolock job(mEncJobLock);
-    mEncJob.add(requestNo, streamId == eSTREAMID_IMAGE_PIPE_YUV_JPEG ?
-        EncJob::STREAM_IMAGE_MAIN : EncJob::STREAM_IMAGE_THUMB, buffer);
-    checkStreamAndEncodeLocked(requestNo);
+    {
+        Mutex::Autolock job(mEncJobLock);
+        if (!mEncJob.mSrcCnt || !mvFutures.empty()) return;
+        { Mutex::Autolock lock(mResultMetadataSetLock);
+          if (mResultMetadataSetMap.indexOfKey(requestNo) < 0) return; }
+        if (buffer != NULL) {
+            mEncJob.add(requestNo, streamId == eSTREAMID_IMAGE_PIPE_YUV_JPEG ?
+                EncJob::STREAM_IMAGE_MAIN : EncJob::STREAM_IMAGE_THUMB, buffer);
+            checkStreamAndEncodeLocked(requestNo);
+            return;
+        }
+        mEncJob.setSourceCnt(0);
+    }
+    finishCapture();
 }
 MERROR MorphoHdrShot::checkStreamAndEncodeLocked(MUINT32 const) {
     if (!mvFutures.empty() || !mEncJob.isReady()) return NAME_NOT_FOUND;
