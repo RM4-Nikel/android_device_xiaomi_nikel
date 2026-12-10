@@ -1,0 +1,31 @@
+{
+  "libcam3_utils": [
+    "batch6/utils/middleware/common/v3/utils/streambuf/StreamBufferSetControlImp.cpp",
+    "batch6/utils/middleware/common/v3/utils/streambuf/UsersManagerImp.cpp",
+    "batch6/utils/middleware/common/v3/utils/streambuf/StreamBufferPoolImpl.cpp",
+    "batch6/utils/middleware/common/v3/utils/streambuf/StreamBufferProvider.cpp",
+    "batch6/utils/middleware/common/v3/utils/streambuf/StreamBuffers.cpp",
+    "batch6/utils/middleware/common/v3/utils/streaminfo/ImageStreamInfo.cpp",
+    "batch6/utils/middleware/common/v3/utils/streaminfo/MetaStreamInfo.cpp"
+  ],
+  "libcam3_app": [
+    "batch6/app/middleware/common/v3/app/AppStreamManager.FrameHandler.cpp",
+    "batch6/app/middleware/common/v3/app/AppStreamBuffers.cpp",
+    "batch6/app/middleware/common/v3/app/Cam3ImageStreamInfo.cpp",
+    "batch6/app/middleware/common/v3/app/AppStreamMgr.cpp",
+    "batch6/app/middleware/common/v3/app/AppStreamManager.cpp",
+    "batch6/app/middleware/common/v3/app/AppStreamMgr.FrameHandler.cpp"
+  ],
+  "libcam3_pipeline": [
+    "batch6/pipeline/middleware/common/v3/pipeline/PipelineFrameNumberGenerator.cpp",
+    "batch6/pipeline/middleware/common/v3/pipeline/PipelineContext.cpp",
+    "batch6/pipeline/middleware/common/v3/pipeline/PipelineDAGImp.cpp",
+    "batch6/pipeline/middleware/common/v3/pipeline/InFlightRequest.cpp",
+    "batch6/pipeline/middleware/common/v3/pipeline/PipelineContextBuilders.cpp",
+    "batch6/pipeline/middleware/common/v3/pipeline/PipelineFrameControlImp.cpp",
+    "batch6/pipeline/middleware/common/v3/pipeline/PipelineBufferSetFrameControlImp.cpp",
+    "batch6/pipeline/middleware/common/v3/pipeline/PipelineContextImpl.cpp",
+    "batch6/pipeline/middleware/common/v3/pipeline/PipelineFrameNodeMapControlImp.cpp",
+    "batch6/pipeline/middleware/common/v3/pipeline/PipelineNodeMapControlImp.cpp"
+  ]
+}

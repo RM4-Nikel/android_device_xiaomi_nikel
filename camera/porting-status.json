@@ -695,8 +695,8 @@
     },
     {
       "module": "libcam3_app",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "batch_6_preparation",
+      "note": "Separate middleware/common/v3 candidates; stock dependencies retained, no runtime selection.",
       "recipes": [
         {
           "module": "libcam3_app",
@@ -727,7 +727,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libcam3_hwnode",
@@ -794,8 +794,8 @@
     },
     {
       "module": "libcam3_pipeline",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "batch_6_preparation",
+      "note": "Separate middleware/common/v3 candidates; stock dependencies retained, no runtime selection.",
       "recipes": [
         {
           "module": "libcam3_pipeline",
@@ -830,12 +830,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libcam3_utils",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "batch_6_preparation",
+      "note": "Separate middleware/common/v3 candidates; stock dependencies retained, no runtime selection.",
       "recipes": [
         {
           "module": "libcam3_utils",
@@ -868,7 +868,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libcam_hwutils",

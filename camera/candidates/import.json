@@ -1264,5 +1264,170 @@
     "source": "utils/include/SensorListener.h",
     "destination": "camera/candidates/sdk/alps-mtkcam/utils/include/SensorListener.h",
     "sha256": "428dc6d70942935119d5b6243be914e683d44e70e5919dd9cf90d7b2cc40448b"
+  },
+  {
+    "source": "middleware/common/v3/utils/streambuf/StreamBufferSetControlImp.cpp",
+    "destination": "camera/candidates/batch6/utils/middleware/common/v3/utils/streambuf/StreamBufferSetControlImp.cpp",
+    "sha256": "8e70c7581ecc621abc7c004e20c3d211cbf348be828600d3f49f98bc7834fe17"
+  },
+  {
+    "source": "middleware/common/v3/utils/streambuf/MyUtils.h",
+    "destination": "camera/candidates/batch6/utils/middleware/common/v3/utils/streambuf/MyUtils.h",
+    "sha256": "eccd9895326f08e8293c7608fe4480a4cde108e20d636915c6ebaacf60fb8f61"
+  },
+  {
+    "source": "middleware/common/v3/utils/streambuf/UsersManagerImp.cpp",
+    "destination": "camera/candidates/batch6/utils/middleware/common/v3/utils/streambuf/UsersManagerImp.cpp",
+    "sha256": "59d0b9fa89171bb7e3d33a766eb80af935b4d9ef396d44047bfa5ec0574302e8"
+  },
+  {
+    "source": "middleware/common/v3/utils/streambuf/StreamBufferPoolImpl.cpp",
+    "destination": "camera/candidates/batch6/utils/middleware/common/v3/utils/streambuf/StreamBufferPoolImpl.cpp",
+    "sha256": "ca7970feab6e7b8793bc4b39295f14a8611dd91f363de410a83399e68b76e364"
+  },
+  {
+    "source": "middleware/common/v3/utils/streambuf/StreamBufferSetControlImp.h",
+    "destination": "camera/candidates/batch6/utils/middleware/common/v3/utils/streambuf/StreamBufferSetControlImp.h",
+    "sha256": "5c3287e5347ce430e11f0ad50cd5dd6261c04d4947d647c23a396c04a9aad4de"
+  },
+  {
+    "source": "middleware/common/v3/utils/streambuf/StreamBufferProvider.cpp",
+    "destination": "camera/candidates/batch6/utils/middleware/common/v3/utils/streambuf/StreamBufferProvider.cpp",
+    "sha256": "9eec1a943afd1bb6f77855dabf6a635df16ba95f2eda1a6fc08d91dfaa224cda"
+  },
+  {
+    "source": "middleware/common/v3/utils/streambuf/StreamBuffers.cpp",
+    "destination": "camera/candidates/batch6/utils/middleware/common/v3/utils/streambuf/StreamBuffers.cpp",
+    "sha256": "6db052b7aa27b6fd3a45e02818864a32e8a3dba7fc799777cf918b11fd1933e5"
+  },
+  {
+    "source": "middleware/common/v3/utils/streaminfo/ImageStreamInfo.cpp",
+    "destination": "camera/candidates/batch6/utils/middleware/common/v3/utils/streaminfo/ImageStreamInfo.cpp",
+    "sha256": "c0e0f308e1db14fe1ed18b3323ab039cb64cfa1cfc5ae9fa738cf310f60cc357"
+  },
+  {
+    "source": "middleware/common/v3/utils/streaminfo/MetaStreamInfo.cpp",
+    "destination": "camera/candidates/batch6/utils/middleware/common/v3/utils/streaminfo/MetaStreamInfo.cpp",
+    "sha256": "adf4fa0836d4979f1cbbbeb5fa640c947e1054064bf25b92164cc95717831928"
+  },
+  {
+    "source": "middleware/common/v3/app/AppStreamManager.FrameHandler.cpp",
+    "destination": "camera/candidates/batch6/app/middleware/common/v3/app/AppStreamManager.FrameHandler.cpp",
+    "sha256": "5d7bc710dd73aecc231df0bb7581eb561e1fe1d24f747509414d0fb221e8ad7c"
+  },
+  {
+    "source": "middleware/common/v3/app/AppStreamBuffers.cpp",
+    "destination": "camera/candidates/batch6/app/middleware/common/v3/app/AppStreamBuffers.cpp",
+    "sha256": "9889a5c55b5a1803c08b4e5d4bf8612b0d1d9cd9ec6b3c12501d5637d8ec6e83"
+  },
+  {
+    "source": "middleware/common/v3/app/Cam3ImageStreamInfo.cpp",
+    "destination": "camera/candidates/batch6/app/middleware/common/v3/app/Cam3ImageStreamInfo.cpp",
+    "sha256": "2cf97207c255c8defee78ad5f3bae7edfe146eabb1535b9c68c2917cda267798"
+  },
+  {
+    "source": "middleware/common/v3/app/MyUtils.h",
+    "destination": "camera/candidates/batch6/app/middleware/common/v3/app/MyUtils.h",
+    "sha256": "66c0324e9009f8f72e090ef533f18f8d2f0b85759a8103b35863491591070494"
+  },
+  {
+    "source": "middleware/common/v3/app/AppStreamMgr.cpp",
+    "destination": "camera/candidates/batch6/app/middleware/common/v3/app/AppStreamMgr.cpp",
+    "sha256": "7ac77f684602b4a75697f522ec3e832ad8a80cdce07ad0e7d26dff694064b9e1"
+  },
+  {
+    "source": "middleware/common/v3/app/AppStreamManager.h",
+    "destination": "camera/candidates/batch6/app/middleware/common/v3/app/AppStreamManager.h",
+    "sha256": "061b2e85686bc495471fd092f2b3f11066c9c15110dd971b28e9f9144b5db8be"
+  },
+  {
+    "source": "middleware/common/v3/app/AppStreamManager.cpp",
+    "destination": "camera/candidates/batch6/app/middleware/common/v3/app/AppStreamManager.cpp",
+    "sha256": "79cdab8fed2d1eea297091011abc766cf3954b4314929acc686f16d7e6b24a9e"
+  },
+  {
+    "source": "middleware/common/v3/app/AppStreamMgr.h",
+    "destination": "camera/candidates/batch6/app/middleware/common/v3/app/AppStreamMgr.h",
+    "sha256": "5c72174df9ed885d8ac9130b1b2aa578ff5cf65ab58ea61df3d2cc502eb2cca1"
+  },
+  {
+    "source": "middleware/common/v3/app/AppStreamMgr.FrameHandler.cpp",
+    "destination": "camera/candidates/batch6/app/middleware/common/v3/app/AppStreamMgr.FrameHandler.cpp",
+    "sha256": "29348d7d14e5b37e33a7619f81cccd1d5dcb2dda029fe9ce606a210c9ef6f03d"
+  },
+  {
+    "source": "middleware/common/v3/pipeline/PipelineFrameNumberGenerator.cpp",
+    "destination": "camera/candidates/batch6/pipeline/middleware/common/v3/pipeline/PipelineFrameNumberGenerator.cpp",
+    "sha256": "63cf5b0800545ffd5ce8dc6bb4c049a979a9835ba24bbd9bc94bc8ccdf7c1c54"
+  },
+  {
+    "source": "middleware/common/v3/pipeline/PipelineContext.cpp",
+    "destination": "camera/candidates/batch6/pipeline/middleware/common/v3/pipeline/PipelineContext.cpp",
+    "sha256": "a3fcd3cb1f13243f5ddc8bb0a8de4c25bdd1686123f89a0a532a9ce864288ec9"
+  },
+  {
+    "source": "middleware/common/v3/pipeline/PipelineDAGImp.cpp",
+    "destination": "camera/candidates/batch6/pipeline/middleware/common/v3/pipeline/PipelineDAGImp.cpp",
+    "sha256": "49830120ef414ec61ce540082e113660f22c135b35755fcb7ca51f43b793bbad"
+  },
+  {
+    "source": "middleware/common/v3/pipeline/IPipelineFrameNumberGenerator.h",
+    "destination": "camera/candidates/batch6/pipeline/middleware/common/v3/pipeline/IPipelineFrameNumberGenerator.h",
+    "sha256": "36583fd43efea998fabbb59e0e979155afbf8db78fbe6995b6e259702f57f5c8"
+  },
+  {
+    "source": "middleware/common/v3/pipeline/InFlightRequest.cpp",
+    "destination": "camera/candidates/batch6/pipeline/middleware/common/v3/pipeline/InFlightRequest.cpp",
+    "sha256": "ac80beea89163555ff7b53cfbc2831475bea568f4e16079fd68ba46eb713647d"
+  },
+  {
+    "source": "middleware/common/v3/pipeline/PipelineContextBuilders.cpp",
+    "destination": "camera/candidates/batch6/pipeline/middleware/common/v3/pipeline/PipelineContextBuilders.cpp",
+    "sha256": "c87df7af4e47b0cd983d29995800f693cef99b1eae048f84e8e3f8a473173e2b"
+  },
+  {
+    "source": "middleware/common/v3/pipeline/MyUtils.h",
+    "destination": "camera/candidates/batch6/pipeline/middleware/common/v3/pipeline/MyUtils.h",
+    "sha256": "351e55ec8f18fd4f8d0cd007ec0776c810c48d273cbb655b7f4e08656366f359"
+  },
+  {
+    "source": "middleware/common/v3/pipeline/PipelineFrameControlImp.cpp",
+    "destination": "camera/candidates/batch6/pipeline/middleware/common/v3/pipeline/PipelineFrameControlImp.cpp",
+    "sha256": "1a99005795d8f630ad270822d5d1ec3159e1e5438adc69c927eefbe0d23512d4"
+  },
+  {
+    "source": "middleware/common/v3/pipeline/InFlightRequest.h",
+    "destination": "camera/candidates/batch6/pipeline/middleware/common/v3/pipeline/InFlightRequest.h",
+    "sha256": "b0f9c838e67a0723ae7ba4b43cfadef78d4bf768620517351fa8204538ed11d2"
+  },
+  {
+    "source": "middleware/common/v3/pipeline/PipelineBufferSetFrameControlImp.cpp",
+    "destination": "camera/candidates/batch6/pipeline/middleware/common/v3/pipeline/PipelineBufferSetFrameControlImp.cpp",
+    "sha256": "16c732eac6febcace83bcfedde1d399139ab580b73bdbb087c80e4064274ac01"
+  },
+  {
+    "source": "middleware/common/v3/pipeline/PipelineContextImpl.cpp",
+    "destination": "camera/candidates/batch6/pipeline/middleware/common/v3/pipeline/PipelineContextImpl.cpp",
+    "sha256": "a41d8e353ceb944a6f747a339af2d8ae105dd192bf13b5d6952c6d0171e06699"
+  },
+  {
+    "source": "middleware/common/v3/pipeline/PipelineFrameNodeMapControlImp.cpp",
+    "destination": "camera/candidates/batch6/pipeline/middleware/common/v3/pipeline/PipelineFrameNodeMapControlImp.cpp",
+    "sha256": "cc28a2cf34afe5c6a1edbffe70623da6f37a7c7bc727d3134d52791343d28399"
+  },
+  {
+    "source": "middleware/common/v3/pipeline/PipelineContextImpl.h",
+    "destination": "camera/candidates/batch6/pipeline/middleware/common/v3/pipeline/PipelineContextImpl.h",
+    "sha256": "042d349f7b6bdb2b391900177931b530ee6aa4b2374e2c65036cafb78333ac07"
+  },
+  {
+    "source": "middleware/common/v3/pipeline/PipelineBufferSetFrameControlImp.h",
+    "destination": "camera/candidates/batch6/pipeline/middleware/common/v3/pipeline/PipelineBufferSetFrameControlImp.h",
+    "sha256": "edf737dc1d949e4acb948c9e0e630551d812ebe67a47d43e920c3aba68b2758d"
+  },
+  {
+    "source": "middleware/common/v3/pipeline/PipelineNodeMapControlImp.cpp",
+    "destination": "camera/candidates/batch6/pipeline/middleware/common/v3/pipeline/PipelineNodeMapControlImp.cpp",
+    "sha256": "b807f9dff9ec04a32962f820771fded1f9468d8a80aeb455a408a36e7538eb63"
   }
 ]
