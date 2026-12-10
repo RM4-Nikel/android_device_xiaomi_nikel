@@ -517,3 +517,5 @@ slots/data members; ASan/UBSan core tests pass. User camera tests and five reope
 passed without new crashes/Bad PipelineNodeMap. Actual device API remains HAL1;
 full HAL3 sessions and ARM64 capture are not established.
 [Validation and rollback scope](validation/2026-12-10-camera-group8.md).
+
+MFLL device follow-up: real four-frame capture now produces a decoded 2560x1920 JPEG through the standard CM13 API1 callback. HDR and HHT remain failing: non-ZSD HDR lacks a live RAW provider; HHT ZSD P1 startup fails PDO stride validation in Twin. Both ABIs build/load, but hardware capture was exercised on ARM32 only. [Report / отчёт](validation/2026-12-10-camera-modes-fixes.md).
