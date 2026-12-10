@@ -361,11 +361,37 @@ onCmd_capture()
                 break;
             case SETTING_HDR:
                 {
-                    updateCaptureParams(shotCount,
-                        vHdrCaptureParams);
-                    //append another blank EVs in tails
-                    shotCount = vHdrCaptureParams.size();
+                    static_assert(sizeof(NS3Av3::CaptureParam_T) == 36,
+                                  "Nikel stock exposure packet size");
+                    static_assert(MTK_3A_AE_CAP_PARAM == 0x30002 &&
+                                  MTK_FOCUS_PAUSE == 0x3000c &&
+                                  MTK_CONTROL_SCENE_MODE == 0x10010 &&
+                                  MTK_CONTROL_SCENE_MODE_HDR == 18,
+                                  "Nikel stock HDR request tags");
+                    updateCaptureParams(shotCount, vHdrCaptureParams);
+                    // Delay requests restore exposure; they are not output images.
                     mEncJob.setSourceCnt(shotCount);
+                    for (size_t i = 0; i < vHdrCaptureParams.size(); ++i)
+                    {
+                        IMetadata appSetting = mShotParam.mAppSetting;
+                        IMetadata halSetting = mShotParam.mHalSetting;
+                        IMetadata::Memory capParams;
+                        capParams.resize(sizeof(NS3Av3::CaptureParam_T));
+                        memcpy(capParams.editArray(), &vHdrCaptureParams[i],
+                               sizeof(NS3Av3::CaptureParam_T));
+                        IMetadata::IEntry exposure(MTK_3A_AE_CAP_PARAM);
+                        exposure.push_back(capParams, Type2Type<IMetadata::Memory>());
+                        halSetting.update(exposure.tag(), exposure);
+                        IMetadata::IEntry focus(MTK_FOCUS_PAUSE);
+                        focus.push_back(i == 0 ? MUINT8(0) : MUINT8(1), Type2Type<MUINT8>());
+                        halSetting.update(focus.tag(), focus);
+                        IMetadata::IEntry scene(MTK_CONTROL_SCENE_MODE);
+                        scene.push_back(MUINT8(MTK_CONTROL_SCENE_MODE_HDR), Type2Type<MUINT8>());
+                        appSetting.update(scene.tag(), scene);
+                        vSettings.push_back(SettingSet{appSetting, halSetting});
+                        // Stock submits each growing prefix, then keeps the last result.
+                        res = applyRawBufferSettings(vSettings, shotCount);
+                    }
                 } break;
             // default zsd flow
             default:
@@ -409,25 +435,7 @@ onCmd_capture()
         // TODO: modify capture setting here! [optional] ex. diff EV
         IMetadata appSetting = mShotParam.mAppSetting;
         IMetadata halSetting = mShotParam.mHalSetting;
-        if ( type==SETTING_HDR )
-        {
-            {
-                IMetadata::Memory capParams;
-                capParams.resize(sizeof(NS3Av3::CaptureParam_T));
-                memcpy(capParams.editArray(), &vHdrCaptureParams[i],
-                        sizeof(NS3Av3::CaptureParam_T));
 
-                IMetadata::IEntry entry(MTK_3A_AE_CAP_PARAM);
-                entry.push_back(capParams, Type2Type< IMetadata::Memory >());
-                halSetting.update(entry.tag(), entry);
-            }
-            {
-                // pause AF for (N - 1) frames and resume for the last frame
-                IMetadata::IEntry entry(MTK_FOCUS_PAUSE);
-                entry.push_back(((i+1)==shotCount) ? 0 : 1, Type2Type< MUINT8 >());
-                halSetting.update(entry.tag(), entry);
-            }
-        }
 
         // submit setting to capture pipeline
         if (OK != submitCaptureSetting(appSetting, halSetting) ) {

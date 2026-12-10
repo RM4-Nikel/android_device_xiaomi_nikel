@@ -2039,8 +2039,8 @@
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ZsdVendorShot/ZsdVendorShot.cpp",
     "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ZsdVendorShot/ZsdVendorShot.cpp",
     "sha256": "e82b58a043b8eb603ed5f6ce5f26d78d5cb75c17098d56034241e56497c4106d",
-    "adapted_sha256": "12e3133e1cc0dc02855ec83c3b61fb3fffee881687cc43a424f638c44e81f142",
-    "adaptation": "Restore stock two-argument ZsdVendorShot updateCaptureParams and append unchanged delayed-frame exposures to the same output vector. Restore applyRawBufferSettings settings/count signature and select the first requested output IDs, excluding delay requests as stock does."
+    "adapted_sha256": "a7350d127d20aeec803f6c40f96dbaae113c2bfc887668687b40d203dd00c8b3",
+    "adaptation": "Restore stock two-argument ZsdVendorShot updateCaptureParams and append unchanged delayed-frame exposures to the same output vector. Restore applyRawBufferSettings settings/count signature and select the first requested output IDs, excluding delay requests as stock does. Restore stock HDR preview requests (AE packet, focus sequence, HDR scene, growing-prefix submissions) while keeping output count fixed; remove newer per-output metadata injection."
   },
   {
     "source_root": "ALPS tree",
