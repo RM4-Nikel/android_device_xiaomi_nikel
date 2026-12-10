@@ -161,3 +161,5 @@ ZsdVendorShot now restores stock exposure-delay ordering, output request selecti
 Standalone reconstructed Morpho HDR/HHT algorithm wrappers now build for ARM/ARM64 against unchanged stock DSOs. Dependency checks and actual-source mocked ASan/UBSan tests pass; HHT parameters match both stock images byte-for-byte. Shot classes/factories and pipeline integration remain missing; camadapter is not switched. No phone installation. [Morpho report](../validation/2026-12-10-morpho.md).
 
 Morpho shot recovery now compiles constructors/factories and provisional pipeline substrate into ARM/ARM64 static archives. Object layout checks and mocked factory ASan/UBSan tests pass. This is not a linked/runnable .so: capture/callback, exposure, conversion and JPEG/error paths remain incomplete. No phone installation. [Recovery report](../validation/2026-12-10-morpho-shots.md).
+
+Morpho shot capture recovery now links both ABI shared candidates; see [the capture report](../validation/2026-12-10-morpho-capture.md). Earlier static-only reports describe historical stages. No device installation or production routing change.

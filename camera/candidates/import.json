@@ -6662,7 +6662,7 @@
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ZsdVendorShot/ZsdVendorShot.h",
     "destination": "camera/candidates/morpho/shots/MorphoHdrShot.h",
     "sha256": "697495f62e49de60cd864f4caec23380eb3e52eb18d76443d472e8b4e1716423",
-    "adapted_sha256": "998d52600038918949c2d7e605a13c4bb8cde004b6d583d1dfd29d30a587e799",
+    "adapted_sha256": "88998c21e4c4a06050a729ba4c85602211bdf049b34877a8f06812937dcb3ab9",
     "adaptation": "Derived from ALPS ZsdVendorShot infrastructure; recover Morpho Hdr class declaration, stock-sized tail, constructor/factory and trivial lifecycle/command dispatch. Capture/pipeline callbacks deliberately unresolved; compile-only stage, not a runnable replacement. Reuse source pipeline construction, stream/provider/selector acquisition, submission and drain substrate as a provisional compile-only implementation; not proven complete Morpho pipeline equivalence."
   },
   {
@@ -6670,7 +6670,7 @@
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ZsdVendorShot/ZsdVendorShot.cpp",
     "destination": "camera/candidates/morpho/shots/MorphoHdrShot.cpp",
     "sha256": "e82b58a043b8eb603ed5f6ce5f26d78d5cb75c17098d56034241e56497c4106d",
-    "adapted_sha256": "5a1b7958dd979b44416b105b82b384e12d408fed17ce758253f8f13339a23e1c",
+    "adapted_sha256": "00c0c61448b4cf2eb6ddddebaf5997daf08fb53507516fb6838764d449b3a346",
     "adaptation": "Derived from ALPS ZsdVendorShot infrastructure; recover Morpho Hdr class declaration, stock-sized tail, constructor/factory and trivial lifecycle/command dispatch. Capture/pipeline callbacks deliberately unresolved; compile-only stage, not a runnable replacement. Reuse source pipeline construction, stream/provider/selector acquisition, submission and drain substrate as a provisional compile-only implementation; not proven complete Morpho pipeline equivalence."
   },
   {
@@ -6678,7 +6678,7 @@
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ZsdVendorShot/ZsdVendorShot.h",
     "destination": "camera/candidates/morpho/shots/MorphoHhtShot.h",
     "sha256": "697495f62e49de60cd864f4caec23380eb3e52eb18d76443d472e8b4e1716423",
-    "adapted_sha256": "7e14dbb36c0df4714094b3eff575374d23ce334e84baa2c24658418ec6387959",
+    "adapted_sha256": "d6dbac74f2324323a3a75afe8c96bee7d3f61d9cb111fdb51aa11ef2d40b1286",
     "adaptation": "Derived from ALPS ZsdVendorShot infrastructure; recover Morpho Hht class declaration, stock-sized tail, constructor/factory and trivial lifecycle/command dispatch. Capture/pipeline callbacks deliberately unresolved; compile-only stage, not a runnable replacement. Reuse source pipeline construction, stream/provider/selector acquisition, submission and drain substrate as a provisional compile-only implementation; not proven complete Morpho pipeline equivalence."
   },
   {
@@ -6686,7 +6686,7 @@
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ZsdVendorShot/ZsdVendorShot.cpp",
     "destination": "camera/candidates/morpho/shots/MorphoHhtShot.cpp",
     "sha256": "e82b58a043b8eb603ed5f6ce5f26d78d5cb75c17098d56034241e56497c4106d",
-    "adapted_sha256": "548ef64797748762d886c346fafe5f6efc72ddf43334ca4f009ae15595152344",
+    "adapted_sha256": "b02e7a482a5d2a9f53bf7a2e4249d60323f440feeeaf53042af1e97f7cc5d64e",
     "adaptation": "Derived from ALPS ZsdVendorShot infrastructure; recover Morpho Hht class declaration, stock-sized tail, constructor/factory and trivial lifecycle/command dispatch. Capture/pipeline callbacks deliberately unresolved; compile-only stage, not a runnable replacement. Reuse source pipeline construction, stream/provider/selector acquisition, submission and drain substrate as a provisional compile-only implementation; not proven complete Morpho pipeline equivalence."
   },
   {
@@ -6695,6 +6695,6 @@
     "destination": "camera/candidates/morpho/shots/Callbacks.h",
     "sha256": "697495f62e49de60cd864f4caec23380eb3e52eb18d76443d472e8b4e1716423",
     "adaptation": "Extract ALPS callback helpers and restore the extra stock Morpho virtual RefBase relationship, scoped to recovery candidates.",
-    "adapted_sha256": "915dbb22ac160c9e53c37c0a7642e4ec3387d02f4df3505cd07ab7b19d830da5"
+    "adapted_sha256": "56545f151ddc5e42563ed49c8a833590158ecec6c2caf41f27ccae89d0e1b000"
   }
 ]

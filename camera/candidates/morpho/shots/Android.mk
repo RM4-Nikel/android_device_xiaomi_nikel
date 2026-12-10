@@ -1,4 +1,4 @@
-# Compile-only recovery stage. Undefined capture/callback methods are intentional.
+# Optional contract archive. The linked shared candidate is defined in remaining/modules.mk.
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h $(LOCAL_PATH)/remaining/compat/camadapter/v1/ICamAdapter.h $(LOCAL_PATH)/remaining/compat/camadapter/Shot/IShot.h

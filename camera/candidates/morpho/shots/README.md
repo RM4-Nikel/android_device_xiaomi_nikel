@@ -1,9 +1,11 @@
-# Morpho shot recovery — compile-only
+# Morpho HDR/HHT shot candidate
 
-These sources recover constructor/factory and class-layout contracts using ALPS ZsdVendorShot infrastructure and stock Nikel evidence. They include a provisional pipeline-construction/selector substrate. They are **incomplete and non-runnable**: capture entry and asynchronous callbacks remain undefined, and twelve stock methods per class are not recovered. No stub capture implementation or stock-method delegation is used to hide this gap.
+The capture, callback, exposure and postprocessing recovery now links into `libcam.camadapter.nikel_candidate.so` for ARM and ARM64, together with the source camadapter infrastructure and real stock Morpho algorithm DSOs. It does not import stock camadapter to fill missing shot methods. The earlier static archives are historical contract artifacts only.
 
-`build-morpho-shots.sh` builds ARM/ARM64 `.a` archives, not a usable `.so`. Compile-time checks enforce stock object sizes and tail offsets; the checker records vtable sizes and missing methods. Factory host tests use mock classes and cannot validate Android ownership or camera capture.
+Use `camera/candidates/build-morpho-shots.sh` from the configured CM13 root, then `check-morpho-shots.py <cm13-root> <report-directory>`. The build enables isolated candidates only; parent production shot routing remains guarded and no product switch is enabled.
 
-The inherited ALPS pipeline bodies still need Morpho-specific verification. In particular HHT selector restoration is conditional in stock but provisional here; YUY2 output must be converted for semiplanar algorithm input; HDR EV planning and async error/drain behavior are absent. Do not link this stage against stock camadapter to satisfy missing methods, or enable it in product packages.
+Main frames use NV21; thumbnails use YUY2. Packing/unpacking respects active row widths and per-plane strides. ISImager performs conversion/resizing, including intermediate buffers for >32x upscaling. Metadata is carried from the first exposure into the JPEG encoder. B6 tuning, protected metadata and kernel OTP remain stock.
 
-See the [recovery report](../../../../validation/2026-12-10-morpho-shots.md). B6 tuning, protected metadata and OTP are untouched. No phone installation occurred.
+All stock direct class methods are defined in both linked candidates, with the checked stock class sizes/offsets and vtable byte sizes. This is not complete behavioral ABI approval. Optional Xiaomi CPU boost/watermark integration is not reconstructed. Capture/callback timing, real algorithms, AE and conversion still require device tests. No installation occurred.
+
+See the [capture recovery report](../../../../validation/2026-12-10-morpho-capture.md).

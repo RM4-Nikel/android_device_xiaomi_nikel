@@ -3,8 +3,8 @@
   "libraries": [
     {
       "module": "libcam.camadapter",
-      "status": "remaining_built_both_abi_stock_feature_exports_incomplete",
-      "note": "Both ABIs build with OEM capture interfaces, source MFLL against stock core, restored callback/ShotParam layouts and ZsdVendorShot exposure/selector/HDR-preview contracts. ZsdVendorShot stock exports/tables match. 137 stock exports remain absent per ABI, primarily Morpho HDR/HHT. Not runtime-approved.",
+      "status": "morpho_shots_linked_both_abi_not_runtime_approved",
+      "note": "Both ABIs link source Morpho HDR/HHT capture, callbacks, exposure policies, NV21 processing and JPEG/thumbnail conversion with stock algorithm DSOs. All stock direct Morpho class methods are defined; no own-method imports or stock camadapter dependency. Other OEM exports/runtime behavior still require validation.",
       "recipes": [
         {
           "module": "libcam.camadapter",
@@ -16,7 +16,7 @@
           "status": "built_both_abi_candidate_oem_mfll_morpho_incomplete"
         }
       ],
-      "next_phase": "recover_morpho_capture_callbacks_exposure_conversion_and_async_cleanup_before_linking",
+      "next_phase": "review_full_oem_factory_routing_then_test_one_candidate_on_device_when_authorized",
       "oem_callback_followup": "Stock OT and IHal3ACb receiver/lifetime restored. OEM takePicture(int) and five-argument factory now implemented; missing Morpho HDR is explicitly rejected using the stock selection predicate.",
       "oem_callback_report": "validation/2026-12-10-camadapter-oem.md",
       "three_a_followup": "Stock IHal3ACb receiver, OT packet and constructor/destructor subscription lifetime restored; actual-source host ASan/UBSan checks pass. Device operation remains unverified.",
@@ -29,13 +29,13 @@
         "module": "libcam.morpho.nikel_candidate",
         "status": "isolated_both_abi_built_not_integrated",
         "report": "validation/2026-12-10-morpho.md",
-        "note": "HDR/HHT algorithm leaf functions built both ABIs against stock algorithms. Partial shot constructor/factory recovery exists separately as non-runnable static archives; no complete class/pipeline integration."
+        "note": "Leaf wrappers are also integrated into the opt-in source camadapter build, using unchanged stock algorithm DSOs."
       },
       "morpho_shot_recovery": {
-        "module": "nikel.morpho.shots.contract",
-        "status": "static_archives_both_abi_incomplete_not_linked",
-        "report": "validation/2026-12-10-morpho-shots.md",
-        "note": "Class size/offset, virtual callback base and constructors/factories recovered; pipeline substrate provisional. Capture/callback methods explicitly undefined, twelve stock methods per class missing. No runnable library or product routing."
+        "module": "libcam.camadapter.nikel_candidate",
+        "status": "shared_objects_both_abi_linked_not_device_tested",
+        "report": "validation/2026-12-10-morpho-capture.md",
+        "note": "Own capture/callback/postprocessing/JPEG methods are implemented; no missing stock direct Morpho methods. Parent production factory routing remains guarded. Source recovery is not instruction-level or runtime equivalence."
       }
     },
     {

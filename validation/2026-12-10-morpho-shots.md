@@ -1,3 +1,5 @@
+> Historical static-archive stage. Superseded by [linked capture/callback recovery](2026-12-10-morpho-capture.md); its NV21 format correction and current build instructions take precedence.
+
 # Morpho shot-class and pipeline recovery stage — 2026-12-10
 
 This is a **partial, compile-only recovery**, not a completed Morpho capture pipeline. Source declarations, constructors, destructors, factory bodies, trivial lifecycle/command dispatch and a provisional ALPS pipeline substrate compile into ARM and ARM64 static archives. No linked/runnable shot DSO has been produced. Twelve stock class methods per class remain unrecovered, including capture entry and asynchronous callbacks. The earlier standalone algorithm-wrapper DSO remains separate and is not connected to these archives or camadapter.
