@@ -99,3 +99,12 @@ exactly. Utils/app exports match stock; pipeline differs only in 28 unused stock
 logging objects per ABI. Hidden methods, buffer/fence lifetimes and runtime still
 require review. 24 inventory module names remain unattempted. See the
 [sixth-group report](../../validation/2026-12-10-camera-batch6.md).
+
+## Seventh group
+
+`build-batch7.sh` builds libcam.device1, libcam.device3 and libcam_platform for
+ARM32/ARM64, including their common static source units. Exact exports, required
+imports/dependencies, inspected table sizes/named slots and factory names match
+stock. Hidden methods and device/session lifetimes still require review. No
+production replacement is selected; 21 inventory names remain unattempted. See
+the [seventh-group report](../../validation/2026-12-10-camera-batch7.md).

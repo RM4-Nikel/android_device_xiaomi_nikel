@@ -133,3 +133,7 @@ EIS calibration persistence is disabled pending layout and runtime review.
 The [sixth group](../validation/2026-12-10-camera-batch6.md) prepares v3 stream
 utilities, app and pipeline libraries. Stock callback table compatibility is
 restored locally; hidden methods and buffer/fence lifetimes remain review gates.
+
+The [seventh group](../validation/2026-12-10-camera-batch7.md) prepares HAL1/HAL3
+device and platform entry candidates, including common source units and offline
+factory checks. Hidden targets and runtime device lifetimes remain review gates.

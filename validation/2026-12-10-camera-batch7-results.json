@@ -1,0 +1,1656 @@
+{
+  "scope": "Offline only; no runtime approval",
+  "results": [
+    {
+      "module": "libcam.device1",
+      "abi": "lib",
+      "status": "static_checked",
+      "sha256": "b3cd26b6ee2b8004e2bb2211207247065cf80d2809f4bf3b087ef8ee39fe03a7",
+      "needed": [
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libdl.so",
+        "libcamera_client.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libmtkcamera_client.so",
+        "libcam_mmp.so",
+        "libcam_hwutils.so",
+        "libcam_utils.so",
+        "libcam.utils.so",
+        "libcam1_utils.so",
+        "libcam.utils.cpuctrl.so",
+        "libcam.paramsmgr.so",
+        "libcam.client.so",
+        "libcam.camadapter.so",
+        "libaed.so",
+        "libcameracustom.so",
+        "libcam.halsensor.so",
+        "libcam.hal3a.v3.so"
+      ],
+      "missing_consumer_imports": [],
+      "unresolved_imports": [],
+      "missing_dependencies": [],
+      "missing_stock_exports": [],
+      "extra_exports": [],
+      "virtual_tables": {
+        "_ZTV19ICam1DeviceCallback": {
+          "stock": {
+            "bytes": 76,
+            "slots": [
+              "NULL",
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "NULL",
+              "NULL",
+              "UNRESOLVED",
+              "UNRESOLVED",
+              "NULL",
+              "NULL",
+              "NULL",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZN7android7RefBase15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv"
+            ]
+          },
+          "candidate": {
+            "bytes": 76,
+            "slots": [
+              "NULL",
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "NULL",
+              "NULL",
+              "UNRESOLVED",
+              "UNRESOLVED",
+              "NULL",
+              "NULL",
+              "NULL",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZN7android7RefBase15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTVN5NSCam10ICamDeviceE": {
+          "stock": {
+            "bytes": 96,
+            "slots": [
+              "NULL",
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "NULL",
+              "NULL",
+              "UNRESOLVED",
+              "UNRESOLVED",
+              "NULL",
+              "NULL",
+              "NULL",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZN7android7RefBase15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv"
+            ]
+          },
+          "candidate": {
+            "bytes": 96,
+            "slots": [
+              "NULL",
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "NULL",
+              "NULL",
+              "UNRESOLVED",
+              "UNRESOLVED",
+              "NULL",
+              "NULL",
+              "NULL",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZN7android7RefBase15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTVZN7android14ReferenceMover15move_referencesINS_10ICamClientEEEvPNS_2spIT_EEPKS5_jE7Renamer": {
+          "stock": {
+            "bytes": 20,
+            "slots": [
+              "INLINE:10b54368",
+              "_ZNK7android12SortedVectorINS_16key_value_pair_tIiNS_14Cam1DeviceBase11CommandInfoEEEE10do_destroyEPvj",
+              "INLINE:10b50446"
+            ]
+          },
+          "candidate": {
+            "bytes": 20,
+            "slots": [
+              "INLINE:10b54368",
+              "_ZNK7android12SortedVectorINS_16key_value_pair_tIiNS_14Cam1DeviceBase11CommandInfoEEEE10do_destroyEPvj",
+              "INLINE:10b50446"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTVN5NSCam10Cam1DeviceE": {
+          "stock": {
+            "bytes": 212,
+            "slots": [
+              "NULL",
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "INLINE:08307047",
+              "INLINE:01617047",
+              "INLINE:41607047",
+              "__cxa_pure_virtual",
+              "_ZN5NSCam10Cam1Device15onLastStrongRefEPKv",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "UNRESOLVED",
+              "NULL",
+              "UNRESOLVED",
+              "UNRESOLVED",
+              "NULL",
+              "NULL",
+              "NULL",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZTv0_n20_N5NSCam10Cam1Device15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv"
+            ]
+          },
+          "candidate": {
+            "bytes": 212,
+            "slots": [
+              "NULL",
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "INLINE:08307047",
+              "INLINE:01617047",
+              "INLINE:41607047",
+              "__cxa_pure_virtual",
+              "_ZN5NSCam10Cam1Device15onLastStrongRefEPKv",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "UNRESOLVED",
+              "NULL",
+              "UNRESOLVED",
+              "UNRESOLVED",
+              "NULL",
+              "NULL",
+              "NULL",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZTv0_n20_N5NSCam10Cam1Device15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv"
+            ]
+          },
+          "equal": true
+        }
+      },
+      "consumers": [
+        {
+          "path": "lib/libcam_platform.so",
+          "imports": [
+            "createCam1Device"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "libcam.device1",
+      "abi": "lib64",
+      "status": "static_checked",
+      "sha256": "b2e24ff6d0588c0740f90bdd240fcf16e8d9dad01498d388c859ebaff4716d70",
+      "needed": [
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libdl.so",
+        "libcamera_client.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libmtkcamera_client.so",
+        "libcam_mmp.so",
+        "libcam_hwutils.so",
+        "libcam_utils.so",
+        "libcam.utils.so",
+        "libcam1_utils.so",
+        "libcam.utils.cpuctrl.so",
+        "libcam.paramsmgr.so",
+        "libcam.client.so",
+        "libcam.camadapter.so",
+        "libaed.so",
+        "libcameracustom.so",
+        "libcam.halsensor.so",
+        "libcam.hal3a.v3.so"
+      ],
+      "missing_consumer_imports": [],
+      "unresolved_imports": [],
+      "missing_dependencies": [],
+      "missing_stock_exports": [],
+      "extra_exports": [],
+      "virtual_tables": {
+        "_ZTVN5NSCam10Cam1DeviceE": {
+          "stock": {
+            "bytes": 424,
+            "slots": [
+              "NULL",
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "INLINE:00400091c0035fd6",
+              "INLINE:010c00f9c0035fd6",
+              "INLINE:010400f9c0035fd6",
+              "__cxa_pure_virtual",
+              "_ZN5NSCam10Cam1Device15onLastStrongRefEPKv",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "UNRESOLVED",
+              "NULL",
+              "UNRESOLVED",
+              "UNRESOLVED",
+              "NULL",
+              "NULL",
+              "NULL",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZTv0_n40_N5NSCam10Cam1Device15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv"
+            ]
+          },
+          "candidate": {
+            "bytes": 424,
+            "slots": [
+              "NULL",
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "INLINE:00400091c0035fd6",
+              "INLINE:010c00f9c0035fd6",
+              "INLINE:010400f9c0035fd6",
+              "__cxa_pure_virtual",
+              "_ZN5NSCam10Cam1Device15onLastStrongRefEPKv",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "UNRESOLVED",
+              "NULL",
+              "UNRESOLVED",
+              "UNRESOLVED",
+              "NULL",
+              "NULL",
+              "NULL",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZTv0_n40_N5NSCam10Cam1Device15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTVZN7android14ReferenceMover15move_referencesINS_10ICamClientEEEvPNS_2spIT_EEPKS5_mE7Renamer": {
+          "stock": {
+            "bytes": 40,
+            "slots": [
+              "INLINE:21f07dd3030440f9",
+              "INLINE:c0035fd6fd7bbda9",
+              "INLINE:6af5ff1721f07dd3"
+            ]
+          },
+          "candidate": {
+            "bytes": 40,
+            "slots": [
+              "INLINE:21f07dd3030440f9",
+              "INLINE:c0035fd6fd7bbda9",
+              "INLINE:eef7ff1721f07dd3"
+            ]
+          },
+          "equal": false
+        },
+        "_ZTVN6CPTool10AutoCPTLogE": {
+          "stock": {
+            "bytes": 32,
+            "slots": [
+              "INLINE:c0035fd600400091",
+              "INLINE:96feff17fd7bbea9"
+            ]
+          },
+          "candidate": {
+            "bytes": 32,
+            "slots": [
+              "INLINE:c0035fd600400091",
+              "INLINE:9afeff17fd7bbea9"
+            ]
+          },
+          "equal": false
+        }
+      },
+      "consumers": [
+        {
+          "path": "lib64/libcam_platform.so",
+          "imports": [
+            "createCam1Device"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "libcam.device3",
+      "abi": "lib",
+      "status": "static_checked",
+      "sha256": "6df2cc3c6518cb692d90416455a04075b5d40f155ea612d46e0068fec26aba59",
+      "needed": [
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libdl.so",
+        "libcamera_client.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libcam_utils.so",
+        "libcam.metadataprovider.so",
+        "libcam.metadata.so",
+        "libcam3_app.so",
+        "libcam3_utils.so",
+        "libcam3_pipeline.so",
+        "libcam3_hwpipeline.so",
+        "libcam.halsensor.so",
+        "libcam.hal3a.v3.so"
+      ],
+      "missing_consumer_imports": [],
+      "unresolved_imports": [],
+      "missing_dependencies": [],
+      "missing_stock_exports": [],
+      "extra_exports": [],
+      "virtual_tables": {
+        "_ZTVN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImpE": {
+          "stock": {
+            "bytes": 216,
+            "slots": [
+              "NULL",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp11updateFrameEjiiN7android6VectorINS3_2spINS0_17IMetaStreamBufferEEEEE",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImpD1Ev",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImpD0Ev",
+              "_ZNK5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp17getSafeAppContextEv",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp12flushAndWaitERKNS2_10AppContextE",
+              "_ZNK5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp12flushRequestEP23camera3_capture_request",
+              "INLINE:043003f0",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp18onInitializeLockedEv",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp20onUninitializeLockedEv",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp24onConfigureStreamsLockedEP28camera3_stream_configuration",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp13onFlushLockedEv",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp36i_construct_default_request_settingsEi",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp25i_process_capture_requestEP23camera3_capture_request",
+              "UNRESOLVED",
+              "UNRESOLVED",
+              "NULL",
+              "_ZThn4_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImpD1Ev",
+              "_ZThn4_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImpD0Ev",
+              "INLINE:d0f89c00",
+              "INLINE:d0f8a000",
+              "INLINE:08307047",
+              "INLINE:01617047",
+              "INLINE:41607047",
+              "_ZN5NSCam14Cam3DeviceBase16setDeviceManagerEPNS_17ICamDeviceManagerE",
+              "_ZN5NSCam10Cam3Device15onLastStrongRefEPKv",
+              "_ZN5NSCam14Cam3DeviceBase13i_closeDeviceEv",
+              "_ZN5NSCam14Cam3DeviceBase12i_initializeEPK20camera3_callback_ops",
+              "_ZN5NSCam14Cam3DeviceBase14i_uninitializeEv",
+              "_ZN5NSCam14Cam3DeviceBase19i_configure_streamsEP28camera3_stream_configuration",
+              "_ZThn4_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp36i_construct_default_request_settingsEi",
+              "_ZThn4_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp25i_process_capture_requestEP23camera3_capture_request",
+              "_ZN5NSCam14Cam3DeviceBase7i_flushEv",
+              "_ZN5NSCam14Cam3DeviceBase6i_dumpEi",
+              "INLINE:a0f10400",
+              "_ZThn4_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp18onInitializeLockedEv",
+              "_ZThn4_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp20onUninitializeLockedEv",
+              "_ZThn4_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp24onConfigureStreamsLockedEP28camera3_stream_configuration",
+              "_ZThn4_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp13onFlushLockedEv",
+              "NULL",
+              "NULL",
+              "UNRESOLVED",
+              "NULL",
+              "UNRESOLVED",
+              "UNRESOLVED",
+              "NULL",
+              "_ZTv0_n12_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImpD1Ev",
+              "_ZTv0_n12_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImpD0Ev",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZTv0_n20_N5NSCam10Cam3Device15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv"
+            ]
+          },
+          "candidate": {
+            "bytes": 216,
+            "slots": [
+              "NULL",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp11updateFrameEjiiN7android6VectorINS3_2spINS0_17IMetaStreamBufferEEEEE",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImpD1Ev",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImpD0Ev",
+              "_ZNK5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp17getSafeAppContextEv",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp12flushAndWaitERKNS2_10AppContextE",
+              "_ZNK5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp12flushRequestEP23camera3_capture_request",
+              "INLINE:043003f0",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp18onInitializeLockedEv",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp20onUninitializeLockedEv",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp24onConfigureStreamsLockedEP28camera3_stream_configuration",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp13onFlushLockedEv",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp36i_construct_default_request_settingsEi",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp25i_process_capture_requestEP23camera3_capture_request",
+              "UNRESOLVED",
+              "UNRESOLVED",
+              "NULL",
+              "_ZThn4_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImpD1Ev",
+              "_ZThn4_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImpD0Ev",
+              "INLINE:d0f89c00",
+              "INLINE:d0f8a000",
+              "INLINE:08307047",
+              "INLINE:01617047",
+              "INLINE:41607047",
+              "_ZN5NSCam14Cam3DeviceBase16setDeviceManagerEPNS_17ICamDeviceManagerE",
+              "_ZN5NSCam10Cam3Device15onLastStrongRefEPKv",
+              "_ZN5NSCam14Cam3DeviceBase13i_closeDeviceEv",
+              "_ZN5NSCam14Cam3DeviceBase12i_initializeEPK20camera3_callback_ops",
+              "_ZN5NSCam14Cam3DeviceBase14i_uninitializeEv",
+              "_ZN5NSCam14Cam3DeviceBase19i_configure_streamsEP28camera3_stream_configuration",
+              "_ZThn4_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp36i_construct_default_request_settingsEi",
+              "_ZThn4_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp25i_process_capture_requestEP23camera3_capture_request",
+              "_ZN5NSCam14Cam3DeviceBase7i_flushEv",
+              "_ZN5NSCam14Cam3DeviceBase6i_dumpEi",
+              "INLINE:a0f10400",
+              "_ZThn4_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp18onInitializeLockedEv",
+              "_ZThn4_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp20onUninitializeLockedEv",
+              "_ZThn4_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp24onConfigureStreamsLockedEP28camera3_stream_configuration",
+              "_ZThn4_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp13onFlushLockedEv",
+              "NULL",
+              "NULL",
+              "UNRESOLVED",
+              "NULL",
+              "UNRESOLVED",
+              "UNRESOLVED",
+              "NULL",
+              "_ZTv0_n12_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImpD1Ev",
+              "_ZTv0_n12_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImpD0Ev",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZTv0_n20_N5NSCam10Cam3Device15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTVN5NSCam14Cam3DeviceBaseE": {
+          "stock": {
+            "bytes": 152,
+            "slots": [
+              "NULL",
+              "NULL",
+              "NULL",
+              "INLINE:d0f89c00",
+              "INLINE:d0f8a000",
+              "INLINE:08307047",
+              "INLINE:01617047",
+              "INLINE:41607047",
+              "_ZN5NSCam14Cam3DeviceBase16setDeviceManagerEPNS_17ICamDeviceManagerE",
+              "_ZN5NSCam10Cam3Device15onLastStrongRefEPKv",
+              "_ZN5NSCam14Cam3DeviceBase13i_closeDeviceEv",
+              "_ZN5NSCam14Cam3DeviceBase12i_initializeEPK20camera3_callback_ops",
+              "_ZN5NSCam14Cam3DeviceBase14i_uninitializeEv",
+              "_ZN5NSCam14Cam3DeviceBase19i_configure_streamsEP28camera3_stream_configuration",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "_ZN5NSCam14Cam3DeviceBase7i_flushEv",
+              "_ZN5NSCam14Cam3DeviceBase6i_dumpEi",
+              "_ZNK5NSCam14Cam3DeviceBase11getLogLevelEv",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "UNRESOLVED",
+              "NULL",
+              "UNRESOLVED",
+              "UNRESOLVED",
+              "NULL",
+              "NULL",
+              "NULL",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZTv0_n20_N5NSCam10Cam3Device15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv"
+            ]
+          },
+          "candidate": {
+            "bytes": 152,
+            "slots": [
+              "NULL",
+              "NULL",
+              "NULL",
+              "INLINE:d0f89c00",
+              "INLINE:d0f8a000",
+              "INLINE:08307047",
+              "INLINE:01617047",
+              "INLINE:41607047",
+              "_ZN5NSCam14Cam3DeviceBase16setDeviceManagerEPNS_17ICamDeviceManagerE",
+              "_ZN5NSCam10Cam3Device15onLastStrongRefEPKv",
+              "_ZN5NSCam14Cam3DeviceBase13i_closeDeviceEv",
+              "_ZN5NSCam14Cam3DeviceBase12i_initializeEPK20camera3_callback_ops",
+              "_ZN5NSCam14Cam3DeviceBase14i_uninitializeEv",
+              "_ZN5NSCam14Cam3DeviceBase19i_configure_streamsEP28camera3_stream_configuration",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "_ZN5NSCam14Cam3DeviceBase7i_flushEv",
+              "_ZN5NSCam14Cam3DeviceBase6i_dumpEi",
+              "_ZNK5NSCam14Cam3DeviceBase11getLogLevelEv",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "UNRESOLVED",
+              "NULL",
+              "UNRESOLVED",
+              "UNRESOLVED",
+              "NULL",
+              "NULL",
+              "NULL",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZTv0_n20_N5NSCam10Cam3Device15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTVN5NSCam10ICamDeviceE": {
+          "stock": {
+            "bytes": 96,
+            "slots": [
+              "NULL",
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "NULL",
+              "NULL",
+              "UNRESOLVED",
+              "UNRESOLVED",
+              "NULL",
+              "NULL",
+              "NULL",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZN7android7RefBase15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv"
+            ]
+          },
+          "candidate": {
+            "bytes": 96,
+            "slots": [
+              "NULL",
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "NULL",
+              "NULL",
+              "UNRESOLVED",
+              "UNRESOLVED",
+              "NULL",
+              "NULL",
+              "NULL",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZN7android7RefBase15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTVN5NSCam10Cam3DeviceE": {
+          "stock": {
+            "bytes": 132,
+            "slots": [
+              "NULL",
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "INLINE:08307047",
+              "INLINE:01617047",
+              "INLINE:41607047",
+              "__cxa_pure_virtual",
+              "_ZN5NSCam10Cam3Device15onLastStrongRefEPKv",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "UNRESOLVED",
+              "NULL",
+              "UNRESOLVED",
+              "UNRESOLVED",
+              "NULL",
+              "NULL",
+              "NULL",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZTv0_n20_N5NSCam10Cam3Device15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv"
+            ]
+          },
+          "candidate": {
+            "bytes": 132,
+            "slots": [
+              "NULL",
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "INLINE:08307047",
+              "INLINE:01617047",
+              "INLINE:41607047",
+              "__cxa_pure_virtual",
+              "_ZN5NSCam10Cam3Device15onLastStrongRefEPKv",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "UNRESOLVED",
+              "NULL",
+              "UNRESOLVED",
+              "UNRESOLVED",
+              "NULL",
+              "NULL",
+              "NULL",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZTv0_n20_N5NSCam10Cam3Device15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTVN5NSCam2v317IPipelineModelMgr12IAppCallbackE": {
+          "stock": {
+            "bytes": 76,
+            "slots": [
+              "NULL",
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "NULL",
+              "NULL",
+              "NULL",
+              "NULL",
+              "UNRESOLVED",
+              "UNRESOLVED",
+              "NULL",
+              "NULL",
+              "NULL",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZN7android7RefBase15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv"
+            ]
+          },
+          "candidate": {
+            "bytes": 76,
+            "slots": [
+              "NULL",
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "NULL",
+              "NULL",
+              "NULL",
+              "NULL",
+              "UNRESOLVED",
+              "UNRESOLVED",
+              "NULL",
+              "NULL",
+              "NULL",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZN7android7RefBase15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTVNSt3__113__assoc_stateIiEE": {
+          "stock": {
+            "bytes": 24,
+            "slots": [
+              "INLINE:0b4b10b5",
+              "INLINE:10b50446",
+              "_ZNSt3__113__assoc_stateIiE16__on_zero_sharedEv",
+              "_ZNSt3__117__assoc_sub_state9__executeEv"
+            ]
+          },
+          "candidate": {
+            "bytes": 24,
+            "slots": [
+              "INLINE:0b4b10b5",
+              "INLINE:10b50446",
+              "_ZNSt3__113__assoc_stateIiE16__on_zero_sharedEv",
+              "_ZNSt3__117__assoc_sub_state9__executeEv"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTVZN7android14ReferenceMover15move_referencesIN5NSCam2v317IMetaStreamBufferEEEvPNS_2spIT_EEPKS7_jE7Renamer": {
+          "stock": {
+            "bytes": 20,
+            "slots": [
+              "INLINE:10b54368",
+              "_ZNK7android12SortedVectorINS_16key_value_pair_tIixEEE10do_destroyEPvj",
+              "INLINE:10b50446"
+            ]
+          },
+          "candidate": {
+            "bytes": 20,
+            "slots": [
+              "INLINE:10b54368",
+              "_ZNK7android12SortedVectorINS_16key_value_pair_tIixEEE10do_destroyEPvj",
+              "INLINE:10b50446"
+            ]
+          },
+          "equal": true
+        }
+      },
+      "consumers": [
+        {
+          "path": "lib/libcam_platform.so",
+          "imports": [
+            "createCam3Device"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "libcam.device3",
+      "abi": "lib64",
+      "status": "static_checked",
+      "sha256": "9fd773568207b732de04a3321a22a6ad287af0c038ec54af4be4895618392f15",
+      "needed": [
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libdl.so",
+        "libcamera_client.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libcam_utils.so",
+        "libcam.metadataprovider.so",
+        "libcam.metadata.so",
+        "libcam3_app.so",
+        "libcam3_utils.so",
+        "libcam3_pipeline.so",
+        "libcam3_hwpipeline.so",
+        "libcam.halsensor.so",
+        "libcam.hal3a.v3.so"
+      ],
+      "missing_consumer_imports": [],
+      "unresolved_imports": [],
+      "missing_dependencies": [],
+      "missing_stock_exports": [],
+      "extra_exports": [],
+      "virtual_tables": {
+        "_ZTVN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImpE": {
+          "stock": {
+            "bytes": 432,
+            "slots": [
+              "NULL",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp11updateFrameEjllN7android6VectorINS3_2spINS0_17IMetaStreamBufferEEEEE",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImpD1Ev",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImpD0Ev",
+              "_ZNK5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp17getSafeAppContextEv",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp12flushAndWaitERKNS2_10AppContextE",
+              "_ZNK5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp12flushRequestEP23camera3_capture_request",
+              "INLINE:00200091d4f9ff17",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp18onInitializeLockedEv",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp20onUninitializeLockedEv",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp24onConfigureStreamsLockedEP28camera3_stream_configuration",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp13onFlushLockedEv",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp36i_construct_default_request_settingsEi",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp25i_process_capture_requestEP23camera3_capture_request",
+              "UNRESOLVED",
+              "UNRESOLVED",
+              "NULL",
+              "_ZThn8_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImpD1Ev",
+              "_ZThn8_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImpD0Ev",
+              "INLINE:00a840f9c0035fd6",
+              "INLINE:005841b9c0035fd6",
+              "INLINE:00400091c0035fd6",
+              "INLINE:010c00f9c0035fd6",
+              "INLINE:010400f9c0035fd6",
+              "_ZN5NSCam14Cam3DeviceBase16setDeviceManagerEPNS_17ICamDeviceManagerE",
+              "_ZN5NSCam10Cam3Device15onLastStrongRefEPKv",
+              "_ZN5NSCam14Cam3DeviceBase13i_closeDeviceEv",
+              "_ZN5NSCam14Cam3DeviceBase12i_initializeEPK20camera3_callback_ops",
+              "_ZN5NSCam14Cam3DeviceBase14i_uninitializeEv",
+              "_ZN5NSCam14Cam3DeviceBase19i_configure_streamsEP28camera3_stream_configuration",
+              "_ZThn8_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp36i_construct_default_request_settingsEi",
+              "_ZThn8_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp25i_process_capture_requestEP23camera3_capture_request",
+              "_ZN5NSCam14Cam3DeviceBase7i_flushEv",
+              "_ZN5NSCam14Cam3DeviceBase6i_dumpEi",
+              "INLINE:002000d1fdffff17",
+              "_ZThn8_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp18onInitializeLockedEv",
+              "_ZThn8_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp20onUninitializeLockedEv",
+              "_ZThn8_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp24onConfigureStreamsLockedEP28camera3_stream_configuration",
+              "_ZThn8_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp13onFlushLockedEv",
+              "NULL",
+              "NULL",
+              "UNRESOLVED",
+              "NULL",
+              "UNRESOLVED",
+              "UNRESOLVED",
+              "NULL",
+              "_ZTv0_n24_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImpD1Ev",
+              "_ZTv0_n24_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImpD0Ev",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZTv0_n40_N5NSCam10Cam3Device15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv"
+            ]
+          },
+          "candidate": {
+            "bytes": 432,
+            "slots": [
+              "NULL",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp11updateFrameEjllN7android6VectorINS3_2spINS0_17IMetaStreamBufferEEEEE",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImpD1Ev",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImpD0Ev",
+              "_ZNK5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp17getSafeAppContextEv",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp12flushAndWaitERKNS2_10AppContextE",
+              "_ZNK5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp12flushRequestEP23camera3_capture_request",
+              "INLINE:00200091d0f9ff17",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp18onInitializeLockedEv",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp20onUninitializeLockedEv",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp24onConfigureStreamsLockedEP28camera3_stream_configuration",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp13onFlushLockedEv",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp36i_construct_default_request_settingsEi",
+              "_ZN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp25i_process_capture_requestEP23camera3_capture_request",
+              "UNRESOLVED",
+              "UNRESOLVED",
+              "NULL",
+              "_ZThn8_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImpD1Ev",
+              "_ZThn8_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImpD0Ev",
+              "INLINE:00a840f9c0035fd6",
+              "INLINE:005841b9c0035fd6",
+              "INLINE:00400091c0035fd6",
+              "INLINE:010c00f9c0035fd6",
+              "INLINE:010400f9c0035fd6",
+              "_ZN5NSCam14Cam3DeviceBase16setDeviceManagerEPNS_17ICamDeviceManagerE",
+              "_ZN5NSCam10Cam3Device15onLastStrongRefEPKv",
+              "_ZN5NSCam14Cam3DeviceBase13i_closeDeviceEv",
+              "_ZN5NSCam14Cam3DeviceBase12i_initializeEPK20camera3_callback_ops",
+              "_ZN5NSCam14Cam3DeviceBase14i_uninitializeEv",
+              "_ZN5NSCam14Cam3DeviceBase19i_configure_streamsEP28camera3_stream_configuration",
+              "_ZThn8_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp36i_construct_default_request_settingsEi",
+              "_ZThn8_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp25i_process_capture_requestEP23camera3_capture_request",
+              "_ZN5NSCam14Cam3DeviceBase7i_flushEv",
+              "_ZN5NSCam14Cam3DeviceBase6i_dumpEi",
+              "INLINE:002000d1fdffff17",
+              "_ZThn8_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp18onInitializeLockedEv",
+              "_ZThn8_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp20onUninitializeLockedEv",
+              "_ZThn8_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp24onConfigureStreamsLockedEP28camera3_stream_configuration",
+              "_ZThn8_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImp13onFlushLockedEv",
+              "NULL",
+              "NULL",
+              "UNRESOLVED",
+              "NULL",
+              "UNRESOLVED",
+              "UNRESOLVED",
+              "NULL",
+              "_ZTv0_n24_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImpD1Ev",
+              "_ZTv0_n24_N5NSCam2v319NSDefaultCam3Device13Cam3DeviceImpD0Ev",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZTv0_n40_N5NSCam10Cam3Device15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv"
+            ]
+          },
+          "equal": false
+        },
+        "_ZTVN5NSCam10Cam3DeviceE": {
+          "stock": {
+            "bytes": 264,
+            "slots": [
+              "NULL",
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "INLINE:00400091c0035fd6",
+              "INLINE:010c00f9c0035fd6",
+              "INLINE:010400f9c0035fd6",
+              "__cxa_pure_virtual",
+              "_ZN5NSCam10Cam3Device15onLastStrongRefEPKv",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "UNRESOLVED",
+              "NULL",
+              "UNRESOLVED",
+              "UNRESOLVED",
+              "NULL",
+              "NULL",
+              "NULL",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZTv0_n40_N5NSCam10Cam3Device15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv"
+            ]
+          },
+          "candidate": {
+            "bytes": 264,
+            "slots": [
+              "NULL",
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "INLINE:00400091c0035fd6",
+              "INLINE:010c00f9c0035fd6",
+              "INLINE:010400f9c0035fd6",
+              "__cxa_pure_virtual",
+              "_ZN5NSCam10Cam3Device15onLastStrongRefEPKv",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "UNRESOLVED",
+              "NULL",
+              "UNRESOLVED",
+              "UNRESOLVED",
+              "NULL",
+              "NULL",
+              "NULL",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZTv0_n40_N5NSCam10Cam3Device15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTVNSt3__113__assoc_stateIiEE": {
+          "stock": {
+            "bytes": 48,
+            "slots": [
+              "INLINE:c1000090fd7bbea9",
+              "INLINE:c1000090fd7bbea9",
+              "_ZNSt3__113__assoc_stateIiE16__on_zero_sharedEv",
+              "_ZNSt3__117__assoc_sub_state9__executeEv"
+            ]
+          },
+          "candidate": {
+            "bytes": 48,
+            "slots": [
+              "INLINE:c1000090fd7bbea9",
+              "INLINE:c1000090fd7bbea9",
+              "_ZNSt3__113__assoc_stateIiE16__on_zero_sharedEv",
+              "_ZNSt3__117__assoc_sub_state9__executeEv"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTVN5NSCam14Cam3DeviceBaseE": {
+          "stock": {
+            "bytes": 304,
+            "slots": [
+              "NULL",
+              "NULL",
+              "NULL",
+              "INLINE:00a840f9c0035fd6",
+              "INLINE:005841b9c0035fd6",
+              "INLINE:00400091c0035fd6",
+              "INLINE:010c00f9c0035fd6",
+              "INLINE:010400f9c0035fd6",
+              "_ZN5NSCam14Cam3DeviceBase16setDeviceManagerEPNS_17ICamDeviceManagerE",
+              "_ZN5NSCam10Cam3Device15onLastStrongRefEPKv",
+              "_ZN5NSCam14Cam3DeviceBase13i_closeDeviceEv",
+              "_ZN5NSCam14Cam3DeviceBase12i_initializeEPK20camera3_callback_ops",
+              "_ZN5NSCam14Cam3DeviceBase14i_uninitializeEv",
+              "_ZN5NSCam14Cam3DeviceBase19i_configure_streamsEP28camera3_stream_configuration",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "_ZN5NSCam14Cam3DeviceBase7i_flushEv",
+              "_ZN5NSCam14Cam3DeviceBase6i_dumpEi",
+              "_ZNK5NSCam14Cam3DeviceBase11getLogLevelEv",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "UNRESOLVED",
+              "NULL",
+              "UNRESOLVED",
+              "UNRESOLVED",
+              "NULL",
+              "NULL",
+              "NULL",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZTv0_n40_N5NSCam10Cam3Device15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv"
+            ]
+          },
+          "candidate": {
+            "bytes": 304,
+            "slots": [
+              "NULL",
+              "NULL",
+              "NULL",
+              "INLINE:00a840f9c0035fd6",
+              "INLINE:005841b9c0035fd6",
+              "INLINE:00400091c0035fd6",
+              "INLINE:010c00f9c0035fd6",
+              "INLINE:010400f9c0035fd6",
+              "_ZN5NSCam14Cam3DeviceBase16setDeviceManagerEPNS_17ICamDeviceManagerE",
+              "_ZN5NSCam10Cam3Device15onLastStrongRefEPKv",
+              "_ZN5NSCam14Cam3DeviceBase13i_closeDeviceEv",
+              "_ZN5NSCam14Cam3DeviceBase12i_initializeEPK20camera3_callback_ops",
+              "_ZN5NSCam14Cam3DeviceBase14i_uninitializeEv",
+              "_ZN5NSCam14Cam3DeviceBase19i_configure_streamsEP28camera3_stream_configuration",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "_ZN5NSCam14Cam3DeviceBase7i_flushEv",
+              "_ZN5NSCam14Cam3DeviceBase6i_dumpEi",
+              "_ZNK5NSCam14Cam3DeviceBase11getLogLevelEv",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "UNRESOLVED",
+              "NULL",
+              "UNRESOLVED",
+              "UNRESOLVED",
+              "NULL",
+              "NULL",
+              "NULL",
+              "_ZN7android7RefBase10onFirstRefEv",
+              "_ZTv0_n40_N5NSCam10Cam3Device15onLastStrongRefEPKv",
+              "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+              "_ZN7android7RefBase13onLastWeakRefEPKv"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTVZN7android14ReferenceMover15move_referencesIN5NSCam2v317IMetaStreamBufferEEEvPNS_2spIT_EEPKS7_mE7Renamer": {
+          "stock": {
+            "bytes": 40,
+            "slots": [
+              "INLINE:21f07dd3030440f9",
+              "INLINE:c0035fd6b1fdff17",
+              "INLINE:b1fdff17fd7bbea9"
+            ]
+          },
+          "candidate": {
+            "bytes": 40,
+            "slots": [
+              "INLINE:21f07dd3030440f9",
+              "INLINE:c0035fd6adfdff17",
+              "INLINE:adfdff17fd7bbea9"
+            ]
+          },
+          "equal": false
+        }
+      },
+      "consumers": [
+        {
+          "path": "lib64/libcam_platform.so",
+          "imports": [
+            "createCam3Device"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "libcam_platform",
+      "abi": "lib",
+      "status": "static_checked",
+      "sha256": "11b39f0561d2413a70aa4c133bcc15b67e8c5834d23bea4b800b684c93c066b5",
+      "needed": [
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libdl.so",
+        "libcamera_client.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libcam.device1.so",
+        "libcam.device3.so"
+      ],
+      "missing_consumer_imports": [],
+      "unresolved_imports": [],
+      "missing_dependencies": [],
+      "missing_stock_exports": [],
+      "extra_exports": [],
+      "virtual_tables": {
+        "_ZTVN5NSCam9IPlatformE": {
+          "stock": {
+            "bytes": 28,
+            "slots": [
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual"
+            ]
+          },
+          "candidate": {
+            "bytes": 28,
+            "slots": [
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTVN5NSCam13PlatformEntryE": {
+          "stock": {
+            "bytes": 28,
+            "slots": [
+              "INLINE:70470000",
+              "INLINE:10b50446",
+              "INLINE:00207047",
+              "_ZN5NSCam13PlatformEntry16createCam1DeviceEPKci",
+              "_ZN5NSCam13PlatformEntry16createCam3DeviceEPKci"
+            ]
+          },
+          "candidate": {
+            "bytes": 28,
+            "slots": [
+              "INLINE:70470148",
+              "INLINE:10b50446",
+              "INLINE:00207047",
+              "_ZN5NSCam13PlatformEntry16createCam1DeviceEPKci",
+              "_ZN5NSCam13PlatformEntry16createCam3DeviceEPKci"
+            ]
+          },
+          "equal": false
+        }
+      },
+      "consumers": []
+    },
+    {
+      "module": "libcam_platform",
+      "abi": "lib64",
+      "status": "static_checked",
+      "sha256": "4e55cc74f5194dc83c4b344e524ad55ee053d682f3fdbd155a3b3dde6781956b",
+      "needed": [
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libdl.so",
+        "libcamera_client.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libcam.device1.so",
+        "libcam.device3.so"
+      ],
+      "missing_consumer_imports": [],
+      "unresolved_imports": [],
+      "missing_dependencies": [],
+      "missing_stock_exports": [],
+      "extra_exports": [],
+      "virtual_tables": {
+        "_ZTVN5NSCam9IPlatformE": {
+          "stock": {
+            "bytes": 56,
+            "slots": [
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual"
+            ]
+          },
+          "candidate": {
+            "bytes": 56,
+            "slots": [
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTVN5NSCam13PlatformEntryE": {
+          "stock": {
+            "bytes": 56,
+            "slots": [
+              "INLINE:c0035fd6800000b0",
+              "INLINE:a5ffff17000080d2",
+              "INLINE:000080d2c0035fd6",
+              "_ZN5NSCam13PlatformEntry16createCam1DeviceEPKci",
+              "_ZN5NSCam13PlatformEntry16createCam3DeviceEPKci"
+            ]
+          },
+          "candidate": {
+            "bytes": 56,
+            "slots": [
+              "INLINE:c0035fd6800000b0",
+              "INLINE:93ffff17000080d2",
+              "INLINE:000080d2c0035fd6",
+              "_ZN5NSCam13PlatformEntry16createCam1DeviceEPKci",
+              "_ZN5NSCam13PlatformEntry16createCam3DeviceEPKci"
+            ]
+          },
+          "equal": false
+        }
+      },
+      "consumers": []
+    }
+  ],
+  "summary": [
+    {
+      "module": "libcam.device1",
+      "abi": "lib",
+      "different_hidden_tables": [],
+      "all_inspected_table_sizes_match": true,
+      "named_slot_order_matches": true
+    },
+    {
+      "module": "libcam.device1",
+      "abi": "lib64",
+      "different_hidden_tables": [
+        "_ZTVZN7android14ReferenceMover15move_referencesINS_10ICamClientEEEvPNS_2spIT_EEPKS5_mE7Renamer",
+        "_ZTVN6CPTool10AutoCPTLogE"
+      ],
+      "all_inspected_table_sizes_match": true,
+      "named_slot_order_matches": true
+    },
+    {
+      "module": "libcam.device3",
+      "abi": "lib",
+      "different_hidden_tables": [],
+      "all_inspected_table_sizes_match": true,
+      "named_slot_order_matches": true
+    },
+    {
+      "module": "libcam.device3",
+      "abi": "lib64",
+      "different_hidden_tables": [
+        "_ZTVN5NSCam2v319NSDefaultCam3Device13Cam3DeviceImpE",
+        "_ZTVZN7android14ReferenceMover15move_referencesIN5NSCam2v317IMetaStreamBufferEEEvPNS_2spIT_EEPKS7_mE7Renamer"
+      ],
+      "all_inspected_table_sizes_match": true,
+      "named_slot_order_matches": true
+    },
+    {
+      "module": "libcam_platform",
+      "abi": "lib",
+      "different_hidden_tables": [
+        "_ZTVN5NSCam13PlatformEntryE"
+      ],
+      "all_inspected_table_sizes_match": true,
+      "named_slot_order_matches": true
+    },
+    {
+      "module": "libcam_platform",
+      "abi": "lib64",
+      "different_hidden_tables": [
+        "_ZTVN5NSCam13PlatformEntryE"
+      ],
+      "all_inspected_table_sizes_match": true,
+      "named_slot_order_matches": true
+    }
+  ],
+  "factory_checks": [
+    {
+      "module": "libcam.device1",
+      "abi": "lib",
+      "stock": {
+        "embedded_factory_names": [
+          "createCam1Device_Default",
+          "createCam1Device_MtkAtv",
+          "createCam1Device_MtkStereo",
+          "libcam.device1.so"
+        ],
+        "exported_factories": [
+          "createCam1Device",
+          "createCam1Device_Default"
+        ]
+      },
+      "candidate": {
+        "embedded_factory_names": [
+          "createCam1Device_Default",
+          "createCam1Device_MtkAtv",
+          "createCam1Device_MtkStereo",
+          "libcam.device1.so"
+        ],
+        "exported_factories": [
+          "createCam1Device",
+          "createCam1Device_Default"
+        ]
+      },
+      "equal": true
+    },
+    {
+      "module": "libcam.device1",
+      "abi": "lib64",
+      "stock": {
+        "embedded_factory_names": [
+          "createCam1Device_Default",
+          "createCam1Device_MtkAtv",
+          "createCam1Device_MtkStereo",
+          "libcam.device1.so"
+        ],
+        "exported_factories": [
+          "createCam1Device",
+          "createCam1Device_Default"
+        ]
+      },
+      "candidate": {
+        "embedded_factory_names": [
+          "createCam1Device_Default",
+          "createCam1Device_MtkAtv",
+          "createCam1Device_MtkStereo",
+          "libcam.device1.so"
+        ],
+        "exported_factories": [
+          "createCam1Device",
+          "createCam1Device_Default"
+        ]
+      },
+      "equal": true
+    },
+    {
+      "module": "libcam.device3",
+      "abi": "lib",
+      "stock": {
+        "embedded_factory_names": [
+          "createCam3Device_Default",
+          "libcam.device3.so"
+        ],
+        "exported_factories": [
+          "createCam3Device",
+          "createCam3Device_Default"
+        ]
+      },
+      "candidate": {
+        "embedded_factory_names": [
+          "createCam3Device_Default",
+          "libcam.device3.so"
+        ],
+        "exported_factories": [
+          "createCam3Device",
+          "createCam3Device_Default"
+        ]
+      },
+      "equal": true
+    },
+    {
+      "module": "libcam.device3",
+      "abi": "lib64",
+      "stock": {
+        "embedded_factory_names": [
+          "createCam3Device_Default",
+          "libcam.device3.so"
+        ],
+        "exported_factories": [
+          "createCam3Device",
+          "createCam3Device_Default"
+        ]
+      },
+      "candidate": {
+        "embedded_factory_names": [
+          "createCam3Device_Default",
+          "libcam.device3.so"
+        ],
+        "exported_factories": [
+          "createCam3Device",
+          "createCam3Device_Default"
+        ]
+      },
+      "equal": true
+    },
+    {
+      "module": "libcam_platform",
+      "abi": "lib",
+      "stock": {
+        "embedded_factory_names": [
+          "libcam.device1.so",
+          "libcam.device3.so"
+        ],
+        "exported_factories": []
+      },
+      "candidate": {
+        "embedded_factory_names": [
+          "libcam.device1.so",
+          "libcam.device3.so"
+        ],
+        "exported_factories": []
+      },
+      "equal": true
+    },
+    {
+      "module": "libcam_platform",
+      "abi": "lib64",
+      "stock": {
+        "embedded_factory_names": [
+          "libcam.device1.so",
+          "libcam.device3.so"
+        ],
+        "exported_factories": []
+      },
+      "candidate": {
+        "embedded_factory_names": [
+          "libcam.device1.so",
+          "libcam.device3.so"
+        ],
+        "exported_factories": []
+      },
+      "equal": true
+    }
+  ],
+  "protected_vendor_baseline_files_unchanged": 20,
+  "stock_and_rollback_files_verified": 6,
+  "provenance_verified": true,
+  "source_units": 12,
+  "compiler_dependency_files_without_external_alps_paths": 24,
+  "phone_accessed": false,
+  "runtime_product_selection_changed": false,
+  "pushed": false
+}

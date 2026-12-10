@@ -52,8 +52,8 @@
     },
     {
       "module": "libcam.device1",
-      "status": "batch_7_preparation",
-      "note": "Separate v1.4 device/entry candidates plus common static source units; no stereo/CrossMount or production selection.",
+      "status": "built_both_abi_pending_hidden_method_and_device_runtime_review",
+      "note": "Exact stock exports, inspected table sizes/named slots and factory names match. Required imports/dependencies resolve. ARM64 hidden AutoCPTLog/ReferenceMover signatures differ; camera1 device/client lifetime and runtime remain unverified.",
       "recipes": [
         {
           "module": "libcam.device1",
@@ -66,12 +66,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "hidden_method_object_layout_and_device_runtime_review"
     },
     {
       "module": "libcam.device3",
-      "status": "batch_7_preparation",
-      "note": "Separate v1.4 device/entry candidates plus common static source units; no stereo/CrossMount or production selection.",
+      "status": "built_both_abi_pending_hidden_method_and_device_runtime_review",
+      "note": "Exact stock exports, inspected table sizes/named slots and factory names match. Required imports/dependencies resolve. ARM64 hidden Cam3DeviceImp/ReferenceMover signatures differ; camera3 session/flush/buffer lifecycle remains unverified.",
       "recipes": [
         {
           "module": "libcam.device3",
@@ -84,7 +84,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "hidden_method_object_layout_and_device_runtime_review"
     },
     {
       "module": "libcam.exif",
@@ -935,8 +935,8 @@
     },
     {
       "module": "libcam_platform",
-      "status": "batch_7_preparation",
-      "note": "Separate v1.4 device/entry candidates plus common static source units; no stereo/CrossMount or production selection.",
+      "status": "built_both_abi_pending_hidden_method_and_device_runtime_review",
+      "note": "Exact stock exports, inspected table sizes/named slots and embedded device library names match. PlatformEntry hidden signatures differ in both ABIs; real dlopen/open/close selection and runtime remain untested.",
       "recipes": [
         {
           "module": "libcam_platform",
@@ -951,7 +951,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "hidden_method_object_layout_and_device_runtime_review"
     },
     {
       "module": "libcam_utils",
