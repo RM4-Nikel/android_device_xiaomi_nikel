@@ -6,6 +6,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.default
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3 -DMTKCAM_HAVE_MTKDEFAULT="'1' " -DMTKCAM_HAVE_SENSOR_HAL="'1' -DMTKCAM_HAVE_3A_HAL="'1' -DMTKCAM_HAVE_CAMSHOT="'1'
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/CaptureCmdQueThread.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/DefaultAdapter.3A.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/DefaultAdapter.Capture.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/DefaultAdapter.CaptureCallback.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/DefaultAdapter.Preview.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/DefaultAdapter.Record.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/DefaultAdapter.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/DefaultAdapter.Param.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/ZipImageCallbackThread.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/DefaultAdapter.dump.cpp
@@ -20,6 +22,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.flowControl
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/flowControl/FlowControl.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/flowControl/FlowControlBase.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/flowControl/default/DefaultFlowControl.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/flowControl/default/DefaultFlowControl.pipeline.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/flowControl/eng/EngFlowControl.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/flowControl/eng/EngFlowControl.pipeline.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/flowControl/feature/FeatureFlowControl.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/flowControl/feature/FeatureFlowControl.pipeline.cpp
@@ -34,6 +38,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.buffer
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := 
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/buffer/ClientBufferPool.cpp
@@ -48,6 +54,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := 
 LOCAL_SRC_FILES := 
@@ -62,6 +70,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3 -DMTKCAM_HAVE_HDR
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ImpShot.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ShotFactory.fb.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ShotFactory.eng.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ShotFactory.hdr.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ShotFactory.cpp
@@ -76,6 +86,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.testshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := 
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/TestShot/dummy.cpp
@@ -90,6 +102,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.normalshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/NormalShot/NormalShot.cpp
@@ -104,6 +118,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.zsdshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ZsdShot/ZsdShot.cpp
@@ -118,6 +134,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.zsdvendorshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ZsdVendorShot/ZsdVendorShot.cpp
@@ -132,6 +150,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.vendorshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/VendorShot/VendorShot.cpp
@@ -146,6 +166,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.continuousshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ContinuousShot/ContinuousShot.cpp
@@ -160,6 +182,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.facebeautyshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/FBShot/FaceBeautySDKHal.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/FBShot/Facebeauty.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/FBShot/control.cpp
@@ -174,6 +198,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.hdrshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DLOG_TAG=\"hdrshot\" -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3 -DUSE_SYSTRACE
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/HDRShot/HDRShot.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/HDRShot/VHDRShot.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/HDRShot/utils/WorkerThread.cpp
@@ -188,6 +214,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.engshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/EngShot/EngShot.cpp
@@ -202,6 +230,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.stereoshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := 
@@ -216,6 +246,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.vssshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/VssShot/VssShot.cpp
@@ -230,6 +262,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.utils.exifjpeg
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/utils/ExifJpeg/ExifJpegUtils.cpp
@@ -244,6 +278,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.state
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := 
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/State/StateBase.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/State/StateIdle.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/State/StatePreview.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/State/StateRecording.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/State/StatePreCapture.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/State/StateNormalCapture.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/State/StateZSLCapture.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/State/StateVideoSnapshot.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/State/StateManager.cpp
@@ -258,6 +294,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libsched
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -g
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/external/libsched/libsched.c
@@ -272,6 +310,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.client.camclient.generic
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTKCAM_HAVE_PREVIEWFEATURE_CLIENT="'1'" -DMTKCAM_HAVE_PREVIEWCALLBACK_CLIENT="'1'" -DMTKCAM_HAVE_DISPLAY_CLIENT="'1'" -DMTKCAM_HAVE_RECORD_CLIENT="'1'" -DMTKCAM_HAVE_FD_CLIENT="'1'" -DMTKCAM_HAVE_OT_CLIENT="'1'"
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/CamClient.cpp
@@ -286,6 +326,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.extimgproc
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/common/ExtImgProc/ExtImgProcImp.cpp
@@ -300,6 +342,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.client.camclient.previewfeature
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3 -DMTK_CAM_AUTORAMA_SUPPORTED=1
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewFeature/PreviewFeature.Thread.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewFeature/PreviewFeatureBase.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewFeature/PreviewFeatureBufMgr.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewFeature/PreviewFeatureClient.BufOps.cpp
@@ -314,6 +358,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.client.camclient.featurebase.companorama
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewFeature/Panorama/PanoramaClient.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewFeature/Panorama/PanoramaClient.Scenario.cpp
@@ -328,6 +374,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.client.camclient.previewcallback
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := 
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewCallback/PreviewClient.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewCallback/PreviewClient.dump.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewCallback/PreviewClient.BufOps.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewCallback/PreviewClient.Thread.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewCallback/ImgBufManager.cpp
@@ -342,6 +390,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.client.displayclient
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3 -DMTKCAM_DISPLAY_USE_YV12_GPU -DMTKCAM_HAVE_GRALLOC_EXTRA="'1' "
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/DisplayClient/DisplayClient.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/DisplayClient/DisplayClient.dump.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/DisplayClient/DisplayClient.BufOps.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/DisplayClient/DisplayClient.Stream.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/DisplayClient/DisplayThread.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/DisplayClient/StreamImgBuf.cpp
@@ -356,6 +406,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.client.camclient.record.common
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTKCAM_HAVE_GRALLOC_EXTRA="'1' "
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/Record/RecBufManager.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/Record/RecordClient.BufOps.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/Record/RecordClient.Thread.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/Record/RecordClient.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/Record/RecordClient.dump.cpp
@@ -370,6 +422,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.client.camclient.record.platform
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := 
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/Record/RecordClient.Platform.cpp
@@ -384,6 +438,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.client.camclient.fd
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3 -DMTKCAM_HAVE_3A_HAL="'1' " -DMTKCAM_HR_MONITOR_SUPPORT="'0'"
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/FD/FDBufMgr.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/FD/FDClient.BufOps.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/FD/FDClient.Scenario.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/FD/FDClient.Thread.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/FD/FDClient.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/FD/FDClient.CBThread.cpp
@@ -399,6 +455,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.client.camclient.asd
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/FD/Asd/AsdClient.cpp
@@ -414,6 +472,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.client.camclient.ot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3 -DMTKCAM_HAVE_3A_HAL="'1' "
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/OT/OTBufMgr.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/OT/OTClient.BufOps.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/OT/OTClient.Scenario.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/OT/OTClient.Thread.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/OT/OTClient.cpp
@@ -429,6 +489,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.iopipe.postproc
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_LOGENABLE_DEFAULT=1 -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/PostProc/NormalStream.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/PostProc/HalPipeWrapper.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/PostProc/HalPipeEnqueNode.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/PostProc/HalPipeDequeNode.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/PostProc/FeatureStream.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/PostProc/DpeUtility.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/PostProc/DpeStream.Thread.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/PostProc/DpeStream.cpp
@@ -443,6 +505,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.iopipe.camio
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_LOGENABLE_DEFAULT=1 -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/CamIO/NormalPipe.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/CamIO/StatisticPipe.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/CamIO/CamsvStatisticPipe.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/CamIO/FakeSensor.cpp
@@ -457,6 +521,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.iopipe.simager
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_USE_LEGACY_JPEGHW="1" -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/SImager/ImageTransform/IImageTransformBridge.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/SImager/ImageTransform/ImageTransform.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/SImager/JpegCodec/IJpegCodecBridge.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/SImager/JpegCodec/JpegCodec.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/SImager/SImager.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/SImager/ISImagerBridge.cpp
@@ -471,6 +537,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam1_utils
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3 -DPLATFORM_VERSION_MAJOR=6
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/common/camutils/ImgBufQueue.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/common/camutils/CamFormatTransform.cpp
@@ -485,6 +553,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam.utils.platform
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/common/camutils/platform/CamFormat.cpp
@@ -499,6 +569,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcam3_pipeline.fdNode
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/FDNode/FDNodeImp.cpp
@@ -513,6 +585,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libcamdrv_tuning
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3 -DMTKCAM_LOGENABLE_DEFAULT=1
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/tuning/drv/tuning_drv.cpp
@@ -527,6 +601,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libfeature.fdft
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3 -DMTKCAM_FDFT_USE_HW="'1'"
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/faceeffect/FaceDetection/FD4.0/fd_hal_base.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/faceeffect/FaceDetection/FD4.0/fdvt_hal.cpp
@@ -542,6 +618,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libfeature.gesture
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/faceeffect/Gesture/GS1.0/gs_hal_base.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/faceeffect/Gesture/GS1.0/gs_hal.cpp
@@ -557,6 +635,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libfeature.asd
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/faceeffect/ASD/ASD1.0/asd_hal_base.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/faceeffect/ASD/ASD1.0/asd/asd_hal.cpp
@@ -572,6 +652,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := nikel.remaining.archive.libfeature.hrd
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/faceeffect/HeartRate/HRD1.0/hr_hal_base.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/faceeffect/HeartRate/HRD1.0/hr_hal.cpp
@@ -587,6 +669,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := libcam.camadapter.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3 -DMTKCAM_HAVE_MTKDEFAULT="'1' " -DMTKCAM_HAVE_SENSOR_HAL="'1' -DMTKCAM_HAVE_3A_HAL="'1' -DMTKCAM_HAVE_CAMSHOT="'1'
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/BaseCamAdapter.Instance.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/BaseCamAdapter.cpp
@@ -604,6 +688,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := libcam.camshot.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/CamShotImp.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/SingleShot/ISingleShotBridge.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/SingleShot/SingleShot.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/MultiShot/IMultiShotBridge.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/MultiShot/MultiShot.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/MultiShot/MShotPreviewThread.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/MultiShot/MShotDispatcher.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/CamShotUtils.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/SmartShot/ISmartShotBridge.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/StereoShot/IStereoShotBridge.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/StereoShot/StereoShot.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/buffer/BufferCallbackHandler.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/buffer/CallbackBufferPool.cpp
@@ -621,6 +707,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := libcam.client.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE
 LOCAL_SRC_FILES := 
@@ -638,6 +726,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := libcam.iopipe.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3 -DMTKCAM_USE_LEGACY_IMAGEIO="'1'" -DMTKCAM_USE_LEGACY_JPEGHW="'1'"
 LOCAL_SRC_FILES := 
@@ -655,6 +745,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := libcam.jni.lomohaljni.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_LOGENABLE_DEFAULT=1 -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/lomo_hal_jni/source/lomo_hal_jni.cpp
@@ -672,6 +764,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := libcam.legacypipeline.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3 -DMTKCAM_HAVE_AEE_FEATURE="0" -DMTKCAM_HAVE_HDR
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/LegacyPipelineBuilder.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/PipelineBuilderBase.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/PipelineBuilderPreview.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/PipelineBuilderCapture.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/LegacyPipelinePreview.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/LegacyPipelineCapture.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/ResourceContainer.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/request/RequestControllerImp.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/request/RequestControllerImp.request.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/request/RequestSettingBuilder.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/processor/StreamingProcessor.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/processor/ResultProcessor.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/processor/TimestampProcessor.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/buffer/StreamBufferProviderFactory.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/buffer/StreamBufferProviderImp.provider.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/buffer/PairMetadataImp.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/buffer/BufferPoolImp.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/buffer/VirtualBufferPool.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/buffer/Selector.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/buffer/zsdRequestSelector.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/buffer/NormalCShotSelector.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/LegacyPipelineUtils.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/mfc/LegacyPipelineMFC.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/mfc/PipelineBuilderMFC.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/mfc/buffer/Selector.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/PipelineBuilderFeaturePreview.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/PipelineBuilderFeatureCapture.cpp
@@ -689,6 +783,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := libcam.utils.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/common/camutils/FrameworkCBThread.cpp
@@ -706,6 +802,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := libcam.vhdr.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/vhdr/1.0/vhdr_drv.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/vhdr/1.0/vhdr_hal.cpp
@@ -723,6 +821,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := libcam3_hwnode.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DHWNODE_HAVE_AEE_FEATURE=0 -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3 -DENABLE_PERFSERVICE -DUSING_3A_SIMULATOR=0 -DUSING_3A_SIMULATOR_SOF=0
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/ScenarioControl.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/DummyNode.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/BaseNode.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/P1Node.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/p2node/P2Node.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/p2node/FrameUtils.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/p2node/proc/P2Procedure.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/p2node/proc/SwnrProcedure.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/p2node/proc/MdpProcedure.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/p2node/proc/PluginProcedure.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/JpegNode.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/RAW16Node.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/P2_utils.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/P2FeatureNode.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/HDRNode.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/MFCNode.cpp
@@ -740,6 +840,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := libcam3_hwpipeline.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3 -DMTKCAM_HAVE_HDR
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwpipeline/PipelineModelMgr.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwpipeline/PipelineModelFactory.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwpipeline/PipelineModel_Default.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwpipeline/PipelineModel_Hdr.cpp
@@ -757,6 +859,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := libcamdrv_isp.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_LOGENABLE_DEFAULT=1 -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/isp/isp_drv.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/isp/uni_drv.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/isp/isp_drv_cam.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/isp/isp_drv_camsv.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/isp/isp_drv_dip.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/isp/isp_drv_dip_phy.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/isp/dpe_drv.cpp
@@ -774,6 +878,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := libcamdrv_tuning_mgr.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3 -DMTKCAM_LOGENABLE_DEFAULT=1
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/tuning/mgr/tuning_mgr.cpp
@@ -791,6 +897,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := libcamdrv_twin.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3 -DMTKCAM_LOGENABLE_DEFAULT=1
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/twin/dual_cal.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/twin/dual_isp_driver.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/twin/twin_drv.cpp
@@ -808,6 +916,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := libeffecthal.cfb.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/fb/cfb_effecthal_pp/1.0/CFBcontrol.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/fb/cfb_effecthal_pp/1.0/CFB.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/fb/cfb_effecthal_pp/1.0/FaceBeautyEffectHal.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/fb/cfb_effecthal_pp/1.0/FaceBeautySDKHal.cpp
@@ -825,6 +935,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := libfeature.face.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/faceeffect/FaceEffectHal.cpp
@@ -842,6 +954,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := libhdrproc.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DLOG_TAG=\"hdrproc\" -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3 -DUSE_SYSTRACE -DUSE_PERFSERVICE -DUSE_AFFINITY
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/hdr/2.2/HDRProc.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/hdr/2.2/HDRAlgo.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/hdr/2.2/HDRUtils.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/hdr/2.2/hal/hdr_hal_base.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/hdr/2.2/hal/hdr_hal.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/hdr/mt6797/Platform.cpp
@@ -859,6 +973,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := libimageio.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3
 LOCAL_SRC_FILES := 
@@ -876,6 +992,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := libimageio_plat_drv.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3 -DMTKCAM_LOGENABLE_DEFAULT=1
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/cam_dupCmdQMgr.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/cam_path.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/cam_path_pass1.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/cam_path_pass2.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/dip_CmdQMgr.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/dip_path.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/isp_function.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/isp_function_cam.buf_ctrl.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/isp_function_cam.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/isp_function_cam.dmax.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/isp_function_cam.pipechk.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/isp_function_camsv.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/isp_function_dip.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/twin_mgr.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/uni_Mgr.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/crz/crz_drv.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/mdp/mdp_mgr.cpp
@@ -893,6 +1011,8 @@ LOCAL_PATH := $(NIKEL_REMAINING_PATH)
 LOCAL_MODULE := libimageio_plat_pipe.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
+LOCAL_C_INCLUDES_arm := $(LOCAL_PATH)/remaining/uapi/arm
+LOCAL_C_INCLUDES_arm64 := $(LOCAL_PATH)/remaining/uapi/arm64
 LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error 
 LOCAL_CFLAGS := -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0 -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3 -DMTKCAM_LOGENABLE_DEFAULT=1
 LOCAL_SRC_FILES := remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/pipe/CamIOPipe/CamIOPipe.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/pipe/CamsvIOPipe/CamsvIOPipe.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/pipe/PostProcPipe/PostProcPipe.cpp remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/pipe/StatisticIOPipe/StatisticIOPipe.cpp

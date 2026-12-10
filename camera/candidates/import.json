@@ -4255,5 +4255,17 @@
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/core/featurePipe/core/src/WaitQueue.cpp",
     "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/core/featurePipe/core/src/WaitQueue.cpp",
     "sha256": "8c2e2862c653f8d18c7ede2c8d0d3b501bf844dbb82fed4e3ab641c0b959c52f"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "bionic/libc/kernel/uapi/asm-arm/asm/cache.h",
+    "destination": "camera/candidates/remaining/uapi/arm/asm/cache.h",
+    "sha256": "fd9116a2c9e5b69f26cad272c09d410a4d12ab2575ab26faaafeb8f12ac35470"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "bionic/libc/kernel/uapi/asm-arm64/asm/cache.h",
+    "destination": "camera/candidates/remaining/uapi/arm64/asm/cache.h",
+    "sha256": "d3cefc2e0c7c05e416218779380dcb4bc36702b79d798d3e2fbad3e8969b69dc"
   }
 ]
