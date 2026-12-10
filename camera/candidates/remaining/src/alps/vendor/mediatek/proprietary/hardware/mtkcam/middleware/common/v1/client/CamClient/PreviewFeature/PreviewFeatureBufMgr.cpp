@@ -1,6 +1,6 @@
 #define LOG_TAG "MtkCam/PREVIEWFEATUREBuffer"
 //
-#include <MyUtils.h>
+#include "../MyUtils.h"
 using namespace android;
 using namespace MtkCamUtils;
 //

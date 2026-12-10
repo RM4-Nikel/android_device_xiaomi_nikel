@@ -38,7 +38,7 @@
 #ifndef _MTK_HAL_CAMCLIENT_PanoramaCLIENT_H_
 #define _MTK_HAL_CAMCLIENT_PanoramaCLIENT_H_
 //
-#include <MyUtils.h>
+#include "../../MyUtils.h"
 #include <pthread.h>
 #include <semaphore.h>
 #include <cutils/properties.h>
@@ -49,7 +49,7 @@
 //#include "mtkcam/hal/IHal3A.h" //move to autorama_hal.h
 #include <math.h>
 using namespace android;
-// Nikel: obsolete MtkCamUtils namespace is not used by this client.
+using namespace MtkCamUtils;
 //using namespace NS3A; //move to autorama_hal.h
 using namespace NSCam;
 //

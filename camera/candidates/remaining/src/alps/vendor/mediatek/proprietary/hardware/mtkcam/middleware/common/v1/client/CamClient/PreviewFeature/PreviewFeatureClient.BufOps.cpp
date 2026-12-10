@@ -37,7 +37,7 @@
 
 #define LOG_TAG "MtkCam/CamClient/PREFEATUREBASE"
 //
-#include <MyUtils.h>
+#include "../MyUtils.h"
 using namespace android;
 using namespace MtkCamUtils;
 using namespace NSCam::Utils;

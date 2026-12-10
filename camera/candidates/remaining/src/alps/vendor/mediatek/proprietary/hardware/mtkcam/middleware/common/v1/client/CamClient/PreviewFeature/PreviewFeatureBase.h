@@ -38,7 +38,7 @@
 #ifndef _MTK_HAL_CAMCLIENT_PREVIEWBASE_H_
 #define _MTK_HAL_CAMCLIENT_PREVIEWBASE_H_
 //
-#include <MyUtils.h>
+#include "../MyUtils.h"
 #include <utils/String8.h>
 using namespace android;
 using namespace MtkCamUtils;

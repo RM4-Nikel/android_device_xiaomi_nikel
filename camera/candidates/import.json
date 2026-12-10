@@ -2372,7 +2372,9 @@
     "source_root": "ALPS tree",
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewFeature/PreviewFeatureBase.h",
     "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewFeature/PreviewFeatureBase.h",
-    "sha256": "b994ec93f8b1e1485551e45c39181df2baf2dbde2a78f9434d76fcb734ba1a13"
+    "sha256": "b994ec93f8b1e1485551e45c39181df2baf2dbde2a78f9434d76fcb734ba1a13",
+    "adapted_sha256": "11b2803f31d1b45d43bdc1f6f1565459391787c8f11fb42d0666d9e893ce1c93",
+    "adaptation": "Select the real CamClient MyUtils.h explicitly; retain its MtkCamUtils buffer/callback types and namespace."
   },
   {
     "source_root": "ALPS tree",
@@ -2390,13 +2392,17 @@
     "source_root": "ALPS tree",
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewFeature/PreviewFeatureBufMgr.cpp",
     "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewFeature/PreviewFeatureBufMgr.cpp",
-    "sha256": "4eb6dc499277a68b704bd9bd64d1f80f458b10c270701f7b2f6cc0532fe7f4cb"
+    "sha256": "4eb6dc499277a68b704bd9bd64d1f80f458b10c270701f7b2f6cc0532fe7f4cb",
+    "adapted_sha256": "48cf15d157b078bee79a96c7f7105fa0c05c45d3c7e2267b01870e34821b4918",
+    "adaptation": "Select the real CamClient MyUtils.h explicitly; retain its MtkCamUtils buffer/callback types and namespace."
   },
   {
     "source_root": "ALPS tree",
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewFeature/PreviewFeatureClient.BufOps.cpp",
     "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewFeature/PreviewFeatureClient.BufOps.cpp",
-    "sha256": "25a4af30997166d59585fddc71e8aa8832ef9c863da77d3a2ddcac9814c10262"
+    "sha256": "25a4af30997166d59585fddc71e8aa8832ef9c863da77d3a2ddcac9814c10262",
+    "adapted_sha256": "4ac5f0bce83f08ee845ad37e3968b03a4bfc901b4be7bb9434f89feae07a3a97",
+    "adaptation": "Select the real CamClient MyUtils.h explicitly; retain its MtkCamUtils buffer/callback types and namespace."
   },
   {
     "source_root": "ALPS tree",
@@ -2409,8 +2415,8 @@
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewFeature/Panorama/PanoramaClient.h",
     "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewFeature/Panorama/PanoramaClient.h",
     "sha256": "e728e0f6958c2bdbcc8facd79c50baf8604daa860ef61cd857bf5a4f8332b1d2",
-    "adapted_sha256": "2b6a442befb1dc77296f6e02fba16c2247ab79d30d937c37ba9bd8d9c688b261",
-    "adaptation": "Remove unused obsolete MtkCamUtils namespace directive; keep NSCam and android interfaces."
+    "adapted_sha256": "d22393f4e62b9cf8a259fbdda429096ed953feff59670852963710bfe40bc8d3",
+    "adaptation": "Select the real CamClient MyUtils.h explicitly; retain its MtkCamUtils buffer/callback types and namespace."
   },
   {
     "source_root": "ALPS tree",
