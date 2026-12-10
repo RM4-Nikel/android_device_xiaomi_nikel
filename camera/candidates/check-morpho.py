@@ -1,11 +1,23 @@
 #!/usr/bin/env python3
 """Inspect standalone wrappers; this never approves camadapter replacement."""
 from pathlib import Path
-import sys,json,collections,shutil
+import sys,json,collections,shutil,re,struct,hashlib
 sys.dont_write_bytecode=True
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from elf_reader import load
 root=Path(sys.argv[1]);out=Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=True)
+# Verify the reconstructed HHT table against both actual stock images.
+table_text=(Path(__file__).resolve().parent/'morpho/hht_parameters.h').read_text()
+table_values=[int(n) for n in re.findall(r'\b\d+\b',table_text[table_text.index('= {'):])]
+assert len(table_values)==70
+table_raw=struct.pack('<70i',*table_values)
+table_rows=[]
+for abi in ['lib','lib64']:
+    stock=(root/'vendor/xiaomi/nikel/proprietary'/abi/'libcam.camadapter.so').read_bytes()
+    offset=stock.find(table_raw)
+    assert offset>=0, (abi,'HHT table differs from stock')
+    table_rows.append({'abi':abi,'stock_file_offset':offset,'sha256':hashlib.sha256(table_raw).hexdigest()})
+(out/'hht-table-check.json').write_text(json.dumps(table_rows,indent=2)+'\n')
 rows=[];expected={'HDR_Function','PhotoSolid_Function','get_hht_param'}
 for abi,bits in [('lib',32),('lib64',64)]:
  p=root/'out-nikel-exif-candidate/target/product/nikel/system'/abi/'libcam.morpho.nikel_candidate.so';c=load(p)
