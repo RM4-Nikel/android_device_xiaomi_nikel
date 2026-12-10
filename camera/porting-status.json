@@ -275,7 +275,7 @@
       "stock_format_followup": {
         "commit": "ed3455d",
         "report": "validation/2026-12-10-camera-pair6.md",
-        "state": "corrected_both_abi_installed"
+        "state": "corrected_both_abi_installed_camera32_workflow_checked_sdk_effect_unverified"
       }
     },
     {
@@ -1252,19 +1252,19 @@
       "phone_trial": {
         "date": "2026-12-10",
         "pair": 6,
-        "state": "initial_format_abi_crash_corrected_boot_verified_manual_test_pending",
+        "state": "corrected_camera32_workflow_and_three_reopens_checked_arm64_format_or_loader_only",
         "report": "validation/2026-12-10-camera-pair6.md"
       },
       "stock_format_followup": {
         "commit": "ed3455d",
         "report": "validation/2026-12-10-camera-pair6.md",
-        "state": "corrected_both_abi_installed"
+        "state": "corrected_both_abi_installed_camera32_workflow_checked_sdk_effect_unverified"
       }
     },
     {
       "module": "libcam_utils",
       "status": "built_hidden_methods_need_review",
-      "note": "Both ABIs build with ION/Gralloc and no missing consumer imports/exports. ARM32 tables match; ARM64 hidden ImageBufferHeap/format signatures differ and need relocation-aware review. Five additional ALPS format vtables remain; hardware support is not established.",
+      "note": "Both ABIs build with stock Nikel wire IDs. All 34 stock primitive format contracts match on ARM/ARM64. Corrected ARM32 camera workflow and three reopens pass; ARM64 hidden methods, real buffer allocation, fences and full hardware-format support remain unproven. ALPS-only UNPAK/RGB48 formats are not registered.",
       "recipes": [
         {
           "module": "libcam_utils",
@@ -1307,13 +1307,13 @@
       "phone_trial": {
         "date": "2026-12-10",
         "pair": 6,
-        "state": "initial_format_abi_crash_corrected_boot_verified_manual_test_pending",
+        "state": "corrected_camera32_workflow_and_three_reopens_checked_arm64_format_or_loader_only",
         "report": "validation/2026-12-10-camera-pair6.md"
       },
       "stock_format_followup": {
         "commit": "ed3455d",
         "report": "validation/2026-12-10-camera-pair6.md",
-        "state": "corrected_both_abi_installed"
+        "state": "corrected_both_abi_installed_camera32_workflow_checked_sdk_effect_unverified"
       }
     },
     {
@@ -1528,7 +1528,7 @@
       "stock_format_followup": {
         "commit": "ed3455d",
         "report": "validation/2026-12-10-camera-pair6.md",
-        "state": "corrected_both_abi_installed"
+        "state": "corrected_both_abi_installed_camera32_workflow_checked_sdk_effect_unverified"
       }
     },
     {

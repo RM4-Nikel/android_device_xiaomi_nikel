@@ -46,6 +46,26 @@ the corrected boot log. Gallery thumbnail fixes remain installed. A transient
 USB loss delayed installation until the user reconnected; it did not apply a
 partial correction. A separate fixed-version phone logger was verified running.
 
-At this checkpoint the ordinary-camera user workflow remains pending. Private
-logs/tombstones and restore copies stay locally. No ROM ZIP, production product
-selection change or GitHub push was made.
+## Corrected phone result
+
+The user confirmed both cameras and photo/video operation after the requested
+focus, switching, Gallery opening/zoom, playback/audio and resolution checks.
+Both new ARM libraries are mapped in the active mediaserver. Three subsequent
+ordinary-camera reopen cycles passed. Mediaserver remained PID 354, and no new
+tombstone relative to the pre-correction failure snapshot appeared. Corrected
+boot, manual-test and preview logs contain no new fatal/missing-symbol matches,
+LSC rejected-stride/heap-creation errors, or candidate-tag errors. All eight
+installed correction files still match their candidate hashes. The phone logger
+was stopped after retrieval and its stable log files preserved locally.
+
+This demonstrates the corrected ordinary 32-bit camera workflow and repeated
+LSC allocation/free path. ARM64 coverage consists of primitive format queries
+and loader/unloader calls, not 64-bit capture/allocation. HAL3 selection, all
+formats under real hardware, extended buffer/fence/race/leak behavior and full
+hidden-method equivalence remain unproven. Direct JPEG-effect SDK encoding was
+not observed; its numeric ID now agrees with the corrected allocator, but its
+full encode path still needs a separate runtime test. Both new modules and the
+two corrected dependencies remain installed with actual rollback copies.
+
+Private logs/tombstones stay locally. No ROM ZIP, production product selection
+change or GitHub push was made.

@@ -500,3 +500,10 @@ actual-phone backups. Ordinary photo/video and three camera reopens passed.
 JPEG payload capacity now reserves its camera3 footer with overflow-safe bounds
 checks; ASan/UBSan boundary tests pass. Direct JPEG SDK/effect encoding was not
 observed in the phone test. [Scope and results](validation/2026-12-10-camera-pair5.md).
+
+Camera pair 6 (`libcam_utils`, `libcam_platform`) exposed a numeric image-format
+ABI mismatch: stock STA_BYTE 0x118 was treated as 16-bit Bayer, causing LSC
+allocation failure and a 3A teardown crash. The scoped stock format view also
+rebuilds source feature_utils/JPEG effect for JPEG 0x115. All 34 primitive format
+contracts match stock on both ABIs. After correction, user camera tests and
+three reopens passed without new crashes. [Evidence and limits](validation/2026-12-10-camera-pair6.md).

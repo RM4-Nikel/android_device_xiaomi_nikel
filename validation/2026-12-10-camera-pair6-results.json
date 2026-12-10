@@ -1,0 +1,44 @@
+{
+  "modules": [
+    "libcam_utils",
+    "libcam_platform"
+  ],
+  "dependency_rebuilds": [
+    "libcam.feature_utils",
+    "libeffecthal.jpg"
+  ],
+  "fix_commit": "ed3455d",
+  "user_confirmation": {
+    "both_cameras_photo_video_playback_user_confirmed": true,
+    "new_tombstones": false,
+    "fatal_linker_matches": [],
+    "loaded_candidates_camera32": {
+      "libcam_utils": true,
+      "libcam_platform": true
+    }
+  },
+  "preview_reopen_cycles": [
+    {
+      "cycle": 1,
+      "returncode": 0,
+      "activity_ok": true
+    },
+    {
+      "cycle": 2,
+      "returncode": 0,
+      "activity_ok": true
+    },
+    {
+      "cycle": 3,
+      "returncode": 0,
+      "activity_ok": true
+    }
+  ],
+  "mediaserver_pid_stable": true,
+  "post_fix_new_tombstones": false,
+  "corrected_log_critical_lsc_matches": [],
+  "fresh_preview_fatal_linker_matches": [],
+  "fresh_candidate_tag_error_matches": [],
+  "arm64_scope": "all 34 format primitive queries and dlopen/dlclose; not camera capture",
+  "result": "corrected_camera32_workflow_and_three_reopens_passed_left_installed"
+}

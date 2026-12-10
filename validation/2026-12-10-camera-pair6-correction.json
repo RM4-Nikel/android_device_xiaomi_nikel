@@ -71,5 +71,5 @@
   "initial_trial": "mediaserver repeatedly crashed in stock LscImgBuf after rejecting 1024-byte STA_BYTE stride as 16-bit Bayer",
   "corrected_boot_new_tombstones": false,
   "corrected_boot_lsc_stride_errors": 0,
-  "manual_camera_test": "pending"
+  "manual_camera_test": "user confirmed both-camera workflow; three preview reopens passed without media restart"
 }
