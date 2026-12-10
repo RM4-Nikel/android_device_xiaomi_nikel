@@ -893,6 +893,7 @@ LOCAL_SHARED_LIBRARIES := liblog libutils libcutils libbinder libstdc++ libion
 LOCAL_LDFLAGS_arm := -Lvendor/xiaomi/nikel/proprietary/lib -lmfllcore -Lvendor/xiaomi/nikel/proprietary/lib -lperfservicenative -lcam_utils -lcam3_utils -lcam_hwutils -lcam.metadata -lcam.metadataprovider -lcam.feature_utils -lbwc -lcam.iopipe -lcam.halsensor -lfeature_eis -lion_mtk -lcam.exif.v3 -lmtkjpeg -lcam.utils.sensorlistener -lhdrproc -lcam.vhdr -ldngop -lfeature.face -leffecthal.base -lmtkcam.featurepipe.streaming -lcam.hal3a.v3
 LOCAL_LDFLAGS_arm64 := -Lvendor/xiaomi/nikel/proprietary/lib64 -lmfllcore -Lvendor/xiaomi/nikel/proprietary/lib64 -lperfservicenative -lcam_utils -lcam3_utils -lcam_hwutils -lcam.metadata -lcam.metadataprovider -lcam.feature_utils -lbwc -lcam.iopipe -lcam.halsensor -lfeature_eis -lion_mtk -lcam.exif.v3 -lmtkjpeg -lcam.utils.sensorlistener -lhdrproc -lcam.vhdr -ldngop -lfeature.face -leffecthal.base -lmtkcam.featurepipe.streaming -lcam.hal3a.v3
 LOCAL_MODULE_TAGS := optional
+LOCAL_CFLAGS += -DNIKEL_CAMERA_SOURCE_3A=$(if $(filter true,$(NIKEL_CAMERA_SOURCE_3A)),1,0)
 include $(BUILD_SHARED_LIBRARY)
 
 include $(CLEAR_VARS)

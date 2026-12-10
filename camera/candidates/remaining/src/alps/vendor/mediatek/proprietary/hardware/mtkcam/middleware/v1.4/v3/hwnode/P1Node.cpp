@@ -4746,10 +4746,15 @@ doNotifyCb(
                 MY_LOGE("CapParam NULL (%d) %d %d", _msgType, _ext1, _ext2);
             } else {
                 RequestSet_T set = *(RequestSet_T*)(_ext1);
+#if NIKEL_CAMERA_SOURCE_3A
+                // Only the coherent source-3A trial supplies this full payload.
+                CapParam_T param = *(CapParam_T*)(_ext3);
+#else
                 CapParam_T param;
                 param.u4CapType = nikel::stockCaptureType((void const*)_ext3);
                 // Stock callback has no exposure/early-result metadata tail.
                 param.i8ExposureTime = 0;
+#endif
                 onSyncBegin(MFALSE, &set, (MUINT32)_ext2, &param);
             }
             break;
