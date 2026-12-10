@@ -2018,7 +2018,9 @@
     "source_root": "ALPS tree",
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ZsdShot/ZsdShot.cpp",
     "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ZsdShot/ZsdShot.cpp",
-    "sha256": "8ee76345cb1b2391955c8399fef307db1e678a9bf7e9df407f3d1a4c57d0c4a0"
+    "sha256": "8ee76345cb1b2391955c8399fef307db1e678a9bf7e9df407f3d1a4c57d0c4a0",
+    "adapted_sha256": "3caeb1408992972ef88cf6f3d04e580a4bcabeb770370da74c1c65a18090f5c6",
+    "adaptation": "Restore stock ZsdShot pipeline setup, omitting the newer HwInfoHelper DualPD query and incompatible ConfigParams field; no stub capability implementation."
   },
   {
     "source_root": "ALPS tree",

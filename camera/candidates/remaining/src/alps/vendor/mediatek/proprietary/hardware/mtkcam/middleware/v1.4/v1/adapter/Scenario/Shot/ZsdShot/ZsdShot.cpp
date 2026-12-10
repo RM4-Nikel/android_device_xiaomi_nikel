@@ -1104,17 +1104,8 @@ createPipeline(android::sp<IImageBuffer> pBuf)
     LPBConfigParams.enableEIS = MFALSE;
     LPBConfigParams.enableLCS = MFALSE;
     //
-    HwInfoHelper helper(getOpenId());
-    if( ! helper.updateInfos() ) {
-        MY_LOGE("cannot properly update infos");
-        return BAD_VALUE;
-    }
-    //
-    if (helper.getDualPDAFSupported(mu4Scenario))
-    {
-        LPBConfigParams.enableDualPD = MTRUE;
-    }
-    //
+    // Stock Nikel has no DualPD extension in this pipeline contract. Keep the
+    // same default ZSD path and the stock ConfigParams view used by the builder.
     sp<LegacyPipelineBuilder> pBuilder = LegacyPipelineBuilder::createInstance(
                                             getOpenId(),
                                             "ZsdShot",
