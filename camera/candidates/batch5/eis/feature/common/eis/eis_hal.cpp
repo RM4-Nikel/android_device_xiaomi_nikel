@@ -943,19 +943,11 @@ MINT32 EisHalImp::Uninit()
             memset(&gGyroRecord, 0, sizeof(gGyroRecord));
         }
 #endif
-        //Writeback to NVRAM
+        // Nikel candidate: retain stock calibration without modifying the shared
+        // NvBufUtil cache or persisting an unvalidated GIS/NVRAM layout.
         if (mNVRAMRead)
         {
-            MUINT32 sensorDev;
-
-            //Force update the NVRAM tmp buffer
-            if (m_pNvram && m_pNVRAM_defParameter)
-            {
-                memcpy(&(m_pNvram->gis), m_pNVRAM_defParameter, sizeof(NVRAM_CAMERA_FEATURE_GIS_STRUCT));
-            }
-
-            sensorDev = m_pHalSensorList->querySensorDevIdx(mSensorIdx);
-            err = NvBufUtil::getInstance().write(CAMERA_NVRAM_DATA_FEATURE, sensorDev);
+            EIS_LOG("Nikel candidate: GIS calibration writeback is disabled");
         }
 
         if (m_pGisAlg != NULL)

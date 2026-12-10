@@ -1023,7 +1023,9 @@
   {
     "source": "feature/common/eis/eis_hal.cpp",
     "destination": "camera/candidates/batch5/eis/feature/common/eis/eis_hal.cpp",
-    "sha256": "a652c0e9a6397e8148ffb6ceaaf3ad9dae6b8baf9676d480c27a587ce301c2bc"
+    "sha256": "a652c0e9a6397e8148ffb6ceaaf3ad9dae6b8baf9676d480c27a587ce301c2bc",
+    "adapted_sha256": "38d9070a6181abe23fdd3508248f14e9e6eb90f43e99cb4e0a612b829ca5187d",
+    "adaptation": "Candidate-only: omit GIS shared NVRAM cache update and persistent NvBufUtil::write; retain stock calibration reads and in-memory algorithm state."
   },
   {
     "source": "feature/common/eis/eis_hal_imp.h",
