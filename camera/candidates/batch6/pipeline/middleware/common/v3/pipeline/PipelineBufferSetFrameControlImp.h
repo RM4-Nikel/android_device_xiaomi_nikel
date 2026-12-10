@@ -39,6 +39,7 @@
 #define _MTK_HARDWARE_MTKCAM_V3_PIPELINE_PIPELINEBUFFERSETFRAMECONTROLIMP_H_
 //
 #include <v3/pipeline/IPipelineBufferSetFrameControl.h>
+#include "FrameDispatchGuard.h"
 
 
 /******************************************************************************
@@ -518,6 +519,12 @@ protected:  ////
 //  Implementations
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 public:     ////                    Operations.
+    __attribute__((visibility("hidden")))
+    virtual ~PipelineBufferSetFrameControlImp();
+    __attribute__((visibility("hidden")))
+    NikelFrameDispatch::State resolveDispatchNodeMap(
+            android::sp<IPipelineNodeMap const>& map) const;
+
                                     PipelineBufferSetFrameControlImp(
                                         MUINT32 requestNo,
                                         MUINT32 frameNo,

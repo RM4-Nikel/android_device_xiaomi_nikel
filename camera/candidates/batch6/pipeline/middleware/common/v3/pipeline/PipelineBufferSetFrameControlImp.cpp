@@ -48,6 +48,28 @@ using namespace NSCam::v3::NSPipelineBufferSetFrameControlImp;
 
 #define MAIN_CLASS_NAME PipelineBufferSetFrameControlImp
 
+namespace {
+// Constructed by the loader before frames are created; does not depend on
+// thread-safe function-local static initialization in this legacy build.
+NikelFrameDispatch::Registry<IPipelineFrame, PipelineBufferSetFrameControlImp> registry;
+NikelFrameDispatch::Registry<IPipelineFrame, PipelineBufferSetFrameControlImp>&
+ownedFrames() {
+    return registry;
+}
+}
+
+NikelFrameDispatch::State
+NSCam::v3::resolveNikelFrameDispatch(sp<IPipelineFrame> const& frame,
+        sp<IPipelineNodeMap const>& map) {
+    // The sp argument pins the object after the registry lock is released.
+    PipelineBufferSetFrameControlImp* owner = ownedFrames().find(frame.get());
+    if (owner) return owner->resolveDispatchNodeMap(map);
+    // Foreign frame implementations retain the original virtual getter path.
+    map = frame->getPipelineNodeMap();
+    return map.get() ? NikelFrameDispatch::Ready : NikelFrameDispatch::Invalid;
+}
+
+
 /******************************************************************************
  *
  ******************************************************************************/
@@ -127,6 +149,22 @@ MAIN_CLASS_NAME(
     , mpItemMap_HalMeta (new ItemMap_HalMetaT (mpReleasedCollector.get()))
     //
 {
+    ownedFrames().add(this, this);
+}
+
+MAIN_CLASS_NAME::~MAIN_CLASS_NAME()
+{
+    ownedFrames().remove(this);
+}
+
+NikelFrameDispatch::State
+MAIN_CLASS_NAME::resolveDispatchNodeMap(sp<IPipelineNodeMap const>& map) const
+{
+    RWLock::AutoRLock lock(mRWLock);
+    // Completion and weak promotion must be observed under the same lock.
+    // A completed frame must never be sent on to another node.
+    return NikelFrameDispatch::snapshot(mTimestampFrameDone != 0,
+            mpPipelineNodeMap, map);
 }
 
 

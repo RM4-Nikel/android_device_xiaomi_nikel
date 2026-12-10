@@ -1409,14 +1409,17 @@
   {
     "source": "middleware/common/v3/pipeline/PipelineBufferSetFrameControlImp.cpp",
     "destination": "camera/candidates/batch6/pipeline/middleware/common/v3/pipeline/PipelineBufferSetFrameControlImp.cpp",
-    "sha256": "16c732eac6febcace83bcfedde1d399139ab580b73bdbb087c80e4064274ac01"
+    "sha256": "16c732eac6febcace83bcfedde1d399139ab580b73bdbb087c80e4064274ac01",
+    "adapted_sha256": "d3c632c461bbfbe1b6cfe0aabfdc5cf37e34a93525428f907635b11af352f0ea",
+    "frame_dispatch_guard": "Atomic completed-frame/map snapshot via private owned-frame registry; no added virtual slots or data members."
   },
   {
     "source": "middleware/common/v3/pipeline/PipelineContextImpl.cpp",
     "destination": "camera/candidates/batch6/pipeline/middleware/common/v3/pipeline/PipelineContextImpl.cpp",
     "sha256": "a41d8e353ceb944a6f747a339af2d8ae105dd192bf13b5d6952c6d0171e06699",
-    "adapted_sha256": "0499a864bd9670fb83cf5c64f42dac056068a6add3a7cf0e2cbe8523fdd54d90",
-    "adaptation": "Omit unsupported data callback path and retain stock direct dispatcher lock/state operations and exported flush methods."
+    "adapted_sha256": "ced4bd0be8fcfa19f23fd6ad437eb869a990c8af57b63a07cdbc2042a9953d32",
+    "adaptation": "Omit unsupported data callback path and retain stock direct dispatcher lock/state operations and exported flush methods.",
+    "frame_dispatch_guard": "Atomic completed-frame/map snapshot via private owned-frame registry; no added virtual slots or data members."
   },
   {
     "source": "middleware/common/v3/pipeline/PipelineFrameNodeMapControlImp.cpp",
@@ -1433,7 +1436,9 @@
   {
     "source": "middleware/common/v3/pipeline/PipelineBufferSetFrameControlImp.h",
     "destination": "camera/candidates/batch6/pipeline/middleware/common/v3/pipeline/PipelineBufferSetFrameControlImp.h",
-    "sha256": "edf737dc1d949e4acb948c9e0e630551d812ebe67a47d43e920c3aba68b2758d"
+    "sha256": "edf737dc1d949e4acb948c9e0e630551d812ebe67a47d43e920c3aba68b2758d",
+    "adapted_sha256": "3607bcf6a32744dce8fde87175cbfc367576db62cdd4893f68590046a8a4eb48",
+    "frame_dispatch_guard": "Atomic completed-frame/map snapshot via private owned-frame registry; no added virtual slots or data members."
   },
   {
     "source": "middleware/common/v3/pipeline/PipelineNodeMapControlImp.cpp",

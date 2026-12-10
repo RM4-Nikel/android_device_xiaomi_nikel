@@ -39,6 +39,7 @@
 //
 #include "MyUtils.h"
 #include "PipelineContextImpl.h"
+#include "FrameDispatchGuard.h"
 //
 #include <future>
 #include <vector>
@@ -2133,7 +2134,11 @@ onDispatchFrame(
     Pipeline_NodeId_T nodeId
 )
 {
-    sp<IPipelineNodeMap const> pPipelineNodeMap = pFrame->getPipelineNodeMap();
+    sp<IPipelineNodeMap const> pPipelineNodeMap;
+    if (resolveNikelFrameDispatch(pFrame, pPipelineNodeMap) ==
+            NikelFrameDispatch::Completed) {
+        return;
+    }
     if  ( pPipelineNodeMap == NULL || pPipelineNodeMap->isEmpty() ) {
         MY_LOGE("[frameNo:%d] Bad PipelineNodeMap:%p", pFrame->getFrameNo(), pPipelineNodeMap.get());
         return;
