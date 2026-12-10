@@ -167,3 +167,5 @@ Morpho shot capture recovery now links both ABI shared candidates; see [the capt
 Main candidate factory now routes Morpho HDR/HHT. [Integration and validation](../validation/2026-12-10-morpho-factory.md) supersedes the earlier factory-guard boundary; no phone installation.
 
 Morpho callback lifetime, RAW return and capture retry corrections are documented in the [follow-up](../validation/2026-12-10-morpho-callbacks.md). Both ABI builds and host checks pass; no device installation.
+
+All available source candidates now have a common dual-ABI build and offline trial inventory. See [full coverage, remaining stock boundaries and tests](../validation/2026-12-10-camera-all.md). Build success does not approve batch installation.

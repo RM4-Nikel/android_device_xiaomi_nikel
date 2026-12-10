@@ -153,3 +153,5 @@ Morpho shots now link into the opt-in source camadapter candidate, not just cont
 Morpho-enabled source camadapter now has connected main factory/adapter routing. [Factory report](../../validation/2026-12-10-morpho-factory.md); host provider tests do not establish real-camera behavior.
 
 Morpho callback/retry hardening and metadata accumulation: [follow-up report](../../validation/2026-12-10-morpho-callbacks.md). Use test-morpho-callbacks.py for actual-body concurrent stress with fake providers.
+
+Use build-all.sh for all 47 source candidates, then prepare-camera-trials.py for the 59-library inventory, separate stock rollback and canonical copies. The manifest retains explicit virtual/NVRAM/paired-driver holds. [All-camera report](../../validation/2026-12-10-camera-all.md). No automatic install.

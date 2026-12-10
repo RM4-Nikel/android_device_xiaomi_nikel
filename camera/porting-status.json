@@ -38,12 +38,19 @@
         "note": "Parent factory and ZSD HDR/HHT selection connected in the opt-in candidate; slot-26 stock HHT 3A receiver checked. Host tests cover capture/JPEG segments with fake providers. Production packages and phone unchanged. Callback/retry follow-up serializes late results, returns RAW outside locks and retains P1/partial P2; host stress and same-object failure retry tests pass."
       },
       "morpho_factory_report": "validation/2026-12-10-morpho-factory.md",
-      "morpho_callback_report": "validation/2026-12-10-morpho-callbacks.md"
+      "morpho_callback_report": "validation/2026-12-10-morpho-callbacks.md",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "hold_virtual_contract_review",
+          "lib64": "hold_virtual_contract_review"
+        }
+      }
     },
     {
       "module": "libcam.camshot",
-      "status": "remaining_link_incompatible_stock",
-      "note": "Newer DispatcherBase/onEarlyCallback/VTT contract is absent from stock pipeline.",
+      "status": "built_both_abi_stock_dispatcher_contract_pending_runtime",
+      "note": "Stock IDispatcher inheritance and pipeline headers restored; dispatcher table sizes/inspected named slots now match. No device validation.",
       "recipes": [
         {
           "module": "libcam.camshot",
@@ -55,7 +62,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "adapt_multishot_to_stock_dispatcher_api"
+      "next_phase": "adapt_multishot_to_stock_dispatcher_api",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcam.client",
@@ -70,7 +84,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "per_library_abi_private_layout_and_runtime_review"
+      "next_phase": "per_library_abi_private_layout_and_runtime_review",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcam.device1",
@@ -88,7 +109,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "hidden_method_object_layout_and_device_runtime_review"
+      "next_phase": "hidden_method_object_layout_and_device_runtime_review",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcam.device3",
@@ -106,7 +134,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "hidden_method_object_layout_and_device_runtime_review"
+      "next_phase": "hidden_method_object_layout_and_device_runtime_review",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcam.exif",
@@ -136,7 +171,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "already_working"
+      "next_phase": "already_working",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcam.exif.v3",
@@ -164,7 +206,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "ABI_review_then_single_library_phone_test"
+      "next_phase": "ABI_review_then_single_library_phone_test",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcam.feature.ot",
@@ -183,7 +232,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "algorithm_dp_layout_and_tracking_runtime_review"
+      "next_phase": "algorithm_dp_layout_and_tracking_runtime_review",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcam.feature_utils",
@@ -202,7 +258,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "ABI_review_then_single_library_phone_test"
+      "next_phase": "ABI_review_then_single_library_phone_test",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcam.featureio.pipe.panorama",
@@ -219,7 +282,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "algorithm_structure_and_panorama_runtime_review"
+      "next_phase": "algorithm_structure_and_panorama_runtime_review",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcam.featureio.pipe.utility",
@@ -236,7 +306,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "legacy_address_contract_and_exif_buffer_audit"
+      "next_phase": "legacy_address_contract_and_exif_buffer_audit",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcam.hal3a.v3",
@@ -385,7 +462,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "B6_boundary_audit"
+      "next_phase": "B6_boundary_audit",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "preserve_stock",
+          "lib64": "preserve_stock"
+        }
+      }
     },
     {
       "module": "libcam.hal3a.v3.dng",
@@ -402,7 +486,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "b6_nvram_lsc_structure_audit"
+      "next_phase": "b6_nvram_lsc_structure_audit",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "hold_protected_nvram_layout_review",
+          "lib64": "hold_protected_nvram_layout_review"
+        }
+      }
     },
     {
       "module": "libcam.hal3a.v3.lsctbl",
@@ -419,7 +510,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "B6_boundary_audit"
+      "next_phase": "B6_boundary_audit",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "preserve_stock",
+          "lib64": "preserve_stock"
+        }
+      }
     },
     {
       "module": "libcam.hal3a.v3.nvram",
@@ -438,7 +536,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "B6_boundary_audit"
+      "next_phase": "B6_boundary_audit",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "preserve_stock",
+          "lib64": "preserve_stock"
+        }
+      }
     },
     {
       "module": "libcam.halsensor",
@@ -455,7 +560,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "already_working"
+      "next_phase": "already_working",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "hold_virtual_contract_review",
+          "lib64": "hold_virtual_contract_review"
+        }
+      }
     },
     {
       "module": "libcam.iopipe",
@@ -470,12 +582,19 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "per_library_abi_private_layout_and_runtime_review"
+      "next_phase": "per_library_abi_private_layout_and_runtime_review",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcam.jni.lomohaljni",
-      "status": "remaining_link_incompatible_stock",
-      "note": "IspTuningCustom::RGB2WMatrix is absent from protected stock customization; no replacement tuning library or stub supplied.",
+      "status": "built_both_abi_stock_customization_header_pending_runtime",
+      "note": "Lomo-local customization header omits the absent stock RGB2WMatrix virtual slot. No generic customization library or B6 table replacement; real effect/customization behavior untested.",
       "recipes": [
         {
           "module": "libcam.jni.lomohaljni",
@@ -487,12 +606,19 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "b6_isp_tuning_interface_audit"
+      "next_phase": "b6_isp_tuning_interface_audit",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcam.legacypipeline",
-      "status": "remaining_link_incompatible_stock",
-      "note": "PipelineContext::setDataCallback is absent from stock libcam3_pipeline.",
+      "status": "built_both_abi_stock_callbacks_pending_mfll_and_runtime",
+      "note": "Uses stock ordinary frame metadata callbacks, matching ResourceContainer/StreamingProcessor virtual layout. Some stock MFLL NodeActor tables remain absent; ARM private buffer helper review remains. No runtime approval.",
       "recipes": [
         {
           "module": "libcam.legacypipeline",
@@ -530,7 +656,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "adapt_legacy_pipeline_to_stock_callback_api"
+      "next_phase": "adapt_legacy_pipeline_to_stock_callback_api",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "hold_virtual_contract_review",
+          "lib64": "hold_virtual_contract_review"
+        }
+      }
     },
     {
       "module": "libcam.metadata",
@@ -552,7 +685,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "ABI_review_then_single_library_phone_test"
+      "next_phase": "ABI_review_then_single_library_phone_test",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcam.metadataprovider",
@@ -567,7 +707,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "B6_boundary_audit"
+      "next_phase": "B6_boundary_audit",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "preserve_stock",
+          "lib64": "preserve_stock"
+        }
+      }
     },
     {
       "module": "libcam.paramsmgr",
@@ -584,7 +731,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "isolate_stock_customization_contract_without_regenerating_b6_data"
+      "next_phase": "isolate_stock_customization_contract_without_regenerating_b6_data",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "preserve_stock",
+          "lib64": "preserve_stock"
+        }
+      }
     },
     {
       "module": "libcam.utils",
@@ -601,7 +755,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "per_library_abi_private_layout_and_runtime_review"
+      "next_phase": "per_library_abi_private_layout_and_runtime_review",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcam.utils.cpuctrl",
@@ -627,7 +788,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "already_working"
+      "next_phase": "already_working",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "existing_working_source_baseline",
+          "lib64": "existing_working_source_baseline"
+        }
+      }
     },
     {
       "module": "libcam.utils.sensorlistener",
@@ -653,7 +821,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "ABI_review_then_single_library_phone_test"
+      "next_phase": "ABI_review_then_single_library_phone_test",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcam.vhdr",
@@ -671,7 +846,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "per_library_abi_private_layout_and_runtime_review"
+      "next_phase": "per_library_abi_private_layout_and_runtime_review",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcam1_utils",
@@ -713,7 +895,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "ABI_review_then_single_library_phone_test"
+      "next_phase": "ABI_review_then_single_library_phone_test",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcam3_app",
@@ -749,12 +938,19 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "hidden_method_structure_fence_and_runtime_review"
+      "next_phase": "hidden_method_structure_fence_and_runtime_review",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcam3_hwnode",
-      "status": "remaining_built_both_abi_layout_incompatible",
-      "note": "Both ABIs build; required consumer imports and strong dependency imports resolve. Virtual table sizes differ from stock: do not replace the working binary.",
+      "status": "built_both_abi_stock_node_table_sizes_pending_private_review",
+      "note": "Stock BaseNode virtual shape restored by removing unsupported early-metadata virtual callback. All previously differing table sizes match. ARM private processor helper targets and real buffer/control behavior require review.",
       "recipes": [
         {
           "module": "libcam3_hwnode",
@@ -792,7 +988,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "per_library_abi_private_layout_and_runtime_review"
+      "next_phase": "per_library_abi_private_layout_and_runtime_review",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "hold_virtual_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcam3_hwpipeline",
@@ -812,7 +1015,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "per_library_abi_private_layout_and_runtime_review"
+      "next_phase": "per_library_abi_private_layout_and_runtime_review",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcam3_pipeline",
@@ -852,7 +1062,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "hidden_method_structure_fence_and_runtime_review"
+      "next_phase": "hidden_method_structure_fence_and_runtime_review",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcam3_utils",
@@ -890,7 +1107,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "hidden_method_structure_fence_and_runtime_review"
+      "next_phase": "hidden_method_structure_fence_and_runtime_review",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcam_hwutils",
@@ -911,7 +1135,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "hidden_method_and_layout_audit"
+      "next_phase": "hidden_method_and_layout_audit",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcam_mmp",
@@ -953,7 +1184,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "already_working"
+      "next_phase": "already_working",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "existing_working_source_baseline",
+          "lib64": "existing_working_source_baseline"
+        }
+      }
     },
     {
       "module": "libcam_platform",
@@ -973,7 +1211,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "hidden_method_object_layout_and_device_runtime_review"
+      "next_phase": "hidden_method_object_layout_and_device_runtime_review",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcam_utils",
@@ -1010,7 +1255,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "ABI_review_then_single_library_phone_test"
+      "next_phase": "ABI_review_then_single_library_phone_test",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcamdrv_imem",
@@ -1028,7 +1280,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "ABI_review_then_single_library_phone_test"
+      "next_phase": "ABI_review_then_single_library_phone_test",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcamdrv_isp",
@@ -1051,7 +1310,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "per_library_abi_private_layout_and_runtime_review"
+      "next_phase": "per_library_abi_private_layout_and_runtime_review",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcamdrv_tuning_mgr",
@@ -1068,7 +1334,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "per_library_abi_private_layout_and_runtime_review"
+      "next_phase": "per_library_abi_private_layout_and_runtime_review",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcamdrv_twin",
@@ -1087,7 +1360,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "per_library_abi_private_layout_and_runtime_review"
+      "next_phase": "per_library_abi_private_layout_and_runtime_review",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libeffecthal.base",
@@ -1120,7 +1400,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "parcel_layout_and_controlled_runtime_review"
+      "next_phase": "parcel_layout_and_controlled_runtime_review",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libeffecthal.cfb",
@@ -1140,7 +1427,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "per_library_abi_private_layout_and_runtime_review"
+      "next_phase": "per_library_abi_private_layout_and_runtime_review",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libeffecthal.jpg",
@@ -1158,7 +1452,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "hidden_destructor_and_jpeg_buffer_audit"
+      "next_phase": "hidden_destructor_and_jpeg_buffer_audit",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libfeature.face",
@@ -1175,7 +1476,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "per_library_abi_private_layout_and_runtime_review"
+      "next_phase": "per_library_abi_private_layout_and_runtime_review",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libfeature_cfb",
@@ -1193,7 +1501,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "facebeauty_algorithm_structure_and_buffer_review"
+      "next_phase": "facebeauty_algorithm_structure_and_buffer_review",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libfeature_eis",
@@ -1211,7 +1526,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "gis_nvram_layout_isp_callback_and_hidden_method_audit"
+      "next_phase": "gis_nvram_layout_isp_callback_and_hidden_method_audit",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libfeature_vfb",
@@ -1229,7 +1551,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "hidden_method_and_video_facebeauty_layout_review"
+      "next_phase": "hidden_method_and_video_facebeauty_layout_review",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libfeatureio.featurefactory",
@@ -1246,7 +1575,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "hidden_thunk_and_factory_behavior_audit"
+      "next_phase": "hidden_thunk_and_factory_behavior_audit",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libhdrproc",
@@ -1281,7 +1617,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "per_library_abi_private_layout_and_runtime_review"
+      "next_phase": "per_library_abi_private_layout_and_runtime_review",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libimageio",
@@ -1298,7 +1641,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "per_library_abi_private_layout_and_runtime_review"
+      "next_phase": "per_library_abi_private_layout_and_runtime_review",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libimageio_plat_drv",
@@ -1316,12 +1666,19 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "per_library_abi_private_layout_and_runtime_review"
+      "next_phase": "per_library_abi_private_layout_and_runtime_review",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libimageio_plat_pipe",
-      "status": "remaining_link_incompatible_stock",
-      "note": "CamPathPass1::updateFrameTime is absent from stock libimageio_plat_drv; coupled driver API differs.",
+      "status": "built_both_abi_requires_source_imageio_driver_pair",
+      "note": "Links source-only updateFrameTime against a copied source libimageio_plat_drv with canonical SONAME. Must be tested with the exact source driver pair; not compatible with stock provider for that API.",
       "recipes": [
         {
           "module": "libimageio_plat_pipe",
@@ -1336,7 +1693,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "imageio_frame_timing_and_driver_interface_audit"
+      "next_phase": "imageio_frame_timing_and_driver_interface_audit",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "hold_coupled_imageio_driver_review",
+          "lib64": "hold_coupled_imageio_driver_review"
+        }
+      }
     },
     {
       "module": "libmtkcam.featurepipe.streaming",
@@ -1370,7 +1734,14 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "isolate_stock_customization_contract_without_regenerating_b6_data"
+      "next_phase": "isolate_stock_customization_contract_without_regenerating_b6_data",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "preserve_stock",
+          "lib64": "preserve_stock"
+        }
+      }
     },
     {
       "module": "libmtkcamera_client",
@@ -1387,42 +1758,84 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "ABI_review_then_single_library_phone_test"
+      "next_phase": "ABI_review_then_single_library_phone_test",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      }
     },
     {
       "module": "libcam.client.facebeauty",
       "status": "preserve_stock_no_matching_alps_recipe",
       "note": "No exact LOCAL_MODULE recipe found in ALPS vendor tree; retain Xiaomi extension binary.",
       "recipes": [],
-      "next_phase": "retain_working_stock_boundary"
+      "next_phase": "retain_working_stock_boundary",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "preserve_stock",
+          "lib64": "preserve_stock"
+        }
+      }
     },
     {
       "module": "libcam.cpuperf",
       "status": "preserve_stock_no_matching_alps_recipe",
       "note": "No exact LOCAL_MODULE recipe found in ALPS vendor tree; retain stock CPU performance extension.",
       "recipes": [],
-      "next_phase": "retain_working_stock_boundary"
+      "next_phase": "retain_working_stock_boundary",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "preserve_stock",
+          "lib64": "preserve_stock"
+        }
+      }
     },
     {
       "module": "libcam.watermark",
       "status": "preserve_stock_no_matching_alps_recipe",
       "note": "No exact LOCAL_MODULE recipe found in ALPS vendor tree; retain Xiaomi watermark extension.",
       "recipes": [],
-      "next_phase": "retain_working_stock_boundary"
+      "next_phase": "retain_working_stock_boundary",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "preserve_stock",
+          "lib64": "preserve_stock"
+        }
+      }
     },
     {
       "module": "libcamalgo",
       "status": "preserve_stock_prebuilt_algorithm",
       "note": "ALPS vendor/nb recipe is BUILD_PREBUILT for both ABIs; no algorithm source implementation supplied by that recipe.",
       "recipes": [],
-      "next_phase": "retain_working_stock_boundary"
+      "next_phase": "retain_working_stock_boundary",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "preserve_stock",
+          "lib64": "preserve_stock"
+        }
+      }
     },
     {
       "module": "libcameracustom",
       "status": "preserve_stock_b6_customization",
       "note": "ALPS has a source customization recipe, but rebuilding it would replace protected B6 tuning/default data; keep stock.",
       "recipes": [],
-      "next_phase": "retain_working_stock_boundary"
+      "next_phase": "retain_working_stock_boundary",
+      "all_camera_followup": {
+        "report": "validation/2026-12-10-camera-all.md",
+        "abi_states": {
+          "lib": "preserve_stock",
+          "lib64": "preserve_stock"
+        }
+      }
     }
   ],
   "sequence": [
