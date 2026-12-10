@@ -408,15 +408,17 @@ struct BufInfo
 struct QBufInfo
 {
     MVOID*                          mpCookie;
-    MUINT64                         mShutterTimeNs;
     std::vector<BufInfo>            mvOut;
                                     QBufInfo()
                                         : mpCookie(NULL)
-                                        , mShutterTimeNs(0)
                                         , mvOut()
                                     {
                                     }
 };
+
+// Stock Nikel: cookie followed immediately by the libc++ output vector.
+static_assert(__builtin_offsetof(QBufInfo, mvOut) == sizeof(void*), "Nikel QBufInfo vector offset");
+static_assert(sizeof(QBufInfo) == 4 * sizeof(void*), "Nikel QBufInfo size");
 
 struct portInfo {
     PortID                          mPortID;
