@@ -49,6 +49,7 @@ for(bool image:{false,true}){Shot s;s.prepare(3);IMetadata meta;if(image){sp<IIm
 {Shot s;s.prepare(1);IMetadata a;a.bits=2;s.onMetaReceived(0,2,false,a);a.bits=32;s.onMetaReceived(0,2,false,a);send(s,0,0);send(s,0,2);send(s,0,3);assert(s.starts==1&&s.mEncJob.apps.at(0)==50);s.finishCapture();}
 // Selector reentry must not happen under the job/results mutexes.
 {Shot s;s.prepare(1);s.mpConsumer.provider->selector->reenter=[&]{IMetadata m;s.onMetaReceived(999,1,false,m);};s.finishCapture();assert(!s.mEncJob.mSrcCnt);}
+{Shot s;s.prepare(1);s.mpConsumer.provider->selector->reenter=[&]{IMetadata m;s.onMetaReceived(999,1,false,m);};send(s,0,2);s.finishCapture();assert(s.mpConsumer.provider->selector->returned.at(0)==1);}
 // Concurrent duplicate callbacks versus abort: no restart or duplicate RAW return.
 for(int trial=0;trial<100;++trial){Shot s;s.prepare(3);std::thread a([&]{for(int i=0;i<3;++i)for(int k=0;k<4;++k)send(s,i,k);});std::thread b([&]{for(int i=2;i>=0;--i)for(int k=3;k>=0;--k)send(s,i,k);});std::thread c([&]{s.finishCapture();});a.join();b.join();c.join();s.finishCapture();assert(s.starts<=1&&!s.mEncJob.mSrcCnt);for(int i=0;i<3;++i)assert(s.mpConsumer.provider->selector->returned.at(i)==1);}}
 int main(){run<MorphoHdrShot>();run<MorphoHhtShot>();}
