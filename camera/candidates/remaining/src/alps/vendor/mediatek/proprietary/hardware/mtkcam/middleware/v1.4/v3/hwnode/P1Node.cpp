@@ -5977,7 +5977,7 @@ hardwareOps_enque(
             return BAD_VALUE;
         }
         if (i == 0 && job.mSet.editItemAt(i).reqType == REQ_TYPE_NORMAL) {
-            enBuf.mShutterTimeNs = job.mSet.editItemAt(i).frameExpDuration;
+            // Stock QBufInfo has no shutter-time extension; exposure stays in 3A metadata.
         }
     }
     //
@@ -5993,7 +5993,7 @@ hardwareOps_enque(
         if (!mStartCaptureInitEnque) {
             job.mSet.editItemAt(0).capType = mStartCaptureType;
             job.mSet.editItemAt(0).frameExpDuration = mStartCaptureExp;
-            enBuf.mShutterTimeNs = mStartCaptureExp;
+            // Keep exposure in the job/3A contract, outside stock QBufInfo.
         }
     }
     //

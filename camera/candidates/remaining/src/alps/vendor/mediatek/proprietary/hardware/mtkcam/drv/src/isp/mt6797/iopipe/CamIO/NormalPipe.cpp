@@ -1200,15 +1200,14 @@ MBOOL NormalPipe::enque(QBufInfo const& rQBuf)
             ret = MFALSE;
             goto _enque_exit;
         }
-        vPortQBufSlot[_port].mShutterTimeNs = rQBuf.mShutterTimeNs;
     }
 
     if (checkDropEnque(vPortQBufSlot) == MFALSE) {
         goto _enque_exit;
     }
 
-    mpCamIOPipe->sendCommand(EPIPECmd_SET_FRM_TIME, (MINTPTR)(rQBuf.mShutterTimeNs/1000000), 1, 0);
-    mpNPipeThread->updateFrameTime((MUINT32)(rQBuf.mShutterTimeNs/1000000), 1);
+    mpCamIOPipe->sendCommand(EPIPECmd_SET_FRM_TIME, 0, 1, 0);
+    mpNPipeThread->updateFrameTime(0, 1);
 
     for (_port = 0; _port < MaxPortIdx; _port++) {
         if (vPortQBufSlot[_port].mvOut.size() == 0) {
@@ -3438,8 +3437,8 @@ MVOID NormalPipe_Thread::frameToEnque(MUINT32 _OpenedPort, MUINT32 sofIdx)
         }
     }
 
-    m_pNormalpipe->mpCamIOPipe->sendCommand(EPIPECmd_SET_FRM_TIME, (MINTPTR)(_qBuf.mShutterTimeNs/1000000), 0, 0);
-    updateFrameTime((MUINT32)(_qBuf.mShutterTimeNs/1000000), 0);
+    m_pNormalpipe->mpCamIOPipe->sendCommand(EPIPECmd_SET_FRM_TIME, 0, 0, 0);
+    updateFrameTime(0, 0);
 
     if (MFALSE == tuningUpdate(&listMagic)) {
         PIPE_ERR("N:%d p1_update failed", m_pNormalpipe->mpSensorIdx);
@@ -3741,8 +3740,8 @@ MVOID NormalPipe_Thread::immediateRequest(MBOOL bByPassHwEnq)
         }
     }
 
-    m_pNormalpipe->mpCamIOPipe->sendCommand(EPIPECmd_SET_FRM_TIME, (MINTPTR)(_qBuf.mShutterTimeNs/1000000), 0, 0);
-    updateFrameTime((MUINT32)(_qBuf.mShutterTimeNs/1000000), 0);
+    m_pNormalpipe->mpCamIOPipe->sendCommand(EPIPECmd_SET_FRM_TIME, 0, 0, 0);
+    updateFrameTime(0, 0);
 
     if (MFALSE == tuningUpdate(&listMagic)) {
         PIPE_ERR("p1_update imm");
