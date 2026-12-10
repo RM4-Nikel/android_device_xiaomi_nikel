@@ -1,5 +1,8 @@
 # Camera source candidates and staged promotion
 
+Current follow-up: [coherent 53-library candidate, 3A and HDR/HHT/MFLL](../../validation/2026-12-10-camera-next.md). Both ABIs build; advanced-mode hardware validation remains pending. Historical stages below retain their original validation limits.
+
+
 The requested full camera migration is tracked in
 [`../porting-status.json`](../porting-status.json). The inventory finds 54 stock
 module names in 72 literal ALPS mtkcam recipes; this is not 54 verified MT6797

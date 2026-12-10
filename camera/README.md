@@ -1,5 +1,8 @@
 # ALPS sensor-controller candidate for Nikel
 
+Current follow-up: [coherent 53-library candidate, 3A and HDR/HHT/MFLL](../validation/2026-12-10-camera-next.md). Both ABIs build; advanced-mode hardware validation remains pending. Historical stages below retain their original validation limits.
+
+
 Status: ARM32 and ARM64 candidates built and installed for controlled phone tests
 on 2026-12-09. Both cameras are user-confirmed working in normal Camera, including rear focus
 and sharpness and front video recording/playback.

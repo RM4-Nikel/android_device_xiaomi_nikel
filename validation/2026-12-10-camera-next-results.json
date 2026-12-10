@@ -1,0 +1,587 @@
+{
+  "date": "2026-12-10",
+  "new_modules": [
+    "libcam.cpuperf",
+    "libcam.hal3a.v3",
+    "libcam.hal3a.v3.lsctbl",
+    "libcam.hal3a.v3.nvram",
+    "libcam.paramsmgr",
+    "libmtkcam.featurepipe.streaming"
+  ],
+  "built_abis": [
+    "arm",
+    "arm64"
+  ],
+  "strong_import_checks": "passed",
+  "coherent_files": 108,
+  "source_names": 53,
+  "preserved_names": [
+    "libcam.client.facebeauty",
+    "libcam.hal3a.v3.dng",
+    "libcam.metadataprovider",
+    "libcam.watermark",
+    "libcamalgo",
+    "libcameracustom"
+  ],
+  "producer_consumer_mode": "ALPS extended CapParam_T; NIKEL_CAMERA_SOURCE_3A=true",
+  "mfll_enabled": true,
+  "ordinary_camera_runtime": "pending",
+  "hdr_hht_mfll_runtime": "pending",
+  "b6_tuning_metadata_kernel_otp": "preserved",
+  "notes": [
+    "Private source-owned virtual tables differ; import closure is not complete ABI equivalence.",
+    "Stock algorithm DSOs remain dependencies.",
+    "ARM64 loader test does not validate an actual ARM64 camera capture.",
+    "DNG source builds but protected-field review remains open."
+  ],
+  "installed": true,
+  "corrected_boot": "passed",
+  "camera_service_count": 2,
+  "selinux": "Enforcing",
+  "system_mount": "read_only",
+  "initial_failure": "AF virtual slot mismatch during camera capability discovery",
+  "correction_commit": "82fc130",
+  "new_crashes_after_af_fix": false,
+  "files": [
+    {
+      "module": "libcam.camadapter",
+      "abi": "lib",
+      "sha256": "13a30ad398e6d1a44b4268ca78a1a18fffd21160cd69cfb1b99f2deb4b474586"
+    },
+    {
+      "module": "libcam.camshot",
+      "abi": "lib",
+      "sha256": "6cf4ac1329b4d8d1979ebd5e678c14896b23eb5ef300c2ca753d5a6ae980f8a1"
+    },
+    {
+      "module": "libcam.client",
+      "abi": "lib",
+      "sha256": "b22b666b98db6d0238df0189d8014ecbed500f2d349cbf4b65e61a945805a254"
+    },
+    {
+      "module": "libcam.cpuperf",
+      "abi": "lib",
+      "sha256": "b61093a7860b8d383bc479ae745774c02ddbdbea38947822dbe79f54dd9a3a73"
+    },
+    {
+      "module": "libcam.device1",
+      "abi": "lib",
+      "sha256": "88e502d684aefb4151d79993ed428c7498d12e2a894770c443c75bc1e49b5d9a"
+    },
+    {
+      "module": "libcam.device3",
+      "abi": "lib",
+      "sha256": "c404f3f09516cf40cb100c51480de21d4c255881d30e90df929ba33761658e49"
+    },
+    {
+      "module": "libcam.exif",
+      "abi": "lib",
+      "sha256": "bdd2091b08e1be869a4e9bd1b8a18c002881cc44b74127fb674bb0a8d9952332"
+    },
+    {
+      "module": "libcam.exif.v3",
+      "abi": "lib",
+      "sha256": "9151e6d2eecc2975857c5e714284e1e34624810da990fba52291d5a537222297"
+    },
+    {
+      "module": "libcam.feature.ot",
+      "abi": "lib",
+      "sha256": "83d05e87d6aecc7c2dd3b28cab993fec1cc16f2fac1a71b89f62bac55b209f7c"
+    },
+    {
+      "module": "libcam.feature_utils",
+      "abi": "lib",
+      "sha256": "1745cdf59b1e92290be8aafc3627d47732cda950ec02065c826c3dbfa1762dbc"
+    },
+    {
+      "module": "libcam.featureio.pipe.panorama",
+      "abi": "lib",
+      "sha256": "7496c10efba90b2253261d5b9fe3a15396eb90939e7cea450856aeb612abcaa3"
+    },
+    {
+      "module": "libcam.featureio.pipe.utility",
+      "abi": "lib",
+      "sha256": "ad7107fb065f0c1bb019ec61162c1b6d35b878a283cbde5f2a806b8f8d56338b"
+    },
+    {
+      "module": "libcam.hal3a.v3.lsctbl",
+      "abi": "lib",
+      "sha256": "c536242c7bf8914160fe5ddc662710afda82dd5c96cc0929aaa55b4247d71ac8"
+    },
+    {
+      "module": "libcam.hal3a.v3.nvram",
+      "abi": "lib",
+      "sha256": "78c3d67a6e28a041fcf68dfa9074397920f3278110223a5376afe6d0aecfbeda"
+    },
+    {
+      "module": "libcam.hal3a.v3",
+      "abi": "lib",
+      "sha256": "be3eef5d450189d92d9e664cdcf0ebd0b1c91f39ae491dec0e96e41824d8b017"
+    },
+    {
+      "module": "libcam.halsensor",
+      "abi": "lib",
+      "sha256": "394f406ec71b0d6ed56b38875045eef0dfecf93655aa0db252c659dbf9d60bef"
+    },
+    {
+      "module": "libcam.iopipe",
+      "abi": "lib",
+      "sha256": "1743295f5217ef33116a1ba138f6f3e2c14a865113caf0fbaa6e80a5c2059a5c"
+    },
+    {
+      "module": "libcam.jni.lomohaljni",
+      "abi": "lib",
+      "sha256": "79624415cf31cae9d75eeb93a801f8a263ede17c302639ef178609495d08216f"
+    },
+    {
+      "module": "libcam.legacypipeline",
+      "abi": "lib",
+      "sha256": "377d6107f43024df7bef472ef12a31f55f23450888356b320341f16d68d9aac7"
+    },
+    {
+      "module": "libcam.metadata",
+      "abi": "lib",
+      "sha256": "1e46083af684adf699b96179c8a842ad1d778e720581230827580aacbb7d1400"
+    },
+    {
+      "module": "libcam.paramsmgr",
+      "abi": "lib",
+      "sha256": "b0acdb2fb9a23c20363bc883b57e25394264891c142cea9c87ab8948a5d5171b"
+    },
+    {
+      "module": "libcam.utils.cpuctrl",
+      "abi": "lib",
+      "sha256": "5c532b73756f2df6f7cd7eb86c1a219aca1a559da1d20002d9d1ea3db76558ec"
+    },
+    {
+      "module": "libcam.utils.sensorlistener",
+      "abi": "lib",
+      "sha256": "ad4312e508401f2c3e38e71e6e3588b1c38b43c68b8beaeca206f24d75731225"
+    },
+    {
+      "module": "libcam.utils",
+      "abi": "lib",
+      "sha256": "1a2834610946ab4167e3cadd0b3362c3ec89cc0f1a597519b33ab0b6ae2fe44f"
+    },
+    {
+      "module": "libcam.vhdr",
+      "abi": "lib",
+      "sha256": "0649ba5b7d736487172d944166d712aa8da38d229c7f274738adc992328e7343"
+    },
+    {
+      "module": "libcam1_utils",
+      "abi": "lib",
+      "sha256": "39df358d957e175f2c8fdf529be4b24d4901483c9c780a226c30189e1cd3b118"
+    },
+    {
+      "module": "libcam3_app",
+      "abi": "lib",
+      "sha256": "0c4620889c58a4c8e9bfa1310e119076366f4f7c66de9a968115ba0d8b48cf7f"
+    },
+    {
+      "module": "libcam3_hwnode",
+      "abi": "lib",
+      "sha256": "7905425800aae06cee573a0e950e4ed4cd66b86daf3c6fc2f079b11f48ca3a2a"
+    },
+    {
+      "module": "libcam3_hwpipeline",
+      "abi": "lib",
+      "sha256": "164863b7ae606f9093c8a7a0b07f34942fdf441313d29618a41a84a92cebeccd"
+    },
+    {
+      "module": "libcam3_pipeline",
+      "abi": "lib",
+      "sha256": "4030e0cd164ac11e1f13d6fc473b30c60d1d485050933bcbac618e2c1a049b01"
+    },
+    {
+      "module": "libcam3_utils",
+      "abi": "lib",
+      "sha256": "2c8f7d7d9d523927cf36dfdadf2c25f76d0cbb70557b7c5f793a9bb72698aded"
+    },
+    {
+      "module": "libcam_hwutils",
+      "abi": "lib",
+      "sha256": "9f1d07ea993f2e2c87e061261b792c05ab46ac0dd8b7631dc9a1c03f69aee08f"
+    },
+    {
+      "module": "libcam_mmp",
+      "abi": "lib",
+      "sha256": "5cc8e9432cad7a19f7ce0307396466f819bed732eef29686e89e35d0c4fc0e6a"
+    },
+    {
+      "module": "libcam_platform",
+      "abi": "lib",
+      "sha256": "53fd9b8cc5f7ea385ef07d02a221c741082f5a4c5de72248fe5b206f0aac61eb"
+    },
+    {
+      "module": "libcam_utils",
+      "abi": "lib",
+      "sha256": "ac358043cc22d9d2839c1be15112cd620486409ae7704edd5a85f2859b7aed07"
+    },
+    {
+      "module": "libcamdrv_imem",
+      "abi": "lib",
+      "sha256": "7646155c7aa92d54a63712a50f48d7168f8db9c1d06f36db0937c2de75547257"
+    },
+    {
+      "module": "libcamdrv_isp",
+      "abi": "lib",
+      "sha256": "6bafda0aec6cbe917f3e0e588d2727c1b1d1795be883f74544a876de001c86d3"
+    },
+    {
+      "module": "libcamdrv_tuning_mgr",
+      "abi": "lib",
+      "sha256": "95ede5a7fb237c4a684765caffebcfddbba816c006f017f1cbac8a99ac728182"
+    },
+    {
+      "module": "libcamdrv_twin",
+      "abi": "lib",
+      "sha256": "4a9255bbd08dec5967d2c4321e1e97a42cd00cd2c91dc2b56c680f28cb0c0305"
+    },
+    {
+      "module": "libeffecthal.base",
+      "abi": "lib",
+      "sha256": "17b29738ee869e9035ca5be08e48e3c62a353a73a8d771c7d5074c3d278eeeb4"
+    },
+    {
+      "module": "libeffecthal.cfb",
+      "abi": "lib",
+      "sha256": "d17e8e5c2bc4305fe48bb9f363e4de8d34b486cf6975ce8fa32484f90a3cda84"
+    },
+    {
+      "module": "libeffecthal.jpg",
+      "abi": "lib",
+      "sha256": "52d6b4fc77c3f94adf3d5fe7e9036f99efd7aad269a9a384838e2ab012cfab26"
+    },
+    {
+      "module": "libfeature.face",
+      "abi": "lib",
+      "sha256": "4fb6cec35a734662e4e0865e76f74a807491f0fd00d486f9b4f92c34845613a0"
+    },
+    {
+      "module": "libfeature_cfb",
+      "abi": "lib",
+      "sha256": "2393e92293ba483a4869305824a07fb42be291c3adbd2ef6858efe3d004211a3"
+    },
+    {
+      "module": "libfeature_eis",
+      "abi": "lib",
+      "sha256": "9037efa5e42c63f222046fd0195d80310695d3b88a74ab965125a02902f2ebb7"
+    },
+    {
+      "module": "libfeature_vfb",
+      "abi": "lib",
+      "sha256": "0bef47bfcc7ebd19d0380b256fe4886dbabf8dfb287c1dacc09a54c8754b5d9d"
+    },
+    {
+      "module": "libfeatureio.featurefactory",
+      "abi": "lib",
+      "sha256": "5720473ead1df76fff258df34fd91b280e542982309afd32cc4f01b952ca7e62"
+    },
+    {
+      "module": "libhdrproc",
+      "abi": "lib",
+      "sha256": "ac0e53a11fa16027dfb4fe3db809461d8b355b1efbe16694cfee73a43a6c2502"
+    },
+    {
+      "module": "libimageio",
+      "abi": "lib",
+      "sha256": "c16db4f15d606017a2f2c46e2d4760f8b18da4a303030dae3f7baf9accf5dd48"
+    },
+    {
+      "module": "libimageio_plat_drv",
+      "abi": "lib",
+      "sha256": "b910c7b239a9e608ce6e26583b01f74ef7c2efd0b2fcf6c179240663eb95e520"
+    },
+    {
+      "module": "libimageio_plat_pipe",
+      "abi": "lib",
+      "sha256": "63b648a9ded4f6625d6e9f0dd2a131926a245d9efb8df9027cc5bfdd739ac103"
+    },
+    {
+      "module": "libmtkcam.featurepipe.streaming",
+      "abi": "lib",
+      "sha256": "fa233c36d02c1fa5bbc0f6ea17fca7484b8123d02c5d10abd50062646de6869e"
+    },
+    {
+      "module": "libmtkcamera_client",
+      "abi": "lib",
+      "sha256": "63535427e7d1a187e15c1209cebdfb61508b9f8e39391d6b2ec727c44e7d3a59"
+    },
+    {
+      "module": "libcam.camadapter",
+      "abi": "lib64",
+      "sha256": "3042a81cbcf45639291559a629780baa3b53f41493ab7e588b8570cc62de6622"
+    },
+    {
+      "module": "libcam.camshot",
+      "abi": "lib64",
+      "sha256": "7e5fe70db4588617afec62ccbfa618b414c829c04b5e8c632d0ab6fd011f03f7"
+    },
+    {
+      "module": "libcam.client",
+      "abi": "lib64",
+      "sha256": "9d7339a0b7c5abb0f940d45d441cc0381b39f2554039e4ccecfebbd3174c2464"
+    },
+    {
+      "module": "libcam.cpuperf",
+      "abi": "lib64",
+      "sha256": "a5fef1579abf5559b3897be0122b9cf6e6ae83f89df4c69a4e20f62f0251fc68"
+    },
+    {
+      "module": "libcam.device1",
+      "abi": "lib64",
+      "sha256": "01ce4436c25f3b2911dfc6f46eac3caa58555adafff1abc5934fe83b883ab406"
+    },
+    {
+      "module": "libcam.device3",
+      "abi": "lib64",
+      "sha256": "5eb57ddba9f074c7b76c963ffd0e1636423d8a439f6bd8e2c9812e19c93d5c00"
+    },
+    {
+      "module": "libcam.exif",
+      "abi": "lib64",
+      "sha256": "7b2339c603fc27a84bf1867bb640452dddbdba05a779f81012ca0106a5d0b9e0"
+    },
+    {
+      "module": "libcam.exif.v3",
+      "abi": "lib64",
+      "sha256": "01d9a74dccae1349750f7b4e4ba29428253f0a687691773384dd9fcc85e07536"
+    },
+    {
+      "module": "libcam.feature.ot",
+      "abi": "lib64",
+      "sha256": "9853b1f6b4d3b40e53eebf65da720cbdf166fb119117c1312fe08fd224d7e9ee"
+    },
+    {
+      "module": "libcam.feature_utils",
+      "abi": "lib64",
+      "sha256": "a77b9240b32b1211e111ce59c20536a02330d1405c5b2562ac6b3d3457b0c92c"
+    },
+    {
+      "module": "libcam.featureio.pipe.panorama",
+      "abi": "lib64",
+      "sha256": "ceaf68a926cfe509e19a74ed757806972c6edf89ed566a416ec4eba8fa6ae898"
+    },
+    {
+      "module": "libcam.featureio.pipe.utility",
+      "abi": "lib64",
+      "sha256": "e6c3a51131be5672a65c33d60b99ea34f00cd10d5defff4a99707a7df6147a8b"
+    },
+    {
+      "module": "libcam.hal3a.v3.lsctbl",
+      "abi": "lib64",
+      "sha256": "be83f34a2d3e11521c241743c865caccbb6d3d7047f266b56bc58ca0b405e901"
+    },
+    {
+      "module": "libcam.hal3a.v3.nvram",
+      "abi": "lib64",
+      "sha256": "2f072c22d283ec1b3e80b8badd013ac6dda200043006ebe0d6e5e0cd12b10c50"
+    },
+    {
+      "module": "libcam.hal3a.v3",
+      "abi": "lib64",
+      "sha256": "90a63f946736f2c53fad9c2ba9f27b7083e921325f40b6c18e88844e3fb0a647"
+    },
+    {
+      "module": "libcam.halsensor",
+      "abi": "lib64",
+      "sha256": "f1eab4e676630642ee686e6d57cbe8926e75b0ebfe3effcd9710be09a82f6c4d"
+    },
+    {
+      "module": "libcam.iopipe",
+      "abi": "lib64",
+      "sha256": "afe8be0f554292af09c6b27f798585dcfef3451ca9d6329ef02ef4d9d6d7f502"
+    },
+    {
+      "module": "libcam.jni.lomohaljni",
+      "abi": "lib64",
+      "sha256": "2c80ce46bfae0a332a5696aebb0a5a762a4b2d33b76cfa7476517790e74896e0"
+    },
+    {
+      "module": "libcam.legacypipeline",
+      "abi": "lib64",
+      "sha256": "e5fdb21d19b11729012a3c5318d28cd078f127f65938ce490bef2c3bd0aee03e"
+    },
+    {
+      "module": "libcam.metadata",
+      "abi": "lib64",
+      "sha256": "9d8cafcbaa66f4aed1e76875e6ca5082cac7d500992c090ca324426dc3fc920b"
+    },
+    {
+      "module": "libcam.paramsmgr",
+      "abi": "lib64",
+      "sha256": "f2108dd94e2b3e2526f9cd380961624fe71d1553acbf19314c8b933e067c5dd7"
+    },
+    {
+      "module": "libcam.utils.cpuctrl",
+      "abi": "lib64",
+      "sha256": "e0a1ce150b46fd8bbde07e0a9a7a871d255e9e4cfe8c370c8c880cec6c5398f8"
+    },
+    {
+      "module": "libcam.utils.sensorlistener",
+      "abi": "lib64",
+      "sha256": "b54ccd1b0222351895e8302cd688ddf5cda84ddcfe5a7030b04fec20373a8939"
+    },
+    {
+      "module": "libcam.utils",
+      "abi": "lib64",
+      "sha256": "1bba3b8d9119e6e63e105be7ca1f9ffcc4320f514af85b84c1907e81d30ae149"
+    },
+    {
+      "module": "libcam.vhdr",
+      "abi": "lib64",
+      "sha256": "adf811332353b9b8b69d8dae6559393bf5dc085fe753ee41b22e9f85caaa597e"
+    },
+    {
+      "module": "libcam1_utils",
+      "abi": "lib64",
+      "sha256": "59dd1ec20b28d07760faa04408ed8eadb94290ab0918188370cb05e3cbb59fe5"
+    },
+    {
+      "module": "libcam3_app",
+      "abi": "lib64",
+      "sha256": "9d5884eb71eb17149972841d566b0e4421b8750ff5056b1ed7be93c76c69162e"
+    },
+    {
+      "module": "libcam3_hwnode",
+      "abi": "lib64",
+      "sha256": "7f537ddca5a9f7218301051626debb8a21496c373c6660a75cccc7a8664a66c3"
+    },
+    {
+      "module": "libcam3_hwpipeline",
+      "abi": "lib64",
+      "sha256": "9f8e1e69d4f5010b20fd075515f85145aa9c706430903469a18965fb941315fb"
+    },
+    {
+      "module": "libcam3_pipeline",
+      "abi": "lib64",
+      "sha256": "03323a749e079d661dce0ad34a230d583135597b25cd315a3aa5de7eb213a0a6"
+    },
+    {
+      "module": "libcam3_utils",
+      "abi": "lib64",
+      "sha256": "98dec45d4ed36dd6c16c35ce17d95266252cf0dc83c377623fd154ec2293cfdc"
+    },
+    {
+      "module": "libcam_hwutils",
+      "abi": "lib64",
+      "sha256": "92bf155dc9d52c39b2fb208330e20e1b84f35a30edb32830e933c1b02f79aff7"
+    },
+    {
+      "module": "libcam_mmp",
+      "abi": "lib64",
+      "sha256": "582a3d42d90ae189556adb66ff8a9fa5b9b21d2e51470a5063d2a9b6b17a388b"
+    },
+    {
+      "module": "libcam_platform",
+      "abi": "lib64",
+      "sha256": "2193d4b3f25dd26114fb0fa0f86d41fe0f8e2601a2106c6a2642d9b89957415c"
+    },
+    {
+      "module": "libcam_utils",
+      "abi": "lib64",
+      "sha256": "17fdb280dd3328a6bcfd2fc0a3e5ac3a884756a4cc0d55694a1169ed0e9d04e2"
+    },
+    {
+      "module": "libcamdrv_imem",
+      "abi": "lib64",
+      "sha256": "aca9c713c539c39456cca3386d8673900a94254542a57285e10fa1f2980dc3c3"
+    },
+    {
+      "module": "libcamdrv_isp",
+      "abi": "lib64",
+      "sha256": "9cf9ff2336a54bf0ddf58222b6a8b2606e22e987cc344612a2cd8e6c5acbcc3f"
+    },
+    {
+      "module": "libcamdrv_tuning_mgr",
+      "abi": "lib64",
+      "sha256": "ead50a9f36c31ff313639f99a0d412f5a15183b58a83708efc5e3ba9ae9eca26"
+    },
+    {
+      "module": "libcamdrv_twin",
+      "abi": "lib64",
+      "sha256": "4255bea1761a3fabffbd1563cf1481163c87a78cb790f1709cdc1e8cb11619fa"
+    },
+    {
+      "module": "libeffecthal.base",
+      "abi": "lib64",
+      "sha256": "c9da2edc02733f8ea3317e4597f6ad24c7e3f1d9f2ae50ada7a95408c20de2d2"
+    },
+    {
+      "module": "libeffecthal.cfb",
+      "abi": "lib64",
+      "sha256": "34fa1bf01010693f439ccd3ed63c47d3ddf81585aac8a58420847dfc312e158b"
+    },
+    {
+      "module": "libeffecthal.jpg",
+      "abi": "lib64",
+      "sha256": "e99c34d6e173dfb90feaee3609ce7762849334c82c300308ddaad7cc523b8555"
+    },
+    {
+      "module": "libfeature.face",
+      "abi": "lib64",
+      "sha256": "9302e52566fee5a29f549a34c43984cbbb9a5c75a06cf86d61fbb62b58042214"
+    },
+    {
+      "module": "libfeature_cfb",
+      "abi": "lib64",
+      "sha256": "2ff3143238c6e31161dabac5f72557acc4bb1c81b5bf6999933dccbe9076317b"
+    },
+    {
+      "module": "libfeature_eis",
+      "abi": "lib64",
+      "sha256": "639f007366188e62ca3abbcea5ce1e857017a8e9140c293e69bd9f8a4dc3af30"
+    },
+    {
+      "module": "libfeature_vfb",
+      "abi": "lib64",
+      "sha256": "e2b3d11616d52464189b66ba4eec07ad0aa84ccba019a174ecd10dfad27965a4"
+    },
+    {
+      "module": "libfeatureio.featurefactory",
+      "abi": "lib64",
+      "sha256": "4f2b33a3e5293f19982ce9301328e18475b688a7df5e822dc5d88e5dacaa1a58"
+    },
+    {
+      "module": "libhdrproc",
+      "abi": "lib64",
+      "sha256": "f7139321ed431103e309a069502e3ab6d6b79b73c55c51bc6d552cfc4230c7cb"
+    },
+    {
+      "module": "libimageio",
+      "abi": "lib64",
+      "sha256": "52bd771f9557642777d847a016dd74d9ec085eb84a570772abc2351e2522c41e"
+    },
+    {
+      "module": "libimageio_plat_drv",
+      "abi": "lib64",
+      "sha256": "d3abb8d844adea4d922bf5cec4507a7f0fd5e49498122d8517d4306d7599ba7a"
+    },
+    {
+      "module": "libimageio_plat_pipe",
+      "abi": "lib64",
+      "sha256": "25efdec8047f5141a5b0af5204f9530aa8a7644f875ea678ed0ab0e3391a50c4"
+    },
+    {
+      "module": "libmtkcam.featurepipe.streaming",
+      "abi": "lib64",
+      "sha256": "d26bcb9be953b827adc3842e6740f39718b03690541d167a738854f8968572b4"
+    },
+    {
+      "module": "libmtkcamera_client",
+      "abi": "lib64",
+      "sha256": "2de840283d22b1195b281908ae8655a4ce80d00597e168ecc5615e4d68a2f353"
+    },
+    {
+      "module": "libcam.b6params",
+      "abi": "lib",
+      "sha256": "6df515e419b4c55f648fafeb1d86d710b0741a5f161acd5214f8b80b53286f9f"
+    },
+    {
+      "module": "libcam.b6params",
+      "abi": "lib64",
+      "sha256": "9505d105eb6a8073c30441219931a28b34ff8a01bb5bec31fd9818c5fc71369c"
+    }
+  ]
+}
