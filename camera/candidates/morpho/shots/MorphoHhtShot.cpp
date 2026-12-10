@@ -1095,6 +1095,7 @@ MVOID MorphoHhtShot::finishCapture() {
     sp<ISelector> selector = provider != NULL ? provider->querySelector() : NULL;
     if (selector != NULL)
         for (size_t i=0; i<pending.size(); ++i) selector->returnBuffer(pending[i]->getImageBufferHeap());
+    mEncJob.setSourceCnt(0); // Late callbacks cannot restart an aborted/completed job.
     mEncDoneCond.broadcast();
 }
 MVOID MorphoHhtShot::onMetaReceived(MUINT32 requestNo, StreamId_T streamId,
