@@ -724,6 +724,13 @@ LOCAL_SHARED_LIBRARIES := liblog libutils libcutils libbinder libui libdl libjpe
 LOCAL_LDFLAGS_arm := -Lvendor/xiaomi/nikel/proprietary/lib -laed -lmtkcamera_client -lcam_utils -lcam1_utils -lcam.paramsmgr -lcam.exif -lcam.exif.v3 -lcam_hwutils -lfeature.face -lfeature_cfb -lcam.feature_utils -lhdrproc -ldngop -lcam.camshot -lJpgEncPipe -ldpframework -lcameracustom -lcam.halsensor -lcam.iopipe -lcam.metadata -lcam.legacypipeline -lcam.utils -lcam3_pipeline -lcam3_utils -lcam3_hwnode -lcam.client -lcam.metadataprovider -lcamdrv_imem -lcam.hal3a.v3 -lcam.hal3a.v3.dng $(if $(filter 1,$(NIKEL_CAMADAPTER_MFLL)),-lmfllcore)
 LOCAL_LDFLAGS_arm64 := -Lvendor/xiaomi/nikel/proprietary/lib64 -laed -lmtkcamera_client -lcam_utils -lcam1_utils -lcam.paramsmgr -lcam.exif -lcam.exif.v3 -lcam_hwutils -lfeature.face -lfeature_cfb -lcam.feature_utils -lhdrproc -ldngop -lcam.camshot -lJpgEncPipe -ldpframework -lcameracustom -lcam.halsensor -lcam.iopipe -lcam.metadata -lcam.legacypipeline -lcam.utils -lcam3_pipeline -lcam3_utils -lcam3_hwnode -lcam.client -lcam.metadataprovider -lcamdrv_imem -lcam.hal3a.v3 -lcam.hal3a.v3.dng $(if $(filter 1,$(NIKEL_CAMADAPTER_MFLL)),-lmfllcore)
 LOCAL_MODULE_TAGS := optional
+ifeq ($(NIKEL_BUILD_CAMERA_MORPHO_SHOTS),true)
+LOCAL_SRC_FILES += morpho/shots/MorphoHdrShot.cpp morpho/shots/MorphoHhtShot.cpp morpho/hdr.cpp morpho/hht.cpp
+include $(LOCAL_PATH)/morpho/shots/includes.mk
+LOCAL_C_INCLUDES += $(NIKEL_MORPHO_SHOT_INCLUDES)
+LOCAL_LDFLAGS_arm += -lmorpho_easy_hdr -lmorpho_image_stab4
+LOCAL_LDFLAGS_arm64 += -lmorpho_easy_hdr -lmorpho_image_stab4
+endif
 include $(BUILD_SHARED_LIBRARY)
 
 include $(CLEAR_VARS)

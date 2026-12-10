@@ -949,7 +949,14 @@ onCmd_capture()
     // 3. runtime allocate full raw buffer [optional]
     // TODO
     MINT32 runtimeAllocateCount = 0;
-    std::shared_ptr<void> cleanup(this, [this](void*) { finishCapture(); });
+    std::shared_ptr<void> cleanup(this, [this](void*) {
+        if (mpPipeline != NULL) mpPipeline->waitUntilDrainedAndFlush();
+        for (auto& task : mvFutures) if (task.valid()) task.wait();
+        finishCapture();
+        sp<StreamBufferProvider> provider=mpConsumer.promote();
+        if (provider != NULL) provider->setSelector(new ZsdSelector());
+        mEncJob.clear();
+    });
     mEncJob.clear();
     beginCapture( runtimeAllocateCount );
     //
