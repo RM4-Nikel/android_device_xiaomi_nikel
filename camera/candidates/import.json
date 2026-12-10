@@ -1695,5 +1695,95 @@
     "source": "middleware/v1.4/entry/PlatformEntry.Cam1Device.cpp",
     "destination": "camera/candidates/batch7/libcam_platform/middleware/v1.4/entry/PlatformEntry.Cam1Device.cpp",
     "sha256": "fb6280774a5683bdaa39f1e780ede780e981ddffe6a45380dd269a6891311ff1"
+  },
+  {
+    "source": "common/include/IResManager.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/common/include/IResManager.h",
+    "sha256": "63cb197609f7393eea6418ae2e2b8ba5e0fbc7bebcfa61a1a5bb89c5f55252a1"
+  },
+  {
+    "source": "common/include/device/Cam1Device.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/common/include/device/Cam1Device.h",
+    "sha256": "61a7dc1d130cde166553200d01a7cad3f9156bea9fe97bd2070902c6fc4d8275"
+  },
+  {
+    "source": "common/include/device/Cam1DeviceBase.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/common/include/device/Cam1DeviceBase.h",
+    "sha256": "e9a2d1307eca4413fe2be71b8e9a33cf144eef1c4bef1125ff2db7bd9f2f56c5"
+  },
+  {
+    "source": "common/include/device/Cam3Device.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/common/include/device/Cam3Device.h",
+    "sha256": "b57ef81d6ebcc376ec7bf553d5c02a99eb6235248a89cea3cde61146218f6f9e"
+  },
+  {
+    "source": "common/include/device/Cam3DeviceBase.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/common/include/device/Cam3DeviceBase.h",
+    "sha256": "47788460d47a78be4af959f3d86338f7789c151b567652249cc1357eef5d956d"
+  },
+  {
+    "source": "common/include/device/ICamDevice.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/common/include/device/ICamDevice.h",
+    "sha256": "208945478ffe81754664d88dc615e88c1f1c9c4815153ce67cff40260614692f"
+  },
+  {
+    "source": "common/include/device/ICamDeviceManager.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/common/include/device/ICamDeviceManager.h",
+    "sha256": "d33a8b9eebf381a8781149b63c1e6cd3fa9e5ec2e876d56f5ee6eea247b0a4d9"
+  },
+  {
+    "source": "common/include/device/IExternalDevice.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/common/include/device/IExternalDevice.h",
+    "sha256": "7aecd048762202b97fb7f8b297bf4f10455ac34a8bf90a33cdb218bd1b185835"
+  },
+  {
+    "source": "common/include/metadata/ITemplateRequest.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/common/include/metadata/ITemplateRequest.h",
+    "sha256": "739e9f79a9dbdc4f45368a588065c3f17195159324548fdc92e0486c35fbb5cc"
+  },
+  {
+    "source": "middleware/common/include/v1/ICamAdapter.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v1/ICamAdapter.h",
+    "sha256": "ae46200b8d9fc0f911173d46e59e4fd4e614332ab4446c9420a11f20c3c3a33b"
+  },
+  {
+    "source": "middleware/common/include/v1/ICamClient.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v1/ICamClient.h",
+    "sha256": "faa9733017dad1f430eeccd2380ded7331314d335ca7abd62cb843bb56e414e5"
+  },
+  {
+    "source": "middleware/common/include/v1/IDisplayClient.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v1/IDisplayClient.h",
+    "sha256": "e063c407a53e92061c1a36c490567454d94cacc56c0ca1324b3dd5e3b02fb567"
+  },
+  {
+    "source": "middleware/common/include/v1/IParamsManagerV3.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v1/IParamsManagerV3.h",
+    "sha256": "864ba0f2cb8794e26fa67b45e8d5671971a6106ef8f540e3f2f710b7d3d0b28a"
+  },
+  {
+    "source": "middleware/common/include/v1/camutils/FrameworkCBThread.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v1/camutils/FrameworkCBThread.h",
+    "sha256": "710ab8e7f7ed4dcc9e9698ee8da57c438d9b4615e65d53f936dbe7ca2103193c"
+  },
+  {
+    "source": "middleware/common/include/v1/common.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v1/common.h",
+    "sha256": "d142769f3e7c324d518c18ab0be1b1ec0a2236263a036623e52a704b465b0508"
+  },
+  {
+    "source": "middleware/common/include/v3/pipeline/IPipelineModelMgr.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/pipeline/IPipelineModelMgr.h",
+    "sha256": "6a2d66ada73243eb7750a0fba1806f8e53adcb8fd97988d99f37a517a7185816"
+  },
+  {
+    "source": "middleware/v1.4/v3/device/default/Cam3DeviceImp.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/v1.4/v3/device/default/Cam3DeviceImp.h",
+    "sha256": "1dc7336a447fe88fe4f0315b6f7797e90caafd5c4b41fb585fb1aef0ef246edf"
+  },
+  {
+    "source": "utils/include/CpuCtrl.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/utils/include/CpuCtrl.h",
+    "sha256": "6cc0c596665ce854d8ac90e7ce6d9e2c77be557db4c70945ef6b4b8071b57aea"
   }
 ]
