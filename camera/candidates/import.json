@@ -1435,5 +1435,150 @@
     "source": "aee.h",
     "destination": "camera/candidates/sdk/alps-aee/aee.h",
     "sha256": "8bf2b107b5a951dfcf1f17838542f9bdc705bf427a8966c0b278823e318820b0"
+  },
+  {
+    "source": "middleware/common/include/v3/app/AppStreamBuffers.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/app/AppStreamBuffers.h",
+    "sha256": "0a738ad7f8af22a902852fcafe5ce2e000727176398d591d8f5989521453f7a4"
+  },
+  {
+    "source": "middleware/common/include/v3/app/Cam3ImageStreamInfo.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/app/Cam3ImageStreamInfo.h",
+    "sha256": "fbc054b845ee009783d8fccfe3ff11ebf617e39759deebe9deeabd0a18cdd4cc"
+  },
+  {
+    "source": "middleware/common/include/v3/app/IAppStreamManager.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/app/IAppStreamManager.h",
+    "sha256": "a5ce46d4ec447022a028633d09cdab20dfbb9163ec2b97e65f1b5321b8a44b92"
+  },
+  {
+    "source": "middleware/common/include/v3/app/StreamId.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/app/StreamId.h",
+    "sha256": "3b0201786735e8ca59f49a06e9f795d16f5c1294997d5f7b7ec2bcd90005e0f0"
+  },
+  {
+    "source": "middleware/common/include/v3/pipeline/../stream/IStreamBufferSet.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/pipeline/../stream/IStreamBufferSet.h",
+    "sha256": "8fae08a4d47e1612f2ea65d0a0c5d43a6ceaf0a9403445a6e7c030b942a4be1a"
+  },
+  {
+    "source": "middleware/common/include/v3/pipeline/../stream/IStreamInfo.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/pipeline/../stream/IStreamInfo.h",
+    "sha256": "4735b4df9a0dbe5da357ceec40133a60cac81fefc2fdb9a356b49e312ad26f20"
+  },
+  {
+    "source": "middleware/common/include/v3/pipeline/IPipelineBufferSetFrameControl.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/pipeline/IPipelineBufferSetFrameControl.h",
+    "sha256": "7d6e8b4dc989956c26d42c70fd83c7efb994ddc5a94107cbd39289f7bbb6ae13"
+  },
+  {
+    "source": "middleware/common/include/v3/pipeline/IPipelineDAG.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/pipeline/IPipelineDAG.h",
+    "sha256": "c3ffccdc9093f129a48153ceec3c4a45b3306256549f48f7fb71de9989bfdb99"
+  },
+  {
+    "source": "middleware/common/include/v3/pipeline/IPipelineFrameControl.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/pipeline/IPipelineFrameControl.h",
+    "sha256": "58653074f6e7af9e61b2725a58123d7d20f3b262189900adf4414ec881ceee72"
+  },
+  {
+    "source": "middleware/common/include/v3/pipeline/IPipelineNode.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/pipeline/IPipelineNode.h",
+    "sha256": "a1689ebe458ff8ac221e905dc436cd17f197f5f9483ebb5c41ded7fade2072e6"
+  },
+  {
+    "source": "middleware/common/include/v3/pipeline/IPipelineNodeMapControl.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/pipeline/IPipelineNodeMapControl.h",
+    "sha256": "c27a622f8ba15586267448d1119aa3b5831b2bd7679519093c710b4b5721b3a3"
+  },
+  {
+    "source": "middleware/common/include/v3/pipeline/IScenarioControl.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/pipeline/IScenarioControl.h",
+    "sha256": "5ef56115dd6a3783b8e739ebeb2ee269a0656b99ada9bcd5079703ad45c178b8"
+  },
+  {
+    "source": "middleware/common/include/v3/pipeline/PipelineContext.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/pipeline/PipelineContext.h",
+    "sha256": "280bff22f1f2db27c320fd59c32d1e840abe46c5b4be665a7494ed377fe00d6f"
+  },
+  {
+    "source": "middleware/common/include/v3/stream/IStreamBuffer.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/stream/IStreamBuffer.h",
+    "sha256": "d4939910160c759a1bcdb38eb5382f5a01ad247420de52b7ebcd01eb345729fc"
+  },
+  {
+    "source": "middleware/common/include/v3/stream/IStreamBufferSet.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/stream/IStreamBufferSet.h",
+    "sha256": "8fae08a4d47e1612f2ea65d0a0c5d43a6ceaf0a9403445a6e7c030b942a4be1a"
+  },
+  {
+    "source": "middleware/common/include/v3/stream/IStreamInfo.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/stream/IStreamInfo.h",
+    "sha256": "4735b4df9a0dbe5da357ceec40133a60cac81fefc2fdb9a356b49e312ad26f20"
+  },
+  {
+    "source": "middleware/common/include/v3/stream/IUsersManager.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/stream/IUsersManager.h",
+    "sha256": "11b50042de72ae974419928db96c1e613a95eca6aeb704a02e20f0318cfe63db"
+  },
+  {
+    "source": "middleware/common/include/v3/utils/streambuf/IStreamBufferPool.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/utils/streambuf/IStreamBufferPool.h",
+    "sha256": "ffb326f4da06e82809b30d3bd3a2f8f1ef6a2ebe6c685aec55ea0718238d6762"
+  },
+  {
+    "source": "middleware/common/include/v3/utils/streambuf/IStreamBufferProvider.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/utils/streambuf/IStreamBufferProvider.h",
+    "sha256": "616c0de980f0b8809f7a6b54ef40c310c9778bdd82da8cabbc2581aebb51d6f9"
+  },
+  {
+    "source": "middleware/common/include/v3/utils/streambuf/IStreamBufferSetControl.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/utils/streambuf/IStreamBufferSetControl.h",
+    "sha256": "696378896e4ac78e382dedac1e9a7a100efb6ca08994d70b0a332c1afca06d85"
+  },
+  {
+    "source": "middleware/common/include/v3/utils/streambuf/StreamBufferPool.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/utils/streambuf/StreamBufferPool.h",
+    "sha256": "389f8fbecc23dff2d7404c23ed93bc487f43e03dce6b1ef9c8eb5ade69c6d833"
+  },
+  {
+    "source": "middleware/common/include/v3/utils/streambuf/StreamBufferPoolImpl.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/utils/streambuf/StreamBufferPoolImpl.h",
+    "sha256": "9470c5cec50c26ec460ae1eaf6a10f4957611247064512695d6733b16380bcde"
+  },
+  {
+    "source": "middleware/common/include/v3/utils/streambuf/StreamBufferProvider.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/utils/streambuf/StreamBufferProvider.h",
+    "sha256": "b60fcea5a52fb59978ce26b0a045f1090f81642d5ceef8050782a835c7657518"
+  },
+  {
+    "source": "middleware/common/include/v3/utils/streambuf/StreamBuffers.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/utils/streambuf/StreamBuffers.h",
+    "sha256": "b32f3ff6b8abcd3ecec07dfb2bbc2783acd7258413813c1e6b260af39ceadd6d"
+  },
+  {
+    "source": "middleware/common/include/v3/utils/streambuf/UsersManager.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/utils/streambuf/UsersManager.h",
+    "sha256": "7393010668d32cbda97633e8a5415007568565736d3bd67cbcfb9435bf2c22fa"
+  },
+  {
+    "source": "middleware/common/include/v3/utils/streaminfo/BaseStreamInfoImp.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/utils/streaminfo/BaseStreamInfoImp.h",
+    "sha256": "364d09d5ef83f15ddeb38fd3b65e5d4b562ae51036fbabf0f10afa2cbaad1fe4"
+  },
+  {
+    "source": "middleware/common/include/v3/utils/streaminfo/IStreamInfoSetControl.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/utils/streaminfo/IStreamInfoSetControl.h",
+    "sha256": "ff18d15c35dfd3b26785061863f85881a17c30e21f99ea7b636c638685e72829"
+  },
+  {
+    "source": "middleware/common/include/v3/utils/streaminfo/ImageStreamInfo.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/utils/streaminfo/ImageStreamInfo.h",
+    "sha256": "3ab074114651ee5b4cc508b2c85054e16948e884207aeb9c585230f795170591"
+  },
+  {
+    "source": "middleware/common/include/v3/utils/streaminfo/MetaStreamInfo.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/utils/streaminfo/MetaStreamInfo.h",
+    "sha256": "a7295e5897e5d65e949897cb2ccdd4ff8241d3030d0783bae1e5d2b9f03b32f3"
   }
 ]
