@@ -36,7 +36,7 @@
 #define LOG_TAG "MtkCam/LPipelineMFC"
 
 #include "LegacyPipelineMFC.h"
-#include "MyUtils.h"
+#include "../MyUtils.h"
 
 #include <LegacyPipeline/NodeId.h>
 #include <LegacyPipeline/StreamId.h>

@@ -3100,7 +3100,9 @@
     "source_root": "ALPS tree",
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/mfc/LegacyPipelineMFC.cpp",
     "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/mfc/LegacyPipelineMFC.cpp",
-    "sha256": "dd4131d7e45f2eedadd8a099d175ef22bc2a029442364d79dda59fd549e5aab9"
+    "sha256": "dd4131d7e45f2eedadd8a099d175ef22bc2a029442364d79dda59fd549e5aab9",
+    "adapted_sha256": "3cbeca01a5afa63fb5c56dbf8ecd33f8f6aae7f7a7e6af8c83dbec28b45452a9",
+    "adaptation": "Select LegacyPipeline MyUtils.h explicitly to obtain the real trySetMetadata helper instead of an unrelated same-name header."
   },
   {
     "source_root": "ALPS tree",
