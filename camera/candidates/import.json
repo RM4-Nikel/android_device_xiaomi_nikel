@@ -6656,5 +6656,37 @@
     "source_root": "ALPS tree",
     "destination": "camera/candidates/morpho/sdk/morpho_rect_int.h",
     "sha256": "45c9a13e8d7554caa09d74b0c584cdb0fb1e223a7e5207c325951450f9951b73"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ZsdVendorShot/ZsdVendorShot.h",
+    "destination": "camera/candidates/morpho/shots/MorphoHdrShot.h",
+    "sha256": "697495f62e49de60cd864f4caec23380eb3e52eb18d76443d472e8b4e1716423",
+    "adapted_sha256": "4d85d8ed27fac6d70e3479fdd2dcfca8edbae2c6590626ca4ddddd3470b8995a",
+    "adaptation": "Derived from ALPS ZsdVendorShot infrastructure; recover Morpho Hdr class declaration, stock-sized tail, constructor/factory and trivial lifecycle/command dispatch. Capture/pipeline callbacks deliberately unresolved; compile-only stage, not a runnable replacement."
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ZsdVendorShot/ZsdVendorShot.cpp",
+    "destination": "camera/candidates/morpho/shots/MorphoHdrShot.cpp",
+    "sha256": "e82b58a043b8eb603ed5f6ce5f26d78d5cb75c17098d56034241e56497c4106d",
+    "adapted_sha256": "7534745441194a3ed660983dd9e667acb352d87d7f49fa43ccdb77683ed55ede",
+    "adaptation": "Derived from ALPS ZsdVendorShot infrastructure; recover Morpho Hdr class declaration, stock-sized tail, constructor/factory and trivial lifecycle/command dispatch. Capture/pipeline callbacks deliberately unresolved; compile-only stage, not a runnable replacement."
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ZsdVendorShot/ZsdVendorShot.h",
+    "destination": "camera/candidates/morpho/shots/MorphoHhtShot.h",
+    "sha256": "697495f62e49de60cd864f4caec23380eb3e52eb18d76443d472e8b4e1716423",
+    "adapted_sha256": "a2b1fa588ee3d327a39c03e3a90fda49f9d23068e620b35379d5531cda8c3004",
+    "adaptation": "Derived from ALPS ZsdVendorShot infrastructure; recover Morpho Hht class declaration, stock-sized tail, constructor/factory and trivial lifecycle/command dispatch. Capture/pipeline callbacks deliberately unresolved; compile-only stage, not a runnable replacement."
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ZsdVendorShot/ZsdVendorShot.cpp",
+    "destination": "camera/candidates/morpho/shots/MorphoHhtShot.cpp",
+    "sha256": "e82b58a043b8eb603ed5f6ce5f26d78d5cb75c17098d56034241e56497c4106d",
+    "adapted_sha256": "84f1c67b20791174ae20e42f9fe3e900c5ac66008e75df382fa7d238d6b3ac5f",
+    "adaptation": "Derived from ALPS ZsdVendorShot infrastructure; recover Morpho Hht class declaration, stock-sized tail, constructor/factory and trivial lifecycle/command dispatch. Capture/pipeline callbacks deliberately unresolved; compile-only stage, not a runnable replacement."
   }
 ]
