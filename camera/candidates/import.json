@@ -6620,7 +6620,7 @@
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/Shot/IShot.h",
     "destination": "camera/candidates/remaining/compat/camadapter/Shot/IShot.h",
     "sha256": "d5da5e1bc9a43bf499c8d56d97da5f1481d540d342a393b144fa44a2899723e0",
-    "adapted_sha256": "e64526d887d6b32c75c9bc7bf9c671ee0437081c254a2f4860e0602b9d932a4e",
-    "adaptation": "Camadapter-only IShotCallback view removes the post-stock third-party metadata slot, preserving all later callback indices."
+    "adapted_sha256": "bb235c5d9fe0e3650f201e4755c74894e0bcaec43f2184d9a3db7b77028f26e0",
+    "adaptation": "Camadapter-only IShotCallback view removes the post-stock third-party metadata slot, preserving all later callback indices. Remove post-stock iPostviewThumbFmt field/argument, restoring 76/104-byte ShotParam and filename offset28/32 with compile-time assertions."
   }
 ]

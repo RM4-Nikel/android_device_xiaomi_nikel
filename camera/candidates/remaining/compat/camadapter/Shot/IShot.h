@@ -460,8 +460,7 @@ struct ShotParam
     int32_t                         mi4PostviewWidth;
     int32_t                         mi4PostviewHeight;
 
-    // The image format for captured thumbnail.
-    int                             iPostviewThumbFmt;
+    // Nikel stock has no iPostviewThumbFmt word here.
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 //
@@ -534,7 +533,6 @@ public:     ////                    Instantiation.
                                         int const               iPostviewClientFormat   = NSCam::eImgFmt_UNKNOWN,
                                         int32_t const           i4PostviewWidth         = 640,
                                         int32_t const           i4PostviewHeight        = 480,
-                                        int const               iPostviewThumbFmt       = NSCam::eImgFmt_UNKNOWN,
                                         //
                                         String8 const&          rs8ShotFileName         = String8::empty(),
                                         uint32_t const          u4ZoomRatio             = 100,
@@ -574,6 +572,11 @@ public:     ////                    Instantiation.
 /******************************************************************************
  *
  ******************************************************************************/
+static_assert(sizeof(ShotParam) == (sizeof(void*) == 4 ? 76 : 104),
+              "Nikel stock ShotParam size");
+static_assert(__builtin_offsetof(ShotParam, ms8ShotFileName) == (sizeof(void*) == 4 ? 28 : 32),
+              "Nikel stock ShotParam file-name offset");
+
 struct JpegParam
 {
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
