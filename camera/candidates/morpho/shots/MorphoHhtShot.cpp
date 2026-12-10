@@ -1,4 +1,6 @@
 #include <stdio.h>
+#include <math.h>
+#include <limits.h>
 /* Copyright Statement:
  *
  * This software/firmware and related documentation ("MediaTek Software") are
@@ -251,7 +253,7 @@ createStreams( MINT32 aBufferCount )
     //
     MSize const previewsize     = MSize(mShotParam.mi4PostviewWidth, mShotParam.mi4PostviewHeight);
     MINT const previewfmt       = static_cast<EImageFormat>(mShotParam.miPostviewDisplayFormat);
-    MINT const yuvfmt_main      = eImgFmt_YUY2;
+    MINT const yuvfmt_main      = eImgFmt_NV21;
     MINT const yuvfmt_thumbnail = eImgFmt_YUY2;
     //
     MSize const thumbnailsize = MSize(mJpegParam.mi4JpegThumbWidth, mJpegParam.mi4JpegThumbHeight);
@@ -749,7 +751,7 @@ endCapture()
 {
     // 1. change to ZSD selector
     sp<StreamBufferProvider> pConsumer = mpConsumer.promote();
-    if(pConsumer != NULL) {
+    if(pConsumer != NULL && mSettingType == SETTING_HDR) {
         sp<ZsdSelector> pSelector = new ZsdSelector();
         pConsumer->setSelector(pSelector);
     }
@@ -759,8 +761,291 @@ endCapture()
         mEncDoneCond.wait(mEncJobLock);
     }
     //
-    mvFutures.clear();
+    // Futures are consumed by onCmd_capture after completion.
 
     // 2. wait pipeline done
     mpPipeline->waitUntilDrained();
+}
+
+MVOID MorphoHhtShot::decideSettingType(MINT32& type) {
+    type = mProfile == 0 ? 3 : SETTING_HDR;
+    mSettingType = type;
+}
+
+MERROR
+MorphoHhtShot::
+updateCaptureParams(
+    MINT32 shotCount,
+    Vector<CaptureParam_T>& vHdrCaptureParams
+)
+{
+    IHal3A *hal3A = IHal3A::createInstance(
+                    IHal3A::E_Camera_3, getOpenId(), LOG_TAG);
+    //
+    if (!hal3A || shotCount < 1 || shotCount > 3) return BAD_VALUE;
+    ExpSettingParam_T rExpSetting = {};
+    hal3A->send3ACtrl( E3ACtrl_GetExposureInfo,
+        reinterpret_cast<MINTPTR>(&rExpSetting), 0);
+    CaptureParam_T tmpCap3AParam = {};
+    hal3A->send3ACtrl( E3ACtrl_GetExposureParam,
+        reinterpret_cast<MINTPTR>(&tmpCap3AParam), 0);
+    //
+    MUINT32 delayedFrames = 0;
+    hal3A->send3ACtrl( E3ACtrl_GetCaptureDelayFrame,
+        reinterpret_cast<MINTPTR>(&delayedFrames), 0);
+    //
+    for (MINT32 i = 0; i < shotCount; i++)
+    {
+        // copy original capture parameter
+        CaptureParam_T modifiedCap3AParam = tmpCap3AParam;
+
+        modifiedCap3AParam.u4Eposuretime = mProfile == 0 ? tmpCap3AParam.u4Eposuretime :
+            MUINT32(tmpCap3AParam.u4Eposuretime << 1) / 3;
+        modifiedCap3AParam.u4AfeGain = mProfile == 0 ? tmpCap3AParam.u4AfeGain :
+            MUINT32(tmpCap3AParam.u4AfeGain * 3U) >> 1;
+        
+        //
+        modifiedCap3AParam.u4IspGain      = 1024; // fix ISP gain to 1x
+        modifiedCap3AParam.u4FlareOffset  = tmpCap3AParam.u4FlareOffset;
+        MY_LOGD_IF( 1, "Modified ExposureParam[%d] w/ Exp(%d) Gain(%d)",
+                    i, tmpCap3AParam.u4Eposuretime, tmpCap3AParam.u4AfeGain);
+        vHdrCaptureParams.push_back(modifiedCap3AParam);
+    }
+    if (hal3A != NULL) hal3A->destroyInstance(LOG_TAG);
+    // Nikel stock appends unchanged exposure settings for delayed frames.
+    for (MUINT32 i = 0; i < delayedFrames; ++i)
+    {
+        vHdrCaptureParams.push_back(tmpCap3AParam);
+    }
+    //
+    return OK;
+}
+
+MBOOL
+MorphoHhtShot::
+applyRawBufferSettings(
+    Vector< SettingSet > vSettings,
+    MINT32 shotCount
+)
+{
+    MY_LOGD("Apply user's setting.");
+    //
+    sp<StreamBufferProvider> pProvider = mpConsumer.promote();
+    if(pProvider == NULL) {
+        MY_LOGE("pProvider is NULL!");
+        return MFALSE;
+    }
+    //
+    sp<IFeatureFlowControl> pFeatureFlowControl = IResourceContainer::getInstance(getOpenId())->queryFeatureFlowControl();
+    if(pFeatureFlowControl == NULL) {
+        MY_LOGE("IFeatureFlowControl is NULL!");
+        return MFALSE;
+    }
+    //
+    HwInfoHelper helper(getOpenId());
+    MSize sensorSize;
+    if( ! helper.updateInfos() ) {
+        MY_LOGE("cannot properly update infos!");
+        return MFALSE;
+    }
+    //
+    if( ! helper.getSensorSize( mu4Scenario, sensorSize) ) {
+        MY_LOGE("cannot get params about sensor!");
+        return MFALSE;
+    }
+    MY_LOGD("sensorMode(%d), sensorSize(%d,%d)", mu4Scenario, sensorSize.w, sensorSize.h);
+    //
+    for ( size_t i = 0; i < vSettings.size(); ++i ) {
+        IMetadata::IEntry entry(MTK_HAL_REQUEST_SENSOR_SIZE);
+        entry.push_back(sensorSize, Type2Type< MSize >());
+        vSettings.editItemAt(i).halSetting.update(entry.tag(), entry);
+    }
+    //
+    BufferList           vDstStreams;
+    Vector< MINT32 >     vRequestNo;
+
+    vDstStreams.push_back(BufferSet{eSTREAMID_IMAGE_PIPE_RAW_OPAQUE, true});
+    //prepare_stream(vDstStreams, eSTREAMID_IMAGE_PIPE_RAW_RESIZER, false);
+    //prepare_stream(vDstStreams, eSTREAMID_IMAGE_PIPE_YUV_00,      false);
+
+    if( OK != pFeatureFlowControl->submitRequest(
+                vSettings,
+                vDstStreams,
+                vRequestNo
+                )
+      )
+    {
+        MY_LOGE("submitRequest failed");
+        return MFALSE;
+    }
+    //
+
+    // Only select requested output frames, excluding trailing delay requests.
+    // Keep the stock size_t comparison (including its negative-count behavior).
+    Vector<MINT32> vSelectedRequestNo;
+    if (vRequestNo.size() > static_cast<size_t>(shotCount))
+    {
+        for (MINT32 i = 0; i < shotCount; ++i)
+        {
+            vSelectedRequestNo.push_back(vRequestNo[i]);
+        }
+    }
+    else
+    {
+        vSelectedRequestNo = vRequestNo;
+    }
+    sp<ZsdRequestSelector> pSelector = new ZsdRequestSelector();
+    pSelector->setWaitRequestNo(vSelectedRequestNo);
+    status_t status = pProvider->setSelector(pSelector);
+    if(status != OK)
+    {
+        MY_LOGE("change to ZSD Flash selector Fail!");
+        return MFALSE;
+    }
+    MY_LOGD("change to ZSD Flash selector");
+    //
+    return MTRUE;
+}
+
+bool
+MorphoHhtShot::
+onCmd_capture()
+{
+    CAM_TRACE_NAME("Zsd vendor Capture");
+
+    // TODO: decide different shot. Ex. zsh with flash light, HDR..
+    MINT32 type;
+    decideSettingType(type);
+
+    // prepare necessary setting for capture
+    // 1. get sensor size
+    // 2. get streamBufferProvider
+    // 3. runtime allocate full raw buffer [optional]
+    // TODO
+    MINT32 runtimeAllocateCount = 0;
+    mEncJob.clear();
+    beginCapture( runtimeAllocateCount );
+    //
+    // decide raw buffer source & count
+    // TODO: add different setting here [optional]
+    MINT32 shotCount = mFrameCount;
+    if (shotCount < 1 || shotCount > 3) return false;
+    MINT32 YuvBufferCount = shotCount;
+    Vector<NS3Av3::CaptureParam_T> vHdrCaptureParams;
+    mEncJob.setSourceCnt(shotCount);
+    {
+        MBOOL res = MTRUE;
+        //
+        Vector< SettingSet > vSettings;
+        switch(type) {
+            // zsd + flash light
+            case SETTING_FLASH_ACQUIRE:
+                shotCount = 1;
+                mEncJob.setSourceCnt(shotCount);
+                //
+                vSettings.push_back(
+                    SettingSet{
+                        .appSetting = mShotParam.mAppSetting,
+                        .halSetting = mShotParam.mHalSetting
+                    }
+                );
+                //
+                // submit to zsd preview pipeline
+                res = applyRawBufferSettings( vSettings, shotCount );
+                break;
+            case SETTING_HDR:
+                {
+                    static_assert(sizeof(NS3Av3::CaptureParam_T) == 36,
+                                  "Nikel stock exposure packet size");
+                    static_assert(MTK_3A_AE_CAP_PARAM == 0x30002 &&
+                                  MTK_FOCUS_PAUSE == 0x3000c &&
+                                  MTK_CONTROL_SCENE_MODE == 0x10010 &&
+                                  MTK_CONTROL_SCENE_MODE_HDR == 18,
+                                  "Nikel stock HDR request tags");
+                    if (updateCaptureParams(shotCount, vHdrCaptureParams) != OK) return false;
+                    // Delay requests restore exposure; they are not output images.
+                    mEncJob.setSourceCnt(shotCount);
+                    for (size_t i = 0; i < vHdrCaptureParams.size(); ++i)
+                    {
+                        IMetadata appSetting = mShotParam.mAppSetting;
+                        IMetadata halSetting = mShotParam.mHalSetting;
+                        IMetadata::Memory capParams;
+                        capParams.resize(sizeof(NS3Av3::CaptureParam_T));
+                        memcpy(capParams.editArray(), &vHdrCaptureParams[i],
+                               sizeof(NS3Av3::CaptureParam_T));
+                        IMetadata::IEntry exposure(MTK_3A_AE_CAP_PARAM);
+                        exposure.push_back(capParams, Type2Type<IMetadata::Memory>());
+                        halSetting.update(exposure.tag(), exposure);
+                        IMetadata::IEntry focus(MTK_FOCUS_PAUSE);
+                        focus.push_back(i == 0 ? MUINT8(0) : MUINT8(1), Type2Type<MUINT8>());
+                        halSetting.update(focus.tag(), focus);
+                        IMetadata::IEntry scene(MTK_CONTROL_SCENE_MODE);
+                        scene.push_back(MUINT8(MTK_CONTROL_SCENE_MODE_HDR), Type2Type<MUINT8>());
+                        appSetting.update(scene.tag(), scene);
+                        vSettings.push_back(SettingSet{appSetting, halSetting});
+                        // Stock submits each growing prefix, then keeps the last result.
+                        res = applyRawBufferSettings(vSettings, shotCount);
+                    }
+                } break;
+            // default zsd flow
+            default:
+                break;
+        }
+
+        if(res == MFALSE){
+            MY_LOGE("applySettings Fail!");
+            return MFALSE;
+        }
+        //
+    }
+    //
+#warning "TODO: set yuv & jpeg format / size / buffer in createStreams()"
+    if ( ! createStreams(YuvBufferCount) ) {
+        MY_LOGE("createStreams failed");
+        return MFALSE;
+    }
+#warning "TODO: create jpeg buffer here"
+    mpJpegPool = new BufferPoolImp(mpInfo_Jpeg);
+    mpJpegPool->allocateBuffer(LOG_TAG, mpInfo_Jpeg->getMaxBufNum(), mpInfo_Jpeg->getMinInitBufNum());
+
+    if (!constructCapturePipeline()) return false;
+
+    // get multiple raw buffer and send to capture pipeline
+    for ( size_t i = 0; i < shotCount; ++i ) {
+        // get Selector Data (buffer & metadata)
+        status_t status = OK;
+        android::sp<IImageBuffer> pBuf = NULL; // full raw buffer
+        IMetadata selectorAppMetadata; // app setting for this raw buffer. Ex.3A infomation
+        status = getSelectorData(
+                    selectorAppMetadata,
+                    mShotParam.mHalSetting,
+                    pBuf
+                );
+        if( status != OK ) {
+            MY_LOGE("GetSelectorData Fail!");
+            return MFALSE;
+        }
+        //
+        // TODO: modify capture setting here! [optional] ex. diff EV
+        IMetadata appSetting = mShotParam.mAppSetting;
+        IMetadata halSetting = mShotParam.mHalSetting;
+
+
+        // submit setting to capture pipeline
+        if (OK != submitCaptureSetting(appSetting, halSetting) ) {
+            MY_LOGE("Submit capture setting fail.");
+            return MFALSE;
+        }
+        //
+        mCapReqNo++;
+    }
+
+    // 1. wait pipeline done
+    // 2. set selector back to default zsd selector
+    // 3. set full raw buffer count back to normal
+    endCapture();
+    for (auto& task : mvFutures) if (task.valid() && task.get() != OK) return false;
+    mvFutures.clear();
+    //
+    return MTRUE;
 }
