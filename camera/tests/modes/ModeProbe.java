@@ -63,10 +63,14 @@ public class ModeProbe extends Activity implements SurfaceHolder.Callback {
             p.set("night-anti-motion", "off");
             p.set("mfb", "off");
             p.set("zsd-mode", "off");
-            if (mode.equals("hdr")) {
+            if (mode.equals("hdr") || mode.equals("hdr-zsd")) {
                 if (!p.getSupportedSceneModes().contains(Camera.Parameters.SCENE_MODE_HDR))
                     throw new Exception("HDR scene not advertised");
                 p.setSceneMode(Camera.Parameters.SCENE_MODE_HDR);
+                if (mode.equals("hdr-zsd")) {
+                    if (!supports(p, "zsd-mode", "on")) throw new Exception("ZSD not advertised");
+                    p.set("zsd-mode", "on");
+                }
             } else if (mode.equals("hht")) {
                 if (!supports(p, "zsd-mode", "on")) throw new Exception("ZSD not advertised");
                 p.set("zsd-mode", "on");
@@ -85,8 +89,10 @@ public class ModeProbe extends Activity implements SurfaceHolder.Callback {
             camera.setParameters(p);
             Camera.Parameters applied = camera.getParameters();
             put("applied_parameters", applied.flatten());
-            if (mode.equals("hdr") && !Camera.Parameters.SCENE_MODE_HDR.equals(applied.getSceneMode()))
+            if ((mode.equals("hdr") || mode.equals("hdr-zsd")) && !Camera.Parameters.SCENE_MODE_HDR.equals(applied.getSceneMode()))
                 throw new Exception("HDR rejected in parameter readback");
+            if (mode.equals("hdr-zsd") && !"on".equals(applied.get("zsd-mode")))
+                throw new Exception("HDR ZSD rejected in parameter readback");
             if (mode.equals("hht") && (!"on".equals(applied.get("zsd-mode")) || !"on".equals(applied.get("night-shot"))))
                 throw new Exception("HHT parameters rejected in readback");
             if (mode.equals("mfll") && !"mfll".equals(applied.get("mfb")))

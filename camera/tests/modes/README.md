@@ -24,3 +24,6 @@ The first physical checks exposed genuine failures; see
 [the device report](../../../validation/2026-12-10-camera-modes.md).
 After testing, preserve results before removing this diagnostic APK. An unresponsive
 advanced capture may require restarting media; verify an ordinary JPEG afterward.
+
+Mode hdr-zsd explicitly tests HDR with ZSD on and checks both readbacks. Mode hdr
+continues to test ZSD off; do not substitute the former for the latter result.
