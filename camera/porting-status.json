@@ -2495,7 +2495,7 @@
     ],
     "producer_consumer_mode": "ALPS extended CapParam_T; NIKEL_CAMERA_SOURCE_3A=true",
     "mfll_enabled": true,
-    "ordinary_camera_runtime": "pending",
+    "ordinary_camera_runtime": "failed_before_callback_fix_retest_pending",
     "hdr_hht_mfll_runtime": "pending",
     "b6_tuning_metadata_kernel_otp": "preserved",
     "notes": [
@@ -2505,6 +2505,7 @@
       "DNG source builds but protected-field review remains open."
     ],
     "installed": true,
-    "corrected_boot": "passed"
+    "corrected_boot": "passed",
+    "callback_fix_commit": "faf5e03"
   }
 }

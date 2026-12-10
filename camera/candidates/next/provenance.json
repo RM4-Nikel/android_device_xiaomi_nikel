@@ -323,7 +323,7 @@
     {
       "path": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/Hal3AAdapter3.cpp",
       "alps_sha256": "1246e7a25834504adff89c534612e9c9fe2aebba23b8ca73db8422f1d5b4091f",
-      "candidate_sha256": "d3bad040801fa01697195873e40da40c134d0f5c604da1b84edb1af973152ae8",
+      "candidate_sha256": "46c8f2553a9dca443d66b895459389a5a63b9b38fea02bd87c4e88e797f692bd",
       "modified": true
     },
     {

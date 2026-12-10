@@ -25,7 +25,7 @@
   ],
   "producer_consumer_mode": "ALPS extended CapParam_T; NIKEL_CAMERA_SOURCE_3A=true",
   "mfll_enabled": true,
-  "ordinary_camera_runtime": "pending",
+  "ordinary_camera_runtime": "failed_before_callback_fix_retest_pending",
   "hdr_hht_mfll_runtime": "pending",
   "b6_tuning_metadata_kernel_otp": "preserved",
   "notes": [
@@ -116,7 +116,7 @@
     {
       "module": "libcam.hal3a.v3",
       "abi": "lib",
-      "sha256": "be3eef5d450189d92d9e664cdcf0ebd0b1c91f39ae491dec0e96e41824d8b017"
+      "sha256": "6e635fed2140f77b6af621bfca6dc83b3a36da8ad9b8f3310480c8a84541496b"
     },
     {
       "module": "libcam.halsensor",
@@ -381,7 +381,7 @@
     {
       "module": "libcam.hal3a.v3",
       "abi": "lib64",
-      "sha256": "90a63f946736f2c53fad9c2ba9f27b7083e921325f40b6c18e88844e3fb0a647"
+      "sha256": "d33914fc656028e932112b8391f6aa7afadd220ebbe17d5f7a0e7ff5d90e234f"
     },
     {
       "module": "libcam.halsensor",
@@ -585,5 +585,18 @@
     }
   ],
   "preserved_stock_abi_files_hash_checked": 12,
-  "physical_confirmation": "waiting_for_user"
+  "physical_confirmation": "waiting_for_unlocked_preview_test",
+  "callback_fix": {
+    "commit": "faf5e03",
+    "cause": "source callback array only covers IDs 0..4; Nikel camadapter registers ID 5",
+    "installed_abis": [
+      "arm",
+      "arm64"
+    ],
+    "host_actual_body_asan_ubsan": "passed_ids_0_to_8_and_invalid_null_inputs",
+    "isolated_loaders": "passed_both_abi",
+    "phone_media_restarted": true,
+    "preview_validation": "blocked_by_keyguard_pending_user",
+    "new_oem_event_delivery_implemented": false
+  }
 }

@@ -107,3 +107,24 @@ Phone installation and ordinary-camera/advanced-mode results are tracked in the
 runtime checks as passed. Boot/recovery, kernel OTP and user data are unchanged.
 Raw logs, images and rollback remain local in phone-tests/complete-camera-20261210T193802Z.
 No ZIP build or GitHub push is part of this change.
+
+## Ordinary-camera launch failure: callback registration
+
+The first unlocked preview attempt crashed mediaserver in
+Hal3AAdapter3::attachCb from the DefaultAdapter constructor. The latter correctly
+registers stock OT event 5, but the source callback set array had only five
+elements (0..4). Its unchecked index read memory beyond the array. This is a
+separate failure from the earlier AF algorithm dispatch correction.
+
+Commit faf5e03 reserves stock callback IDs through 8 in the scoped source 3A
+interface, with 6/7 kept explicitly reserved. attachCb/detachCb reject out-of-range
+IDs and null receivers before indexing. Extracted actual registration bodies pass
+host ASan/UBSan for IDs 0..8, invalid -1/9/80 and null receivers. Both ABI candidates
+build and pass isolated loading. Corrected libcam.hal3a.v3 files were installed
+and hashes verified; media was restarted without changing Boot or user data.
+
+This fixes storage/registration; it does not invent missing OEM event producers
+or claim OT/HHT automatic event delivery. The attempted post-fix Camera launch was
+paused by the PIN/keyguard, so lack of a new crash in that sample is not a preview
+pass. An unlocked ordinary-camera retest is requested. Raw failure/corrected logs
+and prior 3A candidate copies remain in the local phone-test session.
