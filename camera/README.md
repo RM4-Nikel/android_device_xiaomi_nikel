@@ -1,5 +1,7 @@
 # ALPS sensor-controller candidate for Nikel
 
+Explicit [HDR/HHT/MFLL checks](../validation/2026-12-10-camera-modes.md) fail; ordinary photo/video remains the tested working baseline.
+
 Current follow-up: [coherent 53-library candidate, 3A and HDR/HHT/MFLL](../validation/2026-12-10-camera-next.md). Both ABIs build; advanced-mode hardware validation remains pending. Historical stages below retain their original validation limits.
 
 

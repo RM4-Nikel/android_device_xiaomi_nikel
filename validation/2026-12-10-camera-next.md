@@ -240,3 +240,5 @@ copy. Final bounded logs, crash buffers, device state, capture verification and
 per-correction snapshots are already saved locally. Raw images/logs are not in Git.
 HDR/HHT/MFLL, native ARM64 capture and untested OEM features remain pending; this
 normal-use group pass does not mark every source code path compatible.
+
+Advanced-mode follow-up: [explicit HDR/HHT/MFLL device failures and restored normal control](2026-12-10-camera-modes.md). This supersedes only the earlier advanced-mode pending status; the normal-camera pass remains valid.

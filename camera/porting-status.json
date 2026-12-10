@@ -2502,7 +2502,7 @@
     "producer_consumer_mode": "ALPS extended CapParam_T; NIKEL_CAMERA_SOURCE_3A=true",
     "mfll_enabled": true,
     "ordinary_camera_runtime": "passed_both_cameras_photo_video_gallery_sound",
-    "hdr_hht_mfll_runtime": "pending",
+    "hdr_hht_mfll_runtime": "tested_failures_HDR_timeout_HHT_pause_block_MFLL_null_MFCNode",
     "b6_tuning_metadata_kernel_otp": "preserved",
     "notes": [
       "Private source-owned virtual tables differ; import closure is not complete ABI equivalence.",
@@ -2515,6 +2515,8 @@
     "callback_fix_commit": "faf5e03",
     "launch_capture_report": "validation/2026-12-10-camera-next.md",
     "runtime_abi": "arm32",
-    "arm64_status": "built_installed_loader_passed_capture_not_exercised"
+    "arm64_status": "built_installed_loader_passed_capture_not_exercised",
+    "advanced_modes_report": "validation/2026-12-10-camera-modes.md",
+    "ordinary_control_after_advanced_tests": "JPEG_saved_decoded_media_stable"
   }
 }

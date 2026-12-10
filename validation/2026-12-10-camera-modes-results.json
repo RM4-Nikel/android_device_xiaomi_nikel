@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-10",
+  "tested_runtime_abi": "arm32",
+  "firmware_libraries_changed": false,
+  "ordinary_camera_HDR_toggle": "user JPEG saved but HAL shot mode stayed normal; not HDR proof",
+  "hdr": {
+    "parameter_readback": "hdr",
+    "shot_mode": "0x6 hdr",
+    "jpeg_callback": false,
+    "result": "capture_timeout",
+    "mediaserver_crashed": false,
+    "morpho_factory_reached": false,
+    "last_recorded_stage": "DefaultFlowControl stopPreview"
+  },
+  "hht": {
+    "parameter_readback": "zsd=on night-shot=on",
+    "shot_mode": "0x18 ZSD HHT",
+    "media_pid": 9302,
+    "jpeg_callback": false,
+    "result": "blocked_in_pausePipeline",
+    "capture_thread": "waits for request-controller mutex",
+    "request_thread": "waits in P1 queue while submitting setting",
+    "independent_reproduction": true,
+    "client_result": "capture_timeout",
+    "timeout_ms": 90086
+  },
+  "mfll": {
+    "parameter_readback": "mfb=mfll",
+    "shot_mode": "0x14 MfllShot",
+    "capture_frames_requested": 4,
+    "blend_frames_requested": 4,
+    "result": "native_crash",
+    "jpeg_callback": false,
+    "property_restored": true,
+    "client_error": "camera_error_100"
+  },
+  "mfll_static_cause": "MFCNode::createInstance returns NULL in available ALPS implementation; NodeActor::onInit dereferences it",
+  "temporary_property_restored": true,
+  "normal_camera_control_after_tests": {
+    "jpeg_saved_decoded": true,
+    "dimensions": [
+      1920,
+      2560
+    ],
+    "bytes": 868030,
+    "mediaserver_pid_before_after": 9417
+  },
+  "next_work": [
+    "Resolve preview stop/pause and request/P1 interaction for explicit HDR/HHT",
+    "Recover real MFCNode factory/implementation and reject null nodes before init",
+    "Verify stock B6 tuning/metadata/OTP remain unchanged"
+  ],
+  "diagnostic_apk_removed": true,
+  "diagnostic_loggers_stopped": true
+}

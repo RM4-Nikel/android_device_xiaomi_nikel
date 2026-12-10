@@ -1,6 +1,6 @@
 # Xiaomi Redmi Note 4 — Nikel
 
-Camera follow-up: source 3A launch/capture ABI corrections are installed; both cameras, photos and video with sound pass the ordinary-app test. Advanced HDR/HHT/MFLL remains unverified. See [the report](validation/2026-12-10-camera-next.md).
+Camera follow-up: source 3A launch/capture ABI corrections are installed; both cameras, photos and video with sound pass the ordinary-app test. Explicit HDR/HHT/MFLL tests found failures; see [mode results](validation/2026-12-10-camera-modes.md). See [the report](validation/2026-12-10-camera-next.md).
 
 
 English | [Русский](README.ru.md)
