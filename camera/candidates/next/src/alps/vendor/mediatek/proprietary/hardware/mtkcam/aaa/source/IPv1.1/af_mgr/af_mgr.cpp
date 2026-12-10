@@ -3341,7 +3341,7 @@ MRESULT AfMgr::doAF( MVOID *ptrInAFData)
         //set MZ infotmation.
         m_sAFInput.i4IsMZ = m_bMZEn;
         //get current sensor's temperature
-        m_sAFInput.u4CurTemperature = getSensorTemperature();
+        // The stock algorithm AF input has no temperature tail.
         //select hybrid af behavior.
         ConfigHybridAFMode();
         //Run algorithm
