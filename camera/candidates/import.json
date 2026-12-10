@@ -6505,5 +6505,11 @@
     "source": "vendor/nb/libs/mt6797_64/libdpframework/include/DpVEncStream.h",
     "destination": "camera/candidates/remaining/src/alps/vendor/nb/libs/mt6797_64/libdpframework/include/DpVEncStream.h",
     "sha256": "b079d74e1db832b5b331f6e59dfdaec06fb5c0d832da98ee8a181c242689441d"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/MfllNode.cpp",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/MfllNode.cpp",
+    "sha256": "7dbfd90d007e7389566be388fc4427eab6a6186cb4a4f962c88c3dd25caf479c"
   }
 ]
