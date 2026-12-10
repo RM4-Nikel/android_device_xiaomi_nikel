@@ -2495,7 +2495,7 @@
     ],
     "producer_consumer_mode": "ALPS extended CapParam_T; NIKEL_CAMERA_SOURCE_3A=true",
     "mfll_enabled": true,
-    "ordinary_camera_runtime": "failed_before_callback_fix_retest_pending",
+    "ordinary_camera_runtime": "preview_and_one_JPEG_verified_both_camera_retest_pending",
     "hdr_hht_mfll_runtime": "pending",
     "b6_tuning_metadata_kernel_otp": "preserved",
     "notes": [
@@ -2506,6 +2506,7 @@
     ],
     "installed": true,
     "corrected_boot": "passed",
-    "callback_fix_commit": "faf5e03"
+    "callback_fix_commit": "faf5e03",
+    "launch_capture_report": "validation/2026-12-10-camera-next.md"
   }
 }

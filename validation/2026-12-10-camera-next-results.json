@@ -25,7 +25,7 @@
   ],
   "producer_consumer_mode": "ALPS extended CapParam_T; NIKEL_CAMERA_SOURCE_3A=true",
   "mfll_enabled": true,
-  "ordinary_camera_runtime": "failed_before_callback_fix_retest_pending",
+  "ordinary_camera_runtime": "preview_and_one_JPEG_verified_both_camera_retest_pending",
   "hdr_hht_mfll_runtime": "pending",
   "b6_tuning_metadata_kernel_otp": "preserved",
   "notes": [
@@ -41,7 +41,7 @@
   "system_mount": "read_only",
   "initial_failure": "AF virtual slot mismatch during camera capability discovery",
   "correction_commit": "82fc130",
-  "new_crashes_after_af_fix": false,
+  "new_crashes_after_af_fix": true,
   "files": [
     {
       "module": "libcam.camadapter",
@@ -116,7 +116,7 @@
     {
       "module": "libcam.hal3a.v3",
       "abi": "lib",
-      "sha256": "6e635fed2140f77b6af621bfca6dc83b3a36da8ad9b8f3310480c8a84541496b"
+      "sha256": "04edbd1b31b01c5854bd9bae8c1f2ba5ad0888a5215d1cfc9f743e3c6808caed"
     },
     {
       "module": "libcam.halsensor",
@@ -381,7 +381,7 @@
     {
       "module": "libcam.hal3a.v3",
       "abi": "lib64",
-      "sha256": "d33914fc656028e932112b8391f6aa7afadd220ebbe17d5f7a0e7ff5d90e234f"
+      "sha256": "8f13b6ac90a3cc5a03bbbedc853c196c8cf59129dd1a7e712be9af5cf1cc601a"
     },
     {
       "module": "libcam.halsensor",
@@ -585,7 +585,7 @@
     }
   ],
   "preserved_stock_abi_files_hash_checked": 12,
-  "physical_confirmation": "waiting_for_unlocked_preview_test",
+  "physical_confirmation": "waiting_for_both_cameras_photo_video_test",
   "callback_fix": {
     "commit": "faf5e03",
     "cause": "source callback array only covers IDs 0..4; Nikel camadapter registers ID 5",
@@ -596,7 +596,30 @@
     "host_actual_body_asan_ubsan": "passed_ids_0_to_8_and_invalid_null_inputs",
     "isolated_loaders": "passed_both_abi",
     "phone_media_restarted": true,
-    "preview_validation": "blocked_by_keyguard_pending_user",
+    "preview_validation": "restored_after_followup_fixes",
     "new_oem_event_delivery_implemented": false
+  },
+  "new_crashes_after_final_swnr_fix": false,
+  "launch_capture_fixes": {
+    "callback_registration": "faf5e03",
+    "AF_input_layout": "d86d1fb",
+    "AE_parameter_layout": "79ab2a5",
+    "coherent_header_rebuild": "83dc96c",
+    "statistic_queue": "4c0d24d",
+    "ISP_dispatch": "b6e401e",
+    "capture_SWNR_dispatch": "5138689"
+  },
+  "final_single_capture": {
+    "format": "JPEG",
+    "size": [
+      1920,
+      2560
+    ],
+    "decoded": true,
+    "exif_entries": 18,
+    "bytes": 1133064,
+    "sha256": "e4d97fbc4b06b58f23c565605b87966aa99f67d042983f12c05a55d32b242899",
+    "media_pid": 6558,
+    "new_crash_after_photo": false
   }
 }

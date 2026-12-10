@@ -545,7 +545,7 @@
     {
       "path": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/af_mgr/af_mgr.cpp",
       "alps_sha256": "553eb1afc029be503b43de6188c6dbd30130cc00176e8563fe795db35b1e78af",
-      "candidate_sha256": "a3f0ee964f855ae19f7d623721d845cc16e4bc0718cd4ee59adde79d65440e29",
+      "candidate_sha256": "92c9232ca40c10d6a1384631317d1e3df581f4a2bc375b32f9b259a95681f535",
       "modified": true
     },
     {
@@ -1157,8 +1157,8 @@
     {
       "path": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_tuning/capturenr/capturenr.cpp",
       "alps_sha256": "4d187bca8cf0a5656dd9a03cb6454b147a01f67694415c124ddac78627bdbe91",
-      "candidate_sha256": "4d187bca8cf0a5656dd9a03cb6454b147a01f67694415c124ddac78627bdbe91",
-      "modified": false
+      "candidate_sha256": "cf8f7edf61f7a83c3489a4614c32fa1d7fee0e1d0f7796ead3a1b131afa9d646",
+      "modified": true
     },
     {
       "path": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_tuning/isp_tuning_mgr.cpp",
@@ -1931,8 +1931,8 @@
     {
       "path": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/CamIO/IHalCamIO.h",
       "alps_sha256": "57b4054f53f64a72ed2ca3bbf7826e0b2d82e97b98eb1864efbe36ef038ea384",
-      "candidate_sha256": "57b4054f53f64a72ed2ca3bbf7826e0b2d82e97b98eb1864efbe36ef038ea384",
-      "modified": false
+      "candidate_sha256": "32bfa7b4ee0472f4771eab651ecf711228ab8e97dc90e49e50617c6fef7b8a31",
+      "modified": true
     },
     {
       "path": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/CamIO/IStatisticPipe.h",

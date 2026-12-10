@@ -1,5 +1,8 @@
 # Xiaomi Redmi Note 4 — Nikel
 
+Camera follow-up: source 3A launch/capture ABI corrections are installed; one ordinary JPEG saves and decodes. Both-camera/video retest is pending. See [the report](validation/2026-12-10-camera-next.md).
+
+
 English | [Русский](README.ru.md)
 
 Device tree for LineageOS 13.0 based on Android 6.0.1, targeting MediaTek MT6797.
