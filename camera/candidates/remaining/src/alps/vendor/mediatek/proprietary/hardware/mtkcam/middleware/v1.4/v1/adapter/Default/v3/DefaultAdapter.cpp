@@ -146,6 +146,7 @@ CamAdapter(
     , mbNeedResumPreview(MFALSE)
     , mOldFlashSetting(0)
     , mbCancelAF(MFALSE)
+    , mpHal3AOT(NULL)
 {
     mLogLevel = ::property_get_int32("debug.camera.log", 0);
     if ( mLogLevel == 0 )
@@ -160,6 +161,14 @@ CamAdapter(
         this,&mpStateManager
     );
 
+    // Nikel stock subscribes during construction, not init3A().
+    mpHal3AOT = IHal3A::createInstance(IHal3A::E_Camera_3,
+                                      i4OpenId, "DefaultAdapter");
+    if (mpHal3AOT)
+    {
+        mpHal3AOT->attachCb(static_cast<IHal3ACb::ECb_T>(5), this);
+    }
+
 }
 
 
@@ -169,6 +178,13 @@ CamAdapter(
 CamAdapter::
 ~CamAdapter()
 {
+    // Detach while the derived callback target and its buffers are alive.
+    if (mpHal3AOT)
+    {
+        mpHal3AOT->detachCb(static_cast<IHal3ACb::ECb_T>(5), this);
+        mpHal3AOT->destroyInstance("DefaultAdapter");
+        mpHal3AOT = NULL;
+    }
     MY_LOGD1("tid(%d), OpenId(%d)", ::gettid(), getOpenId());
 }
 

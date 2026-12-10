@@ -338,6 +338,8 @@ protected:  ////                    Data Members.
     MBOOL                           mbNeedResumPreview;
     MBOOL                           mOldFlashSetting;
     MBOOL                           mbCancelAF;
+    // Source-owned lifetime; no hardcoded stock private-field offsets.
+    NS3Av3::IHal3A*                  mpHal3AOT;
 };
 
 

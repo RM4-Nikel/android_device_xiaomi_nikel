@@ -1845,8 +1845,8 @@
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/DefaultAdapter.cpp",
     "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/DefaultAdapter.cpp",
     "sha256": "bf4b3e4b1fe24713eccc32e9ee5aacfa05344161e0e32308c4074c21401c1b05",
-    "adapted_sha256": "6e4d1e4fa4f61d2dbcb16d20c827eaefec20856a5d22177633792fa9e4d42124",
-    "adaptation": "Restore Nikel stock OT byte-sized data callback and 3A message-5 packet forwarding; retain AF word-count semantics and reject invalid buffers."
+    "adapted_sha256": "9c0b27664c8ae06e8e5460ad7821be12cab4abf2164593cb841293303e717e2c",
+    "adaptation": "Restore stock OT byte-sized callback, message-5 packet forwarding, and paired constructor attach/destructor detach and destroy using DefaultAdapter user."
   },
   {
     "source_root": "ALPS tree",
@@ -6287,8 +6287,8 @@
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/inc/v3/DefaultAdapter.h",
     "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/inc/v3/DefaultAdapter.h",
     "sha256": "eb8a1509004820175ed5588c8605190d28cc747b8e055f8b704a4e6e27a6ba54",
-    "adapted_sha256": "c6185538049bb3468b146ae05a5f0ae4f7e93207b429ecfc802ee6c9a799cc06",
-    "adaptation": "Restore stock IHal3ACb base and doNotifyCb interface in the isolated camadapter candidate."
+    "adapted_sha256": "c5888ca4c541edb5162f2a171589ea1b5b41b3dd088a00198d880d90bfc4c3ad",
+    "adaptation": "Restore stock IHal3ACb base and receiver; own a 3A instance for the stock constructor/destructor subscription lifetime."
   },
   {
     "source_root": "ALPS tree",
