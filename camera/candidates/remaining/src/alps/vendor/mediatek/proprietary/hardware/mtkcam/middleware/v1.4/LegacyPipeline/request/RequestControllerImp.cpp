@@ -208,9 +208,8 @@ startPipeline(
                     true,
                     mpStreamingProcessor
                 );
-        pProcessor->registerListener(
-                    mpStreamingProcessor
-                );
+        // The stock pipeline has no early-data callback channel; the ordinary
+        // range listener above delivers AF/AE metadata to StreamingProcessor.
     } else {
         MY_LOGE("Cannot get result processor.");
     }

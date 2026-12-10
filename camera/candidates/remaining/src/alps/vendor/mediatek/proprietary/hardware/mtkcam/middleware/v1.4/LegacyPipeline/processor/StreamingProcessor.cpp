@@ -447,6 +447,8 @@ onResultReceived(
     IMetadata       const result
 )
 {
+    // Stock pipeline reports AF through completed/partial frame metadata.
+    onMetaReceived(requestNo, streamId, errorResult, result);
     MY_LOGD2("reqNo %d, errRes %d",
             requestNo,
             errorResult);
