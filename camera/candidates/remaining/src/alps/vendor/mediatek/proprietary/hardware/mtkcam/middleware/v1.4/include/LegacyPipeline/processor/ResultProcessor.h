@@ -59,7 +59,6 @@ namespace v1 {
 class ResultProcessor
     : public virtual RefBase
     , public NSCam::v3::IPipelineBufferSetFrameControl::IAppCallback
-    , public NSCam::v3::NSPipelineContext::IDataCallback
 {
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 //  Implementations.
@@ -185,51 +184,7 @@ public:
 
     };
 
-public:
-    /**
-     * Register IDataListener.
-     *
-     * @param[in] streamId: streamId.
-     *
-     * @param[in] listener: IDataListener.
-     *
-     */
-    virtual status_t                registerListener(
-                                        wp< IDataListener > const listener
-                                    )                                       = 0;
 
-    /**
-     * Remove IDataListener.
-     *
-     * @param[in] streamId: streamId.
-     *
-     * @param[in] listener: IDataListener.
-     *
-     */
-    virtual status_t                removeListener(
-                                        wp< IDataListener > const listener
-                                    )                                       = 0;
-
-public:
-    /**
-     * Currently not support.
-     */
-    virtual MVOID                   onImageCallback(
-                                        MUINT32                         /*requestNo*/,
-                                        Pipeline_NodeId_T               /*nodeId*/,
-                                        StreamId_T                      /*streamId*/,
-                                        android::sp<IImageBufferHeap>&  /*rpImageBuffer*/,
-                                        android::sp<IImageStreamInfo>&  /*rpStreamInfo*/,
-                                        MBOOL                           /*errorResult*/
-                                    ) { /*NOT support*/ }
-
-    virtual MVOID                   onMetaCallback(
-                                        MUINT32              requestNo,
-                                        Pipeline_NodeId_T    nodeId,
-                                        StreamId_T           streamId,
-                                        IMetadata const&     rMetaData,
-                                        MBOOL                errorResult
-                                    )                                       = 0;
 };
 
 /******************************************************************************

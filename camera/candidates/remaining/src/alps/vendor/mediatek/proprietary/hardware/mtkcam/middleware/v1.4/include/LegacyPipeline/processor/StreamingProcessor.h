@@ -82,7 +82,6 @@ public:
 class StreamingProcessor
     : public virtual RefBase
     , public ResultProcessor::IListener
-    , public ResultProcessor::IDataListener
 {
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 //  Implementations.

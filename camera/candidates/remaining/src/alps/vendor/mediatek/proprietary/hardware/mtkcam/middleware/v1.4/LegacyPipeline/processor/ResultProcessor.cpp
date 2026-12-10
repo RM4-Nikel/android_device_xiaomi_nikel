@@ -119,11 +119,11 @@ public:
                                     );
 
 public:     //// for early callback
-    virtual status_t                registerListener(
+    status_t                registerListener(
                                         wp< IDataListener > const listener
                                     );
 
-    virtual status_t                removeListener(
+    status_t                removeListener(
                                         wp< IDataListener > const listener
                                     );
 
@@ -146,7 +146,7 @@ public:
 //  IDataCallback Interface.
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 public:
-    virtual MVOID                   onImageCallback(
+    MVOID                   onImageCallback(
                                         MUINT32                         /*requestNo*/,
                                         Pipeline_NodeId_T               /*nodeId*/,
                                         StreamId_T                      /*streamId*/,
@@ -155,7 +155,7 @@ public:
                                         MBOOL                           /*errorResult*/
                                     ) { MY_LOGE("Currently not support."); }
 
-    virtual MVOID                   onMetaCallback(
+    MVOID                   onMetaCallback(
                                         MUINT32              requestNo,
                                         Pipeline_NodeId_T    nodeId,
                                         StreamId_T           streamId,

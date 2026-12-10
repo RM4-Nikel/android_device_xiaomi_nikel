@@ -149,7 +149,7 @@ public:
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 //  IDataListener Interface.
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-    virtual void                onMetaReceived(
+    void                        onMetaReceived(
                                     MUINT32         const requestNo,
                                     StreamId_T      const streamId,
                                     MBOOL           const errorResult,

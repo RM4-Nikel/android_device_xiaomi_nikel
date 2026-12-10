@@ -596,7 +596,7 @@ create()
     //
     CAM_TRACE_BEGIN("PB:[Prv]endConfig");
     sp<ResultProcessor> pResultProcessor = ResultProcessor::createInstance();
-    pPipelineContext->setDataCallback(pResultProcessor);
+    // Stock pipeline delivers metadata through RequestBuilder::updateFrameCallback below.
     pPipelineContext->endConfigure(true);
     CAM_TRACE_END();
     //
