@@ -3,6 +3,8 @@
 set -e
 export OUT_DIR=out-nikel-exif-candidate
 for batch in 1 2 3 4 5 6 7; do export "NIKEL_BUILD_CAMERA_BATCH${batch}=true"; done
+export NIKEL_BUILD_HALSENSOR_CANDIDATE=true
+export NIKEL_BUILD_EXIF_CANDIDATE=true
 export NIKEL_BUILD_CAMERA_REMAINING=true
 export NIKEL_BUILD_CAMERA_IMAGEIO_PAIR=true
 export NIKEL_BUILD_CAMERA_MORPHO=true
@@ -16,6 +18,7 @@ r=Path('device/xiaomi/nikel/camera/candidates')
 names=set()
 for p in [r/'Android.mk',r/'remaining/modules.mk']:
     names.update(re.findall(r'^LOCAL_MODULE := (lib[\w.]+\.nikel_candidate)$',p.read_text(),re.M))
+names.update(['libcam.halsensor.nikel_candidate','libcam.exif.nikel_candidate'])
 print('\n'.join(sorted(names)))
 PY
 )
