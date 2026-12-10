@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-10",
+  "commits": [
+    "a49ee6a",
+    "6540ff9",
+    "6c0c90b"
+  ],
+  "runtime_abi": "ARM32",
+  "abi_build_and_loader": [
+    "ARM32",
+    "ARM64"
+  ],
+  "results": [
+    {
+      "mode": "hdr-zsd",
+      "camera": 0,
+      "run": "hdr-zsd-0-1796939111614",
+      "bytes": 717679,
+      "ok": true,
+      "elapsed_ms": 8731,
+      "decoded_size": [
+        2560,
+        1920
+      ],
+      "sha256": "5553d9573c9376941269b508d947406b77d6daae652d3a5addefd71dc39196b1"
+    },
+    {
+      "mode": "hht",
+      "camera": 0,
+      "run": "hht-0-1796939288949",
+      "bytes": 530935,
+      "ok": true,
+      "elapsed_ms": 7304,
+      "decoded_size": [
+        2560,
+        1920
+      ],
+      "sha256": "8b77221945f101a36ce69d24c78a8da49e8b711496752df99aac1eb0ac560148"
+    },
+    {
+      "mode": "hdr-zsd",
+      "camera": 0,
+      "run": "hdr-zsd-0-1796939319938",
+      "bytes": 703515,
+      "ok": true,
+      "elapsed_ms": 8510,
+      "decoded_size": [
+        2560,
+        1920
+      ],
+      "sha256": "56b8511056ce5a9e1232a91e23b15bc2c96fd71d29d22e86e8cc7724e4510536"
+    },
+    {
+      "mode": "mfll",
+      "camera": 0,
+      "run": "mfll-0-1796939386755",
+      "bytes": 688061,
+      "ok": true,
+      "elapsed_ms": 7737,
+      "decoded_size": [
+        2560,
+        1920
+      ],
+      "sha256": "d3e14b062620562a379e39d98ec4f63d27f6447f0c8a8b992bde48f6c78af985"
+    },
+    {
+      "mode": "hht",
+      "camera": 0,
+      "run": "hht-0-1796939024219",
+      "bytes": 533228,
+      "ok": true,
+      "elapsed_ms": 7319,
+      "decoded_size": [
+        2560,
+        1920
+      ],
+      "sha256": "9fcb4fbf94ce71a48d5bcd41c7b6b41a85b88fed7ac726e40c829ec6c1886758"
+    },
+    {
+      "mode": "hht",
+      "camera": 0,
+      "run": "hht-0-1796938683413",
+      "ok": false,
+      "stage": "capture_timeout",
+      "elapsed_ms": 90094
+    }
+  ],
+  "protected_stock_files_unchanged": 12,
+  "non_zsd_hdr": "unresolved: no live RAW provider",
+  "normal_camera_control": {
+    "decoded": true,
+    "bytes": 677888,
+    "size": [
+      1920,
+      2560
+    ]
+  },
+  "installed": [
+    {
+      "abi": "lib",
+      "module": "libcam.hal3a.v3",
+      "sha256": "793fcce02b7f1d2f8ef99c98374e30bd8fdcfada790d1ee960806a5c25270309"
+    },
+    {
+      "abi": "lib",
+      "module": "libcam.camadapter",
+      "sha256": "c6defedee3343fabe6a0df4753b98551c9691ebaee96c2f8031ddbf917f795e6"
+    },
+    {
+      "abi": "lib64",
+      "module": "libcam.hal3a.v3",
+      "sha256": "5e2e7ac3a7cee09cad11eef21ff2a3843c56098dc15c0b4005535e93ee3e3938"
+    },
+    {
+      "abi": "lib64",
+      "module": "libcam.camadapter",
+      "sha256": "f6f6154a89e1491e41d4e35dfb4db1a18352806d7fc14072a08d4e5272d5d6a3"
+    }
+  ]
+}
