@@ -6567,7 +6567,7 @@
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/LegacyPipelineBuilder.h",
     "destination": "camera/candidates/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h",
     "sha256": "bc49d194b508a54777c4df3960221a884542e67d03c5e812bbed71701a6ef73b",
-    "adapted_sha256": "aee5d90c4c11e00226c52dd4a22a2ac67c62fe9a53e1f939aff092259210e5fd",
-    "adaptation": "Camadapter-only stock 24-byte ConfigParams view, excluding post-stock DualPD/eisMode fields; static offset guards for both ABIs."
+    "adapted_sha256": "e0be4a9862a3efb578d61bc1f3a906e95265e726f6809ab6ea1cfebc93c6048a",
+    "adaptation": "Camadapter-only stock 24-byte ConfigParams view, excluding post-stock DualPD/eisMode fields; static offset guards for both ABIs. Canonical include path keeps the isolated view independent of its former header directory."
   }
 ]

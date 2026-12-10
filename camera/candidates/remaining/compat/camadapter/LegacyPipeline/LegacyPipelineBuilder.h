@@ -43,7 +43,7 @@
 #include <v3/utils/streambuf/StreamBuffers.h>
 #include <v3/utils/streambuf/StreamBufferProvider.h>
 #include <v3/pipeline/IScenarioControl.h>
-#include "ILegacyPipeline.h"
+#include <LegacyPipeline/ILegacyPipeline.h>
 
 using namespace NSCam;
 using namespace NSCam::v3;
