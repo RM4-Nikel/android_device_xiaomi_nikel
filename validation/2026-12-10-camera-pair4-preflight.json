@@ -1,0 +1,39 @@
+{
+  "modules": [
+    "libcam_hwutils",
+    "libeffecthal.base"
+  ],
+  "build": "both ABI successful, out-nikel-exif-candidate, batch3",
+  "files": [
+    {
+      "abi": "lib",
+      "module": "libcam_hwutils",
+      "backup_sha256": "380634194251261567b70d1a1cbb616886bc1bf0a53451056ffd81558293834e",
+      "candidate_sha256": "eddb7988d99e3237ee47a3a86fdf80c814ea8c4746b6b9c42cadb78a5bc869ae"
+    },
+    {
+      "abi": "lib",
+      "module": "libeffecthal.base",
+      "backup_sha256": "eba4510eb725e6c40161e99ada1d372905d5948bc910eec53abc0663e3d5dc22",
+      "candidate_sha256": "77704f57efba935f1e42e1a13ca2569dad97915f614abbb05620fefd35d409a4"
+    },
+    {
+      "abi": "lib64",
+      "module": "libcam_hwutils",
+      "backup_sha256": "f890a59a16a2a0b80271ee3aad7a41aab727dbddde78507f087631472fecd93a",
+      "candidate_sha256": "76cb6d5700c3777935193bb3da1f53c0fece029f3baf026d4f7a540f1df6925f"
+    },
+    {
+      "abi": "lib64",
+      "module": "libeffecthal.base",
+      "backup_sha256": "6379b42d6ccff1fa60bdec946edb550bf3bdf58ace054c1f5240814310facea4",
+      "candidate_sha256": "b5949965cac2bd7945a3763d4ef7ab4255f19c06fb5d67f0860106f220831901"
+    }
+  ],
+  "dlopen32": true,
+  "dlopen64": true,
+  "static_imports_clear": true,
+  "arm64_hidden_destructor_review": "AutoCPTLog instruction-signature differences remain; not a claim of full hidden ABI equivalence",
+  "protected_stock_baseline_files_unchanged": 20,
+  "state": "preflight_passed_runtime_trial_pending"
+}
