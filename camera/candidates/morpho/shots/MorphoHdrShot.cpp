@@ -421,6 +421,14 @@ createPipeline()
             .vhdrMode = SENSOR_VHDR_MODE_NONE
         };
         if (pBuilder->setSrc(sensor) != OK) return MFALSE;
+        sp<IScenarioControl> scenario = IScenarioControl::create(getOpenId());
+        if (scenario == NULL) return MFALSE;
+        IScenarioControl::ControlParam control;
+        control.scenario = IScenarioControl::Scenario_Capture;
+        control.sensorSize = mSensorSize;
+        control.sensorFps = fps;
+        scenario->enterScenario(control);
+        pBuilder->setScenarioControl(scenario);
         sp<CallbackBufferPool> pool = new CallbackBufferPool(mpInfo_FullRaw);
         if (pool->allocateBuffer(LOG_TAG, mpInfo_FullRaw->getMaxBufNum(),
             mpInfo_FullRaw->getMinInitBufNum()) != OK) return MFALSE;
