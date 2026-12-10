@@ -1844,7 +1844,9 @@
     "source_root": "ALPS tree",
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/DefaultAdapter.cpp",
     "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/DefaultAdapter.cpp",
-    "sha256": "bf4b3e4b1fe24713eccc32e9ee5aacfa05344161e0e32308c4074c21401c1b05"
+    "sha256": "bf4b3e4b1fe24713eccc32e9ee5aacfa05344161e0e32308c4074c21401c1b05",
+    "adapted_sha256": "8cdcaa0db949c1259e2bfc66451215dc62806171cdc135ee375c167d76b5b52f",
+    "adaptation": "Restore Nikel stock OT (type 5) byte-sized data callback to CAMERA_MSG_PREVIEW_METADATA, preserving the existing AF word-count path; reject invalid buffers/callbacks."
   },
   {
     "source_root": "ALPS tree",

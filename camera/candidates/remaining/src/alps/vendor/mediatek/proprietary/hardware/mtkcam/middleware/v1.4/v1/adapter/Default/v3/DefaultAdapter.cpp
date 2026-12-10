@@ -451,6 +451,35 @@ doDataCallback(
 {
     switch(_msgType)
     {
+        case MTK_CAMERA_MSG_EXT_DATA_OT:
+        {
+            // Nikel stock uses bytes here, unlike the AF word-count below.
+            // Preserve the complete OEM packet (no extra AF header).
+            if (!_data || !_size || !mpCamMsgCbInfo.get() ||
+                !mpCamMsgCbInfo->mRequestMemory || !mpCamMsgCbInfo->mDataCb)
+            {
+                MY_LOGW("Invalid OT callback payload or callbacks");
+                break;
+            }
+            camera_memory* pmem = mpCamMsgCbInfo->mRequestMemory(-1, _size, 1, NULL);
+            if (!pmem)
+            {
+                MY_LOGW("OT callback allocation failed");
+                break;
+            }
+            if (pmem->data && pmem->size >= _size)
+            {
+                ::memcpy(pmem->data, _data, _size);
+                mpCamMsgCbInfo->mDataCb(CAMERA_MSG_PREVIEW_METADATA,
+                        pmem, 0, NULL, mpCamMsgCbInfo->mCbCookie);
+            }
+            else
+            {
+                MY_LOGW("OT callback allocation is too small or empty");
+            }
+            pmem->release(pmem);
+            break;
+        }
         case MTK_CAMERA_MSG_EXT_DATA_AF:
         {
             int32_t* pSrc = reinterpret_cast<int32_t*>(_data);
