@@ -349,7 +349,8 @@
       "Camadapter-only takePicture(int) and IShotCallback views restore OEM argument and callback-slot contracts.",
       "Restore five-argument factory and stock persist.camera.mtkhdr selection; explicitly reject absent Morpho provider instead of substitution.",
       "build-camadapter.sh enables source MfllShot/MfllShotEng and links unchanged stock libmfllcore; MFLL=0 explicitly rejects that mode instead of NormalShot alias.",
-      "Restore IHal3ACb receiver and constructor/destructor attach/detach/destroy lifetime."
+      "Restore IHal3ACb receiver and constructor/destructor attach/detach/destroy lifetime.",
+      "Restore camadapter-local ShotParam layout by removing post-stock iPostviewThumbFmt; enforce 76/104-byte sizes and filename offsets28/32. Both MFLL class tables then match stock in ARM/ARM64."
     ],
     "optional_mfll_sources": [
       "${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/MfllShot/MfllShot.cpp",

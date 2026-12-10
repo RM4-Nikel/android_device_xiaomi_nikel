@@ -460,3 +460,5 @@ Camadapter now preserves the stock OT byte-sized data callback. Both ABIs build 
 Camadapter now implements the stock IHal3ACb receiver and forwards the 12-byte OT packet. Both ABIs build and extracted-source ASan/UBSan checks pass. Callback registration and full OEM compatibility remain unverified. [3A follow-up](validation/2026-12-10-camadapter-3a.md).
 
 Camadapter now pairs stock constructor 3A subscription with destructor detach/release. Both ABIs build; lifecycle and OT host tests pass ASan/UBSan. This supersedes the prior unverified-registration boundary; full OEM/runtime compatibility remains unproven. [Lifetime report](validation/2026-12-10-camadapter-3a-lifetime.md).
+
+Camadapter now builds both ABIs with real ALPS MfllShot/MfllShotEng and stock libmfllcore. OEM takePicture(int), the five-argument factory, IShotCallback slots and stock ShotParam (76/104 bytes) are restored. MFLL table fingerprints match stock in both ABIs. Morpho HDR/HHT wrappers remain unavailable; unsupported HDR fails explicitly. No phone installation/runtime approval. [OEM/MFLL report](validation/2026-12-10-camadapter-oem-mfll.md).

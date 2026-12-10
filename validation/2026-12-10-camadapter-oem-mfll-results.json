@@ -1,0 +1,1347 @@
+{
+  "scope": "OEM capture, source MFLL and stock callback/ShotParam layouts; Morpho HDR/HHT remains unavailable",
+  "status": "built_both_abi_morpho_incomplete",
+  "build_exit_code": 0,
+  "build_seconds": 56,
+  "mfll_enabled": true,
+  "host_tests": "Extracted-source capture guards, 3A lifetime and OT packet ASan/UBSan passed with detect_leaks=0; not a full pipeline test",
+  "abi": [
+    {
+      "abi": "lib",
+      "sha256": "df0f477fa198cf2adeca09ecb32facfd66f195932771ecf7ac28f60522c3794e",
+      "needed": [
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libbinder.so",
+        "libui.so",
+        "libdl.so",
+        "libjpeg.so",
+        "libcamera_client.so",
+        "libskia.so",
+        "libcamera_metadata.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libaed.so",
+        "libmtkcamera_client.so",
+        "libcam_utils.so",
+        "libcam1_utils.so",
+        "libcam.paramsmgr.so",
+        "libcam.exif.so",
+        "libcam.exif.v3.so",
+        "libcam_hwutils.so",
+        "libfeature.face.so",
+        "libfeature_cfb.so",
+        "libcam.feature_utils.so",
+        "libhdrproc.so",
+        "libdngop.so",
+        "libcam.camshot.so",
+        "libJpgEncPipe.so",
+        "libdpframework.so",
+        "libcameracustom.so",
+        "libcam.halsensor.so",
+        "libcam.iopipe.so",
+        "libcam.metadata.so",
+        "libcam.legacypipeline.so",
+        "libcam.utils.so",
+        "libcam3_pipeline.so",
+        "libcam3_utils.so",
+        "libcam3_hwnode.so",
+        "libcam.client.so",
+        "libcam.metadataprovider.so",
+        "libcamdrv_imem.so",
+        "libcam.hal3a.v3.so",
+        "libcam.hal3a.v3.dng.so",
+        "libmfllcore.so"
+      ],
+      "missing_consumer_imports": [],
+      "unresolved_imports": [],
+      "missing_dependencies": [],
+      "missing_stock_exports_count": 139
+    },
+    {
+      "abi": "lib64",
+      "sha256": "0f616f940fe715bd82dde02d36879409c967300fccac1ae6d81393b04b4d82af",
+      "needed": [
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libbinder.so",
+        "libui.so",
+        "libdl.so",
+        "libjpeg.so",
+        "libcamera_client.so",
+        "libskia.so",
+        "libcamera_metadata.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libaed.so",
+        "libmtkcamera_client.so",
+        "libcam_utils.so",
+        "libcam1_utils.so",
+        "libcam.paramsmgr.so",
+        "libcam.exif.so",
+        "libcam.exif.v3.so",
+        "libcam_hwutils.so",
+        "libfeature.face.so",
+        "libfeature_cfb.so",
+        "libcam.feature_utils.so",
+        "libhdrproc.so",
+        "libdngop.so",
+        "libcam.camshot.so",
+        "libJpgEncPipe.so",
+        "libdpframework.so",
+        "libcameracustom.so",
+        "libcam.halsensor.so",
+        "libcam.iopipe.so",
+        "libcam.metadata.so",
+        "libcam.legacypipeline.so",
+        "libcam.utils.so",
+        "libcam3_pipeline.so",
+        "libcam3_utils.so",
+        "libcam3_hwnode.so",
+        "libcam.client.so",
+        "libcam.metadataprovider.so",
+        "libcamdrv_imem.so",
+        "libcam.hal3a.v3.so",
+        "libcam.hal3a.v3.dng.so",
+        "libmfllcore.so"
+      ],
+      "missing_consumer_imports": [],
+      "unresolved_imports": [],
+      "missing_dependencies": [],
+      "missing_stock_exports_count": 139
+    }
+  ],
+  "table_contracts": [
+    {
+      "abi": "lib",
+      "tables": {
+        "_ZTVN7android16NSDefaultAdapter10CamAdapterE": {
+          "stock_bytes": 504,
+          "candidate_bytes": 504,
+          "differences": [
+            {
+              "slot": 27,
+              "stock": "_ZN7android16NSDefaultAdapter10CamAdapter27onHandleCancelVideoSnapshotEv",
+              "candidate": "_ZN5NSCam2v116NSLegacyPipeline18FeatureFlowControl4dumpEiRKN7android6VectorINS3_7String8EEE"
+            }
+          ]
+        },
+        "_ZTVN7android6NSShot8MfllShotE": {
+          "stock_bytes": 180,
+          "candidate_bytes": 180,
+          "differences": []
+        },
+        "_ZTVN7android6NSShot11MfllShotEngE": {
+          "stock_bytes": 272,
+          "candidate_bytes": 272,
+          "differences": []
+        }
+      }
+    },
+    {
+      "abi": "lib64",
+      "tables": {
+        "_ZTVN7android16NSDefaultAdapter10CamAdapterE": {
+          "stock_bytes": 1008,
+          "candidate_bytes": 1008,
+          "differences": []
+        },
+        "_ZTVN7android6NSShot8MfllShotE": {
+          "stock_bytes": 360,
+          "candidate_bytes": 360,
+          "differences": []
+        },
+        "_ZTVN7android6NSShot11MfllShotEngE": {
+          "stock_bytes": 544,
+          "candidate_bytes": 544,
+          "differences": []
+        }
+      }
+    }
+  ],
+  "arm32_folded_alias": [
+    {
+      "kind": "stock",
+      "symbol": "_ZN7android16NSDefaultAdapter10CamAdapter27onHandleCancelVideoSnapshotEv",
+      "bytes": "00207047",
+      "size": 4
+    },
+    {
+      "kind": "candidate",
+      "symbol": "_ZN5NSCam2v116NSLegacyPipeline18FeatureFlowControl4dumpEiRKN7android6VectorINS3_7String8EEE",
+      "bytes": "00207047",
+      "size": 4
+    }
+  ],
+  "headers": {
+    "obj": {
+      "files": 52,
+      "scoped": {
+        "v1/ICamAdapter.h": 10,
+        "Shot/IShot.h": 34,
+        "LegacyPipeline/LegacyPipelineBuilder.h": 15
+      },
+      "original_headers": []
+    },
+    "obj_arm": {
+      "files": 52,
+      "scoped": {
+        "v1/ICamAdapter.h": 10,
+        "Shot/IShot.h": 34,
+        "LegacyPipeline/LegacyPipelineBuilder.h": 15
+      },
+      "original_headers": []
+    }
+  },
+  "preservation": {
+    "stock-blob-inventory.json": {
+      "checked": 118,
+      "mismatches": []
+    },
+    "stock-baseline.json": {
+      "checked": 20,
+      "mismatches": []
+    },
+    "provenance": {
+      "checked": 1130,
+      "mismatches": []
+    }
+  },
+  "remaining_exports": {
+    "lib": {
+      "Morpho HDR/HHT and wrappers": [
+        {
+          "symbol": "HDR_Function",
+          "demangled": "HDR_Function"
+        },
+        {
+          "symbol": "PhotoSolid_Function",
+          "demangled": "PhotoSolid_Function"
+        },
+        {
+          "symbol": "_Z18isMorphoHHTEnabledji",
+          "demangled": "isMorphoHHTEnabled(unsigned int, int)"
+        },
+        {
+          "symbol": "_Z8save_yuviPvi",
+          "demangled": "save_yuv(int, void*, int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot10endCaptureEv",
+          "demangled": "android::NSShot::MorphoHdrShot::endCapture()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot11onCmd_resetEv",
+          "demangled": "android::NSShot::MorphoHdrShot::onCmd_reset()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot11sendCommandEjjjj",
+          "demangled": "android::NSShot::MorphoHdrShot::sendCommand(unsigned int, unsigned int, unsigned int, unsigned int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot12beginCaptureEi",
+          "demangled": "android::NSShot::MorphoHdrShot::beginCapture(int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot12onCmd_cancelEv",
+          "demangled": "android::NSShot::MorphoHdrShot::onCmd_cancel()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot13createStreamsEi",
+          "demangled": "android::NSShot::MorphoHdrShot::createStreams(int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot13onCmd_captureEv",
+          "demangled": "android::NSShot::MorphoHdrShot::onCmd_capture()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot14createPipelineEv",
+          "demangled": "android::NSShot::MorphoHdrShot::createPipeline()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot14handleJpegDataEPN5NSCam12IImageBufferE",
+          "demangled": "android::NSShot::MorphoHdrShot::handleJpegData(NSCam::IImageBuffer*)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot14onDataReceivedEjiRNS_2spIN5NSCam12IImageBufferEEE",
+          "demangled": "android::NSShot::MorphoHdrShot::onDataReceived(unsigned int, int, android::sp<NSCam::IImageBuffer>&)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot14onMetaReceivedEjiiN5NSCam9IMetadataE",
+          "demangled": "android::NSShot::MorphoHdrShot::onMetaReceived(unsigned int, int, int, NSCam::IMetadata)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot14postProcessingEv",
+          "demangled": "android::NSShot::MorphoHdrShot::postProcessing()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot15getSelectorDataERN5NSCam9IMetadataES4_RNS_2spINS2_12IImageBufferEEE",
+          "demangled": "android::NSShot::MorphoHdrShot::getSelectorData(NSCam::IMetadata&, NSCam::IMetadata&, android::sp<NSCam::IImageBuffer>&)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot16CDPResize_simpleEPN5NSCam12IImageBufferES4_j",
+          "demangled": "android::NSShot::MorphoHdrShot::CDPResize_simple(NSCam::IImageBuffer*, NSCam::IImageBuffer*, unsigned int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot17decideSettingTypeERi",
+          "demangled": "android::NSShot::MorphoHdrShot::decideSettingType(int&)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot18handlePostViewDataEPhj",
+          "demangled": "android::NSShot::MorphoHdrShot::handlePostViewData(unsigned char*, unsigned int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot19updateCaptureParamsEiRNS_6VectorIN6NS3Av314CaptureParam_TEEE",
+          "demangled": "android::NSShot::MorphoHdrShot::updateCaptureParams(int, android::Vector<NS3Av3::CaptureParam_T>&)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot20submitCaptureSettingEN5NSCam9IMetadataES3_",
+          "demangled": "android::NSShot::MorphoHdrShot::submitCaptureSetting(NSCam::IMetadata, NSCam::IMetadata)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot21getLegacyPipelineModeEv",
+          "demangled": "android::NSShot::MorphoHdrShot::getLegacyPipelineMode()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot22applyRawBufferSettingsENS_6VectorIN5NSCam2v116NSLegacyPipeline10SettingSetEEEi",
+          "demangled": "android::NSShot::MorphoHdrShot::applyRawBufferSettings(android::Vector<NSCam::v1::NSLegacyPipeline::SettingSet>, int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot24constructCapturePipelineEv",
+          "demangled": "android::NSShot::MorphoHdrShot::constructCapturePipeline()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot26checkStreamAndEncodeLockedEj",
+          "demangled": "android::NSShot::MorphoHdrShot::checkStreamAndEncodeLocked(unsigned int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot8onCreateEv",
+          "demangled": "android::NSShot::MorphoHdrShot::onCreate()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot9CDPResizeEPN5NSCam12IImageBufferES4_j",
+          "demangled": "android::NSShot::MorphoHdrShot::CDPResize(NSCam::IImageBuffer*, NSCam::IImageBuffer*, unsigned int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot9onDestroyEv",
+          "demangled": "android::NSShot::MorphoHdrShot::onDestroy()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShotC1EPKcjii",
+          "demangled": "android::NSShot::MorphoHdrShot::MorphoHdrShot(char const*, unsigned int, int, int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShotC2EPKcjii",
+          "demangled": "android::NSShot::MorphoHdrShot::MorphoHdrShot(char const*, unsigned int, int, int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShotD0Ev",
+          "demangled": "android::NSShot::MorphoHdrShot::~MorphoHdrShot()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShotD1Ev",
+          "demangled": "android::NSShot::MorphoHdrShot::~MorphoHdrShot()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShotD2Ev",
+          "demangled": "android::NSShot::MorphoHdrShot::~MorphoHdrShot()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot10endCaptureEv",
+          "demangled": "android::NSShot::MorphoHhtShot::endCapture()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot11onCmd_resetEv",
+          "demangled": "android::NSShot::MorphoHhtShot::onCmd_reset()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot11sendCommandEjjjj",
+          "demangled": "android::NSShot::MorphoHhtShot::sendCommand(unsigned int, unsigned int, unsigned int, unsigned int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot12beginCaptureEi",
+          "demangled": "android::NSShot::MorphoHhtShot::beginCapture(int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot12onCmd_cancelEv",
+          "demangled": "android::NSShot::MorphoHhtShot::onCmd_cancel()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot13createStreamsEi",
+          "demangled": "android::NSShot::MorphoHhtShot::createStreams(int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot13onCmd_captureEv",
+          "demangled": "android::NSShot::MorphoHhtShot::onCmd_capture()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot14createPipelineEv",
+          "demangled": "android::NSShot::MorphoHhtShot::createPipeline()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot14handleJpegDataEPN5NSCam12IImageBufferE",
+          "demangled": "android::NSShot::MorphoHhtShot::handleJpegData(NSCam::IImageBuffer*)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot14onDataReceivedEjiRNS_2spIN5NSCam12IImageBufferEEE",
+          "demangled": "android::NSShot::MorphoHhtShot::onDataReceived(unsigned int, int, android::sp<NSCam::IImageBuffer>&)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot14onMetaReceivedEjiiN5NSCam9IMetadataE",
+          "demangled": "android::NSShot::MorphoHhtShot::onMetaReceived(unsigned int, int, int, NSCam::IMetadata)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot14postProcessingEv",
+          "demangled": "android::NSShot::MorphoHhtShot::postProcessing()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot15getSelectorDataERN5NSCam9IMetadataES4_RNS_2spINS2_12IImageBufferEEE",
+          "demangled": "android::NSShot::MorphoHhtShot::getSelectorData(NSCam::IMetadata&, NSCam::IMetadata&, android::sp<NSCam::IImageBuffer>&)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot16CDPResize_simpleEPN5NSCam12IImageBufferES4_j",
+          "demangled": "android::NSShot::MorphoHhtShot::CDPResize_simple(NSCam::IImageBuffer*, NSCam::IImageBuffer*, unsigned int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot17decideSettingTypeERi",
+          "demangled": "android::NSShot::MorphoHhtShot::decideSettingType(int&)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot18handlePostViewDataEPhj",
+          "demangled": "android::NSShot::MorphoHhtShot::handlePostViewData(unsigned char*, unsigned int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot19updateCaptureParamsEiRNS_6VectorIN6NS3Av314CaptureParam_TEEE",
+          "demangled": "android::NSShot::MorphoHhtShot::updateCaptureParams(int, android::Vector<NS3Av3::CaptureParam_T>&)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot20submitCaptureSettingEN5NSCam9IMetadataES3_",
+          "demangled": "android::NSShot::MorphoHhtShot::submitCaptureSetting(NSCam::IMetadata, NSCam::IMetadata)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot21getLegacyPipelineModeEv",
+          "demangled": "android::NSShot::MorphoHhtShot::getLegacyPipelineMode()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot22applyRawBufferSettingsENS_6VectorIN5NSCam2v116NSLegacyPipeline10SettingSetEEEi",
+          "demangled": "android::NSShot::MorphoHhtShot::applyRawBufferSettings(android::Vector<NSCam::v1::NSLegacyPipeline::SettingSet>, int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot24constructCapturePipelineEv",
+          "demangled": "android::NSShot::MorphoHhtShot::constructCapturePipeline()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot26checkStreamAndEncodeLockedEj",
+          "demangled": "android::NSShot::MorphoHhtShot::checkStreamAndEncodeLocked(unsigned int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot8onCreateEv",
+          "demangled": "android::NSShot::MorphoHhtShot::onCreate()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot9CDPResizeEPN5NSCam12IImageBufferES4_j",
+          "demangled": "android::NSShot::MorphoHhtShot::CDPResize(NSCam::IImageBuffer*, NSCam::IImageBuffer*, unsigned int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot9onDestroyEv",
+          "demangled": "android::NSShot::MorphoHhtShot::onDestroy()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShotC1EPKcjiiii",
+          "demangled": "android::NSShot::MorphoHhtShot::MorphoHhtShot(char const*, unsigned int, int, int, int, int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShotC2EPKcjiiii",
+          "demangled": "android::NSShot::MorphoHhtShot::MorphoHhtShot(char const*, unsigned int, int, int, int, int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShotD0Ev",
+          "demangled": "android::NSShot::MorphoHhtShot::~MorphoHhtShot()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShotD1Ev",
+          "demangled": "android::NSShot::MorphoHhtShot::~MorphoHhtShot()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShotD2Ev",
+          "demangled": "android::NSShot::MorphoHhtShot::~MorphoHhtShot()"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot11ResultSet_TEEEE10do_compareEPKvS8_",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::ResultSet_T> >::do_compare(void const*, void const*) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot11ResultSet_TEEEE10do_destroyEPvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::ResultSet_T> >::do_destroy(void*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot11ResultSet_TEEEE12do_constructEPvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::ResultSet_T> >::do_construct(void*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot11ResultSet_TEEEE15do_move_forwardEPvPKvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::ResultSet_T> >::do_move_forward(void*, void const*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot11ResultSet_TEEEE16do_move_backwardEPvPKvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::ResultSet_T> >::do_move_backward(void*, void const*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot11ResultSet_TEEEE7do_copyEPvPKvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::ResultSet_T> >::do_copy(void*, void const*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot11ResultSet_TEEEE8do_splatEPvPKvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::ResultSet_T> >::do_splat(void*, void const*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot6EncJob6SourceEEEE10do_compareEPKvS9_",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::EncJob::Source> >::do_compare(void const*, void const*) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot6EncJob6SourceEEEE10do_destroyEPvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::EncJob::Source> >::do_destroy(void*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot6EncJob6SourceEEEE12do_constructEPvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::EncJob::Source> >::do_construct(void*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot6EncJob6SourceEEEE15do_move_forwardEPvPKvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::EncJob::Source> >::do_move_forward(void*, void const*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot6EncJob6SourceEEEE16do_move_backwardEPvPKvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::EncJob::Source> >::do_move_backward(void*, void const*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot6EncJob6SourceEEEE7do_copyEPvPKvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::EncJob::Source> >::do_copy(void*, void const*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot6EncJob6SourceEEEE8do_splatEPvPKvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::EncJob::Source> >::do_splat(void*, void const*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot11ResultSet_TEEEE10do_compareEPKvS8_",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::ResultSet_T> >::do_compare(void const*, void const*) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot11ResultSet_TEEEE10do_destroyEPvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::ResultSet_T> >::do_destroy(void*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot11ResultSet_TEEEE12do_constructEPvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::ResultSet_T> >::do_construct(void*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot11ResultSet_TEEEE15do_move_forwardEPvPKvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::ResultSet_T> >::do_move_forward(void*, void const*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot11ResultSet_TEEEE16do_move_backwardEPvPKvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::ResultSet_T> >::do_move_backward(void*, void const*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot11ResultSet_TEEEE7do_copyEPvPKvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::ResultSet_T> >::do_copy(void*, void const*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot11ResultSet_TEEEE8do_splatEPvPKvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::ResultSet_T> >::do_splat(void*, void const*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot6EncJob6SourceEEEE10do_compareEPKvS9_",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::EncJob::Source> >::do_compare(void const*, void const*) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot6EncJob6SourceEEEE10do_destroyEPvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::EncJob::Source> >::do_destroy(void*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot6EncJob6SourceEEEE12do_constructEPvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::EncJob::Source> >::do_construct(void*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot6EncJob6SourceEEEE15do_move_forwardEPvPKvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::EncJob::Source> >::do_move_forward(void*, void const*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot6EncJob6SourceEEEE16do_move_backwardEPvPKvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::EncJob::Source> >::do_move_backward(void*, void const*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot6EncJob6SourceEEEE7do_copyEPvPKvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::EncJob::Source> >::do_copy(void*, void const*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot6EncJob6SourceEEEE8do_splatEPvPKvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::EncJob::Source> >::do_splat(void*, void const*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZTTN7android6NSShot13MorphoHdrShotE",
+          "demangled": "VTT for android::NSShot::MorphoHdrShot"
+        },
+        {
+          "symbol": "_ZTTN7android6NSShot13MorphoHhtShotE",
+          "demangled": "VTT for android::NSShot::MorphoHhtShot"
+        },
+        {
+          "symbol": "_ZTVN7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot11ResultSet_TEEEEE",
+          "demangled": "vtable for android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::ResultSet_T> >"
+        },
+        {
+          "symbol": "_ZTVN7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot6EncJob6SourceEEEEE",
+          "demangled": "vtable for android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::EncJob::Source> >"
+        },
+        {
+          "symbol": "_ZTVN7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot11ResultSet_TEEEEE",
+          "demangled": "vtable for android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::ResultSet_T> >"
+        },
+        {
+          "symbol": "_ZTVN7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot6EncJob6SourceEEEEE",
+          "demangled": "vtable for android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::EncJob::Source> >"
+        },
+        {
+          "symbol": "_ZTVN7android6NSShot13MorphoHdrShotE",
+          "demangled": "vtable for android::NSShot::MorphoHdrShot"
+        },
+        {
+          "symbol": "_ZTVN7android6NSShot13MorphoHhtShotE",
+          "demangled": "vtable for android::NSShot::MorphoHhtShot"
+        },
+        {
+          "symbol": "_ZThn148_N7android6NSShot13MorphoHdrShot14onDataReceivedEjiRNS_2spIN5NSCam12IImageBufferEEE",
+          "demangled": "non-virtual thunk to android::NSShot::MorphoHdrShot::onDataReceived(unsigned int, int, android::sp<NSCam::IImageBuffer>&)"
+        },
+        {
+          "symbol": "_ZThn148_N7android6NSShot13MorphoHdrShot14onMetaReceivedEjiiN5NSCam9IMetadataE",
+          "demangled": "non-virtual thunk to android::NSShot::MorphoHdrShot::onMetaReceived(unsigned int, int, int, NSCam::IMetadata)"
+        },
+        {
+          "symbol": "_ZThn148_N7android6NSShot13MorphoHdrShotD0Ev",
+          "demangled": "non-virtual thunk to android::NSShot::MorphoHdrShot::~MorphoHdrShot()"
+        },
+        {
+          "symbol": "_ZThn148_N7android6NSShot13MorphoHdrShotD1Ev",
+          "demangled": "non-virtual thunk to android::NSShot::MorphoHdrShot::~MorphoHdrShot()"
+        },
+        {
+          "symbol": "_ZThn148_N7android6NSShot13MorphoHhtShot14onDataReceivedEjiRNS_2spIN5NSCam12IImageBufferEEE",
+          "demangled": "non-virtual thunk to android::NSShot::MorphoHhtShot::onDataReceived(unsigned int, int, android::sp<NSCam::IImageBuffer>&)"
+        },
+        {
+          "symbol": "_ZThn148_N7android6NSShot13MorphoHhtShot14onMetaReceivedEjiiN5NSCam9IMetadataE",
+          "demangled": "non-virtual thunk to android::NSShot::MorphoHhtShot::onMetaReceived(unsigned int, int, int, NSCam::IMetadata)"
+        },
+        {
+          "symbol": "_ZThn148_N7android6NSShot13MorphoHhtShotD0Ev",
+          "demangled": "non-virtual thunk to android::NSShot::MorphoHhtShot::~MorphoHhtShot()"
+        },
+        {
+          "symbol": "_ZThn148_N7android6NSShot13MorphoHhtShotD1Ev",
+          "demangled": "non-virtual thunk to android::NSShot::MorphoHhtShot::~MorphoHhtShot()"
+        },
+        {
+          "symbol": "_ZTv0_n12_N7android6NSShot13MorphoHdrShotD0Ev",
+          "demangled": "virtual thunk to android::NSShot::MorphoHdrShot::~MorphoHdrShot()"
+        },
+        {
+          "symbol": "_ZTv0_n12_N7android6NSShot13MorphoHdrShotD1Ev",
+          "demangled": "virtual thunk to android::NSShot::MorphoHdrShot::~MorphoHdrShot()"
+        },
+        {
+          "symbol": "_ZTv0_n12_N7android6NSShot13MorphoHhtShotD0Ev",
+          "demangled": "virtual thunk to android::NSShot::MorphoHhtShot::~MorphoHhtShot()"
+        },
+        {
+          "symbol": "_ZTv0_n12_N7android6NSShot13MorphoHhtShotD1Ev",
+          "demangled": "virtual thunk to android::NSShot::MorphoHhtShot::~MorphoHhtShot()"
+        },
+        {
+          "symbol": "createInstance_MorphoHdrShot",
+          "demangled": "createInstance_MorphoHdrShot"
+        },
+        {
+          "symbol": "createInstance_MorphoHhtShot",
+          "demangled": "createInstance_MorphoHhtShot"
+        }
+      ],
+      "ZsdVendorShot": [
+        {
+          "symbol": "_ZN7android6NSShot13ZsdVendorShot19updateCaptureParamsEiRNS_6VectorIN6NS3Av314CaptureParam_TEEE",
+          "demangled": "android::NSShot::ZsdVendorShot::updateCaptureParams(int, android::Vector<NS3Av3::CaptureParam_T>&)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13ZsdVendorShot22applyRawBufferSettingsENS_6VectorIN5NSCam2v116NSLegacyPipeline10SettingSetEEEi",
+          "demangled": "android::NSShot::ZsdVendorShot::applyRawBufferSettings(android::Vector<NSCam::v1::NSLegacyPipeline::SettingSet>, int)"
+        }
+      ],
+      "templates, logging and other": [
+        {
+          "symbol": "_ZN7android9SingletonIN5NSCam16ImageBufferUtilsEE11getInstanceEv",
+          "demangled": "android::Singleton<NSCam::ImageBufferUtils>::getInstance()"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIiNS_2spIN5NSCam12IImageBufferEEEEEE10do_compareEPKvS9_",
+          "demangled": "android::SortedVector<android::key_value_pair_t<int, android::sp<NSCam::IImageBuffer> > >::do_compare(void const*, void const*) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIiNS_2spIN5NSCam12IImageBufferEEEEEE10do_destroyEPvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<int, android::sp<NSCam::IImageBuffer> > >::do_destroy(void*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIiNS_2spIN5NSCam12IImageBufferEEEEEE12do_constructEPvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<int, android::sp<NSCam::IImageBuffer> > >::do_construct(void*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIiNS_2spIN5NSCam12IImageBufferEEEEEE15do_move_forwardEPvPKvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<int, android::sp<NSCam::IImageBuffer> > >::do_move_forward(void*, void const*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIiNS_2spIN5NSCam12IImageBufferEEEEEE16do_move_backwardEPvPKvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<int, android::sp<NSCam::IImageBuffer> > >::do_move_backward(void*, void const*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIiNS_2spIN5NSCam12IImageBufferEEEEEE7do_copyEPvPKvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<int, android::sp<NSCam::IImageBuffer> > >::do_copy(void*, void const*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIiNS_2spIN5NSCam12IImageBufferEEEEEE8do_splatEPvPKvj",
+          "demangled": "android::SortedVector<android::key_value_pair_t<int, android::sp<NSCam::IImageBuffer> > >::do_splat(void*, void const*, unsigned int) const"
+        },
+        {
+          "symbol": "_ZTVN7android12SortedVectorINS_16key_value_pair_tIiNS_2spIN5NSCam12IImageBufferEEEEEEE",
+          "demangled": "vtable for android::SortedVector<android::key_value_pair_t<int, android::sp<NSCam::IImageBuffer> > >"
+        },
+        {
+          "symbol": "_ZZ11updateEntryIN5NSCam5MSizeEEvPNS0_9IMetadataEjRKT_E9_xlog_rec",
+          "demangled": "updateEntry<NSCam::MSize>(NSCam::IMetadata*, unsigned int, NSCam::MSize const&)::_xlog_rec"
+        },
+        {
+          "symbol": "_ZZ11updateEntryIhEvPN5NSCam9IMetadataEjRKT_E9_xlog_rec",
+          "demangled": "updateEntry<unsigned char>(NSCam::IMetadata*, unsigned int, unsigned char const&)::_xlog_rec"
+        },
+        {
+          "symbol": "_ZZ11updateEntryIiEvPN5NSCam9IMetadataEjRKT_E9_xlog_rec",
+          "demangled": "updateEntry<int>(NSCam::IMetadata*, unsigned int, int const&)::_xlog_rec"
+        },
+        {
+          "symbol": "_ZZ14tryGetMetadataIN5NSCam5MRectEEiPKNS0_9IMetadataEjRT_E9_xlog_rec",
+          "demangled": "tryGetMetadata<NSCam::MRect>(NSCam::IMetadata const*, unsigned int, NSCam::MRect&)::_xlog_rec"
+        },
+        {
+          "symbol": "_ZZ14tryGetMetadataIN5NSCam5MSizeEEiPKNS0_9IMetadataEjRT_E9_xlog_rec",
+          "demangled": "tryGetMetadata<NSCam::MSize>(NSCam::IMetadata const*, unsigned int, NSCam::MSize&)::_xlog_rec"
+        },
+        {
+          "symbol": "_ZZ14tryGetMetadataIN5NSCam9IMetadata6MemoryEEiPKS1_jRT_E9_xlog_rec",
+          "demangled": "tryGetMetadata<NSCam::IMetadata::Memory>(NSCam::IMetadata const*, unsigned int, NSCam::IMetadata::Memory&)::_xlog_rec"
+        },
+        {
+          "symbol": "_ZZ14tryGetMetadataIN5NSCam9IMetadataEEiPKS1_jRT_E9_xlog_rec",
+          "demangled": "tryGetMetadata<NSCam::IMetadata>(NSCam::IMetadata const*, unsigned int, NSCam::IMetadata&)::_xlog_rec"
+        },
+        {
+          "symbol": "_ZZ14tryGetMetadataIhEiPKN5NSCam9IMetadataEjRT_E9_xlog_rec",
+          "demangled": "tryGetMetadata<unsigned char>(NSCam::IMetadata const*, unsigned int, unsigned char&)::_xlog_rec"
+        },
+        {
+          "symbol": "_ZZ14tryGetMetadataIiEiPKN5NSCam9IMetadataEjRT_E9_xlog_rec",
+          "demangled": "tryGetMetadata<int>(NSCam::IMetadata const*, unsigned int, int&)::_xlog_rec"
+        },
+        {
+          "symbol": "g_hht_anti_shake",
+          "demangled": "g_hht_anti_shake"
+        },
+        {
+          "symbol": "g_hht_luma",
+          "demangled": "g_hht_luma"
+        },
+        {
+          "symbol": "g_hht_num",
+          "demangled": "g_hht_num"
+        },
+        {
+          "symbol": "get_hht_param",
+          "demangled": "get_hht_param"
+        },
+        {
+          "symbol": "map_arr",
+          "demangled": "map_arr"
+        }
+      ]
+    },
+    "lib64": {
+      "Morpho HDR/HHT and wrappers": [
+        {
+          "symbol": "HDR_Function",
+          "demangled": "HDR_Function"
+        },
+        {
+          "symbol": "PhotoSolid_Function",
+          "demangled": "PhotoSolid_Function"
+        },
+        {
+          "symbol": "_Z18isMorphoHHTEnabledji",
+          "demangled": "isMorphoHHTEnabled(unsigned int, int)"
+        },
+        {
+          "symbol": "_Z8save_yuviPvi",
+          "demangled": "save_yuv(int, void*, int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot10endCaptureEv",
+          "demangled": "android::NSShot::MorphoHdrShot::endCapture()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot11onCmd_resetEv",
+          "demangled": "android::NSShot::MorphoHdrShot::onCmd_reset()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot11sendCommandEjmjj",
+          "demangled": "android::NSShot::MorphoHdrShot::sendCommand(unsigned int, unsigned long, unsigned int, unsigned int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot12beginCaptureEi",
+          "demangled": "android::NSShot::MorphoHdrShot::beginCapture(int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot12onCmd_cancelEv",
+          "demangled": "android::NSShot::MorphoHdrShot::onCmd_cancel()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot13createStreamsEi",
+          "demangled": "android::NSShot::MorphoHdrShot::createStreams(int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot13onCmd_captureEv",
+          "demangled": "android::NSShot::MorphoHdrShot::onCmd_capture()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot14createPipelineEv",
+          "demangled": "android::NSShot::MorphoHdrShot::createPipeline()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot14handleJpegDataEPN5NSCam12IImageBufferE",
+          "demangled": "android::NSShot::MorphoHdrShot::handleJpegData(NSCam::IImageBuffer*)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot14onDataReceivedEjlRNS_2spIN5NSCam12IImageBufferEEE",
+          "demangled": "android::NSShot::MorphoHdrShot::onDataReceived(unsigned int, long, android::sp<NSCam::IImageBuffer>&)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot14onMetaReceivedEjliN5NSCam9IMetadataE",
+          "demangled": "android::NSShot::MorphoHdrShot::onMetaReceived(unsigned int, long, int, NSCam::IMetadata)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot14postProcessingEv",
+          "demangled": "android::NSShot::MorphoHdrShot::postProcessing()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot15getSelectorDataERN5NSCam9IMetadataES4_RNS_2spINS2_12IImageBufferEEE",
+          "demangled": "android::NSShot::MorphoHdrShot::getSelectorData(NSCam::IMetadata&, NSCam::IMetadata&, android::sp<NSCam::IImageBuffer>&)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot16CDPResize_simpleEPN5NSCam12IImageBufferES4_j",
+          "demangled": "android::NSShot::MorphoHdrShot::CDPResize_simple(NSCam::IImageBuffer*, NSCam::IImageBuffer*, unsigned int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot17decideSettingTypeERi",
+          "demangled": "android::NSShot::MorphoHdrShot::decideSettingType(int&)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot18handlePostViewDataEPhj",
+          "demangled": "android::NSShot::MorphoHdrShot::handlePostViewData(unsigned char*, unsigned int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot19updateCaptureParamsEiRNS_6VectorIN6NS3Av314CaptureParam_TEEE",
+          "demangled": "android::NSShot::MorphoHdrShot::updateCaptureParams(int, android::Vector<NS3Av3::CaptureParam_T>&)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot20submitCaptureSettingEN5NSCam9IMetadataES3_",
+          "demangled": "android::NSShot::MorphoHdrShot::submitCaptureSetting(NSCam::IMetadata, NSCam::IMetadata)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot21getLegacyPipelineModeEv",
+          "demangled": "android::NSShot::MorphoHdrShot::getLegacyPipelineMode()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot22applyRawBufferSettingsENS_6VectorIN5NSCam2v116NSLegacyPipeline10SettingSetEEEi",
+          "demangled": "android::NSShot::MorphoHdrShot::applyRawBufferSettings(android::Vector<NSCam::v1::NSLegacyPipeline::SettingSet>, int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot24constructCapturePipelineEv",
+          "demangled": "android::NSShot::MorphoHdrShot::constructCapturePipeline()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot26checkStreamAndEncodeLockedEj",
+          "demangled": "android::NSShot::MorphoHdrShot::checkStreamAndEncodeLocked(unsigned int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot8onCreateEv",
+          "demangled": "android::NSShot::MorphoHdrShot::onCreate()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot9CDPResizeEPN5NSCam12IImageBufferES4_j",
+          "demangled": "android::NSShot::MorphoHdrShot::CDPResize(NSCam::IImageBuffer*, NSCam::IImageBuffer*, unsigned int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShot9onDestroyEv",
+          "demangled": "android::NSShot::MorphoHdrShot::onDestroy()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShotC1EPKcjii",
+          "demangled": "android::NSShot::MorphoHdrShot::MorphoHdrShot(char const*, unsigned int, int, int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShotC2EPKcjii",
+          "demangled": "android::NSShot::MorphoHdrShot::MorphoHdrShot(char const*, unsigned int, int, int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShotD0Ev",
+          "demangled": "android::NSShot::MorphoHdrShot::~MorphoHdrShot()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShotD1Ev",
+          "demangled": "android::NSShot::MorphoHdrShot::~MorphoHdrShot()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHdrShotD2Ev",
+          "demangled": "android::NSShot::MorphoHdrShot::~MorphoHdrShot()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot10endCaptureEv",
+          "demangled": "android::NSShot::MorphoHhtShot::endCapture()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot11onCmd_resetEv",
+          "demangled": "android::NSShot::MorphoHhtShot::onCmd_reset()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot11sendCommandEjmjj",
+          "demangled": "android::NSShot::MorphoHhtShot::sendCommand(unsigned int, unsigned long, unsigned int, unsigned int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot12beginCaptureEi",
+          "demangled": "android::NSShot::MorphoHhtShot::beginCapture(int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot12onCmd_cancelEv",
+          "demangled": "android::NSShot::MorphoHhtShot::onCmd_cancel()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot13createStreamsEi",
+          "demangled": "android::NSShot::MorphoHhtShot::createStreams(int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot13onCmd_captureEv",
+          "demangled": "android::NSShot::MorphoHhtShot::onCmd_capture()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot14createPipelineEv",
+          "demangled": "android::NSShot::MorphoHhtShot::createPipeline()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot14handleJpegDataEPN5NSCam12IImageBufferE",
+          "demangled": "android::NSShot::MorphoHhtShot::handleJpegData(NSCam::IImageBuffer*)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot14onDataReceivedEjlRNS_2spIN5NSCam12IImageBufferEEE",
+          "demangled": "android::NSShot::MorphoHhtShot::onDataReceived(unsigned int, long, android::sp<NSCam::IImageBuffer>&)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot14onMetaReceivedEjliN5NSCam9IMetadataE",
+          "demangled": "android::NSShot::MorphoHhtShot::onMetaReceived(unsigned int, long, int, NSCam::IMetadata)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot14postProcessingEv",
+          "demangled": "android::NSShot::MorphoHhtShot::postProcessing()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot15getSelectorDataERN5NSCam9IMetadataES4_RNS_2spINS2_12IImageBufferEEE",
+          "demangled": "android::NSShot::MorphoHhtShot::getSelectorData(NSCam::IMetadata&, NSCam::IMetadata&, android::sp<NSCam::IImageBuffer>&)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot16CDPResize_simpleEPN5NSCam12IImageBufferES4_j",
+          "demangled": "android::NSShot::MorphoHhtShot::CDPResize_simple(NSCam::IImageBuffer*, NSCam::IImageBuffer*, unsigned int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot17decideSettingTypeERi",
+          "demangled": "android::NSShot::MorphoHhtShot::decideSettingType(int&)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot18handlePostViewDataEPhj",
+          "demangled": "android::NSShot::MorphoHhtShot::handlePostViewData(unsigned char*, unsigned int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot19updateCaptureParamsEiRNS_6VectorIN6NS3Av314CaptureParam_TEEE",
+          "demangled": "android::NSShot::MorphoHhtShot::updateCaptureParams(int, android::Vector<NS3Av3::CaptureParam_T>&)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot20submitCaptureSettingEN5NSCam9IMetadataES3_",
+          "demangled": "android::NSShot::MorphoHhtShot::submitCaptureSetting(NSCam::IMetadata, NSCam::IMetadata)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot21getLegacyPipelineModeEv",
+          "demangled": "android::NSShot::MorphoHhtShot::getLegacyPipelineMode()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot22applyRawBufferSettingsENS_6VectorIN5NSCam2v116NSLegacyPipeline10SettingSetEEEi",
+          "demangled": "android::NSShot::MorphoHhtShot::applyRawBufferSettings(android::Vector<NSCam::v1::NSLegacyPipeline::SettingSet>, int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot24constructCapturePipelineEv",
+          "demangled": "android::NSShot::MorphoHhtShot::constructCapturePipeline()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot26checkStreamAndEncodeLockedEj",
+          "demangled": "android::NSShot::MorphoHhtShot::checkStreamAndEncodeLocked(unsigned int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot8onCreateEv",
+          "demangled": "android::NSShot::MorphoHhtShot::onCreate()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot9CDPResizeEPN5NSCam12IImageBufferES4_j",
+          "demangled": "android::NSShot::MorphoHhtShot::CDPResize(NSCam::IImageBuffer*, NSCam::IImageBuffer*, unsigned int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShot9onDestroyEv",
+          "demangled": "android::NSShot::MorphoHhtShot::onDestroy()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShotC1EPKcjiiii",
+          "demangled": "android::NSShot::MorphoHhtShot::MorphoHhtShot(char const*, unsigned int, int, int, int, int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShotC2EPKcjiiii",
+          "demangled": "android::NSShot::MorphoHhtShot::MorphoHhtShot(char const*, unsigned int, int, int, int, int)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShotD0Ev",
+          "demangled": "android::NSShot::MorphoHhtShot::~MorphoHhtShot()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShotD1Ev",
+          "demangled": "android::NSShot::MorphoHhtShot::~MorphoHhtShot()"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13MorphoHhtShotD2Ev",
+          "demangled": "android::NSShot::MorphoHhtShot::~MorphoHhtShot()"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot11ResultSet_TEEEE10do_compareEPKvS8_",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::ResultSet_T> >::do_compare(void const*, void const*) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot11ResultSet_TEEEE10do_destroyEPvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::ResultSet_T> >::do_destroy(void*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot11ResultSet_TEEEE12do_constructEPvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::ResultSet_T> >::do_construct(void*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot11ResultSet_TEEEE15do_move_forwardEPvPKvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::ResultSet_T> >::do_move_forward(void*, void const*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot11ResultSet_TEEEE16do_move_backwardEPvPKvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::ResultSet_T> >::do_move_backward(void*, void const*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot11ResultSet_TEEEE7do_copyEPvPKvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::ResultSet_T> >::do_copy(void*, void const*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot11ResultSet_TEEEE8do_splatEPvPKvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::ResultSet_T> >::do_splat(void*, void const*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot6EncJob6SourceEEEE10do_compareEPKvS9_",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::EncJob::Source> >::do_compare(void const*, void const*) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot6EncJob6SourceEEEE10do_destroyEPvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::EncJob::Source> >::do_destroy(void*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot6EncJob6SourceEEEE12do_constructEPvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::EncJob::Source> >::do_construct(void*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot6EncJob6SourceEEEE15do_move_forwardEPvPKvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::EncJob::Source> >::do_move_forward(void*, void const*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot6EncJob6SourceEEEE16do_move_backwardEPvPKvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::EncJob::Source> >::do_move_backward(void*, void const*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot6EncJob6SourceEEEE7do_copyEPvPKvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::EncJob::Source> >::do_copy(void*, void const*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot6EncJob6SourceEEEE8do_splatEPvPKvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::EncJob::Source> >::do_splat(void*, void const*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot11ResultSet_TEEEE10do_compareEPKvS8_",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::ResultSet_T> >::do_compare(void const*, void const*) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot11ResultSet_TEEEE10do_destroyEPvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::ResultSet_T> >::do_destroy(void*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot11ResultSet_TEEEE12do_constructEPvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::ResultSet_T> >::do_construct(void*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot11ResultSet_TEEEE15do_move_forwardEPvPKvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::ResultSet_T> >::do_move_forward(void*, void const*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot11ResultSet_TEEEE16do_move_backwardEPvPKvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::ResultSet_T> >::do_move_backward(void*, void const*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot11ResultSet_TEEEE7do_copyEPvPKvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::ResultSet_T> >::do_copy(void*, void const*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot11ResultSet_TEEEE8do_splatEPvPKvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::ResultSet_T> >::do_splat(void*, void const*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot6EncJob6SourceEEEE10do_compareEPKvS9_",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::EncJob::Source> >::do_compare(void const*, void const*) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot6EncJob6SourceEEEE10do_destroyEPvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::EncJob::Source> >::do_destroy(void*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot6EncJob6SourceEEEE12do_constructEPvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::EncJob::Source> >::do_construct(void*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot6EncJob6SourceEEEE15do_move_forwardEPvPKvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::EncJob::Source> >::do_move_forward(void*, void const*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot6EncJob6SourceEEEE16do_move_backwardEPvPKvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::EncJob::Source> >::do_move_backward(void*, void const*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot6EncJob6SourceEEEE7do_copyEPvPKvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::EncJob::Source> >::do_copy(void*, void const*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot6EncJob6SourceEEEE8do_splatEPvPKvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::EncJob::Source> >::do_splat(void*, void const*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZTTN7android6NSShot13MorphoHdrShotE",
+          "demangled": "VTT for android::NSShot::MorphoHdrShot"
+        },
+        {
+          "symbol": "_ZTTN7android6NSShot13MorphoHhtShotE",
+          "demangled": "VTT for android::NSShot::MorphoHhtShot"
+        },
+        {
+          "symbol": "_ZTVN7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot11ResultSet_TEEEEE",
+          "demangled": "vtable for android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::ResultSet_T> >"
+        },
+        {
+          "symbol": "_ZTVN7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHdrShot6EncJob6SourceEEEEE",
+          "demangled": "vtable for android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHdrShot::EncJob::Source> >"
+        },
+        {
+          "symbol": "_ZTVN7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot11ResultSet_TEEEEE",
+          "demangled": "vtable for android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::ResultSet_T> >"
+        },
+        {
+          "symbol": "_ZTVN7android12SortedVectorINS_16key_value_pair_tIjNS_6NSShot13MorphoHhtShot6EncJob6SourceEEEEE",
+          "demangled": "vtable for android::SortedVector<android::key_value_pair_t<unsigned int, android::NSShot::MorphoHhtShot::EncJob::Source> >"
+        },
+        {
+          "symbol": "_ZTVN7android6NSShot13MorphoHdrShotE",
+          "demangled": "vtable for android::NSShot::MorphoHdrShot"
+        },
+        {
+          "symbol": "_ZTVN7android6NSShot13MorphoHhtShotE",
+          "demangled": "vtable for android::NSShot::MorphoHhtShot"
+        },
+        {
+          "symbol": "_ZThn216_N7android6NSShot13MorphoHdrShot14onDataReceivedEjlRNS_2spIN5NSCam12IImageBufferEEE",
+          "demangled": "non-virtual thunk to android::NSShot::MorphoHdrShot::onDataReceived(unsigned int, long, android::sp<NSCam::IImageBuffer>&)"
+        },
+        {
+          "symbol": "_ZThn216_N7android6NSShot13MorphoHdrShot14onMetaReceivedEjliN5NSCam9IMetadataE",
+          "demangled": "non-virtual thunk to android::NSShot::MorphoHdrShot::onMetaReceived(unsigned int, long, int, NSCam::IMetadata)"
+        },
+        {
+          "symbol": "_ZThn216_N7android6NSShot13MorphoHdrShotD0Ev",
+          "demangled": "non-virtual thunk to android::NSShot::MorphoHdrShot::~MorphoHdrShot()"
+        },
+        {
+          "symbol": "_ZThn216_N7android6NSShot13MorphoHdrShotD1Ev",
+          "demangled": "non-virtual thunk to android::NSShot::MorphoHdrShot::~MorphoHdrShot()"
+        },
+        {
+          "symbol": "_ZThn216_N7android6NSShot13MorphoHhtShot14onDataReceivedEjlRNS_2spIN5NSCam12IImageBufferEEE",
+          "demangled": "non-virtual thunk to android::NSShot::MorphoHhtShot::onDataReceived(unsigned int, long, android::sp<NSCam::IImageBuffer>&)"
+        },
+        {
+          "symbol": "_ZThn216_N7android6NSShot13MorphoHhtShot14onMetaReceivedEjliN5NSCam9IMetadataE",
+          "demangled": "non-virtual thunk to android::NSShot::MorphoHhtShot::onMetaReceived(unsigned int, long, int, NSCam::IMetadata)"
+        },
+        {
+          "symbol": "_ZThn216_N7android6NSShot13MorphoHhtShotD0Ev",
+          "demangled": "non-virtual thunk to android::NSShot::MorphoHhtShot::~MorphoHhtShot()"
+        },
+        {
+          "symbol": "_ZThn216_N7android6NSShot13MorphoHhtShotD1Ev",
+          "demangled": "non-virtual thunk to android::NSShot::MorphoHhtShot::~MorphoHhtShot()"
+        },
+        {
+          "symbol": "_ZTv0_n24_N7android6NSShot13MorphoHdrShotD0Ev",
+          "demangled": "virtual thunk to android::NSShot::MorphoHdrShot::~MorphoHdrShot()"
+        },
+        {
+          "symbol": "_ZTv0_n24_N7android6NSShot13MorphoHdrShotD1Ev",
+          "demangled": "virtual thunk to android::NSShot::MorphoHdrShot::~MorphoHdrShot()"
+        },
+        {
+          "symbol": "_ZTv0_n24_N7android6NSShot13MorphoHhtShotD0Ev",
+          "demangled": "virtual thunk to android::NSShot::MorphoHhtShot::~MorphoHhtShot()"
+        },
+        {
+          "symbol": "_ZTv0_n24_N7android6NSShot13MorphoHhtShotD1Ev",
+          "demangled": "virtual thunk to android::NSShot::MorphoHhtShot::~MorphoHhtShot()"
+        },
+        {
+          "symbol": "createInstance_MorphoHdrShot",
+          "demangled": "createInstance_MorphoHdrShot"
+        },
+        {
+          "symbol": "createInstance_MorphoHhtShot",
+          "demangled": "createInstance_MorphoHhtShot"
+        }
+      ],
+      "templates, logging and other": [
+        {
+          "symbol": "_ZN7android2spINS_6NSShot13IShotCallbackEEaSERKS3_",
+          "demangled": "android::sp<android::NSShot::IShotCallback>::operator=(android::sp<android::NSShot::IShotCallback> const&)"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIlNS_2spIN5NSCam12IImageBufferEEEEEE10do_compareEPKvS9_",
+          "demangled": "android::SortedVector<android::key_value_pair_t<long, android::sp<NSCam::IImageBuffer> > >::do_compare(void const*, void const*) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIlNS_2spIN5NSCam12IImageBufferEEEEEE10do_destroyEPvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<long, android::sp<NSCam::IImageBuffer> > >::do_destroy(void*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIlNS_2spIN5NSCam12IImageBufferEEEEEE12do_constructEPvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<long, android::sp<NSCam::IImageBuffer> > >::do_construct(void*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIlNS_2spIN5NSCam12IImageBufferEEEEEE15do_move_forwardEPvPKvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<long, android::sp<NSCam::IImageBuffer> > >::do_move_forward(void*, void const*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIlNS_2spIN5NSCam12IImageBufferEEEEEE16do_move_backwardEPvPKvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<long, android::sp<NSCam::IImageBuffer> > >::do_move_backward(void*, void const*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIlNS_2spIN5NSCam12IImageBufferEEEEEE7do_copyEPvPKvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<long, android::sp<NSCam::IImageBuffer> > >::do_copy(void*, void const*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZNK7android12SortedVectorINS_16key_value_pair_tIlNS_2spIN5NSCam12IImageBufferEEEEEE8do_splatEPvPKvm",
+          "demangled": "android::SortedVector<android::key_value_pair_t<long, android::sp<NSCam::IImageBuffer> > >::do_splat(void*, void const*, unsigned long) const"
+        },
+        {
+          "symbol": "_ZTVN7android12SortedVectorINS_16key_value_pair_tIlNS_2spIN5NSCam12IImageBufferEEEEEEE",
+          "demangled": "vtable for android::SortedVector<android::key_value_pair_t<long, android::sp<NSCam::IImageBuffer> > >"
+        },
+        {
+          "symbol": "_ZZ11updateEntryIN5NSCam5MSizeEEvPNS0_9IMetadataEjRKT_E9_xlog_rec",
+          "demangled": "updateEntry<NSCam::MSize>(NSCam::IMetadata*, unsigned int, NSCam::MSize const&)::_xlog_rec"
+        },
+        {
+          "symbol": "_ZZ11updateEntryIhEvPN5NSCam9IMetadataEjRKT_E9_xlog_rec",
+          "demangled": "updateEntry<unsigned char>(NSCam::IMetadata*, unsigned int, unsigned char const&)::_xlog_rec"
+        },
+        {
+          "symbol": "_ZZ11updateEntryIiEvPN5NSCam9IMetadataEjRKT_E9_xlog_rec",
+          "demangled": "updateEntry<int>(NSCam::IMetadata*, unsigned int, int const&)::_xlog_rec"
+        },
+        {
+          "symbol": "_ZZ14tryGetMetadataIN5NSCam5MRectEEiPKNS0_9IMetadataEjRT_E9_xlog_rec",
+          "demangled": "tryGetMetadata<NSCam::MRect>(NSCam::IMetadata const*, unsigned int, NSCam::MRect&)::_xlog_rec"
+        },
+        {
+          "symbol": "_ZZ14tryGetMetadataIN5NSCam5MSizeEEiPKNS0_9IMetadataEjRT_E9_xlog_rec",
+          "demangled": "tryGetMetadata<NSCam::MSize>(NSCam::IMetadata const*, unsigned int, NSCam::MSize&)::_xlog_rec"
+        },
+        {
+          "symbol": "_ZZ14tryGetMetadataIN5NSCam9IMetadata6MemoryEEiPKS1_jRT_E9_xlog_rec",
+          "demangled": "tryGetMetadata<NSCam::IMetadata::Memory>(NSCam::IMetadata const*, unsigned int, NSCam::IMetadata::Memory&)::_xlog_rec"
+        },
+        {
+          "symbol": "_ZZ14tryGetMetadataIN5NSCam9IMetadataEEiPKS1_jRT_E9_xlog_rec",
+          "demangled": "tryGetMetadata<NSCam::IMetadata>(NSCam::IMetadata const*, unsigned int, NSCam::IMetadata&)::_xlog_rec"
+        },
+        {
+          "symbol": "_ZZ14tryGetMetadataIhEiPKN5NSCam9IMetadataEjRT_E9_xlog_rec",
+          "demangled": "tryGetMetadata<unsigned char>(NSCam::IMetadata const*, unsigned int, unsigned char&)::_xlog_rec"
+        },
+        {
+          "symbol": "_ZZ14tryGetMetadataIiEiPKN5NSCam9IMetadataEjRT_E9_xlog_rec",
+          "demangled": "tryGetMetadata<int>(NSCam::IMetadata const*, unsigned int, int&)::_xlog_rec"
+        },
+        {
+          "symbol": "g_hht_anti_shake",
+          "demangled": "g_hht_anti_shake"
+        },
+        {
+          "symbol": "g_hht_luma",
+          "demangled": "g_hht_luma"
+        },
+        {
+          "symbol": "g_hht_num",
+          "demangled": "g_hht_num"
+        },
+        {
+          "symbol": "get_hht_param",
+          "demangled": "get_hht_param"
+        },
+        {
+          "symbol": "map_arr",
+          "demangled": "map_arr"
+        }
+      ],
+      "ZsdVendorShot": [
+        {
+          "symbol": "_ZN7android6NSShot13ZsdVendorShot19updateCaptureParamsEiRNS_6VectorIN6NS3Av314CaptureParam_TEEE",
+          "demangled": "android::NSShot::ZsdVendorShot::updateCaptureParams(int, android::Vector<NS3Av3::CaptureParam_T>&)"
+        },
+        {
+          "symbol": "_ZN7android6NSShot13ZsdVendorShot22applyRawBufferSettingsENS_6VectorIN5NSCam2v116NSLegacyPipeline10SettingSetEEEi",
+          "demangled": "android::NSShot::ZsdVendorShot::applyRawBufferSettings(android::Vector<NSCam::v1::NSLegacyPipeline::SettingSet>, int)"
+        }
+      ]
+    }
+  },
+  "stock_compatibility_approved": false,
+  "phone_installed": false,
+  "pushed": false
+}
