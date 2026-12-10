@@ -1280,8 +1280,8 @@
     },
     {
       "module": "libimageio_plat_drv",
-      "status": "remaining_held_dependency_review",
-      "note": "Missing source /home/ma3axata/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/LOCAL_SRC_FILES; Missing source /home/ma3axata/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/+=",
+      "status": "remaining_build_prepared",
+      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
       "recipes": [
         {
           "module": "libimageio_plat_drv",
@@ -1294,7 +1294,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "protected_dependency_or_source_recipe_review"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libimageio_plat_pipe",

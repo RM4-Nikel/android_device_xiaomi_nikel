@@ -315,6 +315,25 @@
     "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/hdr/mt6797/Platform.cpp"
   ],
   "libimageio.nikel_candidate": [],
+  "libimageio_plat_drv.nikel_candidate": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/cam_dupCmdQMgr.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/cam_path.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/cam_path_pass1.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/cam_path_pass2.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/dip_CmdQMgr.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/dip_path.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/isp_function.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/isp_function_cam.buf_ctrl.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/isp_function_cam.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/isp_function_cam.dmax.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/isp_function_cam.pipechk.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/isp_function_camsv.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/isp_function_dip.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/twin_mgr.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/uni_Mgr.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/crz/crz_drv.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/mdp/mdp_mgr.cpp"
+  ],
   "libimageio_plat_pipe.nikel_candidate": [
     "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/pipe/CamIOPipe/CamIOPipe.cpp",
     "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/pipe/CamsvIOPipe/CamsvIOPipe.cpp",

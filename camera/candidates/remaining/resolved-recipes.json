@@ -1356,7 +1356,7 @@
       "kind": "shared",
       "LOCAL_MODULE": "libimageio_plat_drv",
       "LOCAL_PATH": "${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv",
-      "LOCAL_SRC_FILES": "cam/cam_dupCmdQMgr.cpp cam/cam_path.cpp cam/cam_path_pass1.cpp cam/cam_path_pass2.cpp cam/dip_CmdQMgr.cpp cam/dip_path.cpp cam/isp_function.cpp cam/isp_function_cam.buf_ctrl.cpp cam/isp_function_cam.cpp cam/isp_function_cam.dmax.cpp cam/isp_function_cam.pipechk.cpp cam/isp_function_camsv.cpp cam/isp_function_dip.cpp cam/twin_mgr.cpp cam/uni_Mgr.cpp LOCAL_SRC_FILES += crz/crz_drv.cpp mdp/mdp_mgr.cpp",
+      "LOCAL_SRC_FILES": "cam/cam_dupCmdQMgr.cpp cam/cam_path.cpp cam/cam_path_pass1.cpp cam/cam_path_pass2.cpp cam/dip_CmdQMgr.cpp cam/dip_path.cpp cam/isp_function.cpp cam/isp_function_cam.buf_ctrl.cpp cam/isp_function_cam.cpp cam/isp_function_cam.dmax.cpp cam/isp_function_cam.pipechk.cpp cam/isp_function_camsv.cpp cam/isp_function_dip.cpp cam/twin_mgr.cpp cam/uni_Mgr.cpp crz/crz_drv.cpp mdp/mdp_mgr.cpp",
       "LOCAL_C_INCLUDES": "${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/common/include ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/include ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/gralloc_extra/include ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/ext/include ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/acdk ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/imageio ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/inc ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/imageio ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/include/mt6797 ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/ ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/include ${ALPS_ROOT}/vendor/mediatek/proprietary/kernel/include ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/ldvt/mt6797/include ${ALPS_ROOT}/system/core/include",
       "LOCAL_CFLAGS": "-DMTK_CAMERA_IP_BASE -DMTK_CAMERA_IP_BASE -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0   -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3 -DMTKCAM_LOGENABLE_DEFAULT=1",
       "LOCAL_CPPFLAGS": "",
@@ -1384,16 +1384,15 @@
       "${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/isp_function_dip.cpp",
       "${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/twin_mgr.cpp",
       "${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/cam/uni_Mgr.cpp",
-      "${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/LOCAL_SRC_FILES",
-      "${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/+=",
       "${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/crz/crz_drv.cpp",
       "${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/mdp/mdp_mgr.cpp"
     ],
-    "issues": [
-      "Missing source ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/LOCAL_SRC_FILES",
-      "Missing source ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/+="
+    "issues": [],
+    "build_enabled": true,
+    "recipe_corrections": [
+      "Remove literal LOCAL_SRC_FILES += tokens swallowed by upstream trailing continuation after cam/uni_Mgr.cpp; retain the real crz/crz_drv.cpp unit."
     ],
-    "build_enabled": false
+    "missing_link_dependencies": []
   },
   {
     "module": "libimageio_plat_pipe",
