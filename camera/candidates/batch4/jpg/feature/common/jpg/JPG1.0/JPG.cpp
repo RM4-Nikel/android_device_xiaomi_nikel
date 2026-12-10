@@ -62,6 +62,7 @@
 #define LOG_TAG "MtkCam/JPG"
 //
 #include "JPG.h"
+#include "JpegBlobBounds.h"
 #include "include/SDK_JPG.h"
 #include <exif/IBaseCamExif.h>
 #include <exif/StdExif.h>
@@ -255,17 +256,23 @@ SDKcreateJpegImg(IImageBuffer* JPGSrcImgBuffer, IImageBuffer* JPGDstImgBuffer, E
 
     CAM_LOGD("[%s] create exif - : exifSize = %d thumbnailMaxSize = %d",__FUNCTION__,exifSize,thumbnailMaxSize);
 
-    int outputsize = jpegBuf->getBitstreamSize() + thumbBuf->getBitstreamSize() + exifSize;
+    const MINT32 destinationSize = JPGDstImgBuffer->getImgSize().w;
+    const size_t mainSize = jpegBuf->getBitstreamSize();
+    const size_t thumbSize = thumbBuf->getBitstreamSize();
     MINT8 *pJpegBuf = (MINT8 *)JPGDstImgBuffer->getBufVA(0);//(MINT8 *)tempJpegBuf->getBufVA(0);
 
     // out buffer
-    size_t const jpegBufSize = jpegBuf->getBitstreamSize()+ exifSize;
     size_t jpegsize_final    = 0;
 
-    CAM_LOGD("[%s] integrate JPG +, needOutputSize(%d), dstImgbufSize(%d)",__FUNCTION__, outputsize, JPGDstImgBuffer->getImgSize().w);
-    if(outputsize > JPGDstImgBuffer->getImgSize().w)
+    // The JPEG payload must leave the camera3 footer intact. Subtract
+    // available space before adding lengths, so malformed sizes cannot wrap.
+    if (destinationSize <= 0 || !nikelJpegBlobFits(
+            static_cast<size_t>(destinationSize), sizeof(camera3_jpeg_blob),
+            static_cast<size_t>(exifSize), thumbSize, mainSize))
     {
-        ALOGE("[%s] Destination Buffer size is too small! needOut,dst=(%d,%d) \n",__FUNCTION__, outputsize, JPGDstImgBuffer->getImgSize().w);
+        ALOGE("[%s] Destination JPEG blob too small: capacity=%d exif=%zu thumb=%zu main=%zu",
+                __FUNCTION__, destinationSize, static_cast<size_t>(exifSize),
+                thumbSize, mainSize);
 
         delete [] pExifBuf;
 
