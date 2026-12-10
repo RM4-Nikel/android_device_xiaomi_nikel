@@ -1342,7 +1342,7 @@ MRESULT PDMgr::GetVersionOfPdafLibrary(SPDLibVersion_t &tOutSWVer)
 
     if( m_bEnPDBufThd)
     {
-        if (m_profile.BufType & EPDBuf_Type_Open_MSK)
+        if (nikelPdIsOpen(m_profile.BufType))
         {
             //set calibration to PD open core.
             ret = m_pPDBufMgrOpen->GetVersionOfPdafLibrary( tOutSWVer);
@@ -1373,7 +1373,7 @@ MRESULT PDMgr::setPDCaliData( MVOID *ptrInCaliData, MINT32 &i4OutInfoSz, MINT32 
     {
         if (m_profile.BufType != EPDBuf_NotDef)
         {
-            if(m_profile.BufType & EPDBuf_Type_Open_MSK)
+            if(nikelPdIsOpen(m_profile.BufType))
                 ret = SetCaliData2PDOpenCore( ptrInCaliData, 10, m_i4PDInfo2HybirdAF);
             else
                 ret = SetCaliData2PDCore( ptrInCaliData, 10, m_i4PDInfo2HybirdAF);
@@ -1422,7 +1422,7 @@ MRESULT PDMgr::postToPDTask( SPDInputData_t *ptrInputData)
                 {
                     m_lrbuf = PDConvert(ptrInputData->databuf_virtAddr, ptrInputData->databuf_size, ptrInputData->databuf_stride);
                 }
-                else if (m_profile.BufType & EPDBuf_Type_Open_MSK)
+                else if (nikelPdIsOpen(m_profile.BufType))
                 {
                     m_databuf_size   = ptrInputData->databuf_size;
                     m_databuf_stride = ptrInputData->databuf_stride;
@@ -1471,7 +1471,7 @@ MRESULT PDMgr::postToPDTask( SPDInputData_t *ptrInputData)
                 }
 
                 //(4) do pdextract
-                if (!(m_profile.BufType & EPDBuf_Type_Open_MSK))
+                if (!(nikelPdIsOpen(m_profile.BufType)))
                 {
                     PD_EXTRACT_INPUT_T a_sPDInput;
 
