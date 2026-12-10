@@ -9,8 +9,8 @@ saved working library. The regression is STA_BYTE 0x118/8 bpp and JPEG 0x115.
 No camera buffer is allocated by the probe; heap lifecycle needs camera tests.
 
 stock-format/ImageFormat.h is a scoped view of the existing ALPS header with
-Nikel's wire IDs. It is force-included only for libcam_utils, feature_utils and
-JPEG effect. The shared HAL header and protected B6 providers remain unchanged.
+Nikel's wire IDs. It is force-included only by explicitly opted-in candidate recipes; inspect
+compiler dependency files to confirm that each selected ABI uses this view. The shared HAL header and protected B6 providers remain unchanged.
 ALPS-only unpacked Bayer/RGB48 helpers are not registered as stock formats;
 their non-wire private constants do not advertise new hardware support.
 Review numeric IDs for future source modules before promotion: export matching
