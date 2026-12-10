@@ -1,0 +1,158 @@
+{
+  "date": "2026-12-11",
+  "commits": [
+    "f190e9e",
+    "1134f5d",
+    "7218048"
+  ],
+  "build_abis": [
+    "ARM32",
+    "ARM64"
+  ],
+  "native_capture": "main camera ARM32",
+  "results": [
+    {
+      "mode": "hht",
+      "camera": 0,
+      "run": "hht-0-1796940449241",
+      "bytes": 528763,
+      "ok": true,
+      "elapsed_ms": 6484,
+      "decoded_size": [
+        2560,
+        1920
+      ],
+      "sha256": "ab6619d0e8d8c1b261ce82161f44b67ea265210f9a23f652fc688d2545195721"
+    },
+    {
+      "mode": "mfll",
+      "camera": 0,
+      "run": "mfll-0-1796940474793",
+      "bytes": 689022,
+      "ok": true,
+      "elapsed_ms": 8851,
+      "decoded_size": [
+        2560,
+        1920
+      ],
+      "sha256": "8c2d6179fc4b8f2964842f169d3e46555360e872f8276f9a837ca4fab58c1f79"
+    },
+    {
+      "mode": "hdr",
+      "camera": 0,
+      "run": "hdr-0-1796940014918",
+      "ok": false,
+      "stage": "camera_error_100",
+      "elapsed_ms": 7552
+    },
+    {
+      "mode": "hdr",
+      "camera": 0,
+      "run": "hdr-0-1796940212498",
+      "bytes": 697563,
+      "ok": true,
+      "elapsed_ms": 8577,
+      "decoded_size": [
+        2560,
+        1920
+      ],
+      "sha256": "51eaaeeb846091e07f6264994cfe019b7b36b25ce2954c777d9bc8bd00864b8c"
+    },
+    {
+      "mode": "hdr",
+      "camera": 0,
+      "run": "hdr-0-1796940374038",
+      "bytes": 702072,
+      "ok": true,
+      "elapsed_ms": 7563,
+      "decoded_size": [
+        2560,
+        1920
+      ],
+      "sha256": "caf4fa85e2dfe1564af0eb728481aca31bffecfb2500793322823103f451eab0"
+    },
+    {
+      "mode": "hdr-zsd",
+      "camera": 0,
+      "run": "hdr-zsd-0-1796940407999",
+      "bytes": 709075,
+      "ok": true,
+      "elapsed_ms": 9065,
+      "decoded_size": [
+        2560,
+        1920
+      ],
+      "sha256": "1ca00920efa3472734e4b6ce977977fd790eda467a1d21240c84894bd075f4a3"
+    }
+  ],
+  "ordinary_camera_controls": [
+    {
+      "file": "IMG_20261211_000829.jpg",
+      "bytes": 1150046,
+      "size": [
+        1920,
+        2560
+      ]
+    },
+    {
+      "file": "IMG_20261211_000846.jpg",
+      "bytes": 1122140,
+      "size": [
+        2560,
+        1920
+      ]
+    }
+  ],
+  "isolated_loader": [
+    {
+      "abi": "lib",
+      "module": "libcam.camadapter",
+      "result": "OK 1"
+    },
+    {
+      "abi": "lib",
+      "module": "libcam.legacypipeline",
+      "result": "OK 1"
+    },
+    {
+      "abi": "lib64",
+      "module": "libcam.camadapter",
+      "result": "OK 1"
+    },
+    {
+      "abi": "lib64",
+      "module": "libcam.legacypipeline",
+      "result": "OK 1"
+    }
+  ],
+  "baseline_sequential_loader": "also fails after OK 1; same helper sequence",
+  "protected_stock_files_unchanged": 12,
+  "media_pid_after_controls": "14822",
+  "selinux": "Enforcing",
+  "system_mount": [
+    "/dev/block/mmcblk0p27 on /system type ext4 (ro,seclabel,relatime,data=ordered)"
+  ],
+  "mfll_force_restored": true,
+  "installed": [
+    {
+      "abi": "lib",
+      "module": "libcam.camadapter",
+      "sha256": "1d38b69331751dd0eb9f54b6736bb0537697cc83bed2573d459f682c441c1a2a"
+    },
+    {
+      "abi": "lib",
+      "module": "libcam.legacypipeline",
+      "sha256": "2b9fd6a82bf799abb42de2b68bbca41c3271ac57ff3eba9b8833cd9b632791a9"
+    },
+    {
+      "abi": "lib64",
+      "module": "libcam.camadapter",
+      "sha256": "709e6c5a308f464cd06d099966c4a38c7e792a9a531ea41e684b341b78fbecda"
+    },
+    {
+      "abi": "lib64",
+      "module": "libcam.legacypipeline",
+      "sha256": "5c173a35c73fb8f8d8b91f376c867994c65351da7708428bac1324e4f9df11b6"
+    }
+  ]
+}
