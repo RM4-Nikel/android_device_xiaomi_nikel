@@ -49,7 +49,7 @@
 //#include "mtkcam/hal/IHal3A.h" //move to autorama_hal.h
 #include <math.h>
 using namespace android;
-using namespace MtkCamUtils;
+// Nikel: obsolete MtkCamUtils namespace is not used by this client.
 //using namespace NS3A; //move to autorama_hal.h
 using namespace NSCam;
 //
