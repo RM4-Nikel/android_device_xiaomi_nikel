@@ -3,6 +3,7 @@ NIKEL_REMAINING_PATH := $(NIKEL_CAMERA_CANDIDATE_PATH)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.default
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -19,6 +20,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.flowControl
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -35,6 +37,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.buffer
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -51,6 +54,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -67,6 +71,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -83,6 +88,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.testshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -99,6 +105,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.normalshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -115,6 +122,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.zsdshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -131,6 +139,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.zsdvendorshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -147,6 +156,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.vendorshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -163,6 +173,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.continuousshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -179,6 +190,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.facebeautyshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -195,6 +207,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.hdrshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -211,6 +224,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.engshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -227,6 +241,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.stereoshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -243,6 +258,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.vssshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -259,6 +275,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.utils.exifjpeg
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -275,6 +292,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.state
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -291,6 +309,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libsched
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -307,6 +326,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.client.camclient.generic
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -323,6 +343,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.extimgproc
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -339,6 +360,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.client.camclient.previewfeature
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -355,6 +377,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.client.camclient.featurebase.companorama
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -371,6 +394,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.client.camclient.previewcallback
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -387,6 +411,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.client.displayclient
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -403,6 +428,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.client.camclient.record.common
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -419,6 +445,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.client.camclient.record.platform
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -435,6 +462,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.client.camclient.fd
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -452,6 +480,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.client.camclient.asd
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -469,6 +498,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.client.camclient.ot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -486,6 +516,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.iopipe.postproc
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -502,6 +533,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.iopipe.camio
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -518,6 +550,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.iopipe.simager
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -534,6 +567,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam1_utils
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -550,6 +584,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam.utils.platform
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -566,6 +601,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcam3_pipeline.fdNode
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -582,6 +618,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libcamdrv_tuning
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -598,6 +635,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libfeature.fdft
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -615,6 +653,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libfeature.gesture
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -632,6 +671,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libfeature.asd
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -649,6 +689,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := nikel.remaining.archive.libfeature.hrd
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -666,6 +707,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := libcam.camadapter.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -685,6 +727,7 @@ include $(BUILD_SHARED_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := libcam.camshot.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -704,6 +747,7 @@ include $(BUILD_SHARED_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := libcam.client.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -723,6 +767,7 @@ include $(BUILD_SHARED_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := libcam.iopipe.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -742,6 +787,7 @@ include $(BUILD_SHARED_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := libcam.jni.lomohaljni.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -761,6 +807,7 @@ include $(BUILD_SHARED_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := libcam.legacypipeline.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -780,6 +827,7 @@ include $(BUILD_SHARED_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := libcam.utils.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -799,6 +847,7 @@ include $(BUILD_SHARED_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := libcam.vhdr.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -818,6 +867,7 @@ include $(BUILD_SHARED_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := libcam3_hwnode.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -837,6 +887,7 @@ include $(BUILD_SHARED_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := libcam3_hwpipeline.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -856,6 +907,7 @@ include $(BUILD_SHARED_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := libcamdrv_isp.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -875,6 +927,7 @@ include $(BUILD_SHARED_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := libcamdrv_tuning_mgr.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -894,6 +947,7 @@ include $(BUILD_SHARED_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := libcamdrv_twin.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -913,6 +967,7 @@ include $(BUILD_SHARED_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := libeffecthal.cfb.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -932,6 +987,7 @@ include $(BUILD_SHARED_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := libfeature.face.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -951,6 +1007,7 @@ include $(BUILD_SHARED_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := libhdrproc.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -970,6 +1027,7 @@ include $(BUILD_SHARED_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := libimageio.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -989,6 +1047,7 @@ include $(BUILD_SHARED_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := libimageio_plat_drv.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -1008,6 +1067,7 @@ include $(BUILD_SHARED_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk
 LOCAL_MODULE := libimageio_plat_pipe.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
