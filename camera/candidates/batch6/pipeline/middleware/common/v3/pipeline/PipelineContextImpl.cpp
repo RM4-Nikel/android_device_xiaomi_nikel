@@ -2204,3 +2204,17 @@ dump(IOMap const& rIomap)
 /******************************************************************************
  *
  ******************************************************************************/
+
+// Stock Nikel exposes these overrides on DefaultDispatcher. Preserve the ALPS
+// flush lock/state implementation while retaining the stock exported methods.
+MVOID
+NSCam::v3::NSPipelineContext::DefaultDispatcher::beginFlush()
+{
+    DispatcherBase::beginFlush();
+}
+
+MVOID
+NSCam::v3::NSPipelineContext::DefaultDispatcher::endFlush()
+{
+    DispatcherBase::endFlush();
+}

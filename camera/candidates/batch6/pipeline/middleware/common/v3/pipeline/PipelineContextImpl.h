@@ -406,6 +406,9 @@ public:
     static
     sp<DefaultDispatcher>           create() { return new DefaultDispatcher(); }
 
+    virtual MVOID                   beginFlush() override;
+    virtual MVOID                   endFlush() override;
+
 public:
     virtual MVOID                   onDispatchFrame(
                                         android::sp<IPipelineFrame> const& pFrame,

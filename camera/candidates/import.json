@@ -1408,7 +1408,9 @@
   {
     "source": "middleware/common/v3/pipeline/PipelineContextImpl.cpp",
     "destination": "camera/candidates/batch6/pipeline/middleware/common/v3/pipeline/PipelineContextImpl.cpp",
-    "sha256": "a41d8e353ceb944a6f747a339af2d8ae105dd192bf13b5d6952c6d0171e06699"
+    "sha256": "a41d8e353ceb944a6f747a339af2d8ae105dd192bf13b5d6952c6d0171e06699",
+    "adapted_sha256": "e764bcae009192e6c2b5a298272ff17515ffd3750cfe71942e2a9af0bb22f6f6",
+    "adaptation": "Restore stock DefaultDispatcher beginFlush/endFlush exports via real DispatcherBase lock and flush state implementation; no new fields or external signature change."
   },
   {
     "source": "middleware/common/v3/pipeline/PipelineFrameNodeMapControlImp.cpp",
@@ -1418,7 +1420,9 @@
   {
     "source": "middleware/common/v3/pipeline/PipelineContextImpl.h",
     "destination": "camera/candidates/batch6/pipeline/middleware/common/v3/pipeline/PipelineContextImpl.h",
-    "sha256": "042d349f7b6bdb2b391900177931b530ee6aa4b2374e2c65036cafb78333ac07"
+    "sha256": "042d349f7b6bdb2b391900177931b530ee6aa4b2374e2c65036cafb78333ac07",
+    "adapted_sha256": "367dd6e7221cdc839d08843a4d5d7d9e2446f4ecbacdcf1fc728d63e5dcac53e",
+    "adaptation": "Restore stock DefaultDispatcher beginFlush/endFlush exports via real DispatcherBase lock and flush state implementation; no new fields or external signature change."
   },
   {
     "source": "middleware/common/v3/pipeline/PipelineBufferSetFrameControlImp.h",
