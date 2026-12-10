@@ -175,7 +175,14 @@ setShotMode(uint32_t const u4ShotMode, const IState::ENState nextState, String8 
     mIsExtCallback = !(
             (mu4ShotMode == eShotMode_NormalShot) ||
             (mu4ShotMode == eShotMode_ZsdShot)    ||
-            (mu4ShotMode == eShotMode_VideoSnapShot)
+            (mu4ShotMode == eShotMode_VideoSnapShot) ||
+            // Single-result modes must deliver a standard API1 JPEG to CM13.
+            // The engineer application retains its explicit MTK callback path.
+            (mu4ShotMode == eShotMode_HdrShot) ||
+            (mu4ShotMode == eShotMode_ZsdHdrShot) ||
+            (mu4ShotMode == eShotMode_MfllShot) ||
+            (mu4ShotMode == eShotMode_ZsdMfllShot) ||
+            (mu4ShotMode == 0x18) // stock Nikel ZSD HHT
             );
     return;
 }
