@@ -476,3 +476,5 @@ The opt-in source camadapter now connects Morpho HDR/HHT in the main factory, in
 Morpho callback/retry follow-up: late and duplicate results are serialized against encoding, selector returns happen outside internal locks, failed captures release future state, and P1/partial-P2 metadata are retained. Both ABIs build; actual-body host stress/retry/JPEG checks pass. No phone test. [Report](validation/2026-12-10-morpho-callbacks.md).
 
 Full camera candidate pass: 47 modules / 94 ARM+ARM64 shared objects built; all 59 inventory names audited. Stock rollback and gated canonical copies prepared offline. Eleven protected/binary-only names remain stock; private/virtual/NVRAM and paired-ImageIO holds remain explicit. No phone installation. [Complete inventory and trial order](validation/2026-12-10-camera-all.md).
+
+Phone trial 1 passed for source libcamdrv_imem + libcam1_utils: rear/front photo/video workflow and repeated camera opens work on the 32-bit camera service; ARM64 dlopen passes. Actual-phone rollback preserved; no ZIP/product promotion. [Report](validation/2026-12-10-camera-pair1.md).

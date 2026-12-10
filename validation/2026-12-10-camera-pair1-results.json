@@ -1,0 +1,73 @@
+{
+  "serial": "6TAYU8MFORLRCYMJ",
+  "remote": "/data/local/tmp/imem-cam1utils-20261210T150935Z",
+  "files": [
+    {
+      "abi": "lib",
+      "module": "libcamdrv_imem",
+      "system": "/system/lib/libcamdrv_imem.so",
+      "backup_sha256": "987bb51267f212727656e35b833c5c877e034f17ae4b516232c59a2a279ab79d",
+      "candidate_sha256": "c4df430399b08543325ecfc9c5d3f9a156b2844535e774a6e2b0225483474b69"
+    },
+    {
+      "abi": "lib",
+      "module": "libcam1_utils",
+      "system": "/system/lib/libcam1_utils.so",
+      "backup_sha256": "11e314c8dea281ba4dc31b1d8ec1ed02436a50f4c3b6e853bdb0b34a54e3dbb0",
+      "candidate_sha256": "c78e2d439e07a448ea9783cb28b395cc59b8d6929737c54e75a6f78f65218c66"
+    },
+    {
+      "abi": "lib64",
+      "module": "libcamdrv_imem",
+      "system": "/system/lib64/libcamdrv_imem.so",
+      "backup_sha256": "e3f9ab9bb74f4b542aa520b1fd27491f7caecf0d94f2f3ab296e3335dc505c5e",
+      "candidate_sha256": "c3d22bbf067bf701e26ffa8939168d03a92764800572015437161d00490480fd"
+    },
+    {
+      "abi": "lib64",
+      "module": "libcam1_utils",
+      "system": "/system/lib64/libcam1_utils.so",
+      "backup_sha256": "2b10d9231c7c8fa70ae17c58d854b2e57cac510d9953c4d2126c1d207832fbd0",
+      "candidate_sha256": "8d23896597685762b616558ed2714296248c106bab924c23b4c02031cd1837ce"
+    }
+  ],
+  "installed": true,
+  "boot_completed_after_install": true,
+  "user_confirmation": "Both cameras, photos and video save/playback passed as reported by user.",
+  "mediaserver_pid_after_trial": "353",
+  "fatal_linker_matches": 0,
+  "allocator_error_matches": 0,
+  "dlopen_arm64": "pass",
+  "phone_side_logger": "did_not_persist; ring buffer collected instead",
+  "trial_result": "pair_passed_camera32_arm64_load_only",
+  "preview_stress": [
+    {
+      "cycle": 1,
+      "returncode": 0,
+      "activity_ok": true
+    },
+    {
+      "cycle": 2,
+      "returncode": 0,
+      "activity_ok": true
+    },
+    {
+      "cycle": 3,
+      "returncode": 0,
+      "activity_ok": true
+    }
+  ],
+  "live_critical_matches": [
+    "12-10 17:16:02.929  3541  3562 E WVMExtractor: Failed to open libwvm.so: dlopen failed: library \"libwvm.so\" not found",
+    "12-10 17:16:12.156  3683  3704 E WVMExtractor: Failed to open libwvm.so: dlopen failed: library \"libwvm.so\" not found"
+  ],
+  "live_allocator_errors": [],
+  "mediaserver_pid_after_stress": "353",
+  "optional_wvm_loader_messages": [
+    "12-10 17:16:02.929  3541  3562 E WVMExtractor: Failed to open libwvm.so: dlopen failed: library \"libwvm.so\" not found",
+    "12-10 17:16:12.156  3683  3704 E WVMExtractor: Failed to open libwvm.so: dlopen failed: library \"libwvm.so\" not found"
+  ],
+  "camera_fatal_linker_matches": [],
+  "scope_note": "Camera path is 32-bit; ARM64 checked by dlopen only. Two optional WVMExtractor loader messages kept separately; no WVM file was changed.",
+  "local_evidence_directory": "/home/ma3axata/\u0414\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b/ChatGPT/Andoid RN4 MTK Nikel/phone-tests/imem-cam1utils-20261210T150935Z"
+}

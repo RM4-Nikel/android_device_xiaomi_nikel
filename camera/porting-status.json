@@ -857,8 +857,8 @@
     },
     {
       "module": "libcam1_utils",
-      "status": "built_static_compatible",
-      "note": "Both ABIs build; required imports, stock exports and resolved non-Android virtual tables match. No runtime test.",
+      "status": "phone_checked_pair1_camera32_arm64_dlopen_only",
+      "note": "Installed together on Nikel; user rear/front photo/video tests and three preview reopen cycles pass; media PID stable. ARM64 dlopen only. Actual-phone rollback saved; no product/ZIP promotion.",
       "recipes": [
         {
           "module": "libcam1_utils",
@@ -902,7 +902,8 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
-      }
+      },
+      "phone_trial": "validation/2026-12-10-camera-pair1.md"
     },
     {
       "module": "libcam3_app",
@@ -1266,8 +1267,8 @@
     },
     {
       "module": "libcamdrv_imem",
-      "status": "built_static_compatible",
-      "note": "Both ABIs build; required imports/dependencies and resolved stock virtual tables match. No phone test.",
+      "status": "phone_checked_pair1_camera32_arm64_dlopen_only",
+      "note": "Installed together on Nikel; user rear/front photo/video tests and three preview reopen cycles pass; media PID stable. ARM64 dlopen only. Actual-phone rollback saved; no product/ZIP promotion.",
       "recipes": [
         {
           "module": "libcamdrv_imem",
@@ -1287,7 +1288,8 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
-      }
+      },
+      "phone_trial": "validation/2026-12-10-camera-pair1.md"
     },
     {
       "module": "libcamdrv_isp",
