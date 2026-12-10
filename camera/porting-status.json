@@ -1157,8 +1157,8 @@
     },
     {
       "module": "libfeature_cfb",
-      "status": "batch_5_preparation",
-      "note": "Separate dual-ABI source candidates; stock algorithm/customization/NVRAM retained. No production selection.",
+      "status": "built_both_abi_static_checked",
+      "note": "Exact stock export sets and inspected virtual tables match; required imports/dependencies resolve. Stock camalgo/customization retained; private face-beauty structures, buffer behavior and runtime remain untested.",
       "recipes": [
         {
           "module": "libfeature_cfb",
@@ -1171,12 +1171,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "facebeauty_algorithm_structure_and_buffer_review"
     },
     {
       "module": "libfeature_eis",
-      "status": "batch_5_preparation",
-      "note": "Separate dual-ABI source candidates; stock algorithm/customization/NVRAM retained. No production selection.",
+      "status": "built_both_abi_pending_calibration_and_hidden_method_review",
+      "note": "Exact stock export sets; required imports/dependencies resolve. ARM64 hidden EIS methods/callback signatures differ. Candidate omits GIS shared-cache and persistent NVRAM writeback; stock calibration reads retained, layout and ISP callback behavior unverified.",
       "recipes": [
         {
           "module": "libfeature_eis",
@@ -1189,12 +1189,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "gis_nvram_layout_isp_callback_and_hidden_method_audit"
     },
     {
       "module": "libfeature_vfb",
-      "status": "batch_5_preparation",
-      "note": "Separate dual-ABI source candidates; stock algorithm/customization/NVRAM retained. No production selection.",
+      "status": "built_both_abi_pending_hidden_method_review",
+      "note": "Exact stock export sets; required imports/dependencies resolve. ARM64 halVFBTmp hidden slot instruction signature differs with equal table size. Stock camalgo/customization retained; private structures and runtime untested.",
       "recipes": [
         {
           "module": "libfeature_vfb",
@@ -1207,7 +1207,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "hidden_method_and_video_facebeauty_layout_review"
     },
     {
       "module": "libfeatureio.featurefactory",

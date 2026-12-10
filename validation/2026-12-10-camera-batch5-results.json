@@ -1,0 +1,1995 @@
+{
+  "scope": "Offline inspection only, no runtime approval",
+  "results": [
+    {
+      "module": "libfeature_eis",
+      "abi": "lib",
+      "status": "static_checked",
+      "sha256": "044893f9d8b22044ef3dd6c486aff01296ff2e8fdc952cfc3d65e5ed602ad70d",
+      "needed": [
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libstdc++.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so",
+        "libcamalgo.so",
+        "libcam_utils.so",
+        "libcam.iopipe.so",
+        "libcam.halsensor.so",
+        "libcam.utils.sensorlistener.so",
+        "libcam.hal3a.v3.nvram.so",
+        "libnvram.so",
+        "libcameracustom.so"
+      ],
+      "missing_consumer_imports": [],
+      "unresolved_imports": [],
+      "missing_dependencies": [],
+      "missing_stock_exports": [],
+      "extra_exports": [],
+      "virtual_tables": {
+        "_ZTV6EisHal": {
+          "stock": {
+            "bytes": 136,
+            "slots": [
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL"
+            ]
+          },
+          "candidate": {
+            "bytes": 136,
+            "slots": [
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV9EisDrvImp": {
+          "stock": {
+            "bytes": 112,
+            "slots": [
+              "_ZN9EisDrvImpD1Ev",
+              "_ZN9EisDrvImpD0Ev",
+              "_ZN9EisDrvImp15DestroyInstanceEv",
+              "_ZN9EisDrvImp4InitEv",
+              "_ZN9EisDrvImp6UninitEv",
+              "_ZN9EisDrvImp12ConfigEisRegERK17EIS_SCENARIO_ENUMRKj",
+              "_ZN9EisDrvImp9ConfigFeoEv",
+              "_ZN9EisDrvImp9EnableEisERKi",
+              "_ZN9EisDrvImp18SetEisoThreadStateE12EIS_SW_STATE",
+              "_ZN9EisDrvImp13SetFirstFrameERKj",
+              "_ZN9EisDrvImp13SetFeBlockNumERKjS1_S1_",
+              "_ZN9EisDrvImp17GetFirstFrameInfoEv",
+              "_ZN9EisDrvImp13Get2PixelModeEv",
+              "_ZN9EisDrvImp15GetEisInputSizeEPjS0_",
+              "_ZN9EisDrvImp10GetEisDivHEv",
+              "_ZN9EisDrvImp10GetEisDivVEv",
+              "_ZN9EisDrvImp11GetEisMbNumEv",
+              "_ZN9EisDrvImp13GetFeoRegInfoEP9FEO_COFIG",
+              "_ZN9EisDrvImp17GetEisSupportInfoERKj",
+              "_ZN9EisDrvImp17GetTsForAlgoDebugEv",
+              "_ZN9EisDrvImp13GetRegSettingEPv",
+              "_ZN9EisDrvImp17GetEisHwStatisticEP20EIS_STATISTIC_STRUCTRKx",
+              "_ZN9EisDrvImp17GetEisHwStatisticEiP20EIS_STATISTIC_STRUCT",
+              "_ZN9EisDrvImp15GetFeoStatisticEP8FEO_STAT",
+              "_ZN9EisDrvImp11FlushMemoryERK12EIS_DMA_ENUMRK14EIS_FLUSH_ENUM",
+              "_ZN9EisDrvImp7DumpRegERK13EIS_PASS_ENUM"
+            ]
+          },
+          "candidate": {
+            "bytes": 112,
+            "slots": [
+              "_ZN9EisDrvImpD1Ev",
+              "_ZN9EisDrvImpD0Ev",
+              "_ZN9EisDrvImp15DestroyInstanceEv",
+              "_ZN9EisDrvImp4InitEv",
+              "_ZN9EisDrvImp6UninitEv",
+              "_ZN9EisDrvImp12ConfigEisRegERK17EIS_SCENARIO_ENUMRKj",
+              "_ZN9EisDrvImp9ConfigFeoEv",
+              "_ZN9EisDrvImp9EnableEisERKi",
+              "_ZN9EisDrvImp18SetEisoThreadStateE12EIS_SW_STATE",
+              "_ZN9EisDrvImp13SetFirstFrameERKj",
+              "_ZN9EisDrvImp13SetFeBlockNumERKjS1_S1_",
+              "_ZN9EisDrvImp17GetFirstFrameInfoEv",
+              "_ZN9EisDrvImp13Get2PixelModeEv",
+              "_ZN9EisDrvImp15GetEisInputSizeEPjS0_",
+              "_ZN9EisDrvImp10GetEisDivHEv",
+              "_ZN9EisDrvImp10GetEisDivVEv",
+              "_ZN9EisDrvImp11GetEisMbNumEv",
+              "_ZN9EisDrvImp13GetFeoRegInfoEP9FEO_COFIG",
+              "_ZN9EisDrvImp17GetEisSupportInfoERKj",
+              "_ZN9EisDrvImp17GetTsForAlgoDebugEv",
+              "_ZN9EisDrvImp13GetRegSettingEPv",
+              "_ZN9EisDrvImp17GetEisHwStatisticEP20EIS_STATISTIC_STRUCTRKx",
+              "_ZN9EisDrvImp17GetEisHwStatisticEiP20EIS_STATISTIC_STRUCT",
+              "_ZN9EisDrvImp15GetFeoStatisticEP8FEO_STAT",
+              "_ZN9EisDrvImp11FlushMemoryERK12EIS_DMA_ENUMRK14EIS_FLUSH_ENUM",
+              "_ZN9EisDrvImp7DumpRegERK13EIS_PASS_ENUM"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV20TuningNotifyImp_SGG2": {
+          "stock": {
+            "bytes": 24,
+            "slots": [
+              "_ZN20TuningNotifyImp_SGG2D1Ev",
+              "_ZN20TuningNotifyImp_SGG2D0Ev",
+              "INLINE:01487844",
+              "_ZN20TuningNotifyImp_SGG214p1TuningNotifyEPvS0_"
+            ]
+          },
+          "candidate": {
+            "bytes": 24,
+            "slots": [
+              "_ZN20TuningNotifyImp_SGG2D1Ev",
+              "_ZN20TuningNotifyImp_SGG2D0Ev",
+              "INLINE:01487844",
+              "_ZN20TuningNotifyImp_SGG214p1TuningNotifyEPvS0_"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV9EisHalObjILj1EE": {
+          "stock": {
+            "bytes": 136,
+            "slots": [
+              "_ZN9EisHalImp15DestroyInstanceEPKc",
+              "_ZN9EisHalImp4InitEv",
+              "_ZN9EisHalImp6UninitEv",
+              "_ZN9EisHalImp9ConfigEisERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp17ConfigCalibrationERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGxx",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMRKN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp18AbortP2CalibrationEv",
+              "_ZN9EisHalImp16ForcedDoEisPass2Ev",
+              "_ZN9EisHalImp13DoCalibrationERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGxx",
+              "_ZN9EisHalImp17SetEisPlusGpuInfoEPiS0_",
+              "_ZN9EisHalImp12SetEisP2UserEPKc",
+              "_ZN9EisHalImp12GetEisResultERjS0_S0_S0_S0_S0_RiS1_S0_",
+              "_ZN9EisHalImp16GetEisPlusResultEP27EIS_PLUS_RESULT_INFO_STRUCT",
+              "_ZN9EisHalImp9GetEisGmvERiS0_PjS1_",
+              "_ZN9EisHalImp13GetFeoRegInfoEP7FEO_REG",
+              "_ZN9EisHalImp17GetEisPlusGpuInfoEP12EIS_PLUS_GPU",
+              "_ZN9EisHalImp17GetEisSupportInfoERKj",
+              "_ZN9EisHalImp19GetEisPlusCropRatioEv",
+              "_ZN9EisHalImp14GetEisInfoAtP2EPKcP13EIS_P1_RESULTRKxi",
+              "_ZN9EisHalImp11FlushMemoryERK12EIS_DMA_ENUMRK14EIS_FLUSH_ENUM",
+              "_ZN9EisHalImp11SendCommandE7EIS_CMDiii",
+              "_ZN9EisHalImp9GetBufEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp9NotifyEisERN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp9NotifyEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp15GetEisStatisticEP20EIS_STATISTIC_STRUCT",
+              "_ZN9EisHalImp15GetEisInputSizeEPjS0_",
+              "_ZN9EisHalImp10GetEisDivHEv",
+              "_ZN9EisHalImp10GetEisDivVEv",
+              "_ZN9EisHalImp12QueryMinSizeEiN5NSCam5MSizeES1_",
+              "INLINE:054b10b5",
+              "INLINE:10b50446"
+            ]
+          },
+          "candidate": {
+            "bytes": 136,
+            "slots": [
+              "_ZN9EisHalImp15DestroyInstanceEPKc",
+              "_ZN9EisHalImp4InitEv",
+              "_ZN9EisHalImp6UninitEv",
+              "_ZN9EisHalImp9ConfigEisERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp17ConfigCalibrationERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGxx",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMRKN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp18AbortP2CalibrationEv",
+              "_ZN9EisHalImp16ForcedDoEisPass2Ev",
+              "_ZN9EisHalImp13DoCalibrationERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGxx",
+              "_ZN9EisHalImp17SetEisPlusGpuInfoEPiS0_",
+              "_ZN9EisHalImp12SetEisP2UserEPKc",
+              "_ZN9EisHalImp12GetEisResultERjS0_S0_S0_S0_S0_RiS1_S0_",
+              "_ZN9EisHalImp16GetEisPlusResultEP27EIS_PLUS_RESULT_INFO_STRUCT",
+              "_ZN9EisHalImp9GetEisGmvERiS0_PjS1_",
+              "_ZN9EisHalImp13GetFeoRegInfoEP7FEO_REG",
+              "_ZN9EisHalImp17GetEisPlusGpuInfoEP12EIS_PLUS_GPU",
+              "_ZN9EisHalImp17GetEisSupportInfoERKj",
+              "_ZN9EisHalImp19GetEisPlusCropRatioEv",
+              "_ZN9EisHalImp14GetEisInfoAtP2EPKcP13EIS_P1_RESULTRKxi",
+              "_ZN9EisHalImp11FlushMemoryERK12EIS_DMA_ENUMRK14EIS_FLUSH_ENUM",
+              "_ZN9EisHalImp11SendCommandE7EIS_CMDiii",
+              "_ZN9EisHalImp9GetBufEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp9NotifyEisERN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp9NotifyEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp15GetEisStatisticEP20EIS_STATISTIC_STRUCT",
+              "_ZN9EisHalImp15GetEisInputSizeEPjS0_",
+              "_ZN9EisHalImp10GetEisDivHEv",
+              "_ZN9EisHalImp10GetEisDivVEv",
+              "_ZN9EisHalImp12QueryMinSizeEiN5NSCam5MSizeES1_",
+              "INLINE:054b10b5",
+              "INLINE:10b50446"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV16P1_TUNING_NOTIFY": {
+          "stock": {
+            "bytes": 24,
+            "slots": [
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual"
+            ]
+          },
+          "candidate": {
+            "bytes": 24,
+            "slots": [
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV9EisHalObjILj3EE": {
+          "stock": {
+            "bytes": 136,
+            "slots": [
+              "_ZN9EisHalImp15DestroyInstanceEPKc",
+              "_ZN9EisHalImp4InitEv",
+              "_ZN9EisHalImp6UninitEv",
+              "_ZN9EisHalImp9ConfigEisERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp17ConfigCalibrationERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGxx",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMRKN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp18AbortP2CalibrationEv",
+              "_ZN9EisHalImp16ForcedDoEisPass2Ev",
+              "_ZN9EisHalImp13DoCalibrationERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGxx",
+              "_ZN9EisHalImp17SetEisPlusGpuInfoEPiS0_",
+              "_ZN9EisHalImp12SetEisP2UserEPKc",
+              "_ZN9EisHalImp12GetEisResultERjS0_S0_S0_S0_S0_RiS1_S0_",
+              "_ZN9EisHalImp16GetEisPlusResultEP27EIS_PLUS_RESULT_INFO_STRUCT",
+              "_ZN9EisHalImp9GetEisGmvERiS0_PjS1_",
+              "_ZN9EisHalImp13GetFeoRegInfoEP7FEO_REG",
+              "_ZN9EisHalImp17GetEisPlusGpuInfoEP12EIS_PLUS_GPU",
+              "_ZN9EisHalImp17GetEisSupportInfoERKj",
+              "_ZN9EisHalImp19GetEisPlusCropRatioEv",
+              "_ZN9EisHalImp14GetEisInfoAtP2EPKcP13EIS_P1_RESULTRKxi",
+              "_ZN9EisHalImp11FlushMemoryERK12EIS_DMA_ENUMRK14EIS_FLUSH_ENUM",
+              "_ZN9EisHalImp11SendCommandE7EIS_CMDiii",
+              "_ZN9EisHalImp9GetBufEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp9NotifyEisERN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp9NotifyEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp15GetEisStatisticEP20EIS_STATISTIC_STRUCT",
+              "_ZN9EisHalImp15GetEisInputSizeEPjS0_",
+              "_ZN9EisHalImp10GetEisDivHEv",
+              "_ZN9EisHalImp10GetEisDivVEv",
+              "_ZN9EisHalImp12QueryMinSizeEiN5NSCam5MSizeES1_",
+              "INLINE:054b10b5",
+              "INLINE:10b50446"
+            ]
+          },
+          "candidate": {
+            "bytes": 136,
+            "slots": [
+              "_ZN9EisHalImp15DestroyInstanceEPKc",
+              "_ZN9EisHalImp4InitEv",
+              "_ZN9EisHalImp6UninitEv",
+              "_ZN9EisHalImp9ConfigEisERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp17ConfigCalibrationERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGxx",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMRKN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp18AbortP2CalibrationEv",
+              "_ZN9EisHalImp16ForcedDoEisPass2Ev",
+              "_ZN9EisHalImp13DoCalibrationERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGxx",
+              "_ZN9EisHalImp17SetEisPlusGpuInfoEPiS0_",
+              "_ZN9EisHalImp12SetEisP2UserEPKc",
+              "_ZN9EisHalImp12GetEisResultERjS0_S0_S0_S0_S0_RiS1_S0_",
+              "_ZN9EisHalImp16GetEisPlusResultEP27EIS_PLUS_RESULT_INFO_STRUCT",
+              "_ZN9EisHalImp9GetEisGmvERiS0_PjS1_",
+              "_ZN9EisHalImp13GetFeoRegInfoEP7FEO_REG",
+              "_ZN9EisHalImp17GetEisPlusGpuInfoEP12EIS_PLUS_GPU",
+              "_ZN9EisHalImp17GetEisSupportInfoERKj",
+              "_ZN9EisHalImp19GetEisPlusCropRatioEv",
+              "_ZN9EisHalImp14GetEisInfoAtP2EPKcP13EIS_P1_RESULTRKxi",
+              "_ZN9EisHalImp11FlushMemoryERK12EIS_DMA_ENUMRK14EIS_FLUSH_ENUM",
+              "_ZN9EisHalImp11SendCommandE7EIS_CMDiii",
+              "_ZN9EisHalImp9GetBufEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp9NotifyEisERN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp9NotifyEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp15GetEisStatisticEP20EIS_STATISTIC_STRUCT",
+              "_ZN9EisHalImp15GetEisInputSizeEPjS0_",
+              "_ZN9EisHalImp10GetEisDivHEv",
+              "_ZN9EisHalImp10GetEisDivVEv",
+              "_ZN9EisHalImp12QueryMinSizeEiN5NSCam5MSizeES1_",
+              "INLINE:054b10b5",
+              "INLINE:10b50446"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV9EisHalImp": {
+          "stock": {
+            "bytes": 136,
+            "slots": [
+              "_ZN9EisHalImp15DestroyInstanceEPKc",
+              "_ZN9EisHalImp4InitEv",
+              "_ZN9EisHalImp6UninitEv",
+              "_ZN9EisHalImp9ConfigEisERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp17ConfigCalibrationERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGxx",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMRKN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp18AbortP2CalibrationEv",
+              "_ZN9EisHalImp16ForcedDoEisPass2Ev",
+              "_ZN9EisHalImp13DoCalibrationERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGxx",
+              "_ZN9EisHalImp17SetEisPlusGpuInfoEPiS0_",
+              "_ZN9EisHalImp12SetEisP2UserEPKc",
+              "_ZN9EisHalImp12GetEisResultERjS0_S0_S0_S0_S0_RiS1_S0_",
+              "_ZN9EisHalImp16GetEisPlusResultEP27EIS_PLUS_RESULT_INFO_STRUCT",
+              "_ZN9EisHalImp9GetEisGmvERiS0_PjS1_",
+              "_ZN9EisHalImp13GetFeoRegInfoEP7FEO_REG",
+              "_ZN9EisHalImp17GetEisPlusGpuInfoEP12EIS_PLUS_GPU",
+              "_ZN9EisHalImp17GetEisSupportInfoERKj",
+              "_ZN9EisHalImp19GetEisPlusCropRatioEv",
+              "_ZN9EisHalImp14GetEisInfoAtP2EPKcP13EIS_P1_RESULTRKxi",
+              "_ZN9EisHalImp11FlushMemoryERK12EIS_DMA_ENUMRK14EIS_FLUSH_ENUM",
+              "_ZN9EisHalImp11SendCommandE7EIS_CMDiii",
+              "_ZN9EisHalImp9GetBufEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp9NotifyEisERN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp9NotifyEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp15GetEisStatisticEP20EIS_STATISTIC_STRUCT",
+              "_ZN9EisHalImp15GetEisInputSizeEPjS0_",
+              "_ZN9EisHalImp10GetEisDivHEv",
+              "_ZN9EisHalImp10GetEisDivVEv",
+              "_ZN9EisHalImp12QueryMinSizeEiN5NSCam5MSizeES1_",
+              "INLINE:f8b50446",
+              "INLINE:10b50446"
+            ]
+          },
+          "candidate": {
+            "bytes": 136,
+            "slots": [
+              "_ZN9EisHalImp15DestroyInstanceEPKc",
+              "_ZN9EisHalImp4InitEv",
+              "_ZN9EisHalImp6UninitEv",
+              "_ZN9EisHalImp9ConfigEisERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp17ConfigCalibrationERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGxx",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMRKN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp18AbortP2CalibrationEv",
+              "_ZN9EisHalImp16ForcedDoEisPass2Ev",
+              "_ZN9EisHalImp13DoCalibrationERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGxx",
+              "_ZN9EisHalImp17SetEisPlusGpuInfoEPiS0_",
+              "_ZN9EisHalImp12SetEisP2UserEPKc",
+              "_ZN9EisHalImp12GetEisResultERjS0_S0_S0_S0_S0_RiS1_S0_",
+              "_ZN9EisHalImp16GetEisPlusResultEP27EIS_PLUS_RESULT_INFO_STRUCT",
+              "_ZN9EisHalImp9GetEisGmvERiS0_PjS1_",
+              "_ZN9EisHalImp13GetFeoRegInfoEP7FEO_REG",
+              "_ZN9EisHalImp17GetEisPlusGpuInfoEP12EIS_PLUS_GPU",
+              "_ZN9EisHalImp17GetEisSupportInfoERKj",
+              "_ZN9EisHalImp19GetEisPlusCropRatioEv",
+              "_ZN9EisHalImp14GetEisInfoAtP2EPKcP13EIS_P1_RESULTRKxi",
+              "_ZN9EisHalImp11FlushMemoryERK12EIS_DMA_ENUMRK14EIS_FLUSH_ENUM",
+              "_ZN9EisHalImp11SendCommandE7EIS_CMDiii",
+              "_ZN9EisHalImp9GetBufEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp9NotifyEisERN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp9NotifyEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp15GetEisStatisticEP20EIS_STATISTIC_STRUCT",
+              "_ZN9EisHalImp15GetEisInputSizeEPjS0_",
+              "_ZN9EisHalImp10GetEisDivHEv",
+              "_ZN9EisHalImp10GetEisDivVEv",
+              "_ZN9EisHalImp12QueryMinSizeEiN5NSCam5MSizeES1_",
+              "INLINE:f8b50446",
+              "INLINE:10b50446"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV9EisHalObjILj0EE": {
+          "stock": {
+            "bytes": 136,
+            "slots": [
+              "_ZN9EisHalImp15DestroyInstanceEPKc",
+              "_ZN9EisHalImp4InitEv",
+              "_ZN9EisHalImp6UninitEv",
+              "_ZN9EisHalImp9ConfigEisERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp17ConfigCalibrationERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGxx",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMRKN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp18AbortP2CalibrationEv",
+              "_ZN9EisHalImp16ForcedDoEisPass2Ev",
+              "_ZN9EisHalImp13DoCalibrationERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGxx",
+              "_ZN9EisHalImp17SetEisPlusGpuInfoEPiS0_",
+              "_ZN9EisHalImp12SetEisP2UserEPKc",
+              "_ZN9EisHalImp12GetEisResultERjS0_S0_S0_S0_S0_RiS1_S0_",
+              "_ZN9EisHalImp16GetEisPlusResultEP27EIS_PLUS_RESULT_INFO_STRUCT",
+              "_ZN9EisHalImp9GetEisGmvERiS0_PjS1_",
+              "_ZN9EisHalImp13GetFeoRegInfoEP7FEO_REG",
+              "_ZN9EisHalImp17GetEisPlusGpuInfoEP12EIS_PLUS_GPU",
+              "_ZN9EisHalImp17GetEisSupportInfoERKj",
+              "_ZN9EisHalImp19GetEisPlusCropRatioEv",
+              "_ZN9EisHalImp14GetEisInfoAtP2EPKcP13EIS_P1_RESULTRKxi",
+              "_ZN9EisHalImp11FlushMemoryERK12EIS_DMA_ENUMRK14EIS_FLUSH_ENUM",
+              "_ZN9EisHalImp11SendCommandE7EIS_CMDiii",
+              "_ZN9EisHalImp9GetBufEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp9NotifyEisERN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp9NotifyEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp15GetEisStatisticEP20EIS_STATISTIC_STRUCT",
+              "_ZN9EisHalImp15GetEisInputSizeEPjS0_",
+              "_ZN9EisHalImp10GetEisDivHEv",
+              "_ZN9EisHalImp10GetEisDivVEv",
+              "_ZN9EisHalImp12QueryMinSizeEiN5NSCam5MSizeES1_",
+              "INLINE:054b10b5",
+              "INLINE:10b50446"
+            ]
+          },
+          "candidate": {
+            "bytes": 136,
+            "slots": [
+              "_ZN9EisHalImp15DestroyInstanceEPKc",
+              "_ZN9EisHalImp4InitEv",
+              "_ZN9EisHalImp6UninitEv",
+              "_ZN9EisHalImp9ConfigEisERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp17ConfigCalibrationERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGxx",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMRKN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp18AbortP2CalibrationEv",
+              "_ZN9EisHalImp16ForcedDoEisPass2Ev",
+              "_ZN9EisHalImp13DoCalibrationERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGxx",
+              "_ZN9EisHalImp17SetEisPlusGpuInfoEPiS0_",
+              "_ZN9EisHalImp12SetEisP2UserEPKc",
+              "_ZN9EisHalImp12GetEisResultERjS0_S0_S0_S0_S0_RiS1_S0_",
+              "_ZN9EisHalImp16GetEisPlusResultEP27EIS_PLUS_RESULT_INFO_STRUCT",
+              "_ZN9EisHalImp9GetEisGmvERiS0_PjS1_",
+              "_ZN9EisHalImp13GetFeoRegInfoEP7FEO_REG",
+              "_ZN9EisHalImp17GetEisPlusGpuInfoEP12EIS_PLUS_GPU",
+              "_ZN9EisHalImp17GetEisSupportInfoERKj",
+              "_ZN9EisHalImp19GetEisPlusCropRatioEv",
+              "_ZN9EisHalImp14GetEisInfoAtP2EPKcP13EIS_P1_RESULTRKxi",
+              "_ZN9EisHalImp11FlushMemoryERK12EIS_DMA_ENUMRK14EIS_FLUSH_ENUM",
+              "_ZN9EisHalImp11SendCommandE7EIS_CMDiii",
+              "_ZN9EisHalImp9GetBufEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp9NotifyEisERN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp9NotifyEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp15GetEisStatisticEP20EIS_STATISTIC_STRUCT",
+              "_ZN9EisHalImp15GetEisInputSizeEPjS0_",
+              "_ZN9EisHalImp10GetEisDivHEv",
+              "_ZN9EisHalImp10GetEisDivVEv",
+              "_ZN9EisHalImp12QueryMinSizeEiN5NSCam5MSizeES1_",
+              "INLINE:054b10b5",
+              "INLINE:10b50446"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV6EisDrv": {
+          "stock": {
+            "bytes": 112,
+            "slots": [
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual"
+            ]
+          },
+          "candidate": {
+            "bytes": 112,
+            "slots": [
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV7EisP1Cb": {
+          "stock": {
+            "bytes": 24,
+            "slots": [
+              "_ZN7EisP1CbD1Ev",
+              "_ZN7EisP1CbD0Ev",
+              "INLINE:01487844",
+              "_ZN7EisP1Cb14p1TuningNotifyEPvS0_"
+            ]
+          },
+          "candidate": {
+            "bytes": 24,
+            "slots": [
+              "_ZN7EisP1CbD1Ev",
+              "_ZN7EisP1CbD0Ev",
+              "INLINE:01487844",
+              "_ZN7EisP1Cb14p1TuningNotifyEPvS0_"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV9EisHalObjILj2EE": {
+          "stock": {
+            "bytes": 136,
+            "slots": [
+              "_ZN9EisHalImp15DestroyInstanceEPKc",
+              "_ZN9EisHalImp4InitEv",
+              "_ZN9EisHalImp6UninitEv",
+              "_ZN9EisHalImp9ConfigEisERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp17ConfigCalibrationERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGxx",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMRKN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp18AbortP2CalibrationEv",
+              "_ZN9EisHalImp16ForcedDoEisPass2Ev",
+              "_ZN9EisHalImp13DoCalibrationERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGxx",
+              "_ZN9EisHalImp17SetEisPlusGpuInfoEPiS0_",
+              "_ZN9EisHalImp12SetEisP2UserEPKc",
+              "_ZN9EisHalImp12GetEisResultERjS0_S0_S0_S0_S0_RiS1_S0_",
+              "_ZN9EisHalImp16GetEisPlusResultEP27EIS_PLUS_RESULT_INFO_STRUCT",
+              "_ZN9EisHalImp9GetEisGmvERiS0_PjS1_",
+              "_ZN9EisHalImp13GetFeoRegInfoEP7FEO_REG",
+              "_ZN9EisHalImp17GetEisPlusGpuInfoEP12EIS_PLUS_GPU",
+              "_ZN9EisHalImp17GetEisSupportInfoERKj",
+              "_ZN9EisHalImp19GetEisPlusCropRatioEv",
+              "_ZN9EisHalImp14GetEisInfoAtP2EPKcP13EIS_P1_RESULTRKxi",
+              "_ZN9EisHalImp11FlushMemoryERK12EIS_DMA_ENUMRK14EIS_FLUSH_ENUM",
+              "_ZN9EisHalImp11SendCommandE7EIS_CMDiii",
+              "_ZN9EisHalImp9GetBufEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp9NotifyEisERN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp9NotifyEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp15GetEisStatisticEP20EIS_STATISTIC_STRUCT",
+              "_ZN9EisHalImp15GetEisInputSizeEPjS0_",
+              "_ZN9EisHalImp10GetEisDivHEv",
+              "_ZN9EisHalImp10GetEisDivVEv",
+              "_ZN9EisHalImp12QueryMinSizeEiN5NSCam5MSizeES1_",
+              "INLINE:054b10b5",
+              "INLINE:10b50446"
+            ]
+          },
+          "candidate": {
+            "bytes": 136,
+            "slots": [
+              "_ZN9EisHalImp15DestroyInstanceEPKc",
+              "_ZN9EisHalImp4InitEv",
+              "_ZN9EisHalImp6UninitEv",
+              "_ZN9EisHalImp9ConfigEisERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp17ConfigCalibrationERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGxx",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMRKN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp18AbortP2CalibrationEv",
+              "_ZN9EisHalImp16ForcedDoEisPass2Ev",
+              "_ZN9EisHalImp13DoCalibrationERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGxx",
+              "_ZN9EisHalImp17SetEisPlusGpuInfoEPiS0_",
+              "_ZN9EisHalImp12SetEisP2UserEPKc",
+              "_ZN9EisHalImp12GetEisResultERjS0_S0_S0_S0_S0_RiS1_S0_",
+              "_ZN9EisHalImp16GetEisPlusResultEP27EIS_PLUS_RESULT_INFO_STRUCT",
+              "_ZN9EisHalImp9GetEisGmvERiS0_PjS1_",
+              "_ZN9EisHalImp13GetFeoRegInfoEP7FEO_REG",
+              "_ZN9EisHalImp17GetEisPlusGpuInfoEP12EIS_PLUS_GPU",
+              "_ZN9EisHalImp17GetEisSupportInfoERKj",
+              "_ZN9EisHalImp19GetEisPlusCropRatioEv",
+              "_ZN9EisHalImp14GetEisInfoAtP2EPKcP13EIS_P1_RESULTRKxi",
+              "_ZN9EisHalImp11FlushMemoryERK12EIS_DMA_ENUMRK14EIS_FLUSH_ENUM",
+              "_ZN9EisHalImp11SendCommandE7EIS_CMDiii",
+              "_ZN9EisHalImp9GetBufEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp9NotifyEisERN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp9NotifyEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp15GetEisStatisticEP20EIS_STATISTIC_STRUCT",
+              "_ZN9EisHalImp15GetEisInputSizeEPjS0_",
+              "_ZN9EisHalImp10GetEisDivHEv",
+              "_ZN9EisHalImp10GetEisDivVEv",
+              "_ZN9EisHalImp12QueryMinSizeEiN5NSCam5MSizeES1_",
+              "INLINE:054b10b5",
+              "INLINE:10b50446"
+            ]
+          },
+          "equal": true
+        }
+      },
+      "consumers": [
+        {
+          "path": "lib/libcam3_hwnode.so",
+          "imports": [
+            "_ZN6EisHal14CreateInstanceEPKcRKj"
+          ]
+        },
+        {
+          "path": "lib/libmtkcam.featurepipe.streaming.so",
+          "imports": [
+            "_ZN6EisHal14CreateInstanceEPKcRKj"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "libfeature_eis",
+      "abi": "lib64",
+      "status": "static_checked",
+      "sha256": "06f70426fafe51760d7b28283421281bd25dbc3c84a80706576cf1989a41635e",
+      "needed": [
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libstdc++.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so",
+        "libcamalgo.so",
+        "libcam_utils.so",
+        "libcam.iopipe.so",
+        "libcam.halsensor.so",
+        "libcam.utils.sensorlistener.so",
+        "libcam.hal3a.v3.nvram.so",
+        "libnvram.so",
+        "libcameracustom.so"
+      ],
+      "missing_consumer_imports": [],
+      "unresolved_imports": [],
+      "missing_dependencies": [],
+      "missing_stock_exports": [],
+      "extra_exports": [],
+      "virtual_tables": {
+        "_ZTV9EisHalObjILj3EE": {
+          "stock": {
+            "bytes": 272,
+            "slots": [
+              "_ZN9EisHalImp15DestroyInstanceEPKc",
+              "_ZN9EisHalImp4InitEv",
+              "_ZN9EisHalImp6UninitEv",
+              "_ZN9EisHalImp9ConfigEisERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp17ConfigCalibrationERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGll",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMRKN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp18AbortP2CalibrationEv",
+              "_ZN9EisHalImp16ForcedDoEisPass2Ev",
+              "_ZN9EisHalImp13DoCalibrationERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGll",
+              "_ZN9EisHalImp17SetEisPlusGpuInfoEPiS0_",
+              "_ZN9EisHalImp12SetEisP2UserEPKc",
+              "_ZN9EisHalImp12GetEisResultERjS0_S0_S0_S0_S0_RiS1_S0_",
+              "_ZN9EisHalImp16GetEisPlusResultEP27EIS_PLUS_RESULT_INFO_STRUCT",
+              "_ZN9EisHalImp9GetEisGmvERiS0_PjS1_",
+              "_ZN9EisHalImp13GetFeoRegInfoEP7FEO_REG",
+              "_ZN9EisHalImp17GetEisPlusGpuInfoEP12EIS_PLUS_GPU",
+              "_ZN9EisHalImp17GetEisSupportInfoERKj",
+              "_ZN9EisHalImp19GetEisPlusCropRatioEv",
+              "_ZN9EisHalImp14GetEisInfoAtP2EPKcP13EIS_P1_RESULTRKli",
+              "_ZN9EisHalImp11FlushMemoryERK12EIS_DMA_ENUMRK14EIS_FLUSH_ENUM",
+              "_ZN9EisHalImp11SendCommandE7EIS_CMDiii",
+              "_ZN9EisHalImp9GetBufEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp9NotifyEisERN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp9NotifyEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp15GetEisStatisticEP20EIS_STATISTIC_STRUCT",
+              "_ZN9EisHalImp15GetEisInputSizeEPjS0_",
+              "_ZN9EisHalImp10GetEisDivHEv",
+              "_ZN9EisHalImp10GetEisDivVEv",
+              "_ZN9EisHalImp12QueryMinSizeEiN5NSCam5MSizeES1_",
+              "INLINE:fd7bbda9e10000f0",
+              "INLINE:fd7bbda901010090"
+            ]
+          },
+          "candidate": {
+            "bytes": 272,
+            "slots": [
+              "_ZN9EisHalImp15DestroyInstanceEPKc",
+              "_ZN9EisHalImp4InitEv",
+              "_ZN9EisHalImp6UninitEv",
+              "_ZN9EisHalImp9ConfigEisERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp17ConfigCalibrationERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGll",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMRKN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp18AbortP2CalibrationEv",
+              "_ZN9EisHalImp16ForcedDoEisPass2Ev",
+              "_ZN9EisHalImp13DoCalibrationERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGll",
+              "_ZN9EisHalImp17SetEisPlusGpuInfoEPiS0_",
+              "_ZN9EisHalImp12SetEisP2UserEPKc",
+              "_ZN9EisHalImp12GetEisResultERjS0_S0_S0_S0_S0_RiS1_S0_",
+              "_ZN9EisHalImp16GetEisPlusResultEP27EIS_PLUS_RESULT_INFO_STRUCT",
+              "_ZN9EisHalImp9GetEisGmvERiS0_PjS1_",
+              "_ZN9EisHalImp13GetFeoRegInfoEP7FEO_REG",
+              "_ZN9EisHalImp17GetEisPlusGpuInfoEP12EIS_PLUS_GPU",
+              "_ZN9EisHalImp17GetEisSupportInfoERKj",
+              "_ZN9EisHalImp19GetEisPlusCropRatioEv",
+              "_ZN9EisHalImp14GetEisInfoAtP2EPKcP13EIS_P1_RESULTRKli",
+              "_ZN9EisHalImp11FlushMemoryERK12EIS_DMA_ENUMRK14EIS_FLUSH_ENUM",
+              "_ZN9EisHalImp11SendCommandE7EIS_CMDiii",
+              "_ZN9EisHalImp9GetBufEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp9NotifyEisERN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp9NotifyEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp15GetEisStatisticEP20EIS_STATISTIC_STRUCT",
+              "_ZN9EisHalImp15GetEisInputSizeEPjS0_",
+              "_ZN9EisHalImp10GetEisDivHEv",
+              "_ZN9EisHalImp10GetEisDivVEv",
+              "_ZN9EisHalImp12QueryMinSizeEiN5NSCam5MSizeES1_",
+              "INLINE:fd7bbda9e10000b0",
+              "INLINE:fd7bbda9e10000d0"
+            ]
+          },
+          "equal": false
+        },
+        "_ZTV6EisDrv": {
+          "stock": {
+            "bytes": 224,
+            "slots": [
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual"
+            ]
+          },
+          "candidate": {
+            "bytes": 224,
+            "slots": [
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV9EisHalObjILj0EE": {
+          "stock": {
+            "bytes": 272,
+            "slots": [
+              "_ZN9EisHalImp15DestroyInstanceEPKc",
+              "_ZN9EisHalImp4InitEv",
+              "_ZN9EisHalImp6UninitEv",
+              "_ZN9EisHalImp9ConfigEisERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp17ConfigCalibrationERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGll",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMRKN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp18AbortP2CalibrationEv",
+              "_ZN9EisHalImp16ForcedDoEisPass2Ev",
+              "_ZN9EisHalImp13DoCalibrationERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGll",
+              "_ZN9EisHalImp17SetEisPlusGpuInfoEPiS0_",
+              "_ZN9EisHalImp12SetEisP2UserEPKc",
+              "_ZN9EisHalImp12GetEisResultERjS0_S0_S0_S0_S0_RiS1_S0_",
+              "_ZN9EisHalImp16GetEisPlusResultEP27EIS_PLUS_RESULT_INFO_STRUCT",
+              "_ZN9EisHalImp9GetEisGmvERiS0_PjS1_",
+              "_ZN9EisHalImp13GetFeoRegInfoEP7FEO_REG",
+              "_ZN9EisHalImp17GetEisPlusGpuInfoEP12EIS_PLUS_GPU",
+              "_ZN9EisHalImp17GetEisSupportInfoERKj",
+              "_ZN9EisHalImp19GetEisPlusCropRatioEv",
+              "_ZN9EisHalImp14GetEisInfoAtP2EPKcP13EIS_P1_RESULTRKli",
+              "_ZN9EisHalImp11FlushMemoryERK12EIS_DMA_ENUMRK14EIS_FLUSH_ENUM",
+              "_ZN9EisHalImp11SendCommandE7EIS_CMDiii",
+              "_ZN9EisHalImp9GetBufEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp9NotifyEisERN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp9NotifyEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp15GetEisStatisticEP20EIS_STATISTIC_STRUCT",
+              "_ZN9EisHalImp15GetEisInputSizeEPjS0_",
+              "_ZN9EisHalImp10GetEisDivHEv",
+              "_ZN9EisHalImp10GetEisDivVEv",
+              "_ZN9EisHalImp12QueryMinSizeEiN5NSCam5MSizeES1_",
+              "INLINE:fd7bbda901010090",
+              "INLINE:fd7bbda9e10000f0"
+            ]
+          },
+          "candidate": {
+            "bytes": 272,
+            "slots": [
+              "_ZN9EisHalImp15DestroyInstanceEPKc",
+              "_ZN9EisHalImp4InitEv",
+              "_ZN9EisHalImp6UninitEv",
+              "_ZN9EisHalImp9ConfigEisERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp17ConfigCalibrationERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGll",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMRKN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp18AbortP2CalibrationEv",
+              "_ZN9EisHalImp16ForcedDoEisPass2Ev",
+              "_ZN9EisHalImp13DoCalibrationERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGll",
+              "_ZN9EisHalImp17SetEisPlusGpuInfoEPiS0_",
+              "_ZN9EisHalImp12SetEisP2UserEPKc",
+              "_ZN9EisHalImp12GetEisResultERjS0_S0_S0_S0_S0_RiS1_S0_",
+              "_ZN9EisHalImp16GetEisPlusResultEP27EIS_PLUS_RESULT_INFO_STRUCT",
+              "_ZN9EisHalImp9GetEisGmvERiS0_PjS1_",
+              "_ZN9EisHalImp13GetFeoRegInfoEP7FEO_REG",
+              "_ZN9EisHalImp17GetEisPlusGpuInfoEP12EIS_PLUS_GPU",
+              "_ZN9EisHalImp17GetEisSupportInfoERKj",
+              "_ZN9EisHalImp19GetEisPlusCropRatioEv",
+              "_ZN9EisHalImp14GetEisInfoAtP2EPKcP13EIS_P1_RESULTRKli",
+              "_ZN9EisHalImp11FlushMemoryERK12EIS_DMA_ENUMRK14EIS_FLUSH_ENUM",
+              "_ZN9EisHalImp11SendCommandE7EIS_CMDiii",
+              "_ZN9EisHalImp9GetBufEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp9NotifyEisERN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp9NotifyEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp15GetEisStatisticEP20EIS_STATISTIC_STRUCT",
+              "_ZN9EisHalImp15GetEisInputSizeEPjS0_",
+              "_ZN9EisHalImp10GetEisDivHEv",
+              "_ZN9EisHalImp10GetEisDivVEv",
+              "_ZN9EisHalImp12QueryMinSizeEiN5NSCam5MSizeES1_",
+              "INLINE:fd7bbda9e10000d0",
+              "INLINE:fd7bbda9e10000d0"
+            ]
+          },
+          "equal": false
+        },
+        "_ZTV9EisHalObjILj1EE": {
+          "stock": {
+            "bytes": 272,
+            "slots": [
+              "_ZN9EisHalImp15DestroyInstanceEPKc",
+              "_ZN9EisHalImp4InitEv",
+              "_ZN9EisHalImp6UninitEv",
+              "_ZN9EisHalImp9ConfigEisERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp17ConfigCalibrationERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGll",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMRKN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp18AbortP2CalibrationEv",
+              "_ZN9EisHalImp16ForcedDoEisPass2Ev",
+              "_ZN9EisHalImp13DoCalibrationERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGll",
+              "_ZN9EisHalImp17SetEisPlusGpuInfoEPiS0_",
+              "_ZN9EisHalImp12SetEisP2UserEPKc",
+              "_ZN9EisHalImp12GetEisResultERjS0_S0_S0_S0_S0_RiS1_S0_",
+              "_ZN9EisHalImp16GetEisPlusResultEP27EIS_PLUS_RESULT_INFO_STRUCT",
+              "_ZN9EisHalImp9GetEisGmvERiS0_PjS1_",
+              "_ZN9EisHalImp13GetFeoRegInfoEP7FEO_REG",
+              "_ZN9EisHalImp17GetEisPlusGpuInfoEP12EIS_PLUS_GPU",
+              "_ZN9EisHalImp17GetEisSupportInfoERKj",
+              "_ZN9EisHalImp19GetEisPlusCropRatioEv",
+              "_ZN9EisHalImp14GetEisInfoAtP2EPKcP13EIS_P1_RESULTRKli",
+              "_ZN9EisHalImp11FlushMemoryERK12EIS_DMA_ENUMRK14EIS_FLUSH_ENUM",
+              "_ZN9EisHalImp11SendCommandE7EIS_CMDiii",
+              "_ZN9EisHalImp9GetBufEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp9NotifyEisERN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp9NotifyEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp15GetEisStatisticEP20EIS_STATISTIC_STRUCT",
+              "_ZN9EisHalImp15GetEisInputSizeEPjS0_",
+              "_ZN9EisHalImp10GetEisDivHEv",
+              "_ZN9EisHalImp10GetEisDivVEv",
+              "_ZN9EisHalImp12QueryMinSizeEiN5NSCam5MSizeES1_",
+              "INLINE:fd7bbda9e10000f0",
+              "INLINE:fd7bbda9e10000f0"
+            ]
+          },
+          "candidate": {
+            "bytes": 272,
+            "slots": [
+              "_ZN9EisHalImp15DestroyInstanceEPKc",
+              "_ZN9EisHalImp4InitEv",
+              "_ZN9EisHalImp6UninitEv",
+              "_ZN9EisHalImp9ConfigEisERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp17ConfigCalibrationERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGll",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMRKN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp18AbortP2CalibrationEv",
+              "_ZN9EisHalImp16ForcedDoEisPass2Ev",
+              "_ZN9EisHalImp13DoCalibrationERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGll",
+              "_ZN9EisHalImp17SetEisPlusGpuInfoEPiS0_",
+              "_ZN9EisHalImp12SetEisP2UserEPKc",
+              "_ZN9EisHalImp12GetEisResultERjS0_S0_S0_S0_S0_RiS1_S0_",
+              "_ZN9EisHalImp16GetEisPlusResultEP27EIS_PLUS_RESULT_INFO_STRUCT",
+              "_ZN9EisHalImp9GetEisGmvERiS0_PjS1_",
+              "_ZN9EisHalImp13GetFeoRegInfoEP7FEO_REG",
+              "_ZN9EisHalImp17GetEisPlusGpuInfoEP12EIS_PLUS_GPU",
+              "_ZN9EisHalImp17GetEisSupportInfoERKj",
+              "_ZN9EisHalImp19GetEisPlusCropRatioEv",
+              "_ZN9EisHalImp14GetEisInfoAtP2EPKcP13EIS_P1_RESULTRKli",
+              "_ZN9EisHalImp11FlushMemoryERK12EIS_DMA_ENUMRK14EIS_FLUSH_ENUM",
+              "_ZN9EisHalImp11SendCommandE7EIS_CMDiii",
+              "_ZN9EisHalImp9GetBufEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp9NotifyEisERN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp9NotifyEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp15GetEisStatisticEP20EIS_STATISTIC_STRUCT",
+              "_ZN9EisHalImp15GetEisInputSizeEPjS0_",
+              "_ZN9EisHalImp10GetEisDivHEv",
+              "_ZN9EisHalImp10GetEisDivVEv",
+              "_ZN9EisHalImp12QueryMinSizeEiN5NSCam5MSizeES1_",
+              "INLINE:fd7bbda9e10000d0",
+              "INLINE:fd7bbda9e10000b0"
+            ]
+          },
+          "equal": false
+        },
+        "_ZTV7EisP1Cb": {
+          "stock": {
+            "bytes": 48,
+            "slots": [
+              "_ZN7EisP1CbD1Ev",
+              "_ZN7EisP1CbD0Ev",
+              "INLINE:000000f000c02791",
+              "_ZN7EisP1Cb14p1TuningNotifyEPvS0_"
+            ]
+          },
+          "candidate": {
+            "bytes": 48,
+            "slots": [
+              "_ZN7EisP1CbD1Ev",
+              "_ZN7EisP1CbD0Ev",
+              "INLINE:600000f000400491",
+              "_ZN7EisP1Cb14p1TuningNotifyEPvS0_"
+            ]
+          },
+          "equal": false
+        },
+        "_ZTV16P1_TUNING_NOTIFY": {
+          "stock": {
+            "bytes": 48,
+            "slots": [
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual"
+            ]
+          },
+          "candidate": {
+            "bytes": 48,
+            "slots": [
+              "NULL",
+              "NULL",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV9EisDrvImp": {
+          "stock": {
+            "bytes": 224,
+            "slots": [
+              "_ZN9EisDrvImpD1Ev",
+              "_ZN9EisDrvImpD0Ev",
+              "_ZN9EisDrvImp15DestroyInstanceEv",
+              "_ZN9EisDrvImp4InitEv",
+              "_ZN9EisDrvImp6UninitEv",
+              "_ZN9EisDrvImp12ConfigEisRegERK17EIS_SCENARIO_ENUMRKj",
+              "_ZN9EisDrvImp9ConfigFeoEv",
+              "_ZN9EisDrvImp9EnableEisERKi",
+              "_ZN9EisDrvImp18SetEisoThreadStateE12EIS_SW_STATE",
+              "_ZN9EisDrvImp13SetFirstFrameERKj",
+              "_ZN9EisDrvImp13SetFeBlockNumERKjS1_S1_",
+              "_ZN9EisDrvImp17GetFirstFrameInfoEv",
+              "_ZN9EisDrvImp13Get2PixelModeEv",
+              "_ZN9EisDrvImp15GetEisInputSizeEPjS0_",
+              "_ZN9EisDrvImp10GetEisDivHEv",
+              "_ZN9EisDrvImp10GetEisDivVEv",
+              "_ZN9EisDrvImp11GetEisMbNumEv",
+              "_ZN9EisDrvImp13GetFeoRegInfoEP9FEO_COFIG",
+              "_ZN9EisDrvImp17GetEisSupportInfoERKj",
+              "_ZN9EisDrvImp17GetTsForAlgoDebugEv",
+              "_ZN9EisDrvImp13GetRegSettingEPv",
+              "_ZN9EisDrvImp17GetEisHwStatisticEP20EIS_STATISTIC_STRUCTRKl",
+              "_ZN9EisDrvImp17GetEisHwStatisticElP20EIS_STATISTIC_STRUCT",
+              "_ZN9EisDrvImp15GetFeoStatisticEP8FEO_STAT",
+              "_ZN9EisDrvImp11FlushMemoryERK12EIS_DMA_ENUMRK14EIS_FLUSH_ENUM",
+              "_ZN9EisDrvImp7DumpRegERK13EIS_PASS_ENUM"
+            ]
+          },
+          "candidate": {
+            "bytes": 224,
+            "slots": [
+              "_ZN9EisDrvImpD1Ev",
+              "_ZN9EisDrvImpD0Ev",
+              "_ZN9EisDrvImp15DestroyInstanceEv",
+              "_ZN9EisDrvImp4InitEv",
+              "_ZN9EisDrvImp6UninitEv",
+              "_ZN9EisDrvImp12ConfigEisRegERK17EIS_SCENARIO_ENUMRKj",
+              "_ZN9EisDrvImp9ConfigFeoEv",
+              "_ZN9EisDrvImp9EnableEisERKi",
+              "_ZN9EisDrvImp18SetEisoThreadStateE12EIS_SW_STATE",
+              "_ZN9EisDrvImp13SetFirstFrameERKj",
+              "_ZN9EisDrvImp13SetFeBlockNumERKjS1_S1_",
+              "_ZN9EisDrvImp17GetFirstFrameInfoEv",
+              "_ZN9EisDrvImp13Get2PixelModeEv",
+              "_ZN9EisDrvImp15GetEisInputSizeEPjS0_",
+              "_ZN9EisDrvImp10GetEisDivHEv",
+              "_ZN9EisDrvImp10GetEisDivVEv",
+              "_ZN9EisDrvImp11GetEisMbNumEv",
+              "_ZN9EisDrvImp13GetFeoRegInfoEP9FEO_COFIG",
+              "_ZN9EisDrvImp17GetEisSupportInfoERKj",
+              "_ZN9EisDrvImp17GetTsForAlgoDebugEv",
+              "_ZN9EisDrvImp13GetRegSettingEPv",
+              "_ZN9EisDrvImp17GetEisHwStatisticEP20EIS_STATISTIC_STRUCTRKl",
+              "_ZN9EisDrvImp17GetEisHwStatisticElP20EIS_STATISTIC_STRUCT",
+              "_ZN9EisDrvImp15GetFeoStatisticEP8FEO_STAT",
+              "_ZN9EisDrvImp11FlushMemoryERK12EIS_DMA_ENUMRK14EIS_FLUSH_ENUM",
+              "_ZN9EisDrvImp7DumpRegERK13EIS_PASS_ENUM"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV20TuningNotifyImp_SGG2": {
+          "stock": {
+            "bytes": 48,
+            "slots": [
+              "_ZN20TuningNotifyImp_SGG2D1Ev",
+              "_ZN20TuningNotifyImp_SGG2D0Ev",
+              "INLINE:000000f000002891",
+              "_ZN20TuningNotifyImp_SGG214p1TuningNotifyEPvS0_"
+            ]
+          },
+          "candidate": {
+            "bytes": 48,
+            "slots": [
+              "_ZN20TuningNotifyImp_SGG2D1Ev",
+              "_ZN20TuningNotifyImp_SGG2D0Ev",
+              "INLINE:600000f000800491",
+              "_ZN20TuningNotifyImp_SGG214p1TuningNotifyEPvS0_"
+            ]
+          },
+          "equal": false
+        },
+        "_ZTV9EisHalObjILj2EE": {
+          "stock": {
+            "bytes": 272,
+            "slots": [
+              "_ZN9EisHalImp15DestroyInstanceEPKc",
+              "_ZN9EisHalImp4InitEv",
+              "_ZN9EisHalImp6UninitEv",
+              "_ZN9EisHalImp9ConfigEisERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp17ConfigCalibrationERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGll",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMRKN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp18AbortP2CalibrationEv",
+              "_ZN9EisHalImp16ForcedDoEisPass2Ev",
+              "_ZN9EisHalImp13DoCalibrationERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGll",
+              "_ZN9EisHalImp17SetEisPlusGpuInfoEPiS0_",
+              "_ZN9EisHalImp12SetEisP2UserEPKc",
+              "_ZN9EisHalImp12GetEisResultERjS0_S0_S0_S0_S0_RiS1_S0_",
+              "_ZN9EisHalImp16GetEisPlusResultEP27EIS_PLUS_RESULT_INFO_STRUCT",
+              "_ZN9EisHalImp9GetEisGmvERiS0_PjS1_",
+              "_ZN9EisHalImp13GetFeoRegInfoEP7FEO_REG",
+              "_ZN9EisHalImp17GetEisPlusGpuInfoEP12EIS_PLUS_GPU",
+              "_ZN9EisHalImp17GetEisSupportInfoERKj",
+              "_ZN9EisHalImp19GetEisPlusCropRatioEv",
+              "_ZN9EisHalImp14GetEisInfoAtP2EPKcP13EIS_P1_RESULTRKli",
+              "_ZN9EisHalImp11FlushMemoryERK12EIS_DMA_ENUMRK14EIS_FLUSH_ENUM",
+              "_ZN9EisHalImp11SendCommandE7EIS_CMDiii",
+              "_ZN9EisHalImp9GetBufEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp9NotifyEisERN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp9NotifyEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp15GetEisStatisticEP20EIS_STATISTIC_STRUCT",
+              "_ZN9EisHalImp15GetEisInputSizeEPjS0_",
+              "_ZN9EisHalImp10GetEisDivHEv",
+              "_ZN9EisHalImp10GetEisDivVEv",
+              "_ZN9EisHalImp12QueryMinSizeEiN5NSCam5MSizeES1_",
+              "INLINE:fd7bbda9e10000f0",
+              "INLINE:fd7bbda9e10000d0"
+            ]
+          },
+          "candidate": {
+            "bytes": 272,
+            "slots": [
+              "_ZN9EisHalImp15DestroyInstanceEPKc",
+              "_ZN9EisHalImp4InitEv",
+              "_ZN9EisHalImp6UninitEv",
+              "_ZN9EisHalImp9ConfigEisERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp17ConfigCalibrationERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGll",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMRKN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp18AbortP2CalibrationEv",
+              "_ZN9EisHalImp16ForcedDoEisPass2Ev",
+              "_ZN9EisHalImp13DoCalibrationERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGll",
+              "_ZN9EisHalImp17SetEisPlusGpuInfoEPiS0_",
+              "_ZN9EisHalImp12SetEisP2UserEPKc",
+              "_ZN9EisHalImp12GetEisResultERjS0_S0_S0_S0_S0_RiS1_S0_",
+              "_ZN9EisHalImp16GetEisPlusResultEP27EIS_PLUS_RESULT_INFO_STRUCT",
+              "_ZN9EisHalImp9GetEisGmvERiS0_PjS1_",
+              "_ZN9EisHalImp13GetFeoRegInfoEP7FEO_REG",
+              "_ZN9EisHalImp17GetEisPlusGpuInfoEP12EIS_PLUS_GPU",
+              "_ZN9EisHalImp17GetEisSupportInfoERKj",
+              "_ZN9EisHalImp19GetEisPlusCropRatioEv",
+              "_ZN9EisHalImp14GetEisInfoAtP2EPKcP13EIS_P1_RESULTRKli",
+              "_ZN9EisHalImp11FlushMemoryERK12EIS_DMA_ENUMRK14EIS_FLUSH_ENUM",
+              "_ZN9EisHalImp11SendCommandE7EIS_CMDiii",
+              "_ZN9EisHalImp9GetBufEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp9NotifyEisERN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp9NotifyEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp15GetEisStatisticEP20EIS_STATISTIC_STRUCT",
+              "_ZN9EisHalImp15GetEisInputSizeEPjS0_",
+              "_ZN9EisHalImp10GetEisDivHEv",
+              "_ZN9EisHalImp10GetEisDivVEv",
+              "_ZN9EisHalImp12QueryMinSizeEiN5NSCam5MSizeES1_",
+              "INLINE:fd7bbda9e10000b0",
+              "INLINE:fd7bbda9e10000b0"
+            ]
+          },
+          "equal": false
+        },
+        "_ZTV6EisHal": {
+          "stock": {
+            "bytes": 272,
+            "slots": [
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL"
+            ]
+          },
+          "candidate": {
+            "bytes": 272,
+            "slots": [
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV9EisHalImp": {
+          "stock": {
+            "bytes": 272,
+            "slots": [
+              "_ZN9EisHalImp15DestroyInstanceEPKc",
+              "_ZN9EisHalImp4InitEv",
+              "_ZN9EisHalImp6UninitEv",
+              "_ZN9EisHalImp9ConfigEisERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp17ConfigCalibrationERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGll",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMRKN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp18AbortP2CalibrationEv",
+              "_ZN9EisHalImp16ForcedDoEisPass2Ev",
+              "_ZN9EisHalImp13DoCalibrationERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGll",
+              "_ZN9EisHalImp17SetEisPlusGpuInfoEPiS0_",
+              "_ZN9EisHalImp12SetEisP2UserEPKc",
+              "_ZN9EisHalImp12GetEisResultERjS0_S0_S0_S0_S0_RiS1_S0_",
+              "_ZN9EisHalImp16GetEisPlusResultEP27EIS_PLUS_RESULT_INFO_STRUCT",
+              "_ZN9EisHalImp9GetEisGmvERiS0_PjS1_",
+              "_ZN9EisHalImp13GetFeoRegInfoEP7FEO_REG",
+              "_ZN9EisHalImp17GetEisPlusGpuInfoEP12EIS_PLUS_GPU",
+              "_ZN9EisHalImp17GetEisSupportInfoERKj",
+              "_ZN9EisHalImp19GetEisPlusCropRatioEv",
+              "_ZN9EisHalImp14GetEisInfoAtP2EPKcP13EIS_P1_RESULTRKli",
+              "_ZN9EisHalImp11FlushMemoryERK12EIS_DMA_ENUMRK14EIS_FLUSH_ENUM",
+              "_ZN9EisHalImp11SendCommandE7EIS_CMDiii",
+              "_ZN9EisHalImp9GetBufEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp9NotifyEisERN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp9NotifyEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp15GetEisStatisticEP20EIS_STATISTIC_STRUCT",
+              "_ZN9EisHalImp15GetEisInputSizeEPjS0_",
+              "_ZN9EisHalImp10GetEisDivHEv",
+              "_ZN9EisHalImp10GetEisDivVEv",
+              "_ZN9EisHalImp12QueryMinSizeEiN5NSCam5MSizeES1_",
+              "INLINE:fd7bbda901010090",
+              "INLINE:fd7bbda9e10000f0"
+            ]
+          },
+          "candidate": {
+            "bytes": 272,
+            "slots": [
+              "_ZN9EisHalImp15DestroyInstanceEPKc",
+              "_ZN9EisHalImp4InitEv",
+              "_ZN9EisHalImp6UninitEv",
+              "_ZN9EisHalImp9ConfigEisERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp17ConfigCalibrationERK13EIS_PASS_ENUMRK14EIS_HAL_CONFIG",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGll",
+              "_ZN9EisHalImp5DoEisERK13EIS_PASS_ENUMRKN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp18AbortP2CalibrationEv",
+              "_ZN9EisHalImp16ForcedDoEisPass2Ev",
+              "_ZN9EisHalImp13DoCalibrationERK13EIS_PASS_ENUMP14EIS_HAL_CONFIGll",
+              "_ZN9EisHalImp17SetEisPlusGpuInfoEPiS0_",
+              "_ZN9EisHalImp12SetEisP2UserEPKc",
+              "_ZN9EisHalImp12GetEisResultERjS0_S0_S0_S0_S0_RiS1_S0_",
+              "_ZN9EisHalImp16GetEisPlusResultEP27EIS_PLUS_RESULT_INFO_STRUCT",
+              "_ZN9EisHalImp9GetEisGmvERiS0_PjS1_",
+              "_ZN9EisHalImp13GetFeoRegInfoEP7FEO_REG",
+              "_ZN9EisHalImp17GetEisPlusGpuInfoEP12EIS_PLUS_GPU",
+              "_ZN9EisHalImp17GetEisSupportInfoERKj",
+              "_ZN9EisHalImp19GetEisPlusCropRatioEv",
+              "_ZN9EisHalImp14GetEisInfoAtP2EPKcP13EIS_P1_RESULTRKli",
+              "_ZN9EisHalImp11FlushMemoryERK12EIS_DMA_ENUMRK14EIS_FLUSH_ENUM",
+              "_ZN9EisHalImp11SendCommandE7EIS_CMDiii",
+              "_ZN9EisHalImp9GetBufEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp9NotifyEisERN5NSCam8NSIoPipe11NSCamIOPipe8QBufInfoE",
+              "_ZN9EisHalImp9NotifyEisERN7android2spIN5NSCam12IImageBufferEEE",
+              "_ZN9EisHalImp15GetEisStatisticEP20EIS_STATISTIC_STRUCT",
+              "_ZN9EisHalImp15GetEisInputSizeEPjS0_",
+              "_ZN9EisHalImp10GetEisDivHEv",
+              "_ZN9EisHalImp10GetEisDivVEv",
+              "_ZN9EisHalImp12QueryMinSizeEiN5NSCam5MSizeES1_",
+              "INLINE:fd7bbda9e10000d0",
+              "INLINE:fd7bbda9e10000b0"
+            ]
+          },
+          "equal": false
+        }
+      },
+      "consumers": [
+        {
+          "path": "lib64/libcam3_hwnode.so",
+          "imports": [
+            "_ZN6EisHal14CreateInstanceEPKcRKj"
+          ]
+        },
+        {
+          "path": "lib64/libmtkcam.featurepipe.streaming.so",
+          "imports": [
+            "_ZN6EisHal14CreateInstanceEPKcRKj"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "libfeature_cfb",
+      "abi": "lib",
+      "status": "static_checked",
+      "sha256": "570b70a3752d6bd5e3b45091db504f4e67fba5ee3c577f66f4d50e7c0221abed",
+      "needed": [
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libstdc++.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so",
+        "libcamalgo.so",
+        "libcam_utils.so",
+        "libcam.iopipe.so",
+        "libcam.halsensor.so",
+        "libcam.utils.sensorlistener.so",
+        "libcam.hal3a.v3.nvram.so",
+        "libnvram.so",
+        "libcameracustom.so"
+      ],
+      "missing_consumer_imports": [],
+      "unresolved_imports": [],
+      "missing_dependencies": [],
+      "missing_stock_exports": [],
+      "extra_exports": [],
+      "virtual_tables": {
+        "_ZTV19halFACEBEAUTIFYBase": {
+          "stock": {
+            "bytes": 56,
+            "slots": [
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047"
+            ]
+          },
+          "candidate": {
+            "bytes": 56,
+            "slots": [
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV18halFACEBEAUTIFYTmp": {
+          "stock": {
+            "bytes": 56,
+            "slots": [
+              "_ZN18halFACEBEAUTIFYTmp15destroyInstanceEv",
+              "_ZN18halFACEBEAUTIFYTmp15destroyInstanceEv",
+              "INLINE:10b50446",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047"
+            ]
+          },
+          "candidate": {
+            "bytes": 56,
+            "slots": [
+              "_ZN18halFACEBEAUTIFYTmp15destroyInstanceEv",
+              "_ZN18halFACEBEAUTIFYTmp15destroyInstanceEv",
+              "INLINE:10b50446",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047",
+              "INLINE:00207047"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV15halFACEBEAUTIFY": {
+          "stock": {
+            "bytes": 56,
+            "slots": [
+              "_ZN15halFACEBEAUTIFY15destroyInstanceEv",
+              "_ZN15halFACEBEAUTIFYD1Ev",
+              "_ZN15halFACEBEAUTIFYD0Ev",
+              "_ZN15halFACEBEAUTIFY20mHalFacebeautifyInitEPv",
+              "_ZN15halFACEBEAUTIFY22mHalFacebeautifyUninitEv",
+              "_ZN15halFACEBEAUTIFY9mHalSTEP2EPvS0_P20MTKPipeFaceBeautyPosS0_",
+              "_ZN15halFACEBEAUTIFY9mHalSTEP3EPvS0_",
+              "_ZN15halFACEBEAUTIFY9mHalSTEP1EPvS0_S0_",
+              "_ZN15halFACEBEAUTIFY9mHalSTEP4EPvS0_S0_S0_",
+              "_ZN15halFACEBEAUTIFY9mHalSTEP5EPvS0_S0_",
+              "_ZN15halFACEBEAUTIFY9mHalSTEP6EPvS0_S0_",
+              "_ZN15halFACEBEAUTIFY18getWorkingBuffSizeEiiiiii"
+            ]
+          },
+          "candidate": {
+            "bytes": 56,
+            "slots": [
+              "_ZN15halFACEBEAUTIFY15destroyInstanceEv",
+              "_ZN15halFACEBEAUTIFYD1Ev",
+              "_ZN15halFACEBEAUTIFYD0Ev",
+              "_ZN15halFACEBEAUTIFY20mHalFacebeautifyInitEPv",
+              "_ZN15halFACEBEAUTIFY22mHalFacebeautifyUninitEv",
+              "_ZN15halFACEBEAUTIFY9mHalSTEP2EPvS0_P20MTKPipeFaceBeautyPosS0_",
+              "_ZN15halFACEBEAUTIFY9mHalSTEP3EPvS0_",
+              "_ZN15halFACEBEAUTIFY9mHalSTEP1EPvS0_S0_",
+              "_ZN15halFACEBEAUTIFY9mHalSTEP4EPvS0_S0_S0_",
+              "_ZN15halFACEBEAUTIFY9mHalSTEP5EPvS0_S0_",
+              "_ZN15halFACEBEAUTIFY9mHalSTEP6EPvS0_S0_",
+              "_ZN15halFACEBEAUTIFY18getWorkingBuffSizeEiiiiii"
+            ]
+          },
+          "equal": true
+        }
+      },
+      "consumers": [
+        {
+          "path": "lib/libeffecthal.cfb.so",
+          "imports": [
+            "_ZN19halFACEBEAUTIFYBase14createInstanceE23HalFACEBEAUTIFYObject_s"
+          ]
+        },
+        {
+          "path": "lib/libcam.camadapter.so",
+          "imports": [
+            "_ZN19halFACEBEAUTIFYBase14createInstanceE23HalFACEBEAUTIFYObject_s"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "libfeature_cfb",
+      "abi": "lib64",
+      "status": "static_checked",
+      "sha256": "d620c5befa60a6f915f9771c32bc1cc81d9648bf7e2d5c7068b4d2d1d9b06193",
+      "needed": [
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libstdc++.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so",
+        "libcamalgo.so",
+        "libcam_utils.so",
+        "libcam.iopipe.so",
+        "libcam.halsensor.so",
+        "libcam.utils.sensorlistener.so",
+        "libcam.hal3a.v3.nvram.so",
+        "libnvram.so",
+        "libcameracustom.so"
+      ],
+      "missing_consumer_imports": [],
+      "unresolved_imports": [],
+      "missing_dependencies": [],
+      "missing_stock_exports": [],
+      "extra_exports": [],
+      "virtual_tables": {
+        "_ZTV19halFACEBEAUTIFYBase": {
+          "stock": {
+            "bytes": 112,
+            "slots": [
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6"
+            ]
+          },
+          "candidate": {
+            "bytes": 112,
+            "slots": [
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV18halFACEBEAUTIFYTmp": {
+          "stock": {
+            "bytes": 112,
+            "slots": [
+              "_ZN18halFACEBEAUTIFYTmp15destroyInstanceEv",
+              "INLINE:c0035fd6c0035fd6",
+              "INLINE:a0ffff17810000f0",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6"
+            ]
+          },
+          "candidate": {
+            "bytes": 112,
+            "slots": [
+              "_ZN18halFACEBEAUTIFYTmp15destroyInstanceEv",
+              "INLINE:c0035fd6c0035fd6",
+              "INLINE:a0ffff17810000f0",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV15halFACEBEAUTIFY": {
+          "stock": {
+            "bytes": 112,
+            "slots": [
+              "_ZN15halFACEBEAUTIFY15destroyInstanceEv",
+              "_ZN15halFACEBEAUTIFYD1Ev",
+              "_ZN15halFACEBEAUTIFYD0Ev",
+              "_ZN15halFACEBEAUTIFY20mHalFacebeautifyInitEPv",
+              "_ZN15halFACEBEAUTIFY22mHalFacebeautifyUninitEv",
+              "_ZN15halFACEBEAUTIFY9mHalSTEP2EPvS0_P20MTKPipeFaceBeautyPosS0_",
+              "_ZN15halFACEBEAUTIFY9mHalSTEP3EPvS0_",
+              "_ZN15halFACEBEAUTIFY9mHalSTEP1EPvS0_S0_",
+              "_ZN15halFACEBEAUTIFY9mHalSTEP4EPvS0_S0_S0_",
+              "_ZN15halFACEBEAUTIFY9mHalSTEP5EPvS0_S0_",
+              "_ZN15halFACEBEAUTIFY9mHalSTEP6EPvS0_S0_",
+              "_ZN15halFACEBEAUTIFY18getWorkingBuffSizeEiiiiii"
+            ]
+          },
+          "candidate": {
+            "bytes": 112,
+            "slots": [
+              "_ZN15halFACEBEAUTIFY15destroyInstanceEv",
+              "_ZN15halFACEBEAUTIFYD1Ev",
+              "_ZN15halFACEBEAUTIFYD0Ev",
+              "_ZN15halFACEBEAUTIFY20mHalFacebeautifyInitEPv",
+              "_ZN15halFACEBEAUTIFY22mHalFacebeautifyUninitEv",
+              "_ZN15halFACEBEAUTIFY9mHalSTEP2EPvS0_P20MTKPipeFaceBeautyPosS0_",
+              "_ZN15halFACEBEAUTIFY9mHalSTEP3EPvS0_",
+              "_ZN15halFACEBEAUTIFY9mHalSTEP1EPvS0_S0_",
+              "_ZN15halFACEBEAUTIFY9mHalSTEP4EPvS0_S0_S0_",
+              "_ZN15halFACEBEAUTIFY9mHalSTEP5EPvS0_S0_",
+              "_ZN15halFACEBEAUTIFY9mHalSTEP6EPvS0_S0_",
+              "_ZN15halFACEBEAUTIFY18getWorkingBuffSizeEiiiiii"
+            ]
+          },
+          "equal": true
+        }
+      },
+      "consumers": [
+        {
+          "path": "lib64/libeffecthal.cfb.so",
+          "imports": [
+            "_ZN19halFACEBEAUTIFYBase14createInstanceE23HalFACEBEAUTIFYObject_s"
+          ]
+        },
+        {
+          "path": "lib64/libcam.camadapter.so",
+          "imports": [
+            "_ZN19halFACEBEAUTIFYBase14createInstanceE23HalFACEBEAUTIFYObject_s"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "libfeature_vfb",
+      "abi": "lib",
+      "status": "static_checked",
+      "sha256": "f92d3d38156938aa5390768e3c9f3545629c9eb96bb094a09add3f6ecd6eceb3",
+      "needed": [
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libstdc++.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so",
+        "libcamalgo.so",
+        "libcam_utils.so",
+        "libcam.iopipe.so",
+        "libcam.halsensor.so",
+        "libcam.utils.sensorlistener.so",
+        "libcam.hal3a.v3.nvram.so",
+        "libnvram.so",
+        "libcameracustom.so"
+      ],
+      "missing_consumer_imports": [],
+      "unresolved_imports": [],
+      "missing_dependencies": [],
+      "missing_stock_exports": [],
+      "extra_exports": [],
+      "virtual_tables": {
+        "_ZTV9halVFBTmp": {
+          "stock": {
+            "bytes": 40,
+            "slots": [
+              "_ZN9halVFBTmp15destroyInstanceEi",
+              "_ZN6halVFBD2Ev",
+              "INLINE:10b50446",
+              "INLINE:84b001a8",
+              "INLINE:00207047",
+              "INLINE:84b001a8",
+              "INLINE:00207047",
+              "INLINE:00207047"
+            ]
+          },
+          "candidate": {
+            "bytes": 40,
+            "slots": [
+              "_ZN9halVFBTmp15destroyInstanceEi",
+              "_ZN6halVFBD2Ev",
+              "INLINE:10b50446",
+              "INLINE:84b001a8",
+              "INLINE:00207047",
+              "INLINE:84b001a8",
+              "INLINE:00207047",
+              "INLINE:00207047"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV6halVFB": {
+          "stock": {
+            "bytes": 40,
+            "slots": [
+              "_ZN6halVFB15destroyInstanceEi",
+              "_ZN6halVFBD1Ev",
+              "_ZN6halVFBD0Ev",
+              "_ZN6halVFB11mHalVFBInitE17MTKPipeVfbEnvInfo",
+              "_ZN6halVFB13mHalVFBUninitEv",
+              "_ZN6halVFB11mHalVFBProcE18MTKPipeVfbProcInfoP20MTKPipeVfbResultInfo",
+              "_ZN6halVFB24mHalVFBGetWorkingBufSizeEv",
+              "_ZN6halVFB20mHalVFBSetWorkingBufEPvi"
+            ]
+          },
+          "candidate": {
+            "bytes": 40,
+            "slots": [
+              "_ZN6halVFB15destroyInstanceEi",
+              "_ZN6halVFBD1Ev",
+              "_ZN6halVFBD0Ev",
+              "_ZN6halVFB11mHalVFBInitE17MTKPipeVfbEnvInfo",
+              "_ZN6halVFB13mHalVFBUninitEv",
+              "_ZN6halVFB11mHalVFBProcE18MTKPipeVfbProcInfoP20MTKPipeVfbResultInfo",
+              "_ZN6halVFB24mHalVFBGetWorkingBufSizeEv",
+              "_ZN6halVFB20mHalVFBSetWorkingBufEPvi"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV10halVFBBase": {
+          "stock": {
+            "bytes": 40,
+            "slots": [
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "INLINE:84b001a8",
+              "INLINE:00207047",
+              "INLINE:84b001a8",
+              "INLINE:00207047",
+              "INLINE:00207047"
+            ]
+          },
+          "candidate": {
+            "bytes": 40,
+            "slots": [
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "INLINE:84b001a8",
+              "INLINE:00207047",
+              "INLINE:84b001a8",
+              "INLINE:00207047",
+              "INLINE:00207047"
+            ]
+          },
+          "equal": true
+        }
+      },
+      "consumers": [
+        {
+          "path": "lib/libmtkcam.featurepipe.streaming.so",
+          "imports": [
+            "_ZN10halVFBBase14createInstanceEi"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "libfeature_vfb",
+      "abi": "lib64",
+      "status": "static_checked",
+      "sha256": "f4de09270eced18b2df9d73d11466cd87c3716318243b5e2708d00293d35587a",
+      "needed": [
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libstdc++.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so",
+        "libcamalgo.so",
+        "libcam_utils.so",
+        "libcam.iopipe.so",
+        "libcam.halsensor.so",
+        "libcam.utils.sensorlistener.so",
+        "libcam.hal3a.v3.nvram.so",
+        "libnvram.so",
+        "libcameracustom.so"
+      ],
+      "missing_consumer_imports": [],
+      "unresolved_imports": [],
+      "missing_dependencies": [],
+      "missing_stock_exports": [],
+      "extra_exports": [],
+      "virtual_tables": {
+        "_ZTV9halVFBTmp": {
+          "stock": {
+            "bytes": 80,
+            "slots": [
+              "_ZN9halVFBTmp15destroyInstanceEi",
+              "INLINE:c0035fd6c0035fd6",
+              "INLINE:a0fcff17bffcff17",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6"
+            ]
+          },
+          "candidate": {
+            "bytes": 80,
+            "slots": [
+              "_ZN9halVFBTmp15destroyInstanceEi",
+              "INLINE:c0035fd6c0035fd6",
+              "INLINE:a0ffff17bfffff17",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6"
+            ]
+          },
+          "equal": false
+        },
+        "_ZTV6halVFB": {
+          "stock": {
+            "bytes": 80,
+            "slots": [
+              "_ZN6halVFB15destroyInstanceEi",
+              "_ZN6halVFBD1Ev",
+              "_ZN6halVFBD0Ev",
+              "_ZN6halVFB11mHalVFBInitE17MTKPipeVfbEnvInfo",
+              "_ZN6halVFB13mHalVFBUninitEv",
+              "_ZN6halVFB11mHalVFBProcE18MTKPipeVfbProcInfoP20MTKPipeVfbResultInfo",
+              "_ZN6halVFB24mHalVFBGetWorkingBufSizeEv",
+              "_ZN6halVFB20mHalVFBSetWorkingBufEPvi"
+            ]
+          },
+          "candidate": {
+            "bytes": 80,
+            "slots": [
+              "_ZN6halVFB15destroyInstanceEi",
+              "_ZN6halVFBD1Ev",
+              "_ZN6halVFBD0Ev",
+              "_ZN6halVFB11mHalVFBInitE17MTKPipeVfbEnvInfo",
+              "_ZN6halVFB13mHalVFBUninitEv",
+              "_ZN6halVFB11mHalVFBProcE18MTKPipeVfbProcInfoP20MTKPipeVfbResultInfo",
+              "_ZN6halVFB24mHalVFBGetWorkingBufSizeEv",
+              "_ZN6halVFB20mHalVFBSetWorkingBufEPvi"
+            ]
+          },
+          "equal": true
+        },
+        "_ZTV10halVFBBase": {
+          "stock": {
+            "bytes": 80,
+            "slots": [
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6"
+            ]
+          },
+          "candidate": {
+            "bytes": 80,
+            "slots": [
+              "__cxa_pure_virtual",
+              "NULL",
+              "NULL",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6",
+              "INLINE:00008052c0035fd6"
+            ]
+          },
+          "equal": true
+        }
+      },
+      "consumers": [
+        {
+          "path": "lib64/libmtkcam.featurepipe.streaming.so",
+          "imports": [
+            "_ZN10halVFBBase14createInstanceEi"
+          ]
+        }
+      ]
+    }
+  ],
+  "eis_nvram_import_check": [
+    {
+      "abi": "lib",
+      "NvBufUtil_imports": [
+        "_ZN9NvBufUtil11getInstanceEv",
+        "_ZN9NvBufUtil13getBufAndReadE21CAMERA_DATA_TYPE_ENUMiRPvi"
+      ],
+      "write_import_absent": true
+    },
+    {
+      "abi": "lib64",
+      "NvBufUtil_imports": [
+        "_ZN9NvBufUtil11getInstanceEv",
+        "_ZN9NvBufUtil13getBufAndReadE21CAMERA_DATA_TYPE_ENUMiRPvi"
+      ],
+      "write_import_absent": true
+    }
+  ],
+  "protected_vendor_baseline_files_unchanged": 20,
+  "stock_rollback_files_verified": 6,
+  "imported_source_provenance_verified": true,
+  "new_local_headers": 33,
+  "compiler_dependency_files_without_external_alps_paths": 12,
+  "phone_accessed": false,
+  "runtime_product_selection_changed": false,
+  "pushed": false
+}

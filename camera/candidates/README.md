@@ -79,3 +79,13 @@ JPEG ARM64 hidden destructors remain under review. Utility's internal VA narrowi
 is fixed, but its public 32-bit JPEG address contract still needs review. No
 production replacement is selected; 30 inventory module names remain unattempted.
 See the [fourth-group report](../../validation/2026-12-09-camera-batch4.md).
+
+## Fifth group
+
+`build-batch5.sh` builds libfeature_eis, libfeature_cfb and libfeature_vfb for
+ARM32/ARM64. All six export sets match stock exactly; required imports and
+dependencies resolve. EIS GIS calibration writeback is disabled in the candidate;
+stock reads remain. ARM64 hidden EIS/VFB methods and calibration/algorithm layouts
+need review before runtime use. No production replacement is selected. There are
+27 unattempted inventory module names. See the
+[fifth-group report](../../validation/2026-12-10-camera-batch5.md).
