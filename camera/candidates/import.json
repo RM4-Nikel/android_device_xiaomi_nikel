@@ -6523,5 +6523,41 @@
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/aaa_result.h",
     "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/aaa_result.h",
     "sha256": "3f8c6928d25915576618a147e5fc3aa8108c7cba6023b55e99486c782965b45a"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/eis/eis_hal.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/eis/eis_hal.h",
+    "sha256": "bf8c8e6eebea6247399761afd73fb5b51d363dc377771875a604c3a8c1f6f2f8"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/eis/eis_type.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/eis/eis_type.h",
+    "sha256": "a1ce913b08f985ea7ada1b888664a5419458e554f718b156b877d8913c134720"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/mfnr/IMfllStrategy.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/mfnr/IMfllStrategy.h",
+    "sha256": "12b868229eee7a821e2e43087d5e61d594d936fd4e7c2ec4d64d00a2888d44cc"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/mfnr/MfllLog.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/mfnr/MfllLog.h",
+    "sha256": "65ed0e23325af3b2ae76fe53bafd6636568d7475a8c46ab9d560631202d5d8d3"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/mfnr/MfllProperty.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/mfnr/MfllProperty.h",
+    "sha256": "407051750a780caf1cdb025a9016a60c30e5963c72eb9e2eb2674d0d7b63f361"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/utils/ImageBufferUtils.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/utils/ImageBufferUtils.h",
+    "sha256": "5c5bfc64aeea5bcc0a612f9d11f460eb80291e9ce6acd890f5a6b1da4f701ea1"
   }
 ]
