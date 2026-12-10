@@ -41,9 +41,9 @@
 #include <utils/RefBase.h>
 #include <utils/KeyedVector.h>
 #include <common.h>
-#include "../stream/IStreamBufferSet.h"
-#include "../stream/IStreamInfo.h"
-#include "IPipelineDAG.h"
+#include <v3/stream/IStreamBufferSet.h>
+#include <v3/stream/IStreamInfo.h>
+#include <v3/pipeline/IPipelineDAG.h>
 
 
 /******************************************************************************

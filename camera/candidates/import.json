@@ -1364,7 +1364,7 @@
     "source": "middleware/common/v3/pipeline/PipelineContext.cpp",
     "destination": "camera/candidates/batch6/pipeline/middleware/common/v3/pipeline/PipelineContext.cpp",
     "sha256": "a3fcd3cb1f13243f5ddc8bb0a8de4c25bdd1686123f89a0a532a9ce864288ec9",
-    "adapted_sha256": "712fdec5bcdb73b6ace7a44c2c4293ab836dd188273c0b57ca0c50f90ef5986e",
+    "adapted_sha256": "31605e4db125e9ff010e1b11d56cbe448b06dba2036184addbf81a9a86cf949e",
     "adaptation": "Omit post-stock data and early callback implementations absent from Nikel callback ABI."
   },
   {
@@ -1598,7 +1598,7 @@
     "source": "middleware/common/include/v3/pipeline/IPipelineNode.h",
     "destination": "camera/candidates/batch6/sdk/v3/pipeline/IPipelineNode.h",
     "sha256": "a1689ebe458ff8ac221e905dc436cd17f197f5f9483ebb5c41ded7fade2072e6",
-    "adapted_sha256": "97d99bdb213eb321184fd4083f895e84bdfacb1d5ba01ffbd303a3df41baa01a",
+    "adapted_sha256": "b7729fe72873694c2dd0f33f6d56b0d62ab72e8496ae654898e5246631e4e7b7",
     "adaptation": "Candidate-local stock Nikel interface: omit newer early/data callback API and DispatcherBase; stock callback vtable sizes verified separately."
   }
 ]
