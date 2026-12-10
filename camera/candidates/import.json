@@ -1066,5 +1066,203 @@
     "source": "feature/common/fb/vfb_hal/vfb_hal.cpp",
     "destination": "camera/candidates/batch5/vfb/feature/common/fb/vfb_hal/vfb_hal.cpp",
     "sha256": "79afc1d8fae39583aa804b87eae42a0778bac7bc092d74a706f780e91676bcc1"
+  },
+  {
+    "source_root": "ALPS custom declarations only",
+    "source": "mt6797/hal/inc/camera_custom_eis.h",
+    "destination": "camera/candidates/sdk/alps-custom/mt6797/hal/inc/camera_custom_eis.h",
+    "sha256": "21e1d1cf568e4687edbf4f62aac4c5e556a90555ac3a280f81289be211b0f4ae"
+  },
+  {
+    "source_root": "ALPS custom declarations only",
+    "source": "mt6797/hal/inc/camera_custom_vfb.h",
+    "destination": "camera/candidates/sdk/alps-custom/mt6797/hal/inc/camera_custom_vfb.h",
+    "sha256": "cfed7aa5178b768144ce68bc9d6c00941dd3ad4ac2480b30e46c74ff4c65aea4"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "drv/include/mt6797/drv/isp_drv.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/drv/include/mt6797/drv/isp_drv.h",
+    "sha256": "ab34d01e6aec74fe7e0f425113bab5922d8a9d226675bdaae3dec9f4e41b9a16"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "drv/include/mt6797/drv/isp_reg.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/drv/include/mt6797/drv/isp_reg.h",
+    "sha256": "5af1966321d7b2c9bda888a7fe61f65f9cfa9a0f6e490cbe58e5177b9d2536ad"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "drv/include/mt6797/imageio/Cam_Notify_datatype.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/drv/include/mt6797/imageio/Cam_Notify_datatype.h",
+    "sha256": "e6dfae229a721c1f3093b631e461461f6c4beb2728ab948459dd8204316e6214"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "drv/include/mt6797/iopipe/CamIO/../Port.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/drv/include/mt6797/iopipe/CamIO/../Port.h",
+    "sha256": "841adb257994beafdb9cfe0ccc0313c31a97928a2ef20cfcb28ea9a21b6eded7"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "drv/include/mt6797/iopipe/CamIO/Cam_Notify.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/drv/include/mt6797/iopipe/CamIO/Cam_Notify.h",
+    "sha256": "ed40223806ab6c220b68ecb1048348f380c18b641601e7c5f696ac00a65bb8e5"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "drv/include/mt6797/iopipe/CamIO/IHalCamIO.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/drv/include/mt6797/iopipe/CamIO/IHalCamIO.h",
+    "sha256": "57b4054f53f64a72ed2ca3bbf7826e0b2d82e97b98eb1864efbe36ef038ea384"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "drv/include/mt6797/iopipe/CamIO/INormalPipe.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/drv/include/mt6797/iopipe/CamIO/INormalPipe.h",
+    "sha256": "95a72c50c61e3191b1291e0f335692b48be12a4f89292a458fa14edaf16f4332"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "drv/include/mt6797/iopipe/CamIO/PortMap.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/drv/include/mt6797/iopipe/CamIO/PortMap.h",
+    "sha256": "462878bc9e24b65da72df035a0f84dccac343f669ac2e25f9319bac4df6b0968"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "drv/include/mt6797/iopipe/Port.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/drv/include/mt6797/iopipe/Port.h",
+    "sha256": "841adb257994beafdb9cfe0ccc0313c31a97928a2ef20cfcb28ea9a21b6eded7"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "feature/include/common/eis/eis_ext.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/feature/include/common/eis/eis_ext.h",
+    "sha256": "2ecfab70e1dcbce58bdffc20fe8a5661342d0a1b7a814a83f26ca8fdc0215d10"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "feature/include/common/eis/eis_hal.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/feature/include/common/eis/eis_hal.h",
+    "sha256": "bf8c8e6eebea6247399761afd73fb5b51d363dc377771875a604c3a8c1f6f2f8"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "feature/include/common/eis/eis_type.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/feature/include/common/eis/eis_type.h",
+    "sha256": "a1ce913b08f985ea7ada1b888664a5419458e554f718b156b877d8913c134720"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "feature/include/common/fb/cfb_hal_base.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/feature/include/common/fb/cfb_hal_base.h",
+    "sha256": "6244404b7d23e21e7f6deace148ed69bcce422dc44adbfcfdc2fbfe36a7230bc"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "feature/include/common/fb/vfb_hal_base.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/feature/include/common/fb/vfb_hal_base.h",
+    "sha256": "f4915f1daef51a85dcb94c706f60d4b57a5edfd08597e56a49ec913c48a8b8d5"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "include/algorithm/mt6797/libeis/MTKEis.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/include/algorithm/mt6797/libeis/MTKEis.h",
+    "sha256": "141f7be90d5d1fc8f59cece60e666a4c0e5db416a12efb0e4a9ebda63694c787"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "include/algorithm/mt6797/libeis/MTKEisErrCode.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/include/algorithm/mt6797/libeis/MTKEisErrCode.h",
+    "sha256": "0e98a8c4142b8342f242222c009343b50249db3e46d7cff6d5a7c7c4825a9b5c"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "include/algorithm/mt6797/libeis/MTKEisType.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/include/algorithm/mt6797/libeis/MTKEisType.h",
+    "sha256": "46fc89e34b6a7397fd722fd18fe9964f027a61e8a3ef2925fff880b828183fd1"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "include/algorithm/mt6797/libeisplus/MTKEisPlus.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/include/algorithm/mt6797/libeisplus/MTKEisPlus.h",
+    "sha256": "03e84f62a1fdf19002bbcd88fe9168cb6c7e83e6ca2c18f0c2133d05e079475a"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "include/algorithm/mt6797/libeisplus/MTKEisPlusErrCode.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/include/algorithm/mt6797/libeisplus/MTKEisPlusErrCode.h",
+    "sha256": "79414f847405b6674b0f5d4c44493a60161e04e8f470c6eae73280940e885da9"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "include/algorithm/mt6797/libeisplus/MTKEisPlusType.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/include/algorithm/mt6797/libeisplus/MTKEisPlusType.h",
+    "sha256": "ef28acc9a6c4d8d5165b33ee7531fc9607b49785d40d87dcb825d105111b52ed"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "include/algorithm/mt6797/libfb/MTKFaceBeauty.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/include/algorithm/mt6797/libfb/MTKFaceBeauty.h",
+    "sha256": "66ecf738eea900d7d1a384c7dedea73e8fab3b7ddf5757ab2c2f2a85064a6cac"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "include/algorithm/mt6797/libfb/MTKFaceBeautyErrCode.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/include/algorithm/mt6797/libfb/MTKFaceBeautyErrCode.h",
+    "sha256": "9dec8891c696f39700bcd1720b9437055ef96a3426ba2dc8525eee45f1e2e5ec"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "include/algorithm/mt6797/libfb/MTKFaceBeautyType.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/include/algorithm/mt6797/libfb/MTKFaceBeautyType.h",
+    "sha256": "c398c2becd989028a82725a9e097ae01d83a451cd65f949b58b1312672720825"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "include/algorithm/mt6797/libgyro/MTKGyro.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/include/algorithm/mt6797/libgyro/MTKGyro.h",
+    "sha256": "1e131debdb37a75aadfd5d93238273111ad6299b790ba8cbc08e65e032a66078"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "include/algorithm/mt6797/libgyro/MTKGyroErrCode.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/include/algorithm/mt6797/libgyro/MTKGyroErrCode.h",
+    "sha256": "3f029b5d36d8ad4fe7e97fd44b394e23d1ffe194739615d9381d5175393ab094"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "include/algorithm/mt6797/libgyro/MTKGyroType.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/include/algorithm/mt6797/libgyro/MTKGyroType.h",
+    "sha256": "a781336ad6d794f21c7c5e5c2ebf95892aaa0d5d87c9e828cd4e25352bb8379a"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "include/algorithm/mt6797/libutility/MTKFeatureSet.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/include/algorithm/mt6797/libutility/MTKFeatureSet.h",
+    "sha256": "5aeef6e9c705635be2e28942dc5dcebe9d7f175d1a5b6786d2df13eb4f2b1b96"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "include/algorithm/mt6797/libvfb/MTKVideoFaceBeauty.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/include/algorithm/mt6797/libvfb/MTKVideoFaceBeauty.h",
+    "sha256": "c1a1f8a4ffbaa52bc2b3cee2bb1abf1abba998274692918f3f99a14ae2e913c8"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "include/algorithm/mt6797/libvfb/MTKVideoFaceBeautyErrCode.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/include/algorithm/mt6797/libvfb/MTKVideoFaceBeautyErrCode.h",
+    "sha256": "b9f742602f42d2da23b190d95b69927e1621924416beb1e41984d80ab9203dc9"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "include/algorithm/mt6797/libvfb/MTKVideoFaceBeautyType.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/include/algorithm/mt6797/libvfb/MTKVideoFaceBeautyType.h",
+    "sha256": "72331d1020ae21e6feca27c5bb5938748a6ad0522d5f255eb2467e9e2095874e"
+  },
+  {
+    "source_root": "ALPS mtkcam",
+    "source": "utils/include/SensorListener.h",
+    "destination": "camera/candidates/sdk/alps-mtkcam/utils/include/SensorListener.h",
+    "sha256": "428dc6d70942935119d5b6243be914e683d44e70e5919dd9cf90d7b2cc40448b"
   }
 ]
