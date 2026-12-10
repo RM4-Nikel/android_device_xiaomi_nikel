@@ -1009,5 +1009,60 @@
     "source": "include/DpDataType.h",
     "destination": "camera/candidates/sdk/alps-dpframework/include/DpDataType.h",
     "sha256": "dff4dcfcecff80e6e2fbc8e6672b47162abfb4eaa167006fa8598412f0694799"
+  },
+  {
+    "source": "feature/common/eis/eis_drv.cpp",
+    "destination": "camera/candidates/batch5/eis/feature/common/eis/eis_drv.cpp",
+    "sha256": "b3ffea863e3365ffe27398c45e1eda1f34460eb33659108fbd77e0937712e310"
+  },
+  {
+    "source": "feature/common/eis/eis_drv_imp.h",
+    "destination": "camera/candidates/batch5/eis/feature/common/eis/eis_drv_imp.h",
+    "sha256": "3845e81cf670eec7f411205b3ea6bb4b864f149bcae7c1543cfdf13b36201195"
+  },
+  {
+    "source": "feature/common/eis/eis_hal.cpp",
+    "destination": "camera/candidates/batch5/eis/feature/common/eis/eis_hal.cpp",
+    "sha256": "a652c0e9a6397e8148ffb6ceaaf3ad9dae6b8baf9676d480c27a587ce301c2bc"
+  },
+  {
+    "source": "feature/common/eis/eis_hal_imp.h",
+    "destination": "camera/candidates/batch5/eis/feature/common/eis/eis_hal_imp.h",
+    "sha256": "85da3cf65dafff7b37dd96b443bc6ecb5987f168a9a0482f6dc8f7f3575318e0"
+  },
+  {
+    "source": "feature/common/eis/eis_drv.h",
+    "destination": "camera/candidates/batch5/eis/feature/common/eis/eis_drv.h",
+    "sha256": "2183f5904a1c3f56a69e7c5fced664f5f75730f57293f1443e585db46df425f8"
+  },
+  {
+    "source": "feature/common/fb/cfb_hal/cfb_hal_base.cpp",
+    "destination": "camera/candidates/batch5/cfb/feature/common/fb/cfb_hal/cfb_hal_base.cpp",
+    "sha256": "156eaeca97961a86d49556079c55d2ae13dfc65a07687b86db164690cff5e88d"
+  },
+  {
+    "source": "feature/common/fb/cfb_hal/cfb_hal.cpp",
+    "destination": "camera/candidates/batch5/cfb/feature/common/fb/cfb_hal/cfb_hal.cpp",
+    "sha256": "014064569de027f2593705fab956cd5c6cf7c3f27115e5649e345dec51a4050e"
+  },
+  {
+    "source": "feature/common/fb/cfb_hal/cfb_hal.h",
+    "destination": "camera/candidates/batch5/cfb/feature/common/fb/cfb_hal/cfb_hal.h",
+    "sha256": "0c9dc996a106200a743ac1fd34421013dc12c0b84af20c7db1c118254c09ab11"
+  },
+  {
+    "source": "feature/common/fb/vfb_hal/vfb_hal_base.cpp",
+    "destination": "camera/candidates/batch5/vfb/feature/common/fb/vfb_hal/vfb_hal_base.cpp",
+    "sha256": "baf97e02fbcbed50c4b933cc4c59c551a0e5650afe845b38a74821768d07c582"
+  },
+  {
+    "source": "feature/common/fb/vfb_hal/vfb_hal.h",
+    "destination": "camera/candidates/batch5/vfb/feature/common/fb/vfb_hal/vfb_hal.h",
+    "sha256": "ea52ec276cbbf3a7c4ffb56964c4a93939f2a25eade7d26e5e48678d9be12298"
+  },
+  {
+    "source": "feature/common/fb/vfb_hal/vfb_hal.cpp",
+    "destination": "camera/candidates/batch5/vfb/feature/common/fb/vfb_hal/vfb_hal.cpp",
+    "sha256": "79afc1d8fae39583aa804b87eae42a0778bac7bc092d74a706f780e91676bcc1"
   }
 ]

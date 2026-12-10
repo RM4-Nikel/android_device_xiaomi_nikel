@@ -1157,8 +1157,8 @@
     },
     {
       "module": "libfeature_cfb",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "batch_5_preparation",
+      "note": "Separate dual-ABI source candidates; stock algorithm/customization/NVRAM retained. No production selection.",
       "recipes": [
         {
           "module": "libfeature_cfb",
@@ -1171,12 +1171,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libfeature_eis",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "batch_5_preparation",
+      "note": "Separate dual-ABI source candidates; stock algorithm/customization/NVRAM retained. No production selection.",
       "recipes": [
         {
           "module": "libfeature_eis",
@@ -1189,12 +1189,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libfeature_vfb",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "batch_5_preparation",
+      "note": "Separate dual-ABI source candidates; stock algorithm/customization/NVRAM retained. No production selection.",
       "recipes": [
         {
           "module": "libfeature_vfb",
@@ -1207,7 +1207,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libfeatureio.featurefactory",

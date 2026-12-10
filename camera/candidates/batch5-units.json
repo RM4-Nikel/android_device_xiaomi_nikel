@@ -1,0 +1,14 @@
+{
+  "libfeature_eis": [
+    "batch5/eis/feature/common/eis/eis_drv.cpp",
+    "batch5/eis/feature/common/eis/eis_hal.cpp"
+  ],
+  "libfeature_cfb": [
+    "batch5/cfb/feature/common/fb/cfb_hal/cfb_hal_base.cpp",
+    "batch5/cfb/feature/common/fb/cfb_hal/cfb_hal.cpp"
+  ],
+  "libfeature_vfb": [
+    "batch5/vfb/feature/common/fb/vfb_hal/vfb_hal_base.cpp",
+    "batch5/vfb/feature/common/fb/vfb_hal/vfb_hal.cpp"
+  ]
+}
