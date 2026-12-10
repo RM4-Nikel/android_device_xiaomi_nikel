@@ -1,0 +1,52 @@
+{
+  "modules": [
+    "libcam.device1",
+    "libcam3_utils"
+  ],
+  "format_abi_recipe_commit": "3d453ba",
+  "build": "both ABI successful, out-nikel-exif-candidate, batch6 and batch7",
+  "stock_format_header_dependency_units": {
+    "arm": {
+      "device1": 5,
+      "cam3_utils": 7
+    },
+    "arm64": {
+      "device1": 5,
+      "cam3_utils": 7
+    }
+  },
+  "files": [
+    {
+      "abi": "lib",
+      "module": "libcam.device1",
+      "backup_sha256": "3ec36e2e0613981713909ccccd2163744427aeeb415165ac77b7ada7da9c7b59",
+      "candidate_sha256": "88e502d684aefb4151d79993ed428c7498d12e2a894770c443c75bc1e49b5d9a"
+    },
+    {
+      "abi": "lib",
+      "module": "libcam3_utils",
+      "backup_sha256": "549583986b2ffca62d5839b5e2c1bb15397947d3202134210a43c5f4d305a267",
+      "candidate_sha256": "2c8f7d7d9d523927cf36dfdadf2c25f76d0cbb70557b7c5f793a9bb72698aded"
+    },
+    {
+      "abi": "lib64",
+      "module": "libcam.device1",
+      "backup_sha256": "ee357661c85be552865f834427cf0f38baa0cc3eca7bbc73b9e4be61e9f35317",
+      "candidate_sha256": "01ce4436c25f3b2911dfc6f46eac3caa58555adafff1abc5934fe83b883ab406"
+    },
+    {
+      "abi": "lib64",
+      "module": "libcam3_utils",
+      "backup_sha256": "9d6820268a9c84342d4dd30bf7f7aeecd7179acd7293d01bf966f6f71b691f0b",
+      "candidate_sha256": "98dec45d4ed36dd6c16c35ce17d95266252cf0dc83c377623fd154ec2293cfdc"
+    }
+  ],
+  "dlopen32": true,
+  "dlopen64": true,
+  "static_imports_clear": true,
+  "named_virtual_slot_or_size_differences": 0,
+  "device1_factory_names_match": true,
+  "hidden_method_review": "Known device1 ARM64 and cam3_utils both-ABI hidden instruction differences remain; full layouts/lifetimes not proven",
+  "protected_stock_baseline_files_unchanged": 20,
+  "state": "preflight_passed_runtime_trial_pending"
+}
