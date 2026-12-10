@@ -76,6 +76,7 @@ class CamAdapter : public BaseCamAdapter
                  , public ICaptureCmdQueThreadHandler
                  , public IShotCallback
                  , public NSCam::v1::INotifyCallback
+                 , public NS3Av3::IHal3ACb
 {
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 //  ICamAdapter Interfaces.
@@ -245,6 +246,14 @@ public:
                                         int32_t  _msgType,
                                         void*    _data,
                                         uint32_t _size
+                                    );
+
+    // Nikel stock 3A callback: message 5 carries a byte-sized OT packet.
+    virtual void                    doNotifyCb(
+                                        MINT32 _msgType,
+                                        MINTPTR _ext1,
+                                        MINTPTR _ext2,
+                                        MINTPTR _ext3
                                     );
 
     virtual bool                    msgTypeEnabled( int32_t msgType );
