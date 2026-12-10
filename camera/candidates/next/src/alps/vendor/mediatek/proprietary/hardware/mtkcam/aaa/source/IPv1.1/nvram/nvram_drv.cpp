@@ -149,9 +149,9 @@ static void getNvFileName(int dev, int id, char* outName)
     char devSuffix[20];
     strcpy(outName, gFilePath[id]);
 
-    if(dev=DUAL_CAMERA_MAIN_SENSOR)
+    if(dev==DUAL_CAMERA_MAIN_SENSOR)
         sprintf(devSuffix, "_main");
-    else if(dev=DUAL_CAMERA_SUB_SENSOR)
+    else if(dev==DUAL_CAMERA_SUB_SENSOR)
         sprintf(devSuffix, "_sub");
     else //if(dev=DUAL_CAMERA_MAIN_SECOND_SENSOR)
         sprintf(devSuffix, "_main_sec");
@@ -183,10 +183,10 @@ static int writeNv(int dev, int id, void* buf)
         return -1;
     }
 
-    fwrite(buf,1,g_u4NvramDataSize[id],fp);
-    fclose(fp);
+    size_t count = fwrite(buf,1,g_u4NvramDataSize[id],fp);
+    int closeResult = fclose(fp);
     umask(mask);
-    return 0;
+    return count == g_u4NvramDataSize[id] && closeResult == 0 ? 0 : -1;
 }
 
 static int readNv(int dev, int id, void* buf)
@@ -212,10 +212,10 @@ static int readNv(int dev, int id, void* buf)
         umask(mask);
         return -1;
     }
-    fread(buf,1,g_u4NvramDataSize[id],fp);
-    fclose(fp);
+    size_t count = fread(buf,1,g_u4NvramDataSize[id],fp);
+    int closeResult = fclose(fp);
     umask(mask);
-    return 0;
+    return count == g_u4NvramDataSize[id] && closeResult == 0 ? 0 : -1;
 }
 
 static int getMs()
@@ -827,7 +827,8 @@ NvramDrv::readNvramData(
     NVM_CloseFileDesc(rNvramFileID);
     */
 
-    readNv(a_eSensorType, a_eNvramDataType, a_pNvramData);
+    if (readNv(a_eSensorType, a_eNvramDataType, a_pNvramData) != 0)
+        return NVRAM_CAMERA_FILE_ERROR;
 }
     else
     {
@@ -1008,7 +1009,8 @@ if(mAndroidMode==0)
     NVM_CloseFileDesc(rNvramFileID);*/
 
 
-    writeNv(a_eSensorType, a_eNvramDataType, a_pNvramData);
+    if (writeNv(a_eSensorType, a_eNvramDataType, a_pNvramData) != 0)
+        return NVRAM_CAMERA_FILE_ERROR;
 }
 else
 {
