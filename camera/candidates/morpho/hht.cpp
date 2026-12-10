@@ -57,11 +57,13 @@ extern "C" int PhotoSolid_Function(uint8_t* y0,uint8_t* uv0,
     Buffer output(ok ? malloc(total) : nullptr);
     if (!output) ok=false;
     morpho_ImageData result={};
+    // Keep descriptors alive through reset AND finalize: the DSO may retain
+    // pointers passed to addImage until the engine is destroyed.
+    morpho_ImageData inputs[3]={};
+    for (int i=0;i<count;++i) inputs[i]=image(width,height,planesY[i],planesUV[i]);
     if (ok) {
         auto* bytes=static_cast<uint8_t*>(output.get());
         result=image(width,height,bytes,bytes+y);
-        morpho_ImageData inputs[3]={};
-        for (int i=0;i<count;++i) inputs[i]=image(width,height,planesY[i],planesUV[i]);
         ok=morpho_ImageStabilizer4_start(&context,&result,count)==0;
         const bool started=ok;
         for (int i=0;ok && i<count;++i) {
