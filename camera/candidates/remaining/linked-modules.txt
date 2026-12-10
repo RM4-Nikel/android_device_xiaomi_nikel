@@ -1,0 +1,14 @@
+libcam.client
+libcam.iopipe
+libcam.utils
+libcam.vhdr
+libcam3_hwnode
+libcam3_hwpipeline
+libcamdrv_isp
+libcamdrv_tuning_mgr
+libcamdrv_twin
+libeffecthal.cfb
+libfeature.face
+libhdrproc
+libimageio
+libimageio_plat_drv
