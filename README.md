@@ -494,3 +494,9 @@ Camera trial pair 4 (`libcam_hwutils` and `libeffecthal.base`) remains installed
 after both-camera photo/video checks and three successful preview reopens. No
 media restart or new tombstone appeared. ARM64 has dlopen coverage; individual
 effects are not separately validated. [Trial details](validation/2026-12-10-camera-pair4.md).
+
+Camera trial pair 5 (`libcam.utils` and `libeffecthal.jpg`) is installed with
+actual-phone backups. Ordinary photo/video and three camera reopens passed.
+JPEG payload capacity now reserves its camera3 footer with overflow-safe bounds
+checks; ASan/UBSan boundary tests pass. Direct JPEG SDK/effect encoding was not
+observed in the phone test. [Scope and results](validation/2026-12-10-camera-pair5.md).

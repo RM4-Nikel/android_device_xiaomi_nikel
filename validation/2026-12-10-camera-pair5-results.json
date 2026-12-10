@@ -1,0 +1,39 @@
+{
+  "modules": [
+    "libcam.utils",
+    "libeffecthal.jpg"
+  ],
+  "source_fix_commit": "4948839",
+  "user_confirmation": {
+    "both_cameras_photo_video_playback_user_confirmed": true,
+    "new_tombstones": false,
+    "fatal_linker_matches": [],
+    "loaded_candidates_camera32": {
+      "libcam.utils": true,
+      "libeffecthal.jpg": false
+    }
+  },
+  "preview_reopen_cycles": [
+    {
+      "cycle": 1,
+      "returncode": 0,
+      "activity_ok": true
+    },
+    {
+      "cycle": 2,
+      "returncode": 0,
+      "activity_ok": true
+    },
+    {
+      "cycle": 3,
+      "returncode": 0,
+      "activity_ok": true
+    }
+  ],
+  "mediaserver_pid_stable": true,
+  "fresh_preview_fatal_linker_matches": [],
+  "fresh_candidate_tag_error_matches": [],
+  "arm64_scope": "dlopen/dlclose only",
+  "jpeg_effect_scope": "both ABI build/import/dlopen and host bounds tests; direct SDK effect encode not observed",
+  "result": "ordinary_camera_workflow_checked_left_installed_jpeg_effect_runtime_not_confirmed"
+}

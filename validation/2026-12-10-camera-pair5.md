@@ -38,6 +38,25 @@ camera-pair hashes remain unchanged. All 20 protected vendor baseline hashes
 match. Boot, recovery and user data were not modified. A setsid rotating phone
 logcat was verified running before the manual check.
 
-At this checkpoint, both-camera photo/video/Gallery tests remain pending.
-Private logs and rollback copies are in the local phone-tests session. No ZIP
-was built, production product selection was not changed and no push was made.
+## Phone result and limits
+
+The user confirmed both cameras, photo/video saving and operation after the
+requested focus/switching, Gallery opening/zoom and playback checks. Three
+subsequent ordinary-camera reopen cycles passed. Mediaserver stayed PID 358,
+no new tombstone or fatal/missing-symbol match appeared, and candidate-tag
+error checks in the available phone/preview logs were clear. Both installed
+ABIs still match the candidate hashes. The rotating phone log was stopped and
+its files preserved locally after the test.
+
+libcam.utils is mapped in the active 32-bit mediaserver and participates in
+this ordinary-camera workflow. libeffecthal.jpg was not mapped there at the
+collected checkpoints, and no JPEG-effect tag execution was observed. Therefore
+its direct SDK/effect encode path is NOT phone-validated by these ordinary
+photos. It has both-ABI build/import/dlopen coverage and the host bounds-test
+coverage described above. ARM64 capture, full SDK JPEG/thumbnail encoding,
+hidden destructors, callback leak/race behavior and prolonged workloads remain
+separate validation work. Both files are left installed for further testing.
+No additional phone-triggered source correction was necessary.
+
+Private logs and rollback copies remain in the local phone-tests session. No
+ZIP was built, production product selection was not changed and no push was made.
