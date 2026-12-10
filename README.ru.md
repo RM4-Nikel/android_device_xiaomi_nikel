@@ -489,3 +489,5 @@ primary HAL и сгенерированные копии parser с приват�
 [Аудит, сборка, артефакты и ограничения](validation/2026-12-09-audio-hal.md).
 
 `patches/hardware-mediatek-audio-parser-provider.patch` → `hardware/mediatek`: предотвращает перезапись private parser исходным модулем при полной ALPS-сборке.
+
+Camadapter: восстановлен обработчик OT-пакетов из стока; обе ABI собраны, проверка буферов ASan/UBSan пройдена. OEM takePicture/3A/Morpho остаются неполными; кандидат не для установки. [Отчёт](validation/2026-12-10-camadapter-oem.md).

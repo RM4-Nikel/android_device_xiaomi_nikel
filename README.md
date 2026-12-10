@@ -454,3 +454,5 @@ default; no broad shared-storage permission is required.
 [Audit, build, artifacts and limitations](validation/2026-12-09-audio-hal.md).
 
 `patches/hardware-mediatek-audio-parser-provider.patch` → `hardware/mediatek`: prevents the optional source parser from overwriting the private provider during a full ALPS build.
+
+Camadapter now preserves the stock OT byte-sized data callback. Both ABIs build and host buffer checks pass with ASan/UBSan. OEM takePicture/3A/Morpho coverage remains incomplete; keep the production blob. [OEM callback report](validation/2026-12-10-camadapter-oem.md).

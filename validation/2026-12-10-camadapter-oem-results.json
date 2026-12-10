@@ -1,0 +1,40 @@
+{
+  "scope": "OT receiver only; not full OEM interface adaptation",
+  "build_exit_code": 0,
+  "host_test": "passed with ASan/UBSan, detect_leaks=0",
+  "preservation": {
+    "stock-blob-inventory.json": {
+      "checked": 118,
+      "mismatches": []
+    },
+    "stock-baseline.json": {
+      "checked": 20,
+      "mismatches": []
+    },
+    "source_provenance": {
+      "checked": 1123,
+      "mismatches": []
+    }
+  },
+  "abi": [
+    {
+      "abi": "lib",
+      "sha256": "2f3aee378ab0789bf3f895546c03d7353526081e5f79ac165e831e661c92b590",
+      "missing_consumer_imports": [],
+      "unresolved_imports": [],
+      "missing_dependencies": [],
+      "missing_stock_exports_count": 283
+    },
+    {
+      "abi": "lib64",
+      "sha256": "acc038bdd081bab60d09e479d8964b47fcaebfb6e04f4c8719e04f21cd4762de",
+      "missing_consumer_imports": [],
+      "unresolved_imports": [],
+      "missing_dependencies": [],
+      "missing_stock_exports_count": 236
+    }
+  ],
+  "stock_compatibility_approved": false,
+  "phone_installed": false,
+  "pushed": false
+}

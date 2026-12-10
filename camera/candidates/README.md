@@ -133,3 +133,5 @@ but OEM shot/notification/MFLL/Morpho/HDR exports and table coverage remain
 incomplete; keep the production blob. The linked list now has 15 modules; this
 new member was built directly, not tested on a phone. See the
 [contract report](../../validation/2026-12-10-camadapter-stock-contract.md).
+
+Camadapter now preserves the stock OT byte-sized data callback. Both ABIs build and host buffer checks pass with ASan/UBSan. OEM takePicture/3A/Morpho coverage remains incomplete; keep the production blob. [OEM callback report](../../validation/2026-12-10-camadapter-oem.md).

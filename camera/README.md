@@ -147,3 +147,5 @@ not runtime approval; current states are in porting-status.json.
 The [camadapter follow-up](../validation/2026-12-10-camadapter-stock-contract.md)
 fixes the DualPD link blocker and the stock ConfigParams argument layout. Both
 ABIs link, but OEM shot/notification/feature interfaces still block promotion.
+
+Camadapter now preserves the stock OT byte-sized data callback. Both ABIs build and host buffer checks pass with ASan/UBSan. OEM takePicture/3A/Morpho coverage remains incomplete; keep the production blob. [OEM callback report](../validation/2026-12-10-camadapter-oem.md).
