@@ -6584,5 +6584,29 @@
     "sha256": "ae46200b8d9fc0f911173d46e59e4fd4e614332ab4446c9420a11f20c3c3a33b",
     "adapted_sha256": "d73f5d4b87a7f5aeca793abd292e1153e18756bc8099dfc3d2388cec834ea1d3",
     "adaptation": "Camadapter-only stock takePicture(int) view; shared SDK retains original interface."
+  },
+  {
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/MfllShot/MfllShot.cpp",
+    "source_root": "ALPS tree",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/MfllShot/MfllShot.cpp",
+    "sha256": "05f9ae305094833397b9a5e197c71b89055c3e106e5d8b0cb6f439d6a43592c9"
+  },
+  {
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/MfllShot/MfllShot.h",
+    "source_root": "ALPS tree",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/MfllShot/MfllShot.h",
+    "sha256": "9eef555d2a73a92f91160937b1b638b48c96f232acb6f195fada4b6d74f50b98"
+  },
+  {
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/MfllShot/MfllShotEng.cpp",
+    "source_root": "ALPS tree",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/MfllShot/MfllShotEng.cpp",
+    "sha256": "86e0f0a8588440d52c0fa09616d6978d0dd7bc4ef95a34c2d0326827dce70547"
+  },
+  {
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/MfllShot/MfllShotEng.h",
+    "source_root": "ALPS tree",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/MfllShot/MfllShotEng.h",
+    "sha256": "30d3d2719dc857b568ff35884e7a30829af514c81808d31eb52ecd6a3df6d1f6"
   }
 ]
