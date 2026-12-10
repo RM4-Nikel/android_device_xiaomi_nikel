@@ -1,6 +1,6 @@
 # Xiaomi Redmi Note 4 — Nikel
 
-Camera follow-up: source 3A launch/capture ABI corrections are installed; one ordinary JPEG saves and decodes. Both-camera/video retest is pending. See [the report](validation/2026-12-10-camera-next.md).
+Camera follow-up: source 3A launch/capture ABI corrections are installed; both cameras, photos and video with sound pass the ordinary-app test. Advanced HDR/HHT/MFLL remains unverified. See [the report](validation/2026-12-10-camera-next.md).
 
 
 English | [Русский](README.ru.md)

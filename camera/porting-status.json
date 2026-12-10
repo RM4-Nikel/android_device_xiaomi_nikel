@@ -450,7 +450,7 @@
     },
     {
       "module": "libcam.hal3a.v3",
-      "status": "built_both_abi_coherent_candidate_pending_camera_runtime",
+      "status": "built_both_abi_normal_camera32_coherent_group_passed",
       "note": "Do not replace B6 metadata factories, NVRAM, tuning or OTP paths with generic defaults.",
       "recipes": [
         {
@@ -595,7 +595,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "coherent_phone_capture_validation",
+      "next_phase": "advanced_capture_mode_validation",
       "all_camera_followup": {
         "report": "validation/2026-12-10-camera-all.md",
         "abi_states": {
@@ -606,8 +606,9 @@
       "next_stack_followup": {
         "report": "validation/2026-12-10-camera-next.md",
         "isolated_loader_both_abi": "passed",
-        "normal_camera_runtime": "pending",
-        "advanced_mode_runtime": "pending"
+        "normal_camera_runtime": "passed_in_coherent_set",
+        "advanced_mode_runtime": "pending",
+        "complete_runtime_path_coverage": false
       }
     },
     {
@@ -636,7 +637,7 @@
     },
     {
       "module": "libcam.hal3a.v3.lsctbl",
-      "status": "built_both_abi_coherent_candidate_pending_camera_runtime",
+      "status": "built_both_abi_normal_camera32_coherent_group_passed",
       "note": "Do not replace B6 metadata factories, NVRAM, tuning or OTP paths with generic defaults.",
       "recipes": [
         {
@@ -649,7 +650,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "coherent_phone_capture_validation",
+      "next_phase": "advanced_capture_mode_validation",
       "all_camera_followup": {
         "report": "validation/2026-12-10-camera-all.md",
         "abi_states": {
@@ -660,13 +661,14 @@
       "next_stack_followup": {
         "report": "validation/2026-12-10-camera-next.md",
         "isolated_loader_both_abi": "passed",
-        "normal_camera_runtime": "pending",
-        "advanced_mode_runtime": "pending"
+        "normal_camera_runtime": "passed_in_coherent_set",
+        "advanced_mode_runtime": "pending",
+        "complete_runtime_path_coverage": false
       }
     },
     {
       "module": "libcam.hal3a.v3.nvram",
-      "status": "built_both_abi_coherent_candidate_pending_camera_runtime",
+      "status": "built_both_abi_normal_camera32_coherent_group_passed",
       "note": "Do not replace B6 metadata factories, NVRAM, tuning or OTP paths with generic defaults.",
       "recipes": [
         {
@@ -681,7 +683,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "coherent_phone_capture_validation",
+      "next_phase": "advanced_capture_mode_validation",
       "all_camera_followup": {
         "report": "validation/2026-12-10-camera-all.md",
         "abi_states": {
@@ -692,8 +694,9 @@
       "next_stack_followup": {
         "report": "validation/2026-12-10-camera-next.md",
         "isolated_loader_both_abi": "passed",
-        "normal_camera_runtime": "pending",
-        "advanced_mode_runtime": "pending"
+        "normal_camera_runtime": "passed_in_coherent_set",
+        "advanced_mode_runtime": "pending",
+        "complete_runtime_path_coverage": false
       }
     },
     {
@@ -919,7 +922,7 @@
     },
     {
       "module": "libcam.paramsmgr",
-      "status": "built_both_abi_coherent_candidate_pending_camera_runtime",
+      "status": "built_both_abi_normal_camera32_coherent_group_passed",
       "note": "Protected generated custgen.config.ftbl.h feature tables; no ALPS B6 table generation",
       "recipes": [
         {
@@ -932,7 +935,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "coherent_phone_capture_validation",
+      "next_phase": "advanced_capture_mode_validation",
       "all_camera_followup": {
         "report": "validation/2026-12-10-camera-all.md",
         "abi_states": {
@@ -943,8 +946,9 @@
       "next_stack_followup": {
         "report": "validation/2026-12-10-camera-next.md",
         "isolated_loader_both_abi": "passed",
-        "normal_camera_runtime": "pending",
-        "advanced_mode_runtime": "pending"
+        "normal_camera_runtime": "passed_in_coherent_set",
+        "advanced_mode_runtime": "pending",
+        "complete_runtime_path_coverage": false
       }
     },
     {
@@ -2293,7 +2297,7 @@
     },
     {
       "module": "libmtkcam.featurepipe.streaming",
-      "status": "built_both_abi_coherent_candidate_pending_camera_runtime",
+      "status": "built_both_abi_normal_camera32_coherent_group_passed",
       "note": "Protected camera customization archive: retain stock tuning/metadata",
       "recipes": [
         {
@@ -2323,7 +2327,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "coherent_phone_capture_validation",
+      "next_phase": "advanced_capture_mode_validation",
       "all_camera_followup": {
         "report": "validation/2026-12-10-camera-all.md",
         "abi_states": {
@@ -2334,8 +2338,9 @@
       "next_stack_followup": {
         "report": "validation/2026-12-10-camera-next.md",
         "isolated_loader_both_abi": "passed",
-        "normal_camera_runtime": "pending",
-        "advanced_mode_runtime": "pending"
+        "normal_camera_runtime": "passed_in_coherent_set",
+        "advanced_mode_runtime": "pending",
+        "complete_runtime_path_coverage": false
       }
     },
     {
@@ -2388,10 +2393,10 @@
     },
     {
       "module": "libcam.cpuperf",
-      "status": "built_both_abi_coherent_candidate_pending_camera_runtime",
+      "status": "built_both_abi_normal_camera32_coherent_group_passed",
       "note": "No exact LOCAL_MODULE recipe found in ALPS vendor tree; retain stock CPU performance extension.",
       "recipes": [],
-      "next_phase": "coherent_phone_capture_validation",
+      "next_phase": "advanced_capture_mode_validation",
       "all_camera_followup": {
         "report": "validation/2026-12-10-camera-all.md",
         "abi_states": {
@@ -2402,8 +2407,9 @@
       "next_stack_followup": {
         "report": "validation/2026-12-10-camera-next.md",
         "isolated_loader_both_abi": "passed",
-        "normal_camera_runtime": "pending",
-        "advanced_mode_runtime": "pending"
+        "normal_camera_runtime": "passed_in_coherent_set",
+        "advanced_mode_runtime": "pending",
+        "complete_runtime_path_coverage": false
       }
     },
     {
@@ -2495,7 +2501,7 @@
     ],
     "producer_consumer_mode": "ALPS extended CapParam_T; NIKEL_CAMERA_SOURCE_3A=true",
     "mfll_enabled": true,
-    "ordinary_camera_runtime": "preview_and_one_JPEG_verified_both_camera_retest_pending",
+    "ordinary_camera_runtime": "passed_both_cameras_photo_video_gallery_sound",
     "hdr_hht_mfll_runtime": "pending",
     "b6_tuning_metadata_kernel_otp": "preserved",
     "notes": [
@@ -2507,6 +2513,8 @@
     "installed": true,
     "corrected_boot": "passed",
     "callback_fix_commit": "faf5e03",
-    "launch_capture_report": "validation/2026-12-10-camera-next.md"
+    "launch_capture_report": "validation/2026-12-10-camera-next.md",
+    "runtime_abi": "arm32",
+    "arm64_status": "built_installed_loader_passed_capture_not_exercised"
   }
 }

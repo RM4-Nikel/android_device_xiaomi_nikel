@@ -215,3 +215,28 @@ All seven corrections are separate commits. No protected customization/metadata
 blob, Boot, kernel OTP, recovery or user data was replaced. Known good original
 rollback and successive failing candidates remain local for comparison. No push
 or ZIP build was performed.
+
+## Final normal-camera group result
+
+The user confirms both cameras work: photographs save and open/enlarge in Gallery,
+short videos save and play with sound. Final logs through 22:47 phone time contain
+no fresh native/Java fatal error, ISO_MAPPING_ERROR or continuous empty-statistic
+queue signature after the last correction. mediaserver stays PID 6558 from before
+the controlled JPEG through the user test. All twelve preserved stock ABI files
+still match the actual pre-trial backup. SELinux remains Enforcing and /system is
+read-only. The working installed hash manifest is saved locally as
+working-source-stack.json alongside the original rollback.
+
+Six remaining camera error-level lines are retained in the final bounded sample:
+DisplayClient enqueue No such device, AAO/AFO zero-vector dequeue, PD free,
+missing MMSDK and an abandoned UI buffer. They cluster at 22:46:35 with app onPause,
+stopPreview, NormalPipe stop, VF_EN=0 and already-stopped statistic pipes. These
+are shutdown diagnostics, not silently suppressed or presented as an active
+preview failure. They are distinct from the corrected continuous queue storm.
+
+The session logger was stopped by matching its exact command line. Its complete
+263 MB log remains on the phone; USB disappeared before the optional full-file
+copy. Final bounded logs, crash buffers, device state, capture verification and
+per-correction snapshots are already saved locally. Raw images/logs are not in Git.
+HDR/HHT/MFLL, native ARM64 capture and untested OEM features remain pending; this
+normal-use group pass does not mark every source code path compatible.
