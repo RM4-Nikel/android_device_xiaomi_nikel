@@ -489,3 +489,8 @@ Camera trial pair 3 (`libcam.exif.v3` and `libcam.utils.sensorlistener`) is left
 installed after user-confirmed photo/video/Gallery/rotation checks and three
 preview reopens without a mediaserver restart. Both ABIs passed dlopen; camera
 runtime coverage is ARM32. [Trial details](validation/2026-12-10-camera-pair3.md).
+
+Camera trial pair 4 (`libcam_hwutils` and `libeffecthal.base`) remains installed
+after both-camera photo/video checks and three successful preview reopens. No
+media restart or new tombstone appeared. ARM64 has dlopen coverage; individual
+effects are not separately validated. [Trial details](validation/2026-12-10-camera-pair4.md).

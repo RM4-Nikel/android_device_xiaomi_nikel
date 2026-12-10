@@ -1159,7 +1159,7 @@
       "phone_trial": {
         "date": "2026-12-10",
         "pair": 4,
-        "state": "installed_both_abi_boot_verified_manual_camera_check_pending",
+        "state": "camera32_user_workflow_and_three_reopens_checked_arm64_dlopen_only",
         "report": "validation/2026-12-10-camera-pair4.md"
       }
     },
@@ -1431,7 +1431,7 @@
       "phone_trial": {
         "date": "2026-12-10",
         "pair": 4,
-        "state": "installed_both_abi_boot_verified_manual_camera_check_pending",
+        "state": "camera32_user_workflow_and_three_reopens_checked_arm64_dlopen_only",
         "report": "validation/2026-12-10-camera-pair4.md"
       }
     },

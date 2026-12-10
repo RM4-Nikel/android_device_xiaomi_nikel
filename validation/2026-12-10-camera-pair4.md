@@ -18,8 +18,18 @@ Gallery-fix libstagefright hashes and all twelve previous camera-pair file
 hashes remain unchanged. B6 tuning, metadata providers, kernel OTP, Boot and
 recovery were not changed; all 20 protected vendor-baseline hashes match.
 
-A setsid phone logcat was verified running and writing before the manual check.
-Both cameras, photo/video/Gallery, focus/switching and any available effects
-still need confirmation at this checkpoint. ARM64 loading is not a 64-bit
-capture test. No ZIP was built and no push was made. Exact file hashes are in
-the preflight JSON; private logs and actual-phone backups remain locally.
+A setsid phone logcat was verified running and writing before the manual check,
+retrieved after the checks and then stopped. The user confirmed both cameras,
+photo/video operation and replied that everything worked after the requested
+focus, switching, saving and Gallery playback checks. Both new ARM libraries
+are mapped in mediaserver. Three further ordinary-camera reopen cycles passed;
+mediaserver remained PID 351, no new tombstones or fatal/missing-symbol matches
+appeared, and no candidate-tag errors were found in the collected phone log or
+the fresh foreground preview log. No new source correction was needed.
+
+This is ordinary-camera workflow validation, not proof of all effect Binder
+transactions or specific image filters: no named effect was separately confirmed.
+ARM64 coverage is dlopen/dlclose, not a 64-bit capture. Extended memory lifetime,
+private layouts and the ARM64 hidden destructor remain separately reviewable.
+The pair stays installed. No ZIP was built and no push was made. Exact hashes
+are in the preflight JSON; private logs and actual-phone backups remain locally.
