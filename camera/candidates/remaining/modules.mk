@@ -1093,6 +1093,11 @@ LOCAL_SHARED_LIBRARIES := liblog libutils libcutils libstdc++
 LOCAL_LDFLAGS_arm := -Lvendor/xiaomi/nikel/proprietary/lib -lm4u -limageio_plat_drv -lcamdrv_isp
 LOCAL_LDFLAGS_arm64 := -Lvendor/xiaomi/nikel/proprietary/lib64 -lm4u -limageio_plat_drv -lcamdrv_isp
 LOCAL_MODULE_TAGS := optional
+ifeq ($(NIKEL_BUILD_CAMERA_IMAGEIO_PAIR),true)
+# Source-only frame-time API: testing requires the paired source provider.
+LOCAL_LDFLAGS_arm := -L$(OUT_DIR)/nikel-camera-link/lib $(LOCAL_LDFLAGS_arm)
+LOCAL_LDFLAGS_arm64 := -L$(OUT_DIR)/nikel-camera-link/lib64 $(LOCAL_LDFLAGS_arm64)
+endif
 include $(BUILD_SHARED_LIBRARY)
 
 ifeq ($(NIKEL_CAMADAPTER_MFLL),1)
