@@ -35,9 +35,10 @@
         "module": "libcam.camadapter.nikel_candidate",
         "status": "shared_objects_factory_routed_both_abi_host_verified",
         "report": "validation/2026-12-10-morpho-factory.md",
-        "note": "Parent factory and ZSD HDR/HHT selection connected in the opt-in candidate; slot-26 stock HHT 3A receiver checked. Host tests cover capture/JPEG segments with fake providers. Production packages and phone unchanged."
+        "note": "Parent factory and ZSD HDR/HHT selection connected in the opt-in candidate; slot-26 stock HHT 3A receiver checked. Host tests cover capture/JPEG segments with fake providers. Production packages and phone unchanged. Callback/retry follow-up serializes late results, returns RAW outside locks and retains P1/partial P2; host stress and same-object failure retry tests pass."
       },
-      "morpho_factory_report": "validation/2026-12-10-morpho-factory.md"
+      "morpho_factory_report": "validation/2026-12-10-morpho-factory.md",
+      "morpho_callback_report": "validation/2026-12-10-morpho-callbacks.md"
     },
     {
       "module": "libcam.camshot",

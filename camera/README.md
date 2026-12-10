@@ -165,3 +165,5 @@ Morpho shot recovery now compiles constructors/factories and provisional pipelin
 Morpho shot capture recovery now links both ABI shared candidates; see [the capture report](../validation/2026-12-10-morpho-capture.md). Earlier static-only reports describe historical stages. No device installation or production routing change.
 
 Main candidate factory now routes Morpho HDR/HHT. [Integration and validation](../validation/2026-12-10-morpho-factory.md) supersedes the earlier factory-guard boundary; no phone installation.
+
+Morpho callback lifetime, RAW return and capture retry corrections are documented in the [follow-up](../validation/2026-12-10-morpho-callbacks.md). Both ABI builds and host checks pass; no device installation.

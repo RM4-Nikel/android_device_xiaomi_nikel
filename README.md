@@ -472,3 +472,5 @@ Morpho shot recovery now compiles constructors/factories and provisional pipelin
 Morpho capture/callback/frame recovery now links into source camadapter `.so` candidates for ARM/ARM64, with all stock direct Morpho methods defined and no unresolved imports. NV21 packing, real algorithm calls, thumbnail conversion and JPEG/error cleanup are implemented. Runtime/parent routing remain unapproved; no installation. [Capture report](validation/2026-12-10-morpho-capture.md).
 
 The opt-in source camadapter now connects Morpho HDR/HHT in the main factory, including stock ZSD selection and the HHT 3A ABI extension. Both ABIs link; factory/capture/JPEG segment tests pass with fake providers. No device test or production-package switch. [Factory report](validation/2026-12-10-morpho-factory.md).
+
+Morpho callback/retry follow-up: late and duplicate results are serialized against encoding, selector returns happen outside internal locks, failed captures release future state, and P1/partial-P2 metadata are retained. Both ABIs build; actual-body host stress/retry/JPEG checks pass. No phone test. [Report](validation/2026-12-10-morpho-callbacks.md).

@@ -6670,7 +6670,7 @@
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ZsdVendorShot/ZsdVendorShot.cpp",
     "destination": "camera/candidates/morpho/shots/MorphoHdrShot.cpp",
     "sha256": "e82b58a043b8eb603ed5f6ce5f26d78d5cb75c17098d56034241e56497c4106d",
-    "adapted_sha256": "c373bacf5e9e7e3dff7cf88550daaf3eef8259732d2e23648f5d34f4cd7a6d4a",
+    "adapted_sha256": "8fc19030a23a2266095d77be86b7d2f880794e8e028689500efec6169a5ac0d1",
     "adaptation": "Derived from ALPS ZsdVendorShot infrastructure; recover Morpho Hdr class declaration, stock-sized tail, constructor/factory and trivial lifecycle/command dispatch. Capture/pipeline callbacks deliberately unresolved; compile-only stage, not a runnable replacement. Reuse source pipeline construction, stream/provider/selector acquisition, submission and drain substrate as a provisional compile-only implementation; not proven complete Morpho pipeline equivalence."
   },
   {
@@ -6686,7 +6686,7 @@
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ZsdVendorShot/ZsdVendorShot.cpp",
     "destination": "camera/candidates/morpho/shots/MorphoHhtShot.cpp",
     "sha256": "e82b58a043b8eb603ed5f6ce5f26d78d5cb75c17098d56034241e56497c4106d",
-    "adapted_sha256": "374991b9ae21fe16f5201fb1136f4e13bb113a2ee32e1603022bcb54a55d5c96",
+    "adapted_sha256": "3f3a2a3eebc28e3020053ab26d3edd6bcd6fe32aecef66ea76a7cf1db750b575",
     "adaptation": "Derived from ALPS ZsdVendorShot infrastructure; recover Morpho Hht class declaration, stock-sized tail, constructor/factory and trivial lifecycle/command dispatch. Capture/pipeline callbacks deliberately unresolved; compile-only stage, not a runnable replacement. Reuse source pipeline construction, stream/provider/selector acquisition, submission and drain substrate as a provisional compile-only implementation; not proven complete Morpho pipeline equivalence."
   },
   {

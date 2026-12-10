@@ -151,3 +151,5 @@ Morpho shot recovery now compiles constructors/factories and provisional pipelin
 Morpho shots now link into the opt-in source camadapter candidate, not just contract archives. See [capture validation](../../validation/2026-12-10-morpho-capture.md) and [shot notes](morpho/shots/README.md). Product routing is still guarded; no phone installation.
 
 Morpho-enabled source camadapter now has connected main factory/adapter routing. [Factory report](../../validation/2026-12-10-morpho-factory.md); host provider tests do not establish real-camera behavior.
+
+Morpho callback/retry hardening and metadata accumulation: [follow-up report](../../validation/2026-12-10-morpho-callbacks.md). Use test-morpho-callbacks.py for actual-body concurrent stress with fake providers.

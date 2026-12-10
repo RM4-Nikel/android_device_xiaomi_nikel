@@ -11,3 +11,5 @@ All stock direct class methods are defined in both linked candidates, with the c
 See the [capture recovery report](../../../../validation/2026-12-10-morpho-capture.md).
 
 Update: main factory and adapter routing are now enabled in the opt-in candidate; the earlier guard statement above is historical. See [factory integration](../../../../validation/2026-12-10-morpho-factory.md). No production package switch or phone test.
+
+Callback/retry follow-up now serializes late results, returns RAW outside internal locks and preserves selected P1/accumulated P2. [Validation](../../../../validation/2026-12-10-morpho-callbacks.md); still not device tested.
