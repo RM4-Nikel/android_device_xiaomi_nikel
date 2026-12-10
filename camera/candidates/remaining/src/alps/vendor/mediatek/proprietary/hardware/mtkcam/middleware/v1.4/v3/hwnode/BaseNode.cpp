@@ -244,25 +244,7 @@ onDispatchFrame(
 /******************************************************************************
  *
  ******************************************************************************/
-MVOID
-BaseNode::
-onEarlyCallback(
-    android::sp<IPipelineFrame> const& pFrame,
-    StreamId_T const streamId,
-    IMetadata const& rMetaData,
-    MBOOL error
-)
-{
-    FUNCTION_IN
 
-    sp<IPipelineNodeCallback> cb = pFrame->getPipelineNodeCallback();
-    if (cb != NULL) {
-        cb->onEarlyCallback(pFrame->getRequestNo(), getNodeId(), streamId,
-            rMetaData, error);
-    }
-
-    FUNCTION_OUT
-}
 
 
 /******************************************************************************

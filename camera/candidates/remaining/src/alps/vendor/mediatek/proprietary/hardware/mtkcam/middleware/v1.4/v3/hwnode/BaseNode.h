@@ -83,13 +83,6 @@ protected:     ////                 Operations.
                                         android::sp<IPipelineFrame> const& pFrame
                                     );
 
-    virtual MVOID                   onEarlyCallback(
-                                        android::sp<IPipelineFrame> const& pFrame,
-                                        StreamId_T const streamId,
-                                        IMetadata const& rMetaData,
-                                        MBOOL error = MFALSE
-                                    );
-
     virtual MERROR                  flush(android::sp<IPipelineFrame> const &pFrame);
 
 

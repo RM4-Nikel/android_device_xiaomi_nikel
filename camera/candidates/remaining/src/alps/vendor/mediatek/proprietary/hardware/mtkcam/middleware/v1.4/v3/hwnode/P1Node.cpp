@@ -6361,8 +6361,8 @@ requestMetadataEarlyCallback(
         pStreamMeta->getStreamId(), pMetadata->count(), node.magicNum);
     DurationProfile duration(strInfo.string(), 5000000LL); // 5ms
     duration.pulse_up();
-    onEarlyCallback(node.appFrame, pStreamMeta->getStreamId(),
-        outMetadata);
+    // Stock pipeline has no early-metadata virtual callback. Metadata remains
+    // in its stream buffer and is delivered through the frame result callback.
     duration.pulse_down();
     //
     return OK;
