@@ -5,6 +5,7 @@ import sys,json,re
 root=Path(sys.argv[1]);product=root/'out-nikel-exif-candidate/target/product/nikel';rows=[]
 checks={'af_mgr/af_mgr.P':['af_param.h','ae_param.h'],
         'ae_mgr/ae_mgr.P':['ae_param.h'],
+        'isp_tuning/paramctrl/paramctrl_per_frame.P':['isp_tuning_custom.h'],
         'Hal3AAdapter3.P':['Hal3/IHal3A.h','ae_param.h']}
 prefix='device/xiaomi/nikel/camera/candidates/next/compat/'
 for abi in ['obj_arm','obj']:
