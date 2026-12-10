@@ -6511,5 +6511,17 @@
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/MfllNode.cpp",
     "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/MfllNode.cpp",
     "sha256": "7dbfd90d007e7389566be388fc4427eab6a6186cb4a4f962c88c3dd25caf479c"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/aaa_hal_if.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/aaa_hal_if.h",
+    "sha256": "f53e782c8c1c343571bf1c82f080682b6d1d532c5e177ae7d005089ac2728620"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/aaa_result.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/aaa_result.h",
+    "sha256": "3f8c6928d25915576618a147e5fc3aa8108c7cba6023b55e99486c782965b45a"
   }
 ]
