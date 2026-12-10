@@ -120,7 +120,8 @@ onLastStrongRef( const void* /*id*/)
         mpPipelineContext->waitUntilDrained();
         mpPipelineContext = NULL;
     }
-    mpResultProcessor->flush();
+    // Builder failures can destroy this object before processors are installed.
+    if (mpResultProcessor != NULL) mpResultProcessor->flush();
     mpResultProcessor = NULL;
     mpTimestampProcessor = NULL;
     mpRequestBuilder = NULL;
@@ -128,7 +129,8 @@ onLastStrongRef( const void* /*id*/)
     int n = vStreamBufferProvider.size();
     for(int i=0; i<n; i++)
     {
-        vStreamBufferProvider.editValueAt(i)->flush();
+        if (vStreamBufferProvider.editValueAt(i) != NULL)
+            vStreamBufferProvider.editValueAt(i)->flush();
     }
     //
     vStreamBufferProvider.clear();
