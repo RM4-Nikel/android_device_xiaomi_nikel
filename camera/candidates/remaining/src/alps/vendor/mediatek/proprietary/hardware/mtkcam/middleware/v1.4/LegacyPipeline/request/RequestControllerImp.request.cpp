@@ -141,51 +141,24 @@ threadLoop()
 
         {
             Mutex::Autolock _l(mDesStreamSeForPausetLock);
-            if( mIsPausingPipeline )
-            {
-                if( vDstStreams.empty() )
-                {
-                    if ( mvDstStreamsForPausePipeline.empty() ) {
-                         MY_LOGD("No Dst Stream, ready to wait resume pipeline");
-                         mCondDesStreamSetForPause.wait(mDesStreamSeForPausetLock);
-                     } else {
-                         MY_LOGD("In Pause Pipeline, use default dst stream");
-                         pPipeline->submitRequest(
-                                         requestNumber,
-                                         settingAppMeta,
-                                         settingHalMeta,
-                                         mvDstStreamsForPausePipeline
-                                    );
-                     }
+            if (mIsPausingPipeline && vDstStreams.empty()) {
+                if (mvDstStreamsForPausePipeline.empty()) {
+                    MY_LOGD("No Dst Stream, wait for resume or an external request");
+                    mCondDesStreamSetForPause.wait(mDesStreamSeForPausetLock);
+                    // Re-read request settings/streams after either wake-up.
+                    return true;
                 }
-                else
-                {
-                    MY_LOGD("In Pause Pipeline, , use external submit dst stream providered");
-                    pPipeline->submitRequest(
-                                    requestNumber,
-                                    settingAppMeta,
-                                    settingHalMeta,
-                                    vDstStreams
-                               );
-                }
+                vDstStreams = mvDstStreamsForPausePipeline;
             }
-            else
-            {
-                if ( vDstStreams.empty() ) {
-                    pPipeline->submitSetting(
-                                    requestNumber,
-                                    settingAppMeta,
-                                    settingHalMeta
-                               );
-                } else {
-                    pPipeline->submitRequest(
-                                    requestNumber,
-                                    settingAppMeta,
-                                    settingHalMeta,
-                                    vDstStreams
-                               );
-                }
-            }
+        }
+
+        // queue()/submit may wait for P1. Keep pause/resume control available
+        // while a request is in flight; retain strong ownership of the pipeline.
+        if (vDstStreams.empty()) {
+            pPipeline->submitSetting(requestNumber, settingAppMeta, settingHalMeta);
+        } else {
+            pPipeline->submitRequest(requestNumber, settingAppMeta,
+                                    settingHalMeta, vDstStreams);
         }
 
         return true;
