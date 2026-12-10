@@ -6663,15 +6663,15 @@
     "destination": "camera/candidates/morpho/shots/MorphoHdrShot.h",
     "sha256": "697495f62e49de60cd864f4caec23380eb3e52eb18d76443d472e8b4e1716423",
     "adapted_sha256": "4d85d8ed27fac6d70e3479fdd2dcfca8edbae2c6590626ca4ddddd3470b8995a",
-    "adaptation": "Derived from ALPS ZsdVendorShot infrastructure; recover Morpho Hdr class declaration, stock-sized tail, constructor/factory and trivial lifecycle/command dispatch. Capture/pipeline callbacks deliberately unresolved; compile-only stage, not a runnable replacement."
+    "adaptation": "Derived from ALPS ZsdVendorShot infrastructure; recover Morpho Hdr class declaration, stock-sized tail, constructor/factory and trivial lifecycle/command dispatch. Capture/pipeline callbacks deliberately unresolved; compile-only stage, not a runnable replacement. Reuse source pipeline construction, stream/provider/selector acquisition, submission and drain substrate as a provisional compile-only implementation; not proven complete Morpho pipeline equivalence."
   },
   {
     "source_root": "ALPS tree",
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ZsdVendorShot/ZsdVendorShot.cpp",
     "destination": "camera/candidates/morpho/shots/MorphoHdrShot.cpp",
     "sha256": "e82b58a043b8eb603ed5f6ce5f26d78d5cb75c17098d56034241e56497c4106d",
-    "adapted_sha256": "a19db622b85ae1eb1d33ca7ae1c04a097df84ac02304badbba782836d2c3c5d3",
-    "adaptation": "Derived from ALPS ZsdVendorShot infrastructure; recover Morpho Hdr class declaration, stock-sized tail, constructor/factory and trivial lifecycle/command dispatch. Capture/pipeline callbacks deliberately unresolved; compile-only stage, not a runnable replacement."
+    "adapted_sha256": "90d01d827144cd0b7c102d2f40a1428fa3c1b82507cf5101e3be8ef12749776f",
+    "adaptation": "Derived from ALPS ZsdVendorShot infrastructure; recover Morpho Hdr class declaration, stock-sized tail, constructor/factory and trivial lifecycle/command dispatch. Capture/pipeline callbacks deliberately unresolved; compile-only stage, not a runnable replacement. Reuse source pipeline construction, stream/provider/selector acquisition, submission and drain substrate as a provisional compile-only implementation; not proven complete Morpho pipeline equivalence."
   },
   {
     "source_root": "ALPS tree",
@@ -6679,14 +6679,14 @@
     "destination": "camera/candidates/morpho/shots/MorphoHhtShot.h",
     "sha256": "697495f62e49de60cd864f4caec23380eb3e52eb18d76443d472e8b4e1716423",
     "adapted_sha256": "a2b1fa588ee3d327a39c03e3a90fda49f9d23068e620b35379d5531cda8c3004",
-    "adaptation": "Derived from ALPS ZsdVendorShot infrastructure; recover Morpho Hht class declaration, stock-sized tail, constructor/factory and trivial lifecycle/command dispatch. Capture/pipeline callbacks deliberately unresolved; compile-only stage, not a runnable replacement."
+    "adaptation": "Derived from ALPS ZsdVendorShot infrastructure; recover Morpho Hht class declaration, stock-sized tail, constructor/factory and trivial lifecycle/command dispatch. Capture/pipeline callbacks deliberately unresolved; compile-only stage, not a runnable replacement. Reuse source pipeline construction, stream/provider/selector acquisition, submission and drain substrate as a provisional compile-only implementation; not proven complete Morpho pipeline equivalence."
   },
   {
     "source_root": "ALPS tree",
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ZsdVendorShot/ZsdVendorShot.cpp",
     "destination": "camera/candidates/morpho/shots/MorphoHhtShot.cpp",
     "sha256": "e82b58a043b8eb603ed5f6ce5f26d78d5cb75c17098d56034241e56497c4106d",
-    "adapted_sha256": "1ff59038b59b6bd3fae300a35ca58f0cb964d5f7507711535d13cab5aa683f6b",
-    "adaptation": "Derived from ALPS ZsdVendorShot infrastructure; recover Morpho Hht class declaration, stock-sized tail, constructor/factory and trivial lifecycle/command dispatch. Capture/pipeline callbacks deliberately unresolved; compile-only stage, not a runnable replacement."
+    "adapted_sha256": "eeeeb7bd09a5a07fc007e5f8acd8ffbc72e282933b6a4bd5723bb798aafbd4eb",
+    "adaptation": "Derived from ALPS ZsdVendorShot infrastructure; recover Morpho Hht class declaration, stock-sized tail, constructor/factory and trivial lifecycle/command dispatch. Capture/pipeline callbacks deliberately unresolved; compile-only stage, not a runnable replacement. Reuse source pipeline construction, stream/provider/selector acquisition, submission and drain substrate as a provisional compile-only implementation; not proven complete Morpho pipeline equivalence."
   }
 ]

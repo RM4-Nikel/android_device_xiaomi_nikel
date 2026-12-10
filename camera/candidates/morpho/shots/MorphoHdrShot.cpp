@@ -243,3 +243,529 @@ extern "C" sp<IShot> createInstance_MorphoHdrShot(const char* name, uint32_t mod
     if (!impl.get() || !impl->onCreate()) { if(impl.get()) impl->onDestroy(); return sp<IShot>(); }
     return new IShot(impl);
 }
+
+// Provisional ALPS pipeline substrate; capture/callback integration remains absent.
+MBOOL
+MorphoHdrShot::
+createStreams( MINT32 aBufferCount )
+{
+    CAM_TRACE_CALL();
+    MUINT32 const openId        = getOpenId();
+    MUINT32 const sensorMode    = mu4Scenario;
+    MUINT32 const bitDepth      = mu4Bitdepth;
+    //
+    MSize const previewsize     = MSize(mShotParam.mi4PostviewWidth, mShotParam.mi4PostviewHeight);
+    MINT const previewfmt       = static_cast<EImageFormat>(mShotParam.miPostviewDisplayFormat);
+    MINT const yuvfmt_main      = eImgFmt_YUY2;
+    MINT const yuvfmt_thumbnail = eImgFmt_YUY2;
+    //
+    MSize const thumbnailsize = MSize(mJpegParam.mi4JpegThumbWidth, mJpegParam.mi4JpegThumbHeight);
+    //
+    //
+#if 0
+    // postview
+    if( isDataMsgEnabled(ECamShot_DATA_MSG_POSTVIEW) )
+    {
+        MSize size        = previewsize;
+        MINT format       = previewfmt;
+        MUINT const usage = 0; //not necessary here
+        MUINT32 transform = 0;
+        sp<IImageStreamInfo>
+            pStreamInfo = createImageStreamInfo(
+                    "SingleShot:Postview",
+                    eSTREAMID_IMAGE_PIPE_YUV_00,
+                    eSTREAMTYPE_IMAGE_INOUT,
+                    1, 1,
+                    usage, format, size, transform
+                    );
+        if( pStreamInfo == nullptr ) {
+            return BAD_VALUE;
+        }
+        //
+        mpInfo_YuvPostview = pStreamInfo;
+    }
+#endif
+    //
+    // Yuv
+    {
+        MSize size        = mJpegsize;
+        MINT format       = yuvfmt_main;
+        MUINT const usage = 0; //not necessary here
+        MUINT32 transform = mShotParam.mu4Transform;
+        sp<IImageStreamInfo>
+            pStreamInfo = createImageStreamInfo(
+                    "MorphoHdrShot:MainYuv",
+                    eSTREAMID_IMAGE_PIPE_YUV_JPEG,
+                    eSTREAMTYPE_IMAGE_INOUT,
+                    aBufferCount, aBufferCount,
+                    usage, format, size, transform
+                    );
+        if( pStreamInfo == nullptr ) {
+            return BAD_VALUE;
+        }
+        //
+        mpInfo_Yuv = pStreamInfo;
+    }
+    //
+    // Thumbnail Yuv
+    {
+        MSize size        = thumbnailsize;
+        MINT format       = yuvfmt_thumbnail;
+        MUINT const usage = 0; //not necessary here
+        MUINT32 transform = 0;
+        sp<IImageStreamInfo>
+            pStreamInfo = createImageStreamInfo(
+                    "MorphoHdrShot:ThumbnailYuv",
+                    eSTREAMID_IMAGE_PIPE_YUV_THUMBNAIL,
+                    eSTREAMTYPE_IMAGE_INOUT,
+                    aBufferCount, aBufferCount,
+                    usage, format, size, transform
+                    );
+        if( pStreamInfo == nullptr ) {
+            return BAD_VALUE;
+        }
+        //
+        mpInfo_YuvThumbnail = pStreamInfo;
+    }
+    //
+    // Jpeg
+    {
+        MSize size        = mJpegsize;
+        MINT format       = eImgFmt_BLOB;
+        MUINT const usage = 0; //not necessary here
+        MUINT32 transform = 0;
+        sp<IImageStreamInfo>
+            pStreamInfo = createImageStreamInfo(
+                    "MorphoHdrShot:Jpeg",
+                    eSTREAMID_IMAGE_JPEG,
+                    eSTREAMTYPE_IMAGE_INOUT,
+                    1, 1,
+                    usage, format, size, transform
+                    );
+        if( pStreamInfo == nullptr ) {
+            return BAD_VALUE;
+        }
+        //
+        mpInfo_Jpeg = pStreamInfo;
+    }
+    //
+    return MTRUE;
+
+}
+
+MINT
+MorphoHdrShot::
+getLegacyPipelineMode(void)
+{
+    int shotMode = getShotMode();
+    EPipelineMode pipelineMode = getPipelineMode();
+    int legacyPipeLineMode = LegacyPipelineMode_T::PipelineMode_Capture;
+    switch(shotMode)
+    {
+        default:
+            legacyPipeLineMode = (pipelineMode == ePipelineMode_Feature) ?
+                LegacyPipelineMode_T::PipelineMode_Feature_Capture :
+                LegacyPipelineMode_T::PipelineMode_Capture;
+            break;
+    }
+    return legacyPipeLineMode;
+}
+
+MBOOL
+MorphoHdrShot::
+createPipeline()
+{
+    CAM_TRACE_CALL();
+    FUNC_START;
+    LegacyPipelineBuilder::ConfigParams LPBConfigParams;
+    LPBConfigParams.mode = getLegacyPipelineMode();
+    LPBConfigParams.enableEIS = MFALSE;
+    LPBConfigParams.enableLCS = MFALSE;
+
+    sp<LegacyPipelineBuilder> pBuilder = LegacyPipelineBuilder::createInstance(
+                                            getOpenId(),
+                                            "MorphoHdrShot",
+                                            LPBConfigParams);
+    CHECK_OBJECT(pBuilder);
+
+    mpImageCallback = new ImageCallback(this, 0);
+    CHECK_OBJECT(mpImageCallback);
+
+    sp<BufferCallbackHandler> pCallbackHandler = new BufferCallbackHandler(getOpenId());
+    pCallbackHandler->setImageCallback(mpImageCallback);
+    mpCallbackHandler = pCallbackHandler;
+
+    sp<StreamBufferProviderFactory> pFactory =
+                StreamBufferProviderFactory::createInstance();
+    //
+    Vector<PipelineImageParam> vImageParam;
+    //
+    {
+        MY_LOGD("createPipeline for ZSD vendor shot");
+        // zsd flow
+        sp<IImageStreamInfo> pStreamInfo = mpInfo_FullRaw;
+        //
+        sp<CallbackBufferPool> pPool = new CallbackBufferPool(pStreamInfo);
+        pCallbackHandler->setBufferPool(pPool);
+        //
+        pFactory->setImageStreamInfo(pStreamInfo);
+        pFactory->setUsersPool(
+                    pCallbackHandler->queryBufferPool(pStreamInfo->getStreamId())
+                );
+        PipelineImageParam imgParam = {
+            .pInfo     = pStreamInfo,
+            .pProvider = pFactory->create(),
+            .usage     = 0
+        };
+        //
+        if( OK != pBuilder->setSrc(imgParam) ) {
+            MY_LOGE("setSrc failed");
+            return MFALSE;
+        //
+        }
+    }
+    //
+    {
+        if( mpInfo_Yuv.get() )
+        {
+            sp<IImageStreamInfo> pStreamInfo = mpInfo_Yuv;
+            //
+            sp<CallbackBufferPool> pPool = new CallbackBufferPool(pStreamInfo);
+            {
+                pPool->allocateBuffer(
+                                  pStreamInfo->getStreamName(),
+                                  pStreamInfo->getMaxBufNum(),
+                                  pStreamInfo->getMinInitBufNum()
+                                  );
+                pCallbackHandler->setBufferPool(pPool);
+            }
+            //
+            pFactory->setImageStreamInfo(pStreamInfo);
+            pFactory->setUsersPool(
+                        pCallbackHandler->queryBufferPool(pStreamInfo->getStreamId())
+                    );
+            //
+            PipelineImageParam imgParam = {
+                .pInfo     = pStreamInfo,
+                .pProvider = pFactory->create(),
+                .usage     = 0
+            };
+            vImageParam.push_back(imgParam);
+        }
+        //
+        if( mpInfo_YuvPostview.get() )
+        {
+            sp<IImageStreamInfo> pStreamInfo = mpInfo_YuvPostview;
+            //
+            sp<CallbackBufferPool> pPool = new CallbackBufferPool(pStreamInfo);
+            {
+                pPool->allocateBuffer(
+                                  pStreamInfo->getStreamName(),
+                                  pStreamInfo->getMaxBufNum(),
+                                  pStreamInfo->getMinInitBufNum()
+                                  );
+            }
+            pCallbackHandler->setBufferPool(pPool);
+            //
+            pFactory->setImageStreamInfo(pStreamInfo);
+            pFactory->setUsersPool(
+                        pCallbackHandler->queryBufferPool(pStreamInfo->getStreamId())
+                    );
+            //
+            PipelineImageParam imgParam = {
+                .pInfo     = pStreamInfo,
+                .pProvider = pFactory->create(),
+                .usage     = 0
+            };
+            vImageParam.push_back(imgParam);
+        }
+        //
+        if( mpInfo_YuvThumbnail.get() )
+        {
+            sp<IImageStreamInfo> pStreamInfo = mpInfo_YuvThumbnail;
+            //
+            sp<CallbackBufferPool> pPool = new CallbackBufferPool(pStreamInfo);
+            {
+                pPool->allocateBuffer(
+                                  pStreamInfo->getStreamName(),
+                                  pStreamInfo->getMaxBufNum(),
+                                  pStreamInfo->getMinInitBufNum()
+                                  );
+            }
+            pCallbackHandler->setBufferPool(pPool);
+            //
+            pFactory->setImageStreamInfo(pStreamInfo);
+            pFactory->setUsersPool(
+                        pCallbackHandler->queryBufferPool(pStreamInfo->getStreamId())
+                    );
+            //
+            PipelineImageParam imgParam = {
+                .pInfo     = pStreamInfo,
+                .pProvider = pFactory->create(),
+                .usage     = 0
+            };
+            vImageParam.push_back(imgParam);
+        }
+#if 0
+        //
+        if( mpInfo_Jpeg.get() )
+        {
+            sp<IImageStreamInfo> pStreamInfo = mpInfo_Jpeg;
+            //
+            sp<CallbackBufferPool> pPool = new CallbackBufferPool(pStreamInfo);
+            {
+                pPool->allocateBuffer(
+                                  pStreamInfo->getStreamName(),
+                                  pStreamInfo->getMaxBufNum(),
+                                  pStreamInfo->getMinInitBufNum()
+                                  );
+            }
+            pCallbackHandler->setBufferPool(pPool);
+            //
+            pFactory->setImageStreamInfo(pStreamInfo);
+            pFactory->setUsersPool(
+                        pCallbackHandler->queryBufferPool(pStreamInfo->getStreamId())
+                    );
+            //
+            PipelineImageParam imgParam = {
+                .pInfo     = pStreamInfo,
+                .pProvider = pFactory->create(),
+                .usage     = 0
+            };
+            vImageParam.push_back(imgParam);
+        }
+#endif
+        //
+        if( OK != pBuilder->setDst(vImageParam) ) {
+            MY_LOGE("setDst failed");
+            return MFALSE;
+        }
+    }
+    //
+    mpPipeline = pBuilder->create();
+    //
+    FUNC_END;
+    return MTRUE;
+
+}
+
+MBOOL
+MorphoHdrShot::
+constructCapturePipeline()
+{
+    CAM_TRACE_CALL();
+    sp<StreamBufferProvider> pProvider = mpConsumer.promote();
+    CHECK_OBJECT(pProvider);
+    mpInfo_FullRaw = pProvider->queryImageStreamInfo();
+    mpInfo_ResizedRaw = nullptr;
+    //
+    MY_LOGD("zsd raw stream %#" PRIxPTR , "(%s) size(%dx%d), fmt 0x%x",
+            mpInfo_FullRaw->getStreamId(),
+            mpInfo_FullRaw->getStreamName(),
+            mpInfo_FullRaw->getImgSize().w,
+            mpInfo_FullRaw->getImgSize().h,
+            mpInfo_FullRaw->getImgFormat()
+           );
+    // create new pipeline
+    if ( ! createPipeline() ) {
+        MY_LOGE("createPipeline failed");
+        return MFALSE;
+    }
+    CHECK_OBJECT(mpPipeline);
+    //
+    sp<ResultProcessor> pResultProcessor = mpPipeline->getResultProcessor().promote();
+    CHECK_OBJECT(pResultProcessor);
+
+    // metadata
+    mpMetadataListener = new MetadataListener(this);
+    pResultProcessor->registerListener( 0, 1000, true, mpMetadataListener);
+
+    return MTRUE;
+}
+
+status_t
+MorphoHdrShot::
+getSelectorData(
+    IMetadata& rAppSetting,
+    IMetadata& rHalSetting,
+    android::sp<IImageBuffer>& pBuffer
+)
+{
+    CAM_TRACE_CALL();
+    //
+    sp<StreamBufferProvider> pConsumer = mpConsumer.promote();
+    if(pConsumer == NULL) {
+        MY_LOGE("mpConsumer is NULL!");
+        return UNKNOWN_ERROR;
+    }
+    //
+    sp< ISelector > pSelector = pConsumer->querySelector();
+    if(pSelector == NULL) {
+        MY_LOGE("can't find Selector in Consumer");
+        return UNKNOWN_ERROR;
+    }
+    //
+    status_t status = OK;
+    MINT32 rRequestNo;
+    Vector<ISelector::MetaItemSet> rvResultMeta;
+    android::sp<IImageBufferHeap> rpHeap;
+    status = pSelector->getResult(rRequestNo, rvResultMeta, rpHeap);
+
+    if(status != OK) {
+        MY_LOGE("Selector getResult Fail!");
+        return UNKNOWN_ERROR;
+    }
+
+    if(rvResultMeta.size() != 2) {
+        MY_LOGE("ZsdSelect getResult rvResultMeta != 2");
+        return UNKNOWN_ERROR;
+    }
+
+    // get app & hal metadata
+    if(    rvResultMeta.editItemAt(0).id == eSTREAMID_META_APP_DYNAMIC_P1
+        && rvResultMeta.editItemAt(1).id == eSTREAMID_META_HAL_DYNAMIC_P1 )
+    {
+        rAppSetting  = rvResultMeta.editItemAt(0).meta;
+        rHalSetting += rvResultMeta.editItemAt(1).meta;
+    }
+    else
+    if(    rvResultMeta.editItemAt(1).id == eSTREAMID_META_APP_DYNAMIC_P1
+        && rvResultMeta.editItemAt(0).id == eSTREAMID_META_HAL_DYNAMIC_P1 )
+    {
+        rAppSetting  = rvResultMeta.editItemAt(1).meta;
+        rHalSetting += rvResultMeta.editItemAt(0).meta;
+    }
+    else {
+        MY_LOGE("Something wrong for selector metadata.");
+        return UNKNOWN_ERROR;
+    }
+
+    //
+    pBuffer = rpHeap->createImageBuffer();
+    //
+    if(pBuffer == NULL) {
+        MY_LOGE("get buffer is NULL!");
+        return UNKNOWN_ERROR;
+    }
+
+   //update p1 buffer to pipeline pool
+    sp<CallbackBufferPool> pPool = mpCallbackHandler->queryBufferPool( eSTREAMID_IMAGE_PIPE_RAW_OPAQUE );
+    if( pPool == NULL) {
+        MY_LOGE("query Pool Fail!");
+        return UNKNOWN_ERROR;
+    }
+    pPool->addBuffer(pBuffer);
+    //
+    {
+        Mutex::Autolock _l(mResultMetadataSetLock);
+
+        IMetadata resultAppMetadata;
+        IMetadata resultHalMetadata;
+        IMetadata selectorAppMetadata;
+        mResultMetadataSetMap.add(mCapReqNo,ResultSet_T{mCapReqNo, resultAppMetadata, resultHalMetadata, selectorAppMetadata, pBuffer});
+        sp<TimestampProcessor> pTimestampProcessor = mpPipeline->getTimestampProcessor().promote();
+        if ( pTimestampProcessor == nullptr ) {
+            MY_LOGE("TimestampProcessor is NULL!");
+            return UNKNOWN_ERROR;
+        }
+        pTimestampProcessor->onResultReceived(
+                                mCapReqNo,
+                                eSTREAMID_META_APP_DYNAMIC_P1,
+                                MFALSE,
+                                mResultMetadataSetMap.editValueFor(mCapReqNo).selectorAppMetadata
+                            );
+    }
+
+
+    return OK;
+}
+
+MERROR
+MorphoHdrShot::
+submitCaptureSetting(
+    IMetadata appSetting,
+    IMetadata halSetting
+)
+{
+
+    IMetadata::IEntry entry(MTK_HAL_REQUEST_SENSOR_SIZE);
+    entry.push_back(mSensorSize, Type2Type< MSize >());
+    halSetting.update(entry.tag(), entry);
+    //
+    ILegacyPipeline::ResultSet resultSet;
+    {
+        Mutex::Autolock _l(mResultMetadataSetLock);
+        resultSet.add(eSTREAMID_META_APP_DYNAMIC_P1, mResultMetadataSetMap.editValueFor(mCapReqNo).selectorAppMetadata);
+    }
+    // submit setting to capture pipeline
+    MY_LOGD("submitSetting %d",mCapReqNo);
+    if( OK != mpPipeline->submitSetting(
+                mCapReqNo,
+                appSetting,
+                halSetting,
+                &resultSet
+                )
+      )
+    {
+        MY_LOGE("submitRequest failed");
+        return UNKNOWN_ERROR;
+    }
+
+    return OK;
+}
+
+MVOID
+MorphoHdrShot::
+beginCapture(
+    MINT32 rAllocateCount
+)
+{
+    CAM_TRACE_CALL();
+    //
+    mu4Scenario = SENSOR_SCENARIO_ID_NORMAL_CAPTURE;
+    mu4Bitdepth = 10;
+    //
+     HwInfoHelper helper(getOpenId());
+     if( ! helper.updateInfos() ) {
+         MY_LOGE("cannot properly update infos");
+     }
+     if( ! helper.getSensorSize( mu4Scenario, mSensorSize) ) {
+         MY_LOGE("cannot get params about sensor");
+     }
+     //
+     mJpegsize      = (mShotParam.mu4Transform & eTransform_ROT_90) ?
+         MSize(mShotParam.mi4PictureHeight, mShotParam.mi4PictureWidth):
+         MSize(mShotParam.mi4PictureWidth, mShotParam.mi4PictureHeight);
+    //
+    mpConsumer = IResourceContainer::getInstance(getOpenId())->queryConsumer( eSTREAMID_IMAGE_PIPE_RAW_OPAQUE );
+    MY_LOGD("Query Consumer OpenID(%d) StreamID(%d)", getOpenId(), eSTREAMID_IMAGE_PIPE_RAW_OPAQUE);
+    sp<StreamBufferProvider> pProvider = mpConsumer.promote();
+    if( pProvider == NULL) {
+        MY_LOGE("can't find StreamBufferProvider in ConsumerContainer");
+    }
+    //
+    sp<IImageStreamInfo> pInfo = pProvider->queryImageStreamInfo();
+    pProvider->updateBufferCount("MorphoHdrShot", pInfo->getMaxBufNum() + rAllocateCount);
+}
+
+MVOID
+MorphoHdrShot::
+endCapture()
+{
+    // 1. change to ZSD selector
+    sp<StreamBufferProvider> pConsumer = mpConsumer.promote();
+    if(pConsumer != NULL) {
+        sp<ZsdSelector> pSelector = new ZsdSelector();
+        pConsumer->setSelector(pSelector);
+    }
+    //
+    if ( !mResultMetadataSetMap.isEmpty() ) {
+        Mutex::Autolock _l(mEncJobLock);
+        mEncDoneCond.wait(mEncJobLock);
+    }
+    //
+    mvFutures.clear();
+
+    // 2. wait pipeline done
+    mpPipeline->waitUntilDrained();
+}
