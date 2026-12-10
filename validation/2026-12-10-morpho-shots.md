@@ -57,3 +57,9 @@ ASAN_OPTIONS=detect_leaks=0 python3 device/xiaomi/nikel/camera/candidates/tests/
 The target is `nikel.morpho.shots.contract` / `_32`, producing `.a` archives in the isolated output directory. No product package, shared-library link or camera factory routing is enabled. B6 tuning, protected metadata and kernel OTP remain unchanged; no phone access, installation, ZIP build or push occurred.
 
 Preservation checks: all 118 stock camera inventory files, 20 protected baseline files and 1140 source provenance records match SHA-256. The source tree is committed; no proprietary binaries or compiled archives are committed.
+
+## Decoded policy notes for the next source stage
+
+Additional stock instructions establish HDR option decoding: low = -(option % 10), high = option / 10 with signed truncation. Jump tables remap -6→-5, -1→-2, 1→2, 6→5; other values remain unchanged. The exposure sequence is zero followed by nonzero low/high, with fallback [0,-3,3] when both are zero. Gain uses pow(2, EV/3 clamped to ±1.5), converted/multiplied as float; ISP gain is 1024 and delayed originals follow. The normal-domain arithmetic is decoded but is not implemented in the class stage; uint32 conversion/overflow behavior still needs both-ABI review.
+
+HHT setting type is 3 for profile zero, otherwise 2. For nonzero profile, its stock exposure path uses exposure×2/3 and AFE gain×3/2 (normal nonoverflow domain), then appends delayed originals. Selector restoration is gated by setting type 2. These observations are recorded in the machine-readable result as pending policy, not claimed as implemented or tested camera behavior.
