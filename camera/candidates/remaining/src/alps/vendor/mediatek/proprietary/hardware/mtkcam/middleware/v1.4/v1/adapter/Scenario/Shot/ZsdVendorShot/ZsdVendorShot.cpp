@@ -357,7 +357,7 @@ onCmd_capture()
                 );
                 //
                 // submit to zsd preview pipeline
-                res = applyRawBufferSettings( vSettings );
+                res = applyRawBufferSettings( vSettings, shotCount );
                 break;
             case SETTING_HDR:
                 {
@@ -621,7 +621,8 @@ prepare_stream(BufferList& vDstStreams, StreamId id, MBOOL criticalBuffer)
 MBOOL
 ZsdVendorShot::
 applyRawBufferSettings(
-    Vector< SettingSet > vSettings
+    Vector< SettingSet > vSettings,
+    MINT32 shotCount
 )
 {
     MY_LOGD("Apply user's setting.");
@@ -676,8 +677,22 @@ applyRawBufferSettings(
     }
     //
 
+    // Only select requested output frames, excluding trailing delay requests.
+    // Keep the stock size_t comparison (including its negative-count behavior).
+    Vector<MINT32> vSelectedRequestNo;
+    if (vRequestNo.size() > static_cast<size_t>(shotCount))
+    {
+        for (MINT32 i = 0; i < shotCount; ++i)
+        {
+            vSelectedRequestNo.push_back(vRequestNo[i]);
+        }
+    }
+    else
+    {
+        vSelectedRequestNo = vRequestNo;
+    }
     sp<ZsdRequestSelector> pSelector = new ZsdRequestSelector();
-    pSelector->setWaitRequestNo(vRequestNo);
+    pSelector->setWaitRequestNo(vSelectedRequestNo);
     status_t status = pProvider->setSelector(pSelector);
     if(status != OK)
     {

@@ -208,7 +208,7 @@ protected:  //// handle setting
     };
 
     MVOID           decideSettingType( MINT32& type );
-    MBOOL           applyRawBufferSettings( Vector< SettingSet > vSettings );
+    MBOOL           applyRawBufferSettings( Vector< SettingSet > vSettings, MINT32 shotCount );
     MERROR          updateCaptureParams(
                         MINT32 shotCount,
                         Vector<NS3Av3::CaptureParam_T>& vHdrCaptureParams
