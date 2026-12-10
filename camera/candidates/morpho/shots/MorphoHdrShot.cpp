@@ -441,11 +441,10 @@ createPipeline()
             //
             sp<CallbackBufferPool> pPool = new CallbackBufferPool(pStreamInfo);
             {
-                pPool->allocateBuffer(
+                if (pPool->allocateBuffer(
                                   pStreamInfo->getStreamName(),
                                   pStreamInfo->getMaxBufNum(),
-                                  pStreamInfo->getMinInitBufNum()
-                                  );
+                                  pStreamInfo->getMinInitBufNum()) != OK) return MFALSE;
                 pCallbackHandler->setBufferPool(pPool);
             }
             //
@@ -468,11 +467,10 @@ createPipeline()
             //
             sp<CallbackBufferPool> pPool = new CallbackBufferPool(pStreamInfo);
             {
-                pPool->allocateBuffer(
+                if (pPool->allocateBuffer(
                                   pStreamInfo->getStreamName(),
                                   pStreamInfo->getMaxBufNum(),
-                                  pStreamInfo->getMinInitBufNum()
-                                  );
+                                  pStreamInfo->getMinInitBufNum()) != OK) return MFALSE;
             }
             pCallbackHandler->setBufferPool(pPool);
             //
@@ -495,11 +493,10 @@ createPipeline()
             //
             sp<CallbackBufferPool> pPool = new CallbackBufferPool(pStreamInfo);
             {
-                pPool->allocateBuffer(
+                if (pPool->allocateBuffer(
                                   pStreamInfo->getStreamName(),
                                   pStreamInfo->getMaxBufNum(),
-                                  pStreamInfo->getMinInitBufNum()
-                                  );
+                                  pStreamInfo->getMinInitBufNum()) != OK) return MFALSE;
             }
             pCallbackHandler->setBufferPool(pPool);
             //
@@ -523,11 +520,10 @@ createPipeline()
             //
             sp<CallbackBufferPool> pPool = new CallbackBufferPool(pStreamInfo);
             {
-                pPool->allocateBuffer(
+                if (pPool->allocateBuffer(
                                   pStreamInfo->getStreamName(),
                                   pStreamInfo->getMaxBufNum(),
-                                  pStreamInfo->getMinInitBufNum()
-                                  );
+                                  pStreamInfo->getMinInitBufNum()) != OK) return MFALSE;
             }
             pCallbackHandler->setBufferPool(pPool);
             //
@@ -625,6 +621,11 @@ getSelectorData(
         return UNKNOWN_ERROR;
     }
 
+    if (rpHeap == NULL) return BAD_VALUE;
+    bool queued=false;
+    std::shared_ptr<void> returnRaw(this, [pSelector,rpHeap,&queued](void*) {
+        if (!queued) pSelector->returnBuffer(rpHeap);
+    });
     if(rvResultMeta.size() != 2) {
         MY_LOGE("ZsdSelect getResult rvResultMeta != 2");
         return UNKNOWN_ERROR;
@@ -672,6 +673,7 @@ getSelectorData(
         IMetadata resultHalMetadata;
         IMetadata selectorAppMetadata;
         mResultMetadataSetMap.add(mCapReqNo,ResultSet_T{mCapReqNo, resultAppMetadata, resultHalMetadata, selectorAppMetadata, pBuffer});
+        queued=true;
         sp<TimestampProcessor> pTimestampProcessor = mpPipeline->getTimestampProcessor().promote();
         if ( pTimestampProcessor == nullptr ) {
             MY_LOGE("TimestampProcessor is NULL!");
@@ -737,9 +739,11 @@ beginCapture(
      HwInfoHelper helper(getOpenId());
      if( ! helper.updateInfos() ) {
          MY_LOGE("cannot properly update infos");
+         mpConsumer.clear(); return;
      }
      if( ! helper.getSensorSize( mu4Scenario, mSensorSize) ) {
          MY_LOGE("cannot get params about sensor");
+         mpConsumer.clear(); return;
      }
      //
      mJpegsize      = (mShotParam.mu4Transform & eTransform_ROT_90) ?
@@ -751,9 +755,11 @@ beginCapture(
     sp<StreamBufferProvider> pProvider = mpConsumer.promote();
     if( pProvider == NULL) {
         MY_LOGE("can't find StreamBufferProvider in ConsumerContainer");
+        return;
     }
     //
     sp<IImageStreamInfo> pInfo = pProvider->queryImageStreamInfo();
+    if (pInfo == NULL) { mpConsumer.clear(); return; }
     pProvider->updateBufferCount("MorphoHdrShot", pInfo->getMaxBufNum() + rAllocateCount);
 }
 
@@ -959,6 +965,7 @@ onCmd_capture()
     });
     mEncJob.clear();
     beginCapture( runtimeAllocateCount );
+    if (mpConsumer.promote() == NULL) return false;
     //
     // decide raw buffer source & count
     // TODO: add different setting here [optional]
@@ -1040,7 +1047,8 @@ onCmd_capture()
     }
 #warning "TODO: create jpeg buffer here"
     mpJpegPool = new BufferPoolImp(mpInfo_Jpeg);
-    mpJpegPool->allocateBuffer(LOG_TAG, mpInfo_Jpeg->getMaxBufNum(), mpInfo_Jpeg->getMinInitBufNum());
+    if (mpJpegPool->allocateBuffer(LOG_TAG, mpInfo_Jpeg->getMaxBufNum(),
+        mpInfo_Jpeg->getMinInitBufNum()) != OK) return false;
 
     if (!constructCapturePipeline()) return false;
 
