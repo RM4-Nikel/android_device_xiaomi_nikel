@@ -3,8 +3,8 @@
   "libraries": [
     {
       "module": "libcam.camadapter",
-      "status": "remaining_link_incompatible_stock",
-      "note": "getDualPDAFSupported is absent from stock libcam_hwutils; newer ALPS ZsdShot requires it.",
+      "status": "remaining_built_both_abi_stock_feature_exports_incomplete",
+      "note": "DualPD link blocker resolved by stock ZSD behavior, with camadapter-local 24-byte ConfigParams ABI. Both ABIs build; required imports/dependencies resolve. Stock OEM/MFLL/Morpho/HDR exports and some table coverage still differ; not a runtime-approved replacement.",
       "recipes": [
         {
           "module": "libcam.camadapter",
@@ -16,7 +16,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "stock_hwutils_and_zsd_interface_audit"
+      "next_phase": "stock_shot_factory_notification_and_mfll_oem_interface_audit"
     },
     {
       "module": "libcam.camshot",

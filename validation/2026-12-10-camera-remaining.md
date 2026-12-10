@@ -1,5 +1,10 @@
 # All remaining camera source candidates — 2026-12-10
 
+Follow-up: [camadapter contract adaptation](2026-12-10-camadapter-stock-contract.md)
+now builds that module for both ABIs, changing current totals to 15 linked,
+four link-blocked and two held. The original 14-module audit snapshot below is
+retained; the follow-up records its remaining OEM ABI gaps and no-install status.
+
 Indexed all 59 camera-prefixed stock module names for ARM32/ARM64 (118 ELF files).
 This completes coverage of the existing 54-module recipe inventory plus five
 explicit stock/OEM/algorithm boundaries. It does not mean all binaries have source

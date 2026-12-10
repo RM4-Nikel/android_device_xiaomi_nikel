@@ -123,3 +123,13 @@ Use `build-remaining-linked.sh` for the 14-module successful checkpoint.
 `build-remaining.sh` intentionally includes the five failing stock-API attempts
 and returns nonzero. Both require the usual existing CM13 environment and keep
 output isolated. See remaining/resolved-recipes.json for source selection/corrections.
+
+## Camadapter stock-contract follow-up
+
+`build-camadapter.sh` now builds both ABIs after restoring stock ZSD setup and
+the six-word/24-byte ConfigParams contract in a camadapter-only view. No dummy
+DualPD method or source tuning replacement was added. Required imports resolve,
+but OEM shot/notification/MFLL/Morpho/HDR exports and table coverage remain
+incomplete; keep the production blob. The linked list now has 15 modules; this
+new member was built directly, not tested on a phone. See the
+[contract report](../../validation/2026-12-10-camadapter-stock-contract.md).

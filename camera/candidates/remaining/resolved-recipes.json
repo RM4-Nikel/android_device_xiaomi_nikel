@@ -342,7 +342,11 @@
     ],
     "issues": [],
     "build_enabled": true,
-    "missing_link_dependencies": []
+    "missing_link_dependencies": [],
+    "post_resolution_corrections": [
+      "Use a camadapter-only six-word ConfigParams argument layout (24 bytes) matching stock.",
+      "Restore stock ZsdShot pipeline setup without the post-stock getDualPDAFSupported query or enableDualPD field."
+    ]
   },
   {
     "module": "libcam.camshot",

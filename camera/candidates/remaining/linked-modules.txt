@@ -1,3 +1,4 @@
+libcam.camadapter
 libcam.client
 libcam.iopipe
 libcam.utils

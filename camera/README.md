@@ -143,3 +143,7 @@ now indexes all 59 camera module names: 14 further dual-ABI candidates, five
 stock API blockers and two protected customization holds among the 21 remaining
 recipe names. B6 data and production selection are unchanged. Build success is
 not runtime approval; current states are in porting-status.json.
+
+The [camadapter follow-up](../validation/2026-12-10-camadapter-stock-contract.md)
+fixes the DualPD link blocker and the stock ConfigParams argument layout. Both
+ABIs link, but OEM shot/notification/feature interfaces still block promotion.
