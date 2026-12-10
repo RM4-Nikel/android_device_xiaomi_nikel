@@ -63,7 +63,7 @@ using namespace android;
 #include <isp_tuning/isp_tuning.h>
 #include <isp_tuning/isp_tuning_cam_info.h>
 #include <isp_tuning/isp_tuning_idx.h>
-#include <isp_tuning/isp_tuning_custom.h>
+#include <isp_tuning_custom.h> // Scoped Nikel stock dispatch, shared with preview.
 #include <isp_tuning/isp_tuning_custom_swnr.h>
 #include <lib3a/isp_interpolation.h>
 //
