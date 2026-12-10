@@ -952,6 +952,12 @@ MERROR PipelineBuilderMFC::configureMfllNode(
             }
         }();
 
+        // A generic BSP factory can be unavailable; never schedule a null node.
+        if (pNode == NULL || pNode->getNode() == NULL) {
+            CAM_LOGE("MFLL node factory unavailable for mode %d", getMode());
+            return BAD_VALUE;
+        }
+
         pNode->setInitParam(initParam);
         pNode->setConfigParam(cfgParam);
 
