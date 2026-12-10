@@ -153,7 +153,7 @@ public:     ////
     /**
      * Take a picture.
      */
-    virtual status_t                takePicture();
+    virtual status_t                takePicture(int captureOptions = 0);
 
     /**
      * Cancel a picture that was started with takePicture.  Calling this
@@ -340,6 +340,7 @@ protected:  ////                    Data Members.
     MBOOL                           mbCancelAF;
     // Source-owned lifetime; no hardcoded stock private-field offsets.
     NS3Av3::IHal3A*                  mpHal3AOT;
+    int                             mCaptureOptions;
 };
 
 

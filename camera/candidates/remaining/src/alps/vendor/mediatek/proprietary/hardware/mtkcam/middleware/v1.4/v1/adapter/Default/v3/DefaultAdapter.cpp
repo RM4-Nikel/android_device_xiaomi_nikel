@@ -147,6 +147,7 @@ CamAdapter(
     , mOldFlashSetting(0)
     , mbCancelAF(MFALSE)
     , mpHal3AOT(NULL)
+    , mCaptureOptions(0)
 {
     mLogLevel = ::property_get_int32("debug.camera.log", 0);
     if ( mLogLevel == 0 )

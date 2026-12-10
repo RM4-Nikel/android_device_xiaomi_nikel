@@ -3,7 +3,7 @@ NIKEL_REMAINING_PATH := $(NIKEL_CAMERA_CANDIDATE_PATH)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
-LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h $(LOCAL_PATH)/remaining/compat/camadapter/v1/ICamAdapter.h
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.default
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -20,7 +20,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
-LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h $(LOCAL_PATH)/remaining/compat/camadapter/v1/ICamAdapter.h
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.flowControl
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -37,7 +37,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
-LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h $(LOCAL_PATH)/remaining/compat/camadapter/v1/ICamAdapter.h
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.buffer
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -54,7 +54,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
-LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h $(LOCAL_PATH)/remaining/compat/camadapter/v1/ICamAdapter.h
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -71,7 +71,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
-LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h $(LOCAL_PATH)/remaining/compat/camadapter/v1/ICamAdapter.h
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -88,7 +88,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
-LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h $(LOCAL_PATH)/remaining/compat/camadapter/v1/ICamAdapter.h
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.testshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -105,7 +105,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
-LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h $(LOCAL_PATH)/remaining/compat/camadapter/v1/ICamAdapter.h
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.normalshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -122,7 +122,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
-LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h $(LOCAL_PATH)/remaining/compat/camadapter/v1/ICamAdapter.h
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.zsdshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -139,7 +139,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
-LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h $(LOCAL_PATH)/remaining/compat/camadapter/v1/ICamAdapter.h
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.zsdvendorshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -156,7 +156,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
-LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h $(LOCAL_PATH)/remaining/compat/camadapter/v1/ICamAdapter.h
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.vendorshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -173,7 +173,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
-LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h $(LOCAL_PATH)/remaining/compat/camadapter/v1/ICamAdapter.h
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.continuousshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -190,7 +190,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
-LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h $(LOCAL_PATH)/remaining/compat/camadapter/v1/ICamAdapter.h
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.facebeautyshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -207,7 +207,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
-LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h $(LOCAL_PATH)/remaining/compat/camadapter/v1/ICamAdapter.h
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.hdrshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -224,7 +224,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
-LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h $(LOCAL_PATH)/remaining/compat/camadapter/v1/ICamAdapter.h
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.engshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -241,7 +241,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
-LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h $(LOCAL_PATH)/remaining/compat/camadapter/v1/ICamAdapter.h
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.stereoshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -258,7 +258,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
-LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h $(LOCAL_PATH)/remaining/compat/camadapter/v1/ICamAdapter.h
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.scenario.shot.vssshot
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -275,7 +275,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
-LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h $(LOCAL_PATH)/remaining/compat/camadapter/v1/ICamAdapter.h
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.utils.exifjpeg
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -292,7 +292,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
-LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h $(LOCAL_PATH)/remaining/compat/camadapter/v1/ICamAdapter.h
 LOCAL_MODULE := nikel.remaining.archive.libcam.camadapter.state
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false
@@ -707,7 +707,7 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_REMAINING_PATH)
-LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h
+LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/remaining/modules.mk $(LOCAL_PATH)/remaining/compat/camadapter/LegacyPipeline/LegacyPipelineBuilder.h $(LOCAL_PATH)/remaining/compat/camadapter/v1/ICamAdapter.h
 LOCAL_MODULE := libcam.camadapter.nikel_candidate
 LOCAL_MULTILIB := both
 LOCAL_CLANG := false

@@ -104,7 +104,8 @@ createShotInstance(
     sp<IShot>&          rpShot,
     uint32_t const      u4ShotMode,
     int32_t const       i4OpenId,
-    sp<IParamsManager>  pParamsMgr
+    sp<IParamsManager>  pParamsMgr,
+    int const           captureOptions
 );
 //
 
@@ -281,7 +282,7 @@ updateShotInstance()
             }
             bRet = createShotInstance(mpShot,
                                         (msAppMode == MtkCameraParameters::APP_MODE_NAME_MTK_ENG)?(NSCam::eShotMode_EngShot):mShotMode,
-                                        getOpenId(), getParamsManager());
+                                        getOpenId(), getParamsManager(), mCaptureOptions);
             //
             pPipelineReource->setShot(mpShot);
         }
@@ -292,7 +293,7 @@ updateShotInstance()
         //
         bRet = createShotInstance(mpShot,
                                     (msAppMode == MtkCameraParameters::APP_MODE_NAME_MTK_ENG)?(NSCam::eShotMode_EngShot):mShotMode,
-                                    getOpenId(), getParamsManager());
+                                    getOpenId(), getParamsManager(), mCaptureOptions);
     }
     return bRet;
 }
@@ -344,10 +345,11 @@ isSupportVideoSnapshot()
 *******************************************************************************/
 status_t
 CamAdapter::
-takePicture()
+takePicture(int captureOptions)
 {
     FUNC_START;
     status_t status = OK;
+    mCaptureOptions = captureOptions;
     mbFlashOn = MFALSE;
     //
     if (isTakingPicture())
@@ -357,6 +359,14 @@ takePicture()
     }
     //
     updateShotMode();
+    // The stock option is consumed by Morpho HDR, absent from this ALPS tree.
+    // Reject before changing capture state; never silently discard that option.
+    if (mCaptureOptions != 0 &&
+        (mShotMode == eShotMode_HdrShot || mShotMode == eShotMode_ZsdHdrShot))
+    {
+        MY_LOGE("OEM HDR capture option %d requires the missing Morpho provider", mCaptureOptions);
+        return INVALID_OPERATION;
+    }
     //
     // State:Recording->VideoSnapShot
     if(mpStateManager->isState(IState::eState_Recording))

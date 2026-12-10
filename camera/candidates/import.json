@@ -1820,7 +1820,9 @@
     "source_root": "ALPS tree",
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/DefaultAdapter.Capture.cpp",
     "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/DefaultAdapter.Capture.cpp",
-    "sha256": "feea7891892c13956e1c62f4f126201c3560ccf58fcab7c4e568b6f069db4efe"
+    "sha256": "feea7891892c13956e1c62f4f126201c3560ccf58fcab7c4e568b6f069db4efe",
+    "adapted_sha256": "b270df0af9c4828369f77d69063732d386e5a95f41189f956512487047bca113",
+    "adaptation": "Forward OEM takePicture(int) option to five-argument factory; reject unsupported nonzero Morpho HDR options before capture state changes."
   },
   {
     "source_root": "ALPS tree",
@@ -1845,8 +1847,8 @@
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/DefaultAdapter.cpp",
     "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/DefaultAdapter.cpp",
     "sha256": "bf4b3e4b1fe24713eccc32e9ee5aacfa05344161e0e32308c4074c21401c1b05",
-    "adapted_sha256": "9c0b27664c8ae06e8e5460ad7821be12cab4abf2164593cb841293303e717e2c",
-    "adaptation": "Restore stock OT byte-sized callback, message-5 packet forwarding, and paired constructor attach/destructor detach and destroy using DefaultAdapter user."
+    "adapted_sha256": "b5de6756fcd3caf144d2ac9f9577eb1409d9bcf966538d72087064897eb34a7f",
+    "adaptation": "Initialize OEM capture option and preserve verified stock OT/3A callback receiver and subscription lifetime."
   },
   {
     "source_root": "ALPS tree",
@@ -1978,7 +1980,9 @@
     "source_root": "ALPS tree",
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ShotFactory.cpp",
     "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ShotFactory.cpp",
-    "sha256": "0390cdd5e436cf207bec53dce46a2ebf09372c6e2313596124724cb91563d00f"
+    "sha256": "0390cdd5e436cf207bec53dce46a2ebf09372c6e2313596124724cb91563d00f",
+    "adapted_sha256": "b9151101faf0c9c05269250c31ba332e7ee5d1b9afea20d3b21b62684121dd6c",
+    "adaptation": "Restore five-argument factory; reject unsupported OEM Morpho HDR options before cached-shot reuse and explicitly reject MFLL when disabled, rather than substituting NormalShot."
   },
   {
     "source_root": "ALPS tree",
@@ -6287,8 +6291,8 @@
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/inc/v3/DefaultAdapter.h",
     "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/inc/v3/DefaultAdapter.h",
     "sha256": "eb8a1509004820175ed5588c8605190d28cc747b8e055f8b704a4e6e27a6ba54",
-    "adapted_sha256": "c5888ca4c541edb5162f2a171589ea1b5b41b3dd088a00198d880d90bfc4c3ad",
-    "adaptation": "Restore stock IHal3ACb base and receiver; own a 3A instance for the stock constructor/destructor subscription lifetime."
+    "adapted_sha256": "2f699bf6b04b8ba16c9972a92045b103cefcee72f141db8972677737b846f7f6",
+    "adaptation": "Restore OEM takePicture(int) interface and source-owned option field, alongside stock IHal3ACb and 3A lifetime."
   },
   {
     "source_root": "ALPS tree",
@@ -6573,5 +6577,12 @@
     "sha256": "bc49d194b508a54777c4df3960221a884542e67d03c5e812bbed71701a6ef73b",
     "adapted_sha256": "e0be4a9862a3efb578d61bc1f3a906e95265e726f6809ab6ea1cfebc93c6048a",
     "adaptation": "Camadapter-only stock 24-byte ConfigParams view, excluding post-stock DualPD/eisMode fields; static offset guards for both ABIs. Canonical include path keeps the isolated view independent of its former header directory."
+  },
+  {
+    "source": "middleware/common/include/v1/ICamAdapter.h",
+    "destination": "camera/candidates/remaining/compat/camadapter/v1/ICamAdapter.h",
+    "sha256": "ae46200b8d9fc0f911173d46e59e4fd4e614332ab4446c9420a11f20c3c3a33b",
+    "adapted_sha256": "d73f5d4b87a7f5aeca793abd292e1153e18756bc8099dfc3d2388cec834ea1d3",
+    "adaptation": "Camadapter-only stock takePicture(int) view; shared SDK retains original interface."
   }
 ]

@@ -153,7 +153,11 @@ createInstance_MfllShot(
     int32_t const       i4OpenId
 );
 #else
-#define createInstance_MfllShot     createInstance_NormalShot
+static sp<IShot> createInstance_MfllShot(char const*const, uint32_t const, int32_t const)
+{
+    MY_LOGE("MFLL is not built; refusing to substitute NormalShot");
+    return sp<IShot>();
+}
 #endif
 
 #if 0
@@ -242,9 +246,17 @@ createShotInstance(
     sp<IShot>&          rpShot,
     uint32_t const      u4ShotMode,
     int32_t const       i4OpenId,
-    sp<IParamsManager>  pParamsMgr
+    sp<IParamsManager>  pParamsMgr,
+    int const           captureOptions
 )
 {
+    if (captureOptions != 0 &&
+        (u4ShotMode == eShotMode_HdrShot || u4ShotMode == eShotMode_ZsdHdrShot))
+    {
+        MY_LOGE("OEM HDR option %d requires the missing Morpho provider", captureOptions);
+        return false;
+    }
+
     // if refocus mode or vsdof mode is on, using stereo shot.
         MBOOL const isStereoShot = (::strcmp(pParamsMgr->getStr(MtkCameraParameters::KEY_STEREO_REFOCUS_MODE), MtkCameraParameters::ON) == 0)||
                                    (::strcmp(pParamsMgr->getStr(MtkCameraParameters::KEY_STEREO_VSDOF_MODE), MtkCameraParameters::ON) == 0) ? MTRUE : MFALSE;
