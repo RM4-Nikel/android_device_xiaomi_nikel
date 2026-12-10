@@ -9,3 +9,5 @@ Main frames use NV21; thumbnails use YUY2. Packing/unpacking respects active row
 All stock direct class methods are defined in both linked candidates, with the checked stock class sizes/offsets and vtable byte sizes. This is not complete behavioral ABI approval. Optional Xiaomi CPU boost/watermark integration is not reconstructed. Capture/callback timing, real algorithms, AE and conversion still require device tests. No installation occurred.
 
 See the [capture recovery report](../../../../validation/2026-12-10-morpho-capture.md).
+
+Update: main factory and adapter routing are now enabled in the opt-in candidate; the earlier guard statement above is historical. See [factory integration](../../../../validation/2026-12-10-morpho-factory.md). No production package switch or phone test.

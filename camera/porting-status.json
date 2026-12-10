@@ -3,7 +3,7 @@
   "libraries": [
     {
       "module": "libcam.camadapter",
-      "status": "morpho_shots_linked_both_abi_not_runtime_approved",
+      "status": "morpho_factory_routed_both_abi_host_verified_not_device_tested",
       "note": "Both ABIs link source Morpho HDR/HHT capture, callbacks, exposure policies, NV21 processing and JPEG/thumbnail conversion with stock algorithm DSOs. All stock direct Morpho class methods are defined; no own-method imports or stock camadapter dependency. Other OEM exports/runtime behavior still require validation.",
       "recipes": [
         {
@@ -16,7 +16,7 @@
           "status": "built_both_abi_candidate_oem_mfll_morpho_incomplete"
         }
       ],
-      "next_phase": "review_full_oem_factory_routing_then_test_one_candidate_on_device_when_authorized",
+      "next_phase": "device_validation_of_isolated_morpho_factory_candidate_when_authorized",
       "oem_callback_followup": "Stock OT and IHal3ACb receiver/lifetime restored. OEM takePicture(int) and five-argument factory now implemented; missing Morpho HDR is explicitly rejected using the stock selection predicate.",
       "oem_callback_report": "validation/2026-12-10-camadapter-oem.md",
       "three_a_followup": "Stock IHal3ACb receiver, OT packet and constructor/destructor subscription lifetime restored; actual-source host ASan/UBSan checks pass. Device operation remains unverified.",
@@ -33,10 +33,11 @@
       },
       "morpho_shot_recovery": {
         "module": "libcam.camadapter.nikel_candidate",
-        "status": "shared_objects_both_abi_linked_not_device_tested",
-        "report": "validation/2026-12-10-morpho-capture.md",
-        "note": "Own capture/callback/postprocessing/JPEG methods are implemented; no missing stock direct Morpho methods. Parent production factory routing remains guarded. Source recovery is not instruction-level or runtime equivalence."
-      }
+        "status": "shared_objects_factory_routed_both_abi_host_verified",
+        "report": "validation/2026-12-10-morpho-factory.md",
+        "note": "Parent factory and ZSD HDR/HHT selection connected in the opt-in candidate; slot-26 stock HHT 3A receiver checked. Host tests cover capture/JPEG segments with fake providers. Production packages and phone unchanged."
+      },
+      "morpho_factory_report": "validation/2026-12-10-morpho-factory.md"
     },
     {
       "module": "libcam.camshot",

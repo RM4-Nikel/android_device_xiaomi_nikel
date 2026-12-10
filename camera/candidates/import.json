@@ -1821,7 +1821,7 @@
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/DefaultAdapter.Capture.cpp",
     "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/DefaultAdapter.Capture.cpp",
     "sha256": "feea7891892c13956e1c62f4f126201c3560ccf58fcab7c4e568b6f069db4efe",
-    "adapted_sha256": "0dc31e5e79d2ba2a027a3c4ab08231e50138d1b037110bd892ecfaaa797fabcb",
+    "adapted_sha256": "e328d780621b8b41d469bc9a33ad61a5f69f77b091bb7b8da4f91303ebae8c51",
     "adaptation": "Forward OEM takePicture(int) option to five-argument factory; reject unsupported nonzero Morpho HDR options before capture state changes. Preserve stock persist.camera.mtkhdr predicate; reject missing Morpho path even for zero options before state/cache reuse, allowing the explicit MTK branch."
   },
   {
@@ -1981,7 +1981,7 @@
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ShotFactory.cpp",
     "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ShotFactory.cpp",
     "sha256": "0390cdd5e436cf207bec53dce46a2ebf09372c6e2313596124724cb91563d00f",
-    "adapted_sha256": "7912322131433e25b9e5b3152746fd2926fc4e1cc26b59d460221c416fdc7056",
+    "adapted_sha256": "15289187ae3e84c87ce569930f34474fd7d3d37a0503b09a68275c38ec5ff399",
     "adaptation": "Restore five-argument factory; reject unsupported OEM Morpho HDR options before cached-shot reuse and explicitly reject MFLL when disabled, rather than substituting NormalShot. Preserve stock persist.camera.mtkhdr predicate; reject missing Morpho path even for zero options before state/cache reuse, allowing the explicit MTK branch."
   },
   {
@@ -6670,7 +6670,7 @@
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ZsdVendorShot/ZsdVendorShot.cpp",
     "destination": "camera/candidates/morpho/shots/MorphoHdrShot.cpp",
     "sha256": "e82b58a043b8eb603ed5f6ce5f26d78d5cb75c17098d56034241e56497c4106d",
-    "adapted_sha256": "00c0c61448b4cf2eb6ddddebaf5997daf08fb53507516fb6838764d449b3a346",
+    "adapted_sha256": "c373bacf5e9e7e3dff7cf88550daaf3eef8259732d2e23648f5d34f4cd7a6d4a",
     "adaptation": "Derived from ALPS ZsdVendorShot infrastructure; recover Morpho Hdr class declaration, stock-sized tail, constructor/factory and trivial lifecycle/command dispatch. Capture/pipeline callbacks deliberately unresolved; compile-only stage, not a runnable replacement. Reuse source pipeline construction, stream/provider/selector acquisition, submission and drain substrate as a provisional compile-only implementation; not proven complete Morpho pipeline equivalence."
   },
   {
@@ -6686,7 +6686,7 @@
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ZsdVendorShot/ZsdVendorShot.cpp",
     "destination": "camera/candidates/morpho/shots/MorphoHhtShot.cpp",
     "sha256": "e82b58a043b8eb603ed5f6ce5f26d78d5cb75c17098d56034241e56497c4106d",
-    "adapted_sha256": "b02e7a482a5d2a9f53bf7a2e4249d60323f440feeeaf53042af1e97f7cc5d64e",
+    "adapted_sha256": "374991b9ae21fe16f5201fb1136f4e13bb113a2ee32e1603022bcb54a55d5c96",
     "adaptation": "Derived from ALPS ZsdVendorShot infrastructure; recover Morpho Hht class declaration, stock-sized tail, constructor/factory and trivial lifecycle/command dispatch. Capture/pipeline callbacks deliberately unresolved; compile-only stage, not a runnable replacement. Reuse source pipeline construction, stream/provider/selector acquisition, submission and drain substrate as a provisional compile-only implementation; not proven complete Morpho pipeline equivalence."
   },
   {
@@ -6696,5 +6696,12 @@
     "sha256": "697495f62e49de60cd864f4caec23380eb3e52eb18d76443d472e8b4e1716423",
     "adaptation": "Extract ALPS callback helpers and restore the extra stock Morpho virtual RefBase relationship, scoped to recovery candidates.",
     "adapted_sha256": "56545f151ddc5e42563ed49c8a833590158ecec6c2caf41f27ccae89d0e1b000"
+  },
+  {
+    "source": "aaa/include/IPv1.1/Hal3/IHal3A.h",
+    "destination": "camera/candidates/remaining/compat/camadapter/Hal3/IHal3A.h",
+    "sha256": "e3a552effd7624f26e8e464b51c4bbacdf75a7effa5f100845be1ba17165666d",
+    "adapted_sha256": "0814824170d81a0e1ff830ce34635693569cb7290b1c4395692ce4d93bb10374",
+    "note": "Scoped stock ABI compatibility header: append isMorphoHHTEnabled(int), slot 26 in Hal3AAdapter3. Original SDK header unchanged."
   }
 ]

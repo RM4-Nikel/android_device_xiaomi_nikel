@@ -163,3 +163,5 @@ Standalone reconstructed Morpho HDR/HHT algorithm wrappers now build for ARM/ARM
 Morpho shot recovery now compiles constructors/factories and provisional pipeline substrate into ARM/ARM64 static archives. Object layout checks and mocked factory ASan/UBSan tests pass. This is not a linked/runnable .so: capture/callback, exposure, conversion and JPEG/error paths remain incomplete. No phone installation. [Recovery report](../validation/2026-12-10-morpho-shots.md).
 
 Morpho shot capture recovery now links both ABI shared candidates; see [the capture report](../validation/2026-12-10-morpho-capture.md). Earlier static-only reports describe historical stages. No device installation or production routing change.
+
+Main candidate factory now routes Morpho HDR/HHT. [Integration and validation](../validation/2026-12-10-morpho-factory.md) supersedes the earlier factory-guard boundary; no phone installation.
