@@ -21,8 +21,24 @@ or fatal signal was found. These unrelated messages are not claimed fixed.
 
 B6 tuning, static metadata providers, kernel OTP, Boot and recovery were not
 modified. Previous camera candidates remain installed; no new ZIP or push was
-performed. A rotating logcat capture was started on the phone before the user
-workflow check. Both cameras, photo/EXIF, sensor-driven rotation, video and
-Gallery playback still need manual confirmation for this pair; this report is
-an installation checkpoint, not a full runtime pass. Backups and private logs
+performed. The user confirmed both ordinary cameras, saved photos/video,
+Gallery display/playback with sound, and camera UI rotation. Both new ARM
+libraries are mapped in mediaserver. Three further ordinary-camera reopen
+cycles succeeded; mediaserver stayed PID 359, no new tombstones or fatal/linker
+matches were found, and the fresh preview log had no error matches for the two
+candidate tags. No new source correction was required.
+
+The first detached logcat did not survive its ADB shell. A replacement started
+with setsid was verified running and its log retrieved; buffered logs cover the
+available user-test interval, and a foreground host logger covers the three
+subsequent preview cycles. This is not a claim of uninterrupted logging of the
+whole manual test. Existing codec buffer/GuiExt/FreeBuffer, audio timestamp and
+BWC warnings were recorded; successful user playback does not mean those
+unrelated warnings were fixed.
+
+The pair remains installed after this ordinary-camera workflow check. ARM64
+only has dlopen/dlclose coverage, not a 64-bit camera capture. UI rotation is
+not proof of all internal sensor-listener callbacks; EXIF byte/tag conformance
+and extended lifetime/leak tests remain separate work. Hidden ARM64 destructor
+review is not declared complete. Private logs and actual-phone restore scripts
 remain in the local phone-tests session. Exact hashes are in the preflight JSON.

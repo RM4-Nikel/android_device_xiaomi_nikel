@@ -519,3 +519,8 @@ Morpho: исправлены поздние/повторные callbacks, воз
 `frameworks-av-mtk-thumbnail-mode.patch` к `frameworks/av` после существующих
 видеопатчей. Для Nikel включён `TARGET_MTK_THUMBNAIL_MODE`; необязательный
 программный вывод AVC этим не включается. См. [проверку](validation/2026-12-10-gallery-thumbnails.md).
+
+Третья пара камеры (`libcam.exif.v3` и `libcam.utils.sensorlistener`) оставлена
+после подтверждённых фото/видео/Галереи/поворота и трёх повторных запусков
+без перезапуска mediaserver. Обе ABI прошли dlopen; рабочая камера — ARM32.
+[Подробности проверки](validation/2026-12-10-camera-pair3.md).

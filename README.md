@@ -484,3 +484,8 @@ video-thumbnail shutdown. Apply `frameworks-av-thumbnail-eos.patch` and
 `frameworks-av-mtk-thumbnail-mode.patch` to `frameworks/av` after the existing
 video patches. Nikel enables `TARGET_MTK_THUMBNAIL_MODE`; this does not enable
 the optional AVC software renderer. See [validation](validation/2026-12-10-gallery-thumbnails.md).
+
+Camera trial pair 3 (`libcam.exif.v3` and `libcam.utils.sensorlistener`) is left
+installed after user-confirmed photo/video/Gallery/rotation checks and three
+preview reopens without a mediaserver restart. Both ABIs passed dlopen; camera
+runtime coverage is ARM32. [Trial details](validation/2026-12-10-camera-pair3.md).
