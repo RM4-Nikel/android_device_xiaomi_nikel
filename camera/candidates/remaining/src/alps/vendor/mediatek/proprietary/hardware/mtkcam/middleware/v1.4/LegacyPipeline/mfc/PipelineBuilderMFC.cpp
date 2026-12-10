@@ -498,7 +498,7 @@ MERROR PipelineBuilderMFC::configureP1Node(
             cfgParam.pOutImage_resizer = imageInfo_rrzoRaw;
             cfgParam.enableEIS         = mConfigParams.enableEIS;
             cfgParam.enableLCS         = mConfigParams.enableLCS;
-            cfgParam.enableDualPD      = mConfigParams.enableDualPD;
+            cfgParam.enableDualPD      = MFALSE /* Nikel ConfigParams has no dual-PD field */;
             NodeT::SensorParams sensorParam;
             {
                 sensorParam.mode = param.mode;

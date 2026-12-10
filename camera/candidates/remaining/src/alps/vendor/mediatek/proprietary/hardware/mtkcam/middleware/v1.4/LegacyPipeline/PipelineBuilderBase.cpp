@@ -92,8 +92,8 @@ PipelineBuilderBase(
             mConfigParams.mode,
             mConfigParams.enableEIS,
             mConfigParams.enableLCS,
-            mConfigParams.enableDualPD,
-            mConfigParams.eisMode,
+            MFALSE /* Nikel ConfigParams has no dual-PD field */,
+            0 /* Nikel ConfigParams has no EIS mode word */,
             mConfigParams.enableBurstNum);
 }
 

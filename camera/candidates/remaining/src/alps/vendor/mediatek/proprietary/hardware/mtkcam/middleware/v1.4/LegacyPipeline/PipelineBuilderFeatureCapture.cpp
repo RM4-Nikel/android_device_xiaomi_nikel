@@ -343,7 +343,7 @@ configureP1Node(
             cfgParam.rawProcessed          = aParam.rawType;
             cfgParam.enableEIS             = mConfigParams.enableEIS;
             cfgParam.enableLCS             = mConfigParams.enableLCS;
-            cfgParam.enableDualPD          = mConfigParams.enableDualPD;
+            cfgParam.enableDualPD          = MFALSE /* Nikel ConfigParams has no dual-PD field */;
             cfgParam.disableFrontalBinning = mConfigParams.disableFrontalBinning;
 #ifdef FEATURE_MODIFY
             cfgParam.enableLCS = MTRUE;

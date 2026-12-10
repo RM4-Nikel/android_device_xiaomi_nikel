@@ -43,7 +43,7 @@
 #include <v3/utils/streambuf/StreamBuffers.h>
 #include <v3/utils/streambuf/StreamBufferProvider.h>
 #include <v3/pipeline/IScenarioControl.h>
-#include "ILegacyPipeline.h"
+#include <LegacyPipeline/ILegacyPipeline.h>
 
 using namespace NSCam;
 using namespace NSCam::v3;
@@ -145,8 +145,6 @@ public:
             : mode(0)
             , enableEIS(MFALSE)
             , enableLCS(MFALSE)
-            , enableDualPD(MFALSE)
-            , eisMode(0)
             , enableBurstNum(MTRUE)
             , optimizedCaptureFlow(MFALSE)
             , disableFrontalBinning(MFALSE)
@@ -156,12 +154,19 @@ public:
         MINT32  mode;
         MBOOL   enableEIS;
         MBOOL   enableLCS;
-        MBOOL   enableDualPD;
-        MINT32  eisMode;
         MBOOL   enableBurstNum;
         MBOOL   optimizedCaptureFlow;
         MBOOL   disableFrontalBinning;
     };
+
+    // Stock Nikel copies exactly six 32-bit words for this public argument.
+    static_assert(sizeof(ConfigParams) == 24, "Nikel pipeline ConfigParams size");
+    static_assert(__builtin_offsetof(ConfigParams, mode) == 0, "Nikel mode offset");
+    static_assert(__builtin_offsetof(ConfigParams, enableEIS) == 4, "Nikel EIS offset");
+    static_assert(__builtin_offsetof(ConfigParams, enableLCS) == 8, "Nikel LCS offset");
+    static_assert(__builtin_offsetof(ConfigParams, enableBurstNum) == 12, "Nikel burst offset");
+    static_assert(__builtin_offsetof(ConfigParams, optimizedCaptureFlow) == 16, "Nikel capture offset");
+    static_assert(__builtin_offsetof(ConfigParams, disableFrontalBinning) == 20, "Nikel binning offset");
 
     static sp<LegacyPipelineBuilder> createInstance(
                                             MINT32 const openId,
