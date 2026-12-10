@@ -6626,5 +6626,35 @@
     "sha256": "d5da5e1bc9a43bf499c8d56d97da5f1481d540d342a393b144fa44a2899723e0",
     "adapted_sha256": "bb235c5d9fe0e3650f201e4755c74894e0bcaec43f2184d9a3db7b77028f26e0",
     "adaptation": "Camadapter-only IShotCallback view removes the post-stock third-party metadata slot, preserving all later callback indices. Remove post-stock iPostviewThumbFmt field/argument, restoring 76/104-byte ShotParam and filename offset28/32 with compile-time assertions."
+  },
+  {
+    "source": "device/asus/flo/camera/hdr/include/morpho_easy_hdr.h",
+    "source_root": "ALPS tree",
+    "destination": "camera/candidates/morpho/sdk/morpho_easy_hdr.h",
+    "sha256": "f60a41b698fde8f2e7916ef9b6edf2d7f1b26e0c0216006863796a062aefe0d6"
+  },
+  {
+    "source": "device/asus/flo/camera/hdr/include/morpho_api.h",
+    "source_root": "ALPS tree",
+    "destination": "camera/candidates/morpho/sdk/morpho_api.h",
+    "sha256": "8287a22e04d4cd51e64684651f9fd2809660d17abf25b62d7a9bb5b006ddb0b6"
+  },
+  {
+    "source": "device/asus/flo/camera/hdr/include/morpho_error.h",
+    "source_root": "ALPS tree",
+    "destination": "camera/candidates/morpho/sdk/morpho_error.h",
+    "sha256": "b6657fb3b5a796e232f55ffba81613a9e35e30d37101c306125f8c015f02c00f"
+  },
+  {
+    "source": "device/asus/flo/camera/hdr/include/morpho_image_data.h",
+    "source_root": "ALPS tree",
+    "destination": "camera/candidates/morpho/sdk/morpho_image_data.h",
+    "sha256": "c11a0bae6c88911a0aa74e21b8493e42f14db679bcea907a3adc21fda952dcd8"
+  },
+  {
+    "source": "device/asus/flo/camera/hdr/include/morpho_rect_int.h",
+    "source_root": "ALPS tree",
+    "destination": "camera/candidates/morpho/sdk/morpho_rect_int.h",
+    "sha256": "45c9a13e8d7554caa09d74b0c584cdb0fb1e223a7e5207c325951450f9951b73"
   }
 ]
