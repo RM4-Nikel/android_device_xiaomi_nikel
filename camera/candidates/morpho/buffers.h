@@ -9,9 +9,10 @@ struct Free { void operator()(void* p) const { free(p); } };
 using Buffer = std::unique_ptr<void, Free>;
 inline bool imageBytes(int width, int height, size_t& y, size_t& total) {
     if (width <= 0 || height <= 0 || (width & 1) || (height & 1)) return false;
-    y = size_t(width) * size_t(height);
+    uint64_t area = uint64_t(width) * uint64_t(height);
     // Stock multiplies dimensions as signed int. Stay inside that domain.
-    if (y > size_t(INT_MAX) / 3 * 2) return false;
+    if (area > uint64_t(INT_MAX) / 3 * 2) return false;
+    y = size_t(area);
     total = y + y / 2;
     return true;
 }
