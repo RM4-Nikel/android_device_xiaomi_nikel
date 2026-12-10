@@ -1,0 +1,41 @@
+{
+  "modules": [
+    "libcam_utils",
+    "libcam_platform"
+  ],
+  "build": "both ABI successful, out-nikel-exif-candidate, batch2 and batch7",
+  "files": [
+    {
+      "abi": "lib",
+      "module": "libcam_utils",
+      "backup_sha256": "1f2003a59b1ae28ae2db02c215204f003acd4a97326fc7de1f46aa7b3c27668b",
+      "candidate_sha256": "8c1e77339978eb8e91a1e3bc398930b493130f99e7c4a82af2b4e5360a09eb22"
+    },
+    {
+      "abi": "lib",
+      "module": "libcam_platform",
+      "backup_sha256": "445a5c098b981db52e014820c6a91081d245d6a7f408225f4966181e9c4fd6b1",
+      "candidate_sha256": "41601c07bdba2bfceafbda6a425922daa883e9c4a11bcccb2223f1ccdd9a25a6"
+    },
+    {
+      "abi": "lib64",
+      "module": "libcam_utils",
+      "backup_sha256": "41d2aaba444c5993c73ec01e2f3f32dc97d9f76c5760b450bb93cc5936a8494b",
+      "candidate_sha256": "7456ef7edfca5b1fd85ab66be151befb77067ea13a5d8f74ef409c93c4615d68"
+    },
+    {
+      "abi": "lib64",
+      "module": "libcam_platform",
+      "backup_sha256": "ee399f699b05961b16a55aa26f492dbe86aee3afe5d47e25580b6f48dad8994b",
+      "candidate_sha256": "f975ac77e3921c7a760b27542b0beffc51a2325bc690b77630a2f1bbe180a141"
+    }
+  ],
+  "dlopen32": true,
+  "dlopen64": true,
+  "static_imports_clear": true,
+  "platform_factory_names_match": true,
+  "hidden_method_review": "ARM64 ImageBufferHeap/format and both ABI PlatformEntry short signatures retain documented differences; full private equivalence not claimed",
+  "active_ion_mapping": "MUINTPTR VA retained; MUINT32 ion_mmap cast occurs only inside disabled #if 0 block",
+  "protected_stock_baseline_files_unchanged": 20,
+  "state": "preflight_passed_runtime_trial_pending"
+}
