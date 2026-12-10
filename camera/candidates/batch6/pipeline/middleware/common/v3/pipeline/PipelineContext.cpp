@@ -325,14 +325,7 @@ setDispatcher(
 /******************************************************************************
  *
  ******************************************************************************/
-MERROR
-PipelineContext::
-setDataCallback(
-    android::wp<IDataCallback> pCallback
-)
-{
-    return getImpl()->setDataCallback(pCallback);
-}
+
 
 /******************************************************************************
  *
@@ -602,19 +595,4 @@ ContextNode::
 /******************************************************************************
  *
  ******************************************************************************/
-MVOID
-DispatcherBase::
-onEarlyCallback(
-    MUINT32           requestNo,
-    Pipeline_NodeId_T nodeId,
-    StreamId_T        streamId,
-    IMetadata const&  rMetaData,
-    MBOOL             errorResult
-)
-{
-    sp<IDataCallback> pDataCallback = mpDataCallback.promote();
-    if( pDataCallback.get() )
-    {
-        pDataCallback->onMetaCallback(requestNo, nodeId, streamId, rMetaData, errorResult);
-    }
-}
+

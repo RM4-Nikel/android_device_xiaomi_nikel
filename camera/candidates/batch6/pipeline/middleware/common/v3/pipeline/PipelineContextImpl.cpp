@@ -198,7 +198,7 @@ onLastStrongRef(const void* /*id*/)
     mpPipelineDAG     = NULL;
     mpPipelineNodeMap = NULL;
     mpDispatcher      = NULL;
-    mpDataCallback    = NULL;
+
     mpInFlightRequest = NULL;
     //
     mpPipelineConfig = NULL;
@@ -672,7 +672,7 @@ config(
     if( ! mpDispatcher.unsafe_get() ) {
         mpDispatcher_Default = DefaultDispatcher::create();
         mpDispatcher = mpDispatcher_Default;
-        mpDispatcher_Default->setDataCallback(mpDataCallback);
+
     }
     //
     mpInFlightRequest = new InFlightRequest();
@@ -902,32 +902,14 @@ setDispatcher(
 {
     MY_LOGD("set dispatcher %p", pDispatcher.unsafe_get());
     mpDispatcher = pDispatcher;
-    sp<IDispatcher> spDispatcher = mpDispatcher.promote();
-    if (spDispatcher.get())
-    {
-        spDispatcher->setDataCallback(mpDataCallback);
-    }
+
     return OK;
 }
 
 /******************************************************************************
  *
  ******************************************************************************/
-MERROR
-PipelineContext::PipelineContextImpl::
-setDataCallback(
-    wp<IDataCallback> pCallback
-)
-{
-    MY_LOGD("set DataCallback %p", pCallback.unsafe_get());
-    sp<IDispatcher> pDispatcher = mpDispatcher.promote();
-    if( pDispatcher.get() )
-    {
-        pDispatcher->setDataCallback(pCallback);
-    }
-    mpDataCallback = pCallback;
-    return OK;
-}
+
 
 /******************************************************************************
  *
@@ -2206,15 +2188,17 @@ dump(IOMap const& rIomap)
  ******************************************************************************/
 
 // Stock Nikel exposes these overrides on DefaultDispatcher. Preserve the ALPS
-// flush lock/state implementation while retaining the stock exported methods.
+// flush lock/state operations while retaining the stock exported methods.
 MVOID
 NSCam::v3::NSPipelineContext::DefaultDispatcher::beginFlush()
 {
-    DispatcherBase::beginFlush();
+    android::RWLock::AutoWLock _l(mFlushLock);
+    mInFlush = MTRUE;
 }
 
 MVOID
 NSCam::v3::NSPipelineContext::DefaultDispatcher::endFlush()
 {
-    DispatcherBase::endFlush();
+    android::RWLock::AutoWLock _l(mFlushLock);
+    mInFlush = MFALSE;
 }

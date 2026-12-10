@@ -400,14 +400,22 @@ private:
  *
  ******************************************************************************/
 class DefaultDispatcher
-    : public DispatcherBase
+    : public IDispatcher
 {
 public:
     static
     sp<DefaultDispatcher>           create() { return new DefaultDispatcher(); }
 
+    DefaultDispatcher() : mInFlush(MFALSE) {}
+
     virtual MVOID                   beginFlush() override;
     virtual MVOID                   endFlush() override;
+
+protected:
+    mutable android::RWLock         mFlushLock;
+    MBOOL                           mInFlush;
+
+public:
 
 public:
     virtual MVOID                   onDispatchFrame(
@@ -463,9 +471,7 @@ public:
     MERROR                                  setDispatcher(
                                                 wp<IDispatcher> pDispatcher
                                             );
-    MERROR                                  setDataCallback(
-                                                android::wp<IDataCallback> pCallback
-                                            );
+
 
 public:
     android::sp<HalImageStreamBufferPoolT>  queryImageStreamPool(
@@ -502,7 +508,7 @@ private:
     sp<IPipelineNodeMapControl>             mpPipelineNodeMap;
     wp<IDispatcher>                         mpDispatcher;
     sp<IDispatcher>                         mpDispatcher_Default;
-    wp<IDataCallback>                       mpDataCallback;
+
     sp<InFlightRequest>                     mpInFlightRequest;
     //
 private:

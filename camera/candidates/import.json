@@ -1363,7 +1363,9 @@
   {
     "source": "middleware/common/v3/pipeline/PipelineContext.cpp",
     "destination": "camera/candidates/batch6/pipeline/middleware/common/v3/pipeline/PipelineContext.cpp",
-    "sha256": "a3fcd3cb1f13243f5ddc8bb0a8de4c25bdd1686123f89a0a532a9ce864288ec9"
+    "sha256": "a3fcd3cb1f13243f5ddc8bb0a8de4c25bdd1686123f89a0a532a9ce864288ec9",
+    "adapted_sha256": "712fdec5bcdb73b6ace7a44c2c4293ab836dd188273c0b57ca0c50f90ef5986e",
+    "adaptation": "Omit post-stock data and early callback implementations absent from Nikel callback ABI."
   },
   {
     "source": "middleware/common/v3/pipeline/PipelineDAGImp.cpp",
@@ -1409,8 +1411,8 @@
     "source": "middleware/common/v3/pipeline/PipelineContextImpl.cpp",
     "destination": "camera/candidates/batch6/pipeline/middleware/common/v3/pipeline/PipelineContextImpl.cpp",
     "sha256": "a41d8e353ceb944a6f747a339af2d8ae105dd192bf13b5d6952c6d0171e06699",
-    "adapted_sha256": "e764bcae009192e6c2b5a298272ff17515ffd3750cfe71942e2a9af0bb22f6f6",
-    "adaptation": "Restore stock DefaultDispatcher beginFlush/endFlush exports via real DispatcherBase lock and flush state implementation; no new fields or external signature change."
+    "adapted_sha256": "0499a864bd9670fb83cf5c64f42dac056068a6add3a7cf0e2cbe8523fdd54d90",
+    "adaptation": "Omit unsupported data callback path and retain stock direct dispatcher lock/state operations and exported flush methods."
   },
   {
     "source": "middleware/common/v3/pipeline/PipelineFrameNodeMapControlImp.cpp",
@@ -1421,8 +1423,8 @@
     "source": "middleware/common/v3/pipeline/PipelineContextImpl.h",
     "destination": "camera/candidates/batch6/pipeline/middleware/common/v3/pipeline/PipelineContextImpl.h",
     "sha256": "042d349f7b6bdb2b391900177931b530ee6aa4b2374e2c65036cafb78333ac07",
-    "adapted_sha256": "367dd6e7221cdc839d08843a4d5d7d9e2446f4ecbacdcf1fc728d63e5dcac53e",
-    "adaptation": "Restore stock DefaultDispatcher beginFlush/endFlush exports via real DispatcherBase lock and flush state implementation; no new fields or external signature change."
+    "adapted_sha256": "341384014b12c7859cbc29ff2deca510af23ce5cbee3e0334207f96097dbf4f0",
+    "adaptation": "Use stock DefaultDispatcher direct IDispatcher inheritance, flush lock/state, and omit newer data callback state."
   },
   {
     "source": "middleware/common/v3/pipeline/PipelineBufferSetFrameControlImp.h",
@@ -1584,5 +1586,19 @@
     "source": "middleware/common/include/v3/utils/streaminfo/MetaStreamInfo.h",
     "destination": "camera/candidates/sdk/alps-mtkcam/middleware/common/include/v3/utils/streaminfo/MetaStreamInfo.h",
     "sha256": "a7295e5897e5d65e949897cb2ccdd4ff8241d3030d0783bae1e5d2b9f03b32f3"
+  },
+  {
+    "source": "middleware/common/include/v3/pipeline/PipelineContext.h",
+    "destination": "camera/candidates/batch6/sdk/v3/pipeline/PipelineContext.h",
+    "sha256": "280bff22f1f2db27c320fd59c32d1e840abe46c5b4be665a7494ed377fe00d6f",
+    "adapted_sha256": "1e62f9191d33f992ee0a8b50dd3245e7a0e7293223a47e07374aca167685a346",
+    "adaptation": "Candidate-local stock Nikel interface: omit newer early/data callback API and DispatcherBase; stock callback vtable sizes verified separately."
+  },
+  {
+    "source": "middleware/common/include/v3/pipeline/IPipelineNode.h",
+    "destination": "camera/candidates/batch6/sdk/v3/pipeline/IPipelineNode.h",
+    "sha256": "a1689ebe458ff8ac221e905dc436cd17f197f5f9483ebb5c41ded7fade2072e6",
+    "adapted_sha256": "97d99bdb213eb321184fd4083f895e84bdfacb1d5ba01ffbd303a3df41baa01a",
+    "adaptation": "Candidate-local stock Nikel interface: omit newer early/data callback API and DispatcherBase; stock callback vtable sizes verified separately."
   }
 ]
