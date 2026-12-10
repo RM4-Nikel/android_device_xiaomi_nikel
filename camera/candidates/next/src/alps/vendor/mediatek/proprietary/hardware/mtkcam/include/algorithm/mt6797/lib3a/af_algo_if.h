@@ -161,7 +161,7 @@ public:
     virtual MVOID SaveAfCoreInfo(const char *) {};
     // AF v2.5 HybridAF
     virtual MRESULT getFocusWindows(AREA_T inAfRoi, MINT32 inWinBufSz, AREA_T* outWins, MINT32* outWinNum) = 0;
-    virtual MRESULT targetAssistMove() = 0;
+    // Nikel stock has no targetAssistMove slot. Do not shift the AF tail.
 
     // TODO_remove
     virtual MRESULT setAFStats(MINT64* statHs, MINT64* statVs, MUINT32 statNum) = 0;
@@ -171,14 +171,20 @@ public:
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 //    AF sync API
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-    virtual void   SetSyncMode(MINT32 a_i4SyncMode) = 0;
-    virtual void   MotorRange(AF_SyncInfo_T& sCamInfo) = 0;
-    virtual MINT32 GetSyncInfo(AF_SyncInfo_T& sCamInfo) = 0;
-    virtual void   GetMain2CalibPos(AF_SyncInfo_T& sCamInfo) = 0;
-    virtual void   CalibAFPos(AF_SyncInfo_T& sCamInfo) = 0;
-    virtual void   SetCalibResult(AF_SyncInfo_T& sCamInfo)= 0;
-    virtual DUALCAM_NVRAM_T getPosRecBuf()= 0;
-    virtual void   SetSyncInfo(MINT32 a_i4Pos)= 0;
+    // Recovered from lib3a.so AfAlgo slots 25..36 in both ABIs.
+    virtual MINT32 GetSyncInfo(MINT32, MINT32, MINT32, MINT32, MINT32*) = 0;
+    virtual void SetSyncInfo(MINT32) = 0;
+    virtual void TrigMain2SmallAF() = 0;
+    virtual MINT32 GetMain2CalibPos() = 0;
+    virtual void CalibAFPos(MINT32) = 0;
+    virtual void GetCalibResult(MINT32*, MINT32*) = 0;
+    virtual void AFsyncCalibCuv(MUINT32) = 0;
+    virtual void SetCalibResult(MINT32, MINT32, MINT32) = 0;
+    virtual DUALCAM_NVRAM_T getPosRecBuf() = 0;
+    virtual void MotorRange(MINT32*, MINT32*, MINT32*) = 0;
+    virtual void SetSyncMode(MINT32) = 0;
+    virtual void setOTPInfo(MINT32*, MINT32) = 0;
+
 };
 
 }; // namespace NS3A

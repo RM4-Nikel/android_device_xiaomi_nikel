@@ -4542,7 +4542,7 @@ MVOID AfMgr::autoFocus()
 
     if( m_pIAfAlgo)
     {
-        m_pIAfAlgo->targetAssistMove();
+        MY_ERR("Nikel stock AF has no targetAssistMove factory operation");
     }
 
     //calibration flow testing
@@ -5215,12 +5215,15 @@ MVOID AfMgr::SyncAFSetMode( MINT32 a_i4SyncMode)
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 void AfMgr::SyncAFGetMotorRange(AF_SyncInfo_T& sCamInfo)
 {
-    m_pIAfAlgo->MotorRange(sCamInfo);
+    // ALPS stereo aggregate has no verified stock scalar mapping; Nikel is not stereo.
+    MY_ERR("Unsupported ALPS stereo AF aggregate on Nikel stock algorithm");
 }
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 MINT32 AfMgr::SyncAFGetInfo(AF_SyncInfo_T& sCamInfo)
 {
-    return m_pIAfAlgo->GetSyncInfo(sCamInfo);
+    // ALPS stereo aggregate has no verified stock scalar mapping; Nikel is not stereo.
+    MY_ERR("Unsupported ALPS stereo AF aggregate on Nikel stock algorithm");
+    return -38;
 }
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 MVOID AfMgr::SyncAFSetInfo( MINT32 a_i4Pos)
@@ -5230,15 +5233,18 @@ MVOID AfMgr::SyncAFSetInfo( MINT32 a_i4Pos)
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 MVOID AfMgr::SyncAFGetCalibPos(AF_SyncInfo_T& sCamInfo)
 {
-    m_pIAfAlgo->GetMain2CalibPos(sCamInfo);
+    // ALPS stereo aggregate has no verified stock scalar mapping; Nikel is not stereo.
+    MY_ERR("Unsupported ALPS stereo AF aggregate on Nikel stock algorithm");
 }
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 MVOID AfMgr::SyncAFCalibPos(AF_SyncInfo_T& sCamInfo)
 {
-    m_pIAfAlgo->CalibAFPos(sCamInfo);
+    // ALPS stereo aggregate has no verified stock scalar mapping; Nikel is not stereo.
+    MY_ERR("Unsupported ALPS stereo AF aggregate on Nikel stock algorithm");
 }
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 MVOID AfMgr::SyncAFSetCalibResult(AF_SyncInfo_T& sCamInfo)
 {
-    m_pIAfAlgo->SetCalibResult(sCamInfo);
+    // ALPS stereo aggregate has no verified stock scalar mapping; Nikel is not stereo.
+    MY_ERR("Unsupported ALPS stereo AF aggregate on Nikel stock algorithm");
 }
