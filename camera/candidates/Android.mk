@@ -390,3 +390,8 @@ ifeq ($(NIKEL_BUILD_CAMERA_MORPHO_SHOTS),true)
 NIKEL_REMAINING_PATH := $(NIKEL_CAMERA_CANDIDATE_PATH)
 include $(NIKEL_CAMERA_CANDIDATE_PATH)/morpho/shots/Android.mk
 endif
+
+# Additional source candidates stay host-only and opt-in.
+ifeq ($(NIKEL_BUILD_CAMERA_NEXT),true)
+include $(NIKEL_CAMERA_CANDIDATE_PATH)/next/Android.mk
+endif
