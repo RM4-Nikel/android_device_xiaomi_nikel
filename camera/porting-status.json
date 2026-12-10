@@ -147,6 +147,12 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "phone_trial": {
+        "date": "2026-12-10",
+        "group": 8,
+        "state": "installed_both_abi_camera32_workflow_five_reopens_checked_hal3_unverified",
+        "report": "validation/2026-12-10-camera-group8.md"
       }
     },
     {
@@ -975,6 +981,12 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "phone_trial": {
+        "date": "2026-12-10",
+        "group": 8,
+        "state": "installed_both_abi_camera32_workflow_five_reopens_checked_hal3_unverified",
+        "report": "validation/2026-12-10-camera-group8.md"
       }
     },
     {
@@ -1099,6 +1111,17 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "phone_trial": {
+        "date": "2026-12-10",
+        "group": 8,
+        "state": "installed_both_abi_camera32_workflow_five_reopens_checked_hal3_unverified",
+        "report": "validation/2026-12-10-camera-group8.md"
+      },
+      "dispatch_followup": {
+        "commit": "adca6d6",
+        "state": "completed_frame_dispatch_guard_tested_both_abi_build_and_camera32_phone",
+        "report": "validation/2026-12-10-camera-group8.md"
       }
     },
     {

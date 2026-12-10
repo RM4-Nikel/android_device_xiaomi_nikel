@@ -513,3 +513,10 @@ the scoped stock-format view. Both-camera photo/video checks and three reopens
 passed without media restart or new tombstones. Cancelled-producer stream-buffer
 warnings also occur with stock and were retained. Full HAL3 sessions and ARM64
 capture remain unvalidated. [Evidence and limits](validation/2026-12-10-camera-pair7.md).
+
+Group 8 adds source `libcam3_app`, `libcam3_pipeline` and `libcam.device3` for both
+ABIs. A late completed-frame dispatch was corrected without adding callback
+slots/data members; ASan/UBSan core tests pass. User camera tests and five reopens
+passed without new crashes/Bad PipelineNodeMap. Actual device API remains HAL1;
+full HAL3 sessions and ARM64 capture are not established.
+[Validation and rollback scope](validation/2026-12-10-camera-group8.md).
