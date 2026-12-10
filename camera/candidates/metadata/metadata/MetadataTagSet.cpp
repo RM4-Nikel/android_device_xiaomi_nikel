@@ -80,6 +80,11 @@ DefaultMetadataTagSetImp()
 
 #include <metadata/client/mtk_metadata_tag_info.inl>
 
+    // Nikel stock client tag (measured in both ABI default tag sets).
+    // Transport registration only; B6 provider values and OTP stay stock.
+    mData.addTag(0x80030000u, "currentfocusvalue",
+                 Type2TypeEnum<MUINT64>::typeEnum);
+
 #undef  _IMP_TAG_INFO_
 
 #undef _IMP_TAGCONVERT_
