@@ -368,3 +368,20 @@ endif
 ifeq ($(NIKEL_BUILD_CAMERA_REMAINING),true)
 include $(NIKEL_CAMERA_CANDIDATE_PATH)/remaining/modules.mk
 endif
+
+# Isolated reconstructed Morpho algorithm wrappers, never selected by product.
+ifeq ($(NIKEL_BUILD_CAMERA_MORPHO),true)
+include $(CLEAR_VARS)
+LOCAL_PATH := $(NIKEL_CAMERA_CANDIDATE_PATH)
+LOCAL_MODULE := libcam.morpho.nikel_candidate
+LOCAL_MULTILIB := both
+LOCAL_CLANG := false
+LOCAL_CPPFLAGS := -std=gnu++11 -Wno-error
+LOCAL_SRC_FILES := morpho/hdr.cpp morpho/hht.cpp
+LOCAL_C_INCLUDES := $(LOCAL_PATH)/morpho
+LOCAL_SHARED_LIBRARIES := libcutils
+LOCAL_LDFLAGS_arm := -Lvendor/xiaomi/nikel/proprietary/lib -lmorpho_easy_hdr -lmorpho_image_stab4
+LOCAL_LDFLAGS_arm64 := -Lvendor/xiaomi/nikel/proprietary/lib64 -lmorpho_easy_hdr -lmorpho_image_stab4
+LOCAL_MODULE_TAGS := optional
+include $(BUILD_SHARED_LIBRARY)
+endif
