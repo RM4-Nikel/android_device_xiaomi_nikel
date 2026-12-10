@@ -1,5 +1,11 @@
 #include <stdio.h>
 #include <math.h>
+#include <memory>
+#include <unistd.h>
+#include <SImager/ISImager.h>
+#include "../wrappers.h"
+#include "../buffers.h"
+#include "FrameCopy.h"
 #include <limits.h>
 /* Copyright Statement:
  *
@@ -1062,6 +1068,7 @@ onCmd_capture()
     // 2. set selector back to default zsd selector
     // 3. set full raw buffer count back to normal
     endCapture();
+    if (mvFutures.empty()) return false;
     for (auto& task : mvFutures) if (task.valid() && task.get() != OK) return false;
     mvFutures.clear();
     //
@@ -1168,4 +1175,68 @@ MBOOL MorphoHdrShot::handleJpegData(IImageBuffer* jpeg) {
     mpShotCallback->onCB_CompressedImage_packed(0,size,data,0,true);
     jpeg->unlockBuf(LOG_TAG);
     return MTRUE;
+}
+
+
+MBOOL MorphoHdrShot::CDPResize_simple(IImageBuffer* src, IImageBuffer* dst, MUINT32 transform) {
+    if (!src || !dst) return MFALSE;
+    using NSCam::NSIoPipe::NSSImager::ISImager;
+    ISImager* imager=ISImager::createInstance(src);
+    if (!imager) return MFALSE;
+    const MBOOL ok=imager->setTransform(transform) && imager->setTargetImgBuffer(dst) && imager->execute();
+    imager->destroyInstance();
+    return ok;
+}
+MBOOL MorphoHdrShot::CDPResize(IImageBuffer* src, IImageBuffer* dst, MUINT32 transform) {
+    if (!src || !dst) return MFALSE;
+    // Stock splits resizes exceeding the hardware's 32x scale limit.
+    // Camera thumbnail downscaling stays within one pass; reject unsupported
+    // extreme upscaling rather than silently emit an unconverted image.
+    MSize a=src->getImgSize(), b=dst->getImgSize();
+    if (a.w <= 0 || a.h <= 0 || b.w <= 0 || b.h <= 0 ||
+        int64_t(b.w)>int64_t(a.w)*32 || int64_t(b.h)>int64_t(a.h)*32) return MFALSE;
+    return CDPResize_simple(src,dst,transform);
+}
+MERROR MorphoHdrShot::postProcessing() {
+    const int count=mFrameCount;
+    if (count < 2 || count > 3 || mEncJob.mvSource.size() != size_t(count)) return BAD_VALUE;
+    mEncJob.HalMetadata=mEncJob.mvSource[0].HalMetadata;
+    mEncJob.AppMetadata=mEncJob.mvSource[0].AppMetadata;
+    mEncJob.pSrc_main=mEncJob.mvSource[0].pSrc_main;
+    mEncJob.pSrc_thumbnail=mEncJob.mvSource[0].pSrc_thumbnail;
+    const MSize size=mJpegsize;
+    size_t y=0, bytes=0;
+    if (!nikel_morpho::imageBytes(size.w,size.h,y,bytes)) return BAD_VALUE;
+    std::vector<uint8_t> frames[3];
+    uint8_t* packed[3]={NULL,NULL,NULL};
+    for (int i=0; i<count; ++i) {
+        IImageBuffer* src=mEncJob.mvSource[i].pSrc_main.get();
+        if (!src || src->getImgFormat()!=eImgFmt_NV21 || src->getPlaneCount()!=2 ||
+            src->getImgSize()!=size) return BAD_VALUE;
+        frames[i].resize(bytes); packed[i]=frames[i].data();
+        if (!src->lockBuf(LOG_TAG,eBUFFER_USAGE_SW_READ_MASK)) return BAD_VALUE;
+        bool ok=nikel_morpho::copyRows(packed[i],y,size.w,
+            reinterpret_cast<const uint8_t*>(src->getBufVA(0)),src->getBufSizeInBytes(0),src->getBufStridesInBytes(0),size.w,size.h) &&
+            nikel_morpho::copyRows(packed[i]+y,bytes-y,size.w,
+            reinterpret_cast<const uint8_t*>(src->getBufVA(1)),src->getBufSizeInBytes(1),src->getBufStridesInBytes(1),size.w,size.h/2);
+        src->unlockBuf(LOG_TAG);
+        if (!ok) return BAD_VALUE;
+    }
+    if (HDR_Function(count,packed[0],packed[1],packed[2],size.h,size.w) != 1) return BAD_VALUE;
+    IImageBuffer* dst=mEncJob.pSrc_main.get();
+    if (!dst->lockBuf(LOG_TAG,eBUFFER_USAGE_SW_WRITE_MASK)) return BAD_VALUE;
+    bool ok=nikel_morpho::copyRows(reinterpret_cast<uint8_t*>(dst->getBufVA(0)),
+        dst->getBufSizeInBytes(0),dst->getBufStridesInBytes(0),packed[0],y,size.w,size.w,size.h) &&
+        nikel_morpho::copyRows(reinterpret_cast<uint8_t*>(dst->getBufVA(1)),
+        dst->getBufSizeInBytes(1),dst->getBufStridesInBytes(1),packed[0]+y,bytes-y,size.w,size.w,size.h/2);
+    dst->unlockBuf(LOG_TAG);
+    if (!ok) return BAD_VALUE;
+    IImageBuffer* thumb=mEncJob.pSrc_thumbnail.get();
+    if (!thumb || !dst->lockBuf(LOG_TAG,eBUFFER_USAGE_SW_READ_MASK | eBUFFER_USAGE_HW_CAMERA_READ)) return BAD_VALUE;
+    if (!thumb->lockBuf(LOG_TAG,eBUFFER_USAGE_SW_WRITE_MASK | eBUFFER_USAGE_HW_CAMERA_WRITE)) {
+        dst->unlockBuf(LOG_TAG); return BAD_VALUE;
+    }
+    ok=CDPResize(dst,thumb,0);
+    thumb->unlockBuf(LOG_TAG); dst->unlockBuf(LOG_TAG);
+    return ok ? OK : BAD_VALUE;
 }
