@@ -17,3 +17,12 @@ static inline void nikel_bmi_accel_map(const int raw[3], float scale, float out[
     out[1] = -raw[1] * scale;
     out[2] = raw[2] * scale;
 }
+
+// Custom source kernel exposes die-frame register samples. Two measured poses:
+// upright speaker-up -> raw -X; right edge down -> raw -Y. Screen-up -> +Z.
+// Proper 90-degree rotation, shared by acceleration and angular velocity.
+static inline void nikel_bmi_register_map(const int raw[3], float scale, float out[3]) {
+    out[0] = raw[1] * scale;
+    out[1] = -raw[0] * scale;
+    out[2] = raw[2] * scale;
+}

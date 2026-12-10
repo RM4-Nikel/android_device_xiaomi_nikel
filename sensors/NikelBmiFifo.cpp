@@ -205,7 +205,11 @@ void NikelBmiFifo::pump() {
             int raw[3];
             for (int axis=0;axis<3;++axis) raw[axis]=kind?frames[i].gyro[axis]:frames[i].accel[axis];
             // Both sets of raw FIFO axes belong to the same BMI160 die.
+#ifdef NIKEL_CUSTOM_KERNEL_BMI_FRAME
+            nikel_bmi_register_map(raw,c->mScale,event.data);
+#else
             nikel_bmi_accel_map(raw,c->mScale,event.data);
+#endif
             if(!kind){
                 for(int axis=0;axis<3;++axis)latestAcc[axis]=event.data[axis];
                 latestAccTime=timestamp;

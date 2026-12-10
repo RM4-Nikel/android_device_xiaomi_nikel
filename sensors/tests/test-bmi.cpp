@@ -18,4 +18,12 @@ int main() {
  nikel_bmi_accel_map(rightEdgeDown,nikel_bmi_accel_scale(5),out);
  assert(std::fabs(out[0]+9.80665f)<0.0001f && out[1]==0 && out[2]==0);
  assert(nikel_bmi_accel_scale(7)==0);
+ // Regression poses measured on the source-built kernel (native register axes).
+ const int upright[]={-8192,0,0}, registerRightEdgeDown[]={0,-8192,0}, flat[]={0,0,8192};
+ nikel_bmi_register_map(upright,nikel_bmi_accel_scale(5),out);
+ assert(std::fabs(out[0])<0.001f && std::fabs(out[1]-9.80665f)<0.001f);
+ nikel_bmi_register_map(registerRightEdgeDown,nikel_bmi_accel_scale(5),out);
+ assert(std::fabs(out[0]+9.80665f)<0.001f && std::fabs(out[1])<0.001f);
+ nikel_bmi_register_map(flat,nikel_bmi_accel_scale(5),out);
+ assert(std::fabs(out[2]-9.80665f)<0.001f);
 }

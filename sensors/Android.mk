@@ -40,6 +40,10 @@ LOCAL_MODULE_TAGS := optional
 LOCAL_MULTILIB := 64
 LOCAL_MODULE_RELATIVE_PATH := hw
 LOCAL_CFLAGS := -include $(LOCAL_PATH)/hwmsen_custom.h
+# Only for the source-kernel register-ring candidate; stock FIFO mounting stays default.
+ifeq ($(NIKEL_SENSORS_CUSTOM_KERNEL_BMI_FRAME),true)
+LOCAL_CFLAGS += -DNIKEL_CUSTOM_KERNEL_BMI_FRAME
+endif
 LOCAL_SHARED_LIBRARIES := liblog libcutils libutils libm
 LOCAL_C_INCLUDES := $(LOCAL_PATH)/include $(LOCAL_PATH)
 LOCAL_SRC_FILES := \
