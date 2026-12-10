@@ -1,0 +1,6 @@
+{
+  "source": "camera/hal/sdk/mtkcam/common/include/ImageFormat.h",
+  "source_sha256": "ca20c601dcfc6037a0eebbd4468f3f743d6728c6c31fa6b99a1c92bb6f4ba9b9",
+  "adapted_sha256": "21adf341c0569d0ca601e76902f351876a41bfe796b367f4306a03e28e3d0aa5",
+  "reason": "Stock Nikel format dump: JPEG=0x115, STA_BYTE=0x118; ALPS-only UNPAK/RGB48 helpers get unregistered private values. Shared HAL header remains unchanged."
+}

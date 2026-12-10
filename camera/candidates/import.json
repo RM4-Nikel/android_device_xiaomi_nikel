@@ -158,7 +158,9 @@
   {
     "source": "utils/Format.cpp",
     "destination": "camera/candidates/batch2/utils/utils/Format.cpp",
-    "sha256": "06910c7064680082185b6fe1359fffb89dcb6eba0bca70c3a6542a5c61b20fc0"
+    "sha256": "06910c7064680082185b6fe1359fffb89dcb6eba0bca70c3a6542a5c61b20fc0",
+    "adapted_sha256": "c3e7df53912602cb18fd3d56fb443ba9146ef3deaee27dea017ab705749bc4f5",
+    "stock_format_map_fix": "Register only stock formats; compile stock wire IDs from scoped compatibility header."
   },
   {
     "source": "utils/Profile.cpp",

@@ -466,7 +466,7 @@ DO_MAP(RGBA8888);
 DO_MAP(RGBX8888);
 DO_MAP(BGRA8888);
 DO_MAP(ARGB8888);
-DO_MAP(RGB48);
+// DO_MAP(RGB48); // Not registered by stock Nikel.
 //
 DO_MAP(BLOB);
 //
@@ -483,10 +483,10 @@ DO_MAP(FG_BAYER10);
 DO_MAP(FG_BAYER12);
 DO_MAP(FG_BAYER14);
 //
-DO_MAP(BAYER8_UNPAK);
-DO_MAP(BAYER10_UNPAK);
-DO_MAP(BAYER12_UNPAK);
-DO_MAP(BAYER14_UNPAK);
+// DO_MAP(BAYER8_UNPAK); // Not registered by stock Nikel.
+// DO_MAP(BAYER10_UNPAK); // Not registered by stock Nikel.
+// DO_MAP(BAYER12_UNPAK); // Not registered by stock Nikel.
+// DO_MAP(BAYER14_UNPAK); // Not registered by stock Nikel.
 //
 DO_MAP(STA_BYTE);
 
