@@ -16,7 +16,7 @@
           "status": "built_both_abi_candidate_oem_mfll_morpho_incomplete"
         }
       ],
-      "next_phase": "reconstruct_morpho_shot_classes_factories_and_capture_pipeline",
+      "next_phase": "recover_morpho_capture_callbacks_exposure_conversion_and_async_cleanup_before_linking",
       "oem_callback_followup": "Stock OT and IHal3ACb receiver/lifetime restored. OEM takePicture(int) and five-argument factory now implemented; missing Morpho HDR is explicitly rejected using the stock selection predicate.",
       "oem_callback_report": "validation/2026-12-10-camadapter-oem.md",
       "three_a_followup": "Stock IHal3ACb receiver, OT packet and constructor/destructor subscription lifetime restored; actual-source host ASan/UBSan checks pass. Device operation remains unverified.",
@@ -29,7 +29,13 @@
         "module": "libcam.morpho.nikel_candidate",
         "status": "isolated_both_abi_built_not_integrated",
         "report": "validation/2026-12-10-morpho.md",
-        "note": "HDR_Function/PhotoSolid_Function and get_hht_param reconstructed; original stock algorithms retained. Both ABIs link, host mock ASan/UBSan checks pass, HHT table verified. No shot classes or camera pipeline/factory integration; stock camadapter remains default."
+        "note": "HDR/HHT algorithm leaf functions built both ABIs against stock algorithms. Partial shot constructor/factory recovery exists separately as non-runnable static archives; no complete class/pipeline integration."
+      },
+      "morpho_shot_recovery": {
+        "module": "nikel.morpho.shots.contract",
+        "status": "static_archives_both_abi_incomplete_not_linked",
+        "report": "validation/2026-12-10-morpho-shots.md",
+        "note": "Class size/offset, virtual callback base and constructors/factories recovered; pipeline substrate provisional. Capture/callback methods explicitly undefined, twelve stock methods per class missing. No runnable library or product routing."
       }
     },
     {

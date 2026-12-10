@@ -1,0 +1,163 @@
+{
+  "scope": "Partial Morpho shot constructors/factories and provisional pipeline substrate; compile-only archives",
+  "status": "compiled_both_abi_incomplete_not_linked",
+  "archive_build_exit_code": 0,
+  "archive_build_seconds": 39,
+  "shared_object_link_completed": false,
+  "contracts": [
+    {
+      "abi": "lib64",
+      "member": "MorphoHdrShot.o",
+      "archive_sha256": "868adaa15615dd38de761dc5cde93a6a1bc5f60bd15fc07ac20a2d08c22fdbf3",
+      "elfclass": 64,
+      "vtable_bytes": 320,
+      "stock_vtable_bytes": 320,
+      "constructor": "_ZN7android6NSShot13MorphoHdrShotC1EPKcjii",
+      "factory": "createInstance_MorphoHdrShot",
+      "undefined_own_methods": [
+        "_ZN7android6NSShot13MorphoHdrShot13onCmd_captureEv",
+        "_ZN7android6NSShot13MorphoHdrShot14onDataReceivedEjlRNS_2spIN5NSCam12IImageBufferEEE",
+        "_ZN7android6NSShot13MorphoHdrShot14onMetaReceivedEjliN5NSCam9IMetadataE",
+        "_ZThn216_N7android6NSShot13MorphoHdrShot14onDataReceivedEjlRNS_2spIN5NSCam12IImageBufferEEE",
+        "_ZThn216_N7android6NSShot13MorphoHdrShot14onMetaReceivedEjliN5NSCam9IMetadataE"
+      ],
+      "unrecovered_stock_class_methods": [
+        "_ZN7android6NSShot13MorphoHdrShot13onCmd_captureEv",
+        "_ZN7android6NSShot13MorphoHdrShot14handleJpegDataEPN5NSCam12IImageBufferE",
+        "_ZN7android6NSShot13MorphoHdrShot14onDataReceivedEjlRNS_2spIN5NSCam12IImageBufferEEE",
+        "_ZN7android6NSShot13MorphoHdrShot14onMetaReceivedEjliN5NSCam9IMetadataE",
+        "_ZN7android6NSShot13MorphoHdrShot14postProcessingEv",
+        "_ZN7android6NSShot13MorphoHdrShot16CDPResize_simpleEPN5NSCam12IImageBufferES4_j",
+        "_ZN7android6NSShot13MorphoHdrShot17decideSettingTypeERi",
+        "_ZN7android6NSShot13MorphoHdrShot18handlePostViewDataEPhj",
+        "_ZN7android6NSShot13MorphoHdrShot19updateCaptureParamsEiRNS_6VectorIN6NS3Av314CaptureParam_TEEE",
+        "_ZN7android6NSShot13MorphoHdrShot22applyRawBufferSettingsENS_6VectorIN5NSCam2v116NSLegacyPipeline10SettingSetEEEi",
+        "_ZN7android6NSShot13MorphoHdrShot26checkStreamAndEncodeLockedEj",
+        "_ZN7android6NSShot13MorphoHdrShot9CDPResizeEPN5NSCam12IImageBufferES4_j"
+      ],
+      "runnable": false
+    },
+    {
+      "abi": "lib64",
+      "member": "MorphoHhtShot.o",
+      "archive_sha256": "868adaa15615dd38de761dc5cde93a6a1bc5f60bd15fc07ac20a2d08c22fdbf3",
+      "elfclass": 64,
+      "vtable_bytes": 320,
+      "stock_vtable_bytes": 320,
+      "constructor": "_ZN7android6NSShot13MorphoHhtShotC1EPKcjiiii",
+      "factory": "createInstance_MorphoHhtShot",
+      "undefined_own_methods": [
+        "_ZN7android6NSShot13MorphoHhtShot13onCmd_captureEv",
+        "_ZN7android6NSShot13MorphoHhtShot14onDataReceivedEjlRNS_2spIN5NSCam12IImageBufferEEE",
+        "_ZN7android6NSShot13MorphoHhtShot14onMetaReceivedEjliN5NSCam9IMetadataE",
+        "_ZThn216_N7android6NSShot13MorphoHhtShot14onDataReceivedEjlRNS_2spIN5NSCam12IImageBufferEEE",
+        "_ZThn216_N7android6NSShot13MorphoHhtShot14onMetaReceivedEjliN5NSCam9IMetadataE"
+      ],
+      "unrecovered_stock_class_methods": [
+        "_ZN7android6NSShot13MorphoHhtShot13onCmd_captureEv",
+        "_ZN7android6NSShot13MorphoHhtShot14handleJpegDataEPN5NSCam12IImageBufferE",
+        "_ZN7android6NSShot13MorphoHhtShot14onDataReceivedEjlRNS_2spIN5NSCam12IImageBufferEEE",
+        "_ZN7android6NSShot13MorphoHhtShot14onMetaReceivedEjliN5NSCam9IMetadataE",
+        "_ZN7android6NSShot13MorphoHhtShot14postProcessingEv",
+        "_ZN7android6NSShot13MorphoHhtShot16CDPResize_simpleEPN5NSCam12IImageBufferES4_j",
+        "_ZN7android6NSShot13MorphoHhtShot17decideSettingTypeERi",
+        "_ZN7android6NSShot13MorphoHhtShot18handlePostViewDataEPhj",
+        "_ZN7android6NSShot13MorphoHhtShot19updateCaptureParamsEiRNS_6VectorIN6NS3Av314CaptureParam_TEEE",
+        "_ZN7android6NSShot13MorphoHhtShot22applyRawBufferSettingsENS_6VectorIN5NSCam2v116NSLegacyPipeline10SettingSetEEEi",
+        "_ZN7android6NSShot13MorphoHhtShot26checkStreamAndEncodeLockedEj",
+        "_ZN7android6NSShot13MorphoHhtShot9CDPResizeEPN5NSCam12IImageBufferES4_j"
+      ],
+      "runnable": false
+    },
+    {
+      "abi": "lib",
+      "member": "MorphoHdrShot.o",
+      "archive_sha256": "6360f7f447289d9339bcceec63dc9cfe64c478cfac875d4cd27861cd316407ee",
+      "elfclass": 32,
+      "vtable_bytes": 160,
+      "stock_vtable_bytes": 160,
+      "constructor": "_ZN7android6NSShot13MorphoHdrShotC1EPKcjii",
+      "factory": "createInstance_MorphoHdrShot",
+      "undefined_own_methods": [
+        "_ZN7android6NSShot13MorphoHdrShot13onCmd_captureEv",
+        "_ZN7android6NSShot13MorphoHdrShot14onDataReceivedEjiRNS_2spIN5NSCam12IImageBufferEEE",
+        "_ZN7android6NSShot13MorphoHdrShot14onMetaReceivedEjiiN5NSCam9IMetadataE",
+        "_ZThn148_N7android6NSShot13MorphoHdrShot14onDataReceivedEjiRNS_2spIN5NSCam12IImageBufferEEE",
+        "_ZThn148_N7android6NSShot13MorphoHdrShot14onMetaReceivedEjiiN5NSCam9IMetadataE"
+      ],
+      "unrecovered_stock_class_methods": [
+        "_ZN7android6NSShot13MorphoHdrShot13onCmd_captureEv",
+        "_ZN7android6NSShot13MorphoHdrShot14handleJpegDataEPN5NSCam12IImageBufferE",
+        "_ZN7android6NSShot13MorphoHdrShot14onDataReceivedEjiRNS_2spIN5NSCam12IImageBufferEEE",
+        "_ZN7android6NSShot13MorphoHdrShot14onMetaReceivedEjiiN5NSCam9IMetadataE",
+        "_ZN7android6NSShot13MorphoHdrShot14postProcessingEv",
+        "_ZN7android6NSShot13MorphoHdrShot16CDPResize_simpleEPN5NSCam12IImageBufferES4_j",
+        "_ZN7android6NSShot13MorphoHdrShot17decideSettingTypeERi",
+        "_ZN7android6NSShot13MorphoHdrShot18handlePostViewDataEPhj",
+        "_ZN7android6NSShot13MorphoHdrShot19updateCaptureParamsEiRNS_6VectorIN6NS3Av314CaptureParam_TEEE",
+        "_ZN7android6NSShot13MorphoHdrShot22applyRawBufferSettingsENS_6VectorIN5NSCam2v116NSLegacyPipeline10SettingSetEEEi",
+        "_ZN7android6NSShot13MorphoHdrShot26checkStreamAndEncodeLockedEj",
+        "_ZN7android6NSShot13MorphoHdrShot9CDPResizeEPN5NSCam12IImageBufferES4_j"
+      ],
+      "runnable": false
+    },
+    {
+      "abi": "lib",
+      "member": "MorphoHhtShot.o",
+      "archive_sha256": "6360f7f447289d9339bcceec63dc9cfe64c478cfac875d4cd27861cd316407ee",
+      "elfclass": 32,
+      "vtable_bytes": 160,
+      "stock_vtable_bytes": 160,
+      "constructor": "_ZN7android6NSShot13MorphoHhtShotC1EPKcjiiii",
+      "factory": "createInstance_MorphoHhtShot",
+      "undefined_own_methods": [
+        "_ZN7android6NSShot13MorphoHhtShot13onCmd_captureEv",
+        "_ZN7android6NSShot13MorphoHhtShot14onDataReceivedEjiRNS_2spIN5NSCam12IImageBufferEEE",
+        "_ZN7android6NSShot13MorphoHhtShot14onMetaReceivedEjiiN5NSCam9IMetadataE",
+        "_ZThn148_N7android6NSShot13MorphoHhtShot14onDataReceivedEjiRNS_2spIN5NSCam12IImageBufferEEE",
+        "_ZThn148_N7android6NSShot13MorphoHhtShot14onMetaReceivedEjiiN5NSCam9IMetadataE"
+      ],
+      "unrecovered_stock_class_methods": [
+        "_ZN7android6NSShot13MorphoHhtShot13onCmd_captureEv",
+        "_ZN7android6NSShot13MorphoHhtShot14handleJpegDataEPN5NSCam12IImageBufferE",
+        "_ZN7android6NSShot13MorphoHhtShot14onDataReceivedEjiRNS_2spIN5NSCam12IImageBufferEEE",
+        "_ZN7android6NSShot13MorphoHhtShot14onMetaReceivedEjiiN5NSCam9IMetadataE",
+        "_ZN7android6NSShot13MorphoHhtShot14postProcessingEv",
+        "_ZN7android6NSShot13MorphoHhtShot16CDPResize_simpleEPN5NSCam12IImageBufferES4_j",
+        "_ZN7android6NSShot13MorphoHhtShot17decideSettingTypeERi",
+        "_ZN7android6NSShot13MorphoHhtShot18handlePostViewDataEPhj",
+        "_ZN7android6NSShot13MorphoHhtShot19updateCaptureParamsEiRNS_6VectorIN6NS3Av314CaptureParam_TEEE",
+        "_ZN7android6NSShot13MorphoHhtShot22applyRawBufferSettingsENS_6VectorIN5NSCam2v116NSLegacyPipeline10SettingSetEEEi",
+        "_ZN7android6NSShot13MorphoHhtShot26checkStreamAndEncodeLockedEj",
+        "_ZN7android6NSShot13MorphoHhtShot9CDPResizeEPN5NSCam12IImageBufferES4_j"
+      ],
+      "runnable": false
+    }
+  ],
+  "factory_host_test": "Actual extracted bodies with mock classes/ownership/properties passed ASan/UBSan, detect_leaks=0",
+  "preservation": {
+    "stock-blob-inventory.json": {
+      "checked": 118,
+      "mismatches": []
+    },
+    "stock-baseline.json": {
+      "checked": 20,
+      "mismatches": []
+    },
+    "provenance": {
+      "checked": 1140,
+      "mismatches": []
+    }
+  },
+  "critical_pending": [
+    "capture controller and per-frame exposure policy",
+    "metadata/image callbacks and frame ownership",
+    "YUY2-to-semiplanar resize/conversion and postProcessing",
+    "JPEG/postview and async error/cancellation cleanup",
+    "HHT setting-dependent selector restoration"
+  ],
+  "pipeline_equivalence_approved": false,
+  "runtime_validated": false,
+  "phone_installed": false,
+  "pushed": false
+}
