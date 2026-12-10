@@ -1,0 +1,20 @@
+{
+  "libcam.device1": [
+    "batch7/libcam.device1/middleware/v1.4/v1/device/DefaultCam1Device.cpp",
+    "batch7/libcam.device1/middleware/common/v1/device/Cam1DeviceBase.cpp",
+    "batch7/libcam.device1/middleware/common/v1/device/Cam1DeviceFactory.cpp",
+    "batch7/libcam.device1/middleware/common/v1/device/Cam1DeviceBase.dump.cpp",
+    "batch7/libcam.device1/middleware/common/v1/device/Cam1Device.cpp"
+  ],
+  "libcam.device3": [
+    "batch7/libcam.device3/middleware/v1.4/v3/device/default/Cam3DeviceImp.cpp",
+    "batch7/libcam.device3/middleware/common/v3/device/Cam3Device.cpp",
+    "batch7/libcam.device3/middleware/common/v3/device/Cam3DeviceFactory.cpp",
+    "batch7/libcam.device3/middleware/common/v3/device/Cam3DeviceBase.cpp"
+  ],
+  "libcam_platform": [
+    "batch7/libcam_platform/middleware/v1.4/entry/PlatformEntry.Cam3Device.cpp",
+    "batch7/libcam_platform/middleware/v1.4/entry/PlatformEntry.cpp",
+    "batch7/libcam_platform/middleware/v1.4/entry/PlatformEntry.Cam1Device.cpp"
+  ]
+}

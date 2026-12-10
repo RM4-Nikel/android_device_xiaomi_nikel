@@ -1600,5 +1600,100 @@
     "sha256": "a1689ebe458ff8ac221e905dc436cd17f197f5f9483ebb5c41ded7fade2072e6",
     "adapted_sha256": "b7729fe72873694c2dd0f33f6d56b0d62ab72e8496ae654898e5246631e4e7b7",
     "adaptation": "Candidate-local stock Nikel interface: omit newer early/data callback API and DispatcherBase; stock callback vtable sizes verified separately."
+  },
+  {
+    "source": "middleware/v1.4/v1/device/DefaultCam1Device.h",
+    "destination": "camera/candidates/batch7/libcam.device1/middleware/v1.4/v1/device/DefaultCam1Device.h",
+    "sha256": "d4abc312accc65cedb50caa5b0a765b61e387309c3967fd2a78b7c2f0e51e793"
+  },
+  {
+    "source": "middleware/v1.4/v1/device/MyUtils.h",
+    "destination": "camera/candidates/batch7/libcam.device1/middleware/v1.4/v1/device/MyUtils.h",
+    "sha256": "1289e93f3c12290d316c49d0475f5e8d015190d01e9d5b7a65314109f16cb8d4"
+  },
+  {
+    "source": "middleware/v1.4/v1/device/DefaultCam1Device.cpp",
+    "destination": "camera/candidates/batch7/libcam.device1/middleware/v1.4/v1/device/DefaultCam1Device.cpp",
+    "sha256": "6f1098baf334c4de32658c79c2dfec8f1056775716eb8d28caefeb770e5535b2"
+  },
+  {
+    "source": "middleware/common/v1/device/Cam1DeviceBase.cpp",
+    "destination": "camera/candidates/batch7/libcam.device1/middleware/common/v1/device/Cam1DeviceBase.cpp",
+    "sha256": "22200988d672969a16b7371dfee63a8322bc694b438dde59fe7bebb17f45936d"
+  },
+  {
+    "source": "middleware/common/v1/device/Cam1DeviceFactory.cpp",
+    "destination": "camera/candidates/batch7/libcam.device1/middleware/common/v1/device/Cam1DeviceFactory.cpp",
+    "sha256": "87c6caa51c9bfbd8fe1ea8a464a84af207a816b7f9fa482109f216a73c086965"
+  },
+  {
+    "source": "middleware/common/v1/device/Cam1DeviceBase.dump.cpp",
+    "destination": "camera/candidates/batch7/libcam.device1/middleware/common/v1/device/Cam1DeviceBase.dump.cpp",
+    "sha256": "369b05730a9727c95d9d8160d690696df4fdebc6b4de18e56dfdae580f061d0e"
+  },
+  {
+    "source": "middleware/common/v1/device/MyUtils.h",
+    "destination": "camera/candidates/batch7/libcam.device1/middleware/common/v1/device/MyUtils.h",
+    "sha256": "7bb6fee4fe33a93b9c6c0b64be22240d873a1059be1218edead965ed31633052"
+  },
+  {
+    "source": "middleware/common/v1/device/Cam1Device.cpp",
+    "destination": "camera/candidates/batch7/libcam.device1/middleware/common/v1/device/Cam1Device.cpp",
+    "sha256": "32dd26d2b5ad3c93b0cc334f49a2d17b7909c1a190cb5671d27e1f70ad567eac"
+  },
+  {
+    "source": "middleware/v1.4/v3/device/default/Cam3DeviceImp.h",
+    "destination": "camera/candidates/batch7/libcam.device3/middleware/v1.4/v3/device/default/Cam3DeviceImp.h",
+    "sha256": "1dc7336a447fe88fe4f0315b6f7797e90caafd5c4b41fb585fb1aef0ef246edf"
+  },
+  {
+    "source": "middleware/v1.4/v3/device/default/MyUtils.h",
+    "destination": "camera/candidates/batch7/libcam.device3/middleware/v1.4/v3/device/default/MyUtils.h",
+    "sha256": "5655924bc9cdf3a2dc06119bb213dcf26cd5e6aeb46dbd3205680a4b72cbe679"
+  },
+  {
+    "source": "middleware/v1.4/v3/device/default/Cam3DeviceImp.cpp",
+    "destination": "camera/candidates/batch7/libcam.device3/middleware/v1.4/v3/device/default/Cam3DeviceImp.cpp",
+    "sha256": "902aeb67646574bc287d417c92c3b14e2c746ad3b64aa5b6f561c746449f4561"
+  },
+  {
+    "source": "middleware/common/v3/device/Cam3Device.cpp",
+    "destination": "camera/candidates/batch7/libcam.device3/middleware/common/v3/device/Cam3Device.cpp",
+    "sha256": "c553e5361f6b35eceae3f999019eaae1d557100247d63cedd21f955f8fe2bd32"
+  },
+  {
+    "source": "middleware/common/v3/device/Cam3DeviceFactory.cpp",
+    "destination": "camera/candidates/batch7/libcam.device3/middleware/common/v3/device/Cam3DeviceFactory.cpp",
+    "sha256": "dd1e605193150e4ee445a85b0c3684a08b29efd40f0066d464ceb38c6c486d47"
+  },
+  {
+    "source": "middleware/common/v3/device/MyUtils.h",
+    "destination": "camera/candidates/batch7/libcam.device3/middleware/common/v3/device/MyUtils.h",
+    "sha256": "571f738b409c39d2565cf745e44b8ae6f7d60d16f678ceabdd19f6a214db2c97"
+  },
+  {
+    "source": "middleware/common/v3/device/Cam3DeviceBase.cpp",
+    "destination": "camera/candidates/batch7/libcam.device3/middleware/common/v3/device/Cam3DeviceBase.cpp",
+    "sha256": "acacaf55b0fbdc6c9bd1129e8cbc100fb5b32b73a1df7524a29756ebaf398af1"
+  },
+  {
+    "source": "middleware/v1.4/entry/PlatformEntry.h",
+    "destination": "camera/candidates/batch7/libcam_platform/middleware/v1.4/entry/PlatformEntry.h",
+    "sha256": "e9739feff4be65b5a19ce203f4eb224d2a9e4d8720dec385e07cd0b81522e409"
+  },
+  {
+    "source": "middleware/v1.4/entry/PlatformEntry.Cam3Device.cpp",
+    "destination": "camera/candidates/batch7/libcam_platform/middleware/v1.4/entry/PlatformEntry.Cam3Device.cpp",
+    "sha256": "d6d8564405c727ad1587571a410aef76ef1f0ff803a9d6060cd81468336b9d37"
+  },
+  {
+    "source": "middleware/v1.4/entry/PlatformEntry.cpp",
+    "destination": "camera/candidates/batch7/libcam_platform/middleware/v1.4/entry/PlatformEntry.cpp",
+    "sha256": "d1d0a805e9f8108819ed174fb4712cae04ff4b2bd69c4dee3d7bdf93727dcbd6"
+  },
+  {
+    "source": "middleware/v1.4/entry/PlatformEntry.Cam1Device.cpp",
+    "destination": "camera/candidates/batch7/libcam_platform/middleware/v1.4/entry/PlatformEntry.Cam1Device.cpp",
+    "sha256": "fb6280774a5683bdaa39f1e780ede780e981ddffe6a45380dd269a6891311ff1"
   }
 ]

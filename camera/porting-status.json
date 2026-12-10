@@ -52,8 +52,8 @@
     },
     {
       "module": "libcam.device1",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "batch_7_preparation",
+      "note": "Separate v1.4 device/entry candidates plus common static source units; no stereo/CrossMount or production selection.",
       "recipes": [
         {
           "module": "libcam.device1",
@@ -66,12 +66,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libcam.device3",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "batch_7_preparation",
+      "note": "Separate v1.4 device/entry candidates plus common static source units; no stereo/CrossMount or production selection.",
       "recipes": [
         {
           "module": "libcam.device3",
@@ -84,7 +84,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libcam.exif",
@@ -935,8 +935,8 @@
     },
     {
       "module": "libcam_platform",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "batch_7_preparation",
+      "note": "Separate v1.4 device/entry candidates plus common static source units; no stereo/CrossMount or production selection.",
       "recipes": [
         {
           "module": "libcam_platform",
@@ -951,7 +951,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libcam_utils",
