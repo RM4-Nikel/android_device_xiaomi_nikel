@@ -69,6 +69,9 @@ TARGET_MTK_AVC_SOFTWARE_RENDERER ?= false
 # Keep block NV12 on HWC; stock Mali cannot sample it as a GLES texture.
 TARGET_MTK_NV12_HWC_ONLY := true
 
+# Stock decoder thumbnail mode prevents video-cover shutdown stalls.
+TARGET_MTK_THUMBNAIL_MODE := true
+
 # Hardware color calibration after overlay composition.
 BOARD_HARDWARE_CLASS += device/xiaomi/nikel/cmhw
 

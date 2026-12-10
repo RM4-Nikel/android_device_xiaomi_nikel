@@ -1,0 +1,47 @@
+diff --git a/media/libstagefright/ACodec.cpp b/media/libstagefright/ACodec.cpp
+index f2099d034..a0967e557 100644
+--- a/media/libstagefright/ACodec.cpp
++++ b/media/libstagefright/ACodec.cpp
+@@ -2004,6 +2004,27 @@ status_t ACodec::configureCodec(
+     }
+ 
+     if (video) {
++#ifdef NIKEL_MTK_THUMBNAIL_MODE
++        int32_t thumbnailMode = 0;
++        if (!encoder && mComponentName.startsWith("OMX.MTK.VIDEO.DECODER.")
++                && msg->findInt32("thumbnail-mode", &thumbnailMode)
++                && thumbnailMode != 0) {
++            // Stock Nikel's OMX_IndexVendorMtkOmxVdecThumbnailMode reads
++            // the enable word at offset 12, unlike the ALPS scalar payload.
++            OMX_PARAM_U32TYPE thumbnail;
++            InitOMXParams(&thumbnail);
++            thumbnail.nPortIndex = kPortIndexOutput;
++            thumbnail.nU32 = 1;
++            status_t thumbnailErr = mOMX->setParameter(
++                    mNode, static_cast<OMX_INDEXTYPE>(0x7f00000b),
++                    &thumbnail, sizeof(thumbnail));
++            if (thumbnailErr != OK) {
++                ALOGW("MTK thumbnail mode rejected: %d", thumbnailErr);
++                return thumbnailErr;
++            }
++            ALOGI("Enabled MTK thumbnail decoding mode");
++        }
++#endif
+         // determine need for software renderer
+         bool usingSwRenderer = false;
+         bool forceMtkAvcSoftwareRenderer = false;
+diff --git a/media/libstagefright/Android.mk b/media/libstagefright/Android.mk
+index 860e3e370..e2cc416e6 100644
+--- a/media/libstagefright/Android.mk
++++ b/media/libstagefright/Android.mk
+@@ -157,6 +157,10 @@ LOCAL_SHARED_LIBRARIES += \
+ 
+ LOCAL_CFLAGS += -Werror -Wno-multichar -Wno-error=deprecated-declarations
+ 
++ifeq ($(TARGET_MTK_THUMBNAIL_MODE),true)
++LOCAL_CFLAGS += -DNIKEL_MTK_THUMBNAIL_MODE
++endif
++
+ ifeq ($(TARGET_MTK_AVC_SOFTWARE_RENDERER),true)
+ LOCAL_CFLAGS += -DNIKEL_MTK_AVC_SOFTWARE_RENDERER
+ endif
