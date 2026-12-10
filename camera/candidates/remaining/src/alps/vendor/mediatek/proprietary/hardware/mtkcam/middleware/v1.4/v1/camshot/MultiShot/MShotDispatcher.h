@@ -57,7 +57,7 @@ namespace NSLegacyPipeline {
  ******************************************************************************/
 class MShotDispatcher
     : public virtual android::RefBase
-    , public virtual IDispatcher
+    , public IDispatcher
 {
 public:
     class IDispatcherCallback : public virtual android::RefBase

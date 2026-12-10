@@ -189,6 +189,8 @@ public:
     virtual sp<IPipelineResource>      queryPipelineResource( uint32_t aShotMode ) = 0;
 
     virtual MVOID                      clearPipelineResource() = 0;
+
+    virtual MVOID                      clearBufferProviders() = 0;
 };
 
 };

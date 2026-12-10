@@ -104,6 +104,7 @@ public:
     virtual sp<IPipelineResource>      queryPipelineResource( uint32_t aShotMode );
 
     virtual MVOID                      clearPipelineResource();
+    virtual MVOID                      clearBufferProviders();
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 //  Implementation.
@@ -460,3 +461,9 @@ clearShot()
     mpShot = NULL;
 }
 
+
+// Stock Nikel: resource mutex protects the provider vector at object offset 24 (ARM64).
+MVOID ResourceContainer::clearBufferProviders() {
+    Mutex::Autolock lock(mResourceSetLock);
+    mvStreamBufferProviders.clear();
+}

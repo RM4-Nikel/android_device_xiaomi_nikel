@@ -146,12 +146,12 @@ public:
 
 public:
 
-    virtual status_t                        sendCommand(
+    status_t                                sendCommand(
                                                 int32_t cmd,
                                                 int32_t arg1, int32_t arg2
-                                            )                                      = 0;
+                                            ) ;
 
-    virtual void                            dump()                                 = 0;
+    void                                    dump();
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 //  Implementations.

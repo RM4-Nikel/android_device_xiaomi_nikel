@@ -178,12 +178,12 @@ public:
 
     virtual status_t            stopSmoothZoom();
 
-    virtual status_t            sendCommand(
+    status_t                    sendCommand(
                                     int32_t cmd,
                                     int32_t arg1, int32_t arg2
                                 );
 
-    virtual void                dump();
+    void                        dump();
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 //  IRequestCallback Interface.
@@ -294,6 +294,12 @@ private:
 /******************************************************************************
  *
  ******************************************************************************/
+// ALPS-only convenience APIs stay nonvirtual: the stock interface has no slots.
+status_t StreamingProcessor::sendCommand(int32_t cmd,int32_t arg1,int32_t arg2) {
+    return static_cast<StreamingProcessorImp*>(this)->sendCommand(cmd,arg1,arg2);
+}
+void StreamingProcessor::dump() { static_cast<StreamingProcessorImp*>(this)->dump(); }
+
 sp< StreamingProcessor >
 StreamingProcessor::
 createInstance(
