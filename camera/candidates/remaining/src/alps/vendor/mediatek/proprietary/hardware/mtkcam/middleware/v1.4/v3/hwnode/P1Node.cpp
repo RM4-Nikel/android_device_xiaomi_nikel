@@ -1,3 +1,4 @@
+#include "NikelStockCapture.h"
 /* Copyright Statement:
  *
  * This software/firmware and related documentation ("MediaTek Software") are
@@ -4745,7 +4746,10 @@ doNotifyCb(
                 MY_LOGE("CapParam NULL (%d) %d %d", _msgType, _ext1, _ext2);
             } else {
                 RequestSet_T set = *(RequestSet_T*)(_ext1);
-                CapParam_T param = *(CapParam_T*)(_ext3);
+                CapParam_T param;
+                param.u4CapType = nikel::stockCaptureType((void const*)_ext3);
+                // Stock callback has no exposure/early-result metadata tail.
+                param.i8ExposureTime = 0;
                 onSyncBegin(MFALSE, &set, (MUINT32)_ext2, &param);
             }
             break;
