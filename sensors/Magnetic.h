@@ -57,6 +57,10 @@ struct input_event;
 class NikelYas537;
 class MagneticSensor : public SensorBase {
     NikelYas537* mNativeYas;
+    bool mInputCompass;
+    int64_t mCompassPeriods[2];
+    int enableInputCompass(int handle, int enabled);
+    int setInputCompassDelay(int handle, int64_t ns);
     int mEnabled;
     int mOrientationEnabled;
     InputEventCircularReader mInputReader;

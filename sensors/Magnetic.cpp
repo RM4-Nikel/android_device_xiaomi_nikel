@@ -46,6 +46,8 @@
 
 #include "Magnetic.h"
 #include "NikelYas537.h"
+#include "NikelBmiFifo.h"
+#include "NikelOrientation.h"
 #include <utils/SystemClock.h>
 #include <utils/Timers.h>
 #ifdef LOG_TAG
@@ -68,6 +70,8 @@ MagneticSensor::MagneticSensor()
       mPendingMask(0)
 {
     mNativeYas = NULL;
+    mInputCompass = false;
+    mCompassPeriods[0] = mCompassPeriods[1] = 40000000;
     input_sysfs_path_len = 0;
     memset(input_sysfs_path, 0, PATH_MAX);
     mPendingEvent[0].version = sizeof(sensors_event_t);
@@ -159,6 +163,7 @@ MagneticSensor::MagneticSensor()
 }
 
 MagneticSensor::~MagneticSensor() {
+    if (mInputCompass) { enableInputCompass(ID_ORIENTATION, 0); enableInputCompass(ID_MAGNETIC, 0); }
     if (mNativeYas) delete mNativeYas;
     else if (mdata_fd >= 0) close(mdata_fd);
 }
@@ -200,7 +205,70 @@ int MagneticSensor::FindDataFd() {
     sprintf(buf_s, "/dev/input/event%d", num);
     fd = open(buf_s, O_RDONLY);
     ALOGE_IF(fd<0, "couldn't find input device");
+    if (fd >= 0) {
+        char daemon[32] = {0};
+        int info = open("/sys/bus/platform/drivers/msensor/daemon", O_RDONLY | O_CLOEXEC);
+        ssize_t n = info < 0 ? -1 : read(info, daemon, sizeof(daemon)-1);
+        if (info >= 0) close(info);
+        mInputCompass = n > 0 && !strcmp(daemon, "yamaha537\n") &&
+            access("/sys/bus/platform/drivers/gsensor/enable_timer", R_OK) == 0;
+        if (mInputCompass) ALOGI("custom YAS537 input compass fusion selected");
+    }
     return fd;
+}
+
+namespace {
+int compassWrite(const char *name, int64_t value) {
+    char path[128], text[32];
+    snprintf(path, sizeof(path), "/sys/class/misc/m_mag_misc/%s", name);
+    int fd = open(path, O_WRONLY | O_CLOEXEC);
+    if (fd < 0) return -errno;
+    int size = snprintf(text, sizeof(text), "%lld\n", (long long)value);
+    ssize_t written = TEMP_FAILURE_RETRY(write(fd, text, size));
+    int err = written < 0 ? -errno : (written == size ? 0 : -EIO);
+    close(fd); return err;
+}
+int compassIndex(int handle) {
+    return handle == ID_MAGNETIC ? 0 : (handle == ID_ORIENTATION ? 1 : -1);
+}
+int64_t compassPeriod(unsigned mask, const int64_t periods[2]) {
+    if (mask == 3) return periods[0] < periods[1] ? periods[0] : periods[1];
+    return mask == 2 ? periods[1] : periods[0];
+}
+}
+int MagneticSensor::setInputCompassDelay(int handle, int64_t ns) {
+    int index = compassIndex(handle);
+    if (index < 0 || ns <= 0) return -EINVAL;
+    int64_t previous = mCompassPeriods[index];
+    mCompassPeriods[index] = ns < 40000000 ? 40000000 : ns;
+    int err = mEnabled ? compassWrite("magdelay", compassPeriod(mEnabled, mCompassPeriods)) : 0;
+    if (err) mCompassPeriods[index] = previous;
+    return err;
+}
+int MagneticSensor::enableInputCompass(int handle, int enabled) {
+    int index = compassIndex(handle);
+    if (index < 0) return -EINVAL;
+    unsigned previous = mEnabled, bit = 1U << index;
+    unsigned next = enabled ? previous | bit : previous & ~bit;
+    if (next == previous) return 0;
+    bool acquire = (next & 2) && !(previous & 2);
+    bool release = (previous & 2) && !(next & 2);
+    int err = acquire ? NikelBmiFifo::setOrientationEnabled(true) : 0;
+    if (err) return err;
+    if (next) err = compassWrite("magdelay", compassPeriod(next, mCompassPeriods));
+    if (!err && (!!next != !!previous)) err = compassWrite("magactive", !!next);
+    if (!err && release) err = NikelBmiFifo::setOrientationEnabled(false);
+    if (err) {
+        if (!!next != !!previous) compassWrite("magactive", !!previous);
+        if (previous) compassWrite("magdelay", compassPeriod(previous, mCompassPeriods));
+        if (acquire) NikelBmiFifo::setOrientationEnabled(false);
+        return err;
+    }
+    mEnabled = next;
+    if (enabled) mEnabledTime[index] = android::elapsedRealtimeNano() + IGNORE_EVENT_TIME;
+    else { mPendingMask &= ~bit; mAllInputDataCompleteFlag[index] = restart; }
+    ALOGI("input compass mask=%u changed=%d enabled=%d", next, handle, !!enabled);
+    return 0;
 }
 
 int MagneticSensor::write_attr(char* path, char* buf,int len)
@@ -226,6 +294,7 @@ int MagneticSensor::write_attr(char* path, char* buf,int len)
 int MagneticSensor::enable(int32_t handle, int en)
 {
     if(mNativeYas)return mNativeYas->enable(handle,en);
+    if(mInputCompass)return enableInputCompass(handle,en);
     int fd=-1;
     int flags = en ? 1 : 0;
     int err=0;
@@ -275,6 +344,7 @@ int MagneticSensor::enable(int32_t handle, int en)
 int MagneticSensor::setDelay(int32_t handle, int64_t ns)
 {
     if(mNativeYas)return mNativeYas->setDelay(handle,ns);
+    if(mInputCompass)return setInputCompassDelay(handle,ns);
     //uint32_t ms=0;
     //ms = ns/1000000;
     int err;
@@ -308,6 +378,7 @@ int MagneticSensor::setDelay(int32_t handle, int64_t ns)
 }
 int MagneticSensor::batch(int handle, int flags, int64_t samplingPeriodNs, int64_t maxBatchReportLatencyNs)
 {
+    if(mInputCompass)return maxBatchReportLatencyNs?-EINVAL:((flags&SENSORS_BATCH_DRY_RUN)?0:setInputCompassDelay(handle,samplingPeriodNs));
     if(mNativeYas)return maxBatchReportLatencyNs?-EINVAL:((flags&SENSORS_BATCH_DRY_RUN)?0:mNativeYas->setDelay(handle,samplingPeriodNs));
     int fd=-1;
     int flag=0;
@@ -364,7 +435,7 @@ int MagneticSensor::batch(int handle, int flags, int64_t samplingPeriodNs, int64
 
 int MagneticSensor::flush(int handle)
 {
-    if(mNativeYas)return -EINVAL;
+    if(mNativeYas || mInputCompass)return -EINVAL;
     ALOGD("handle=%d\n",handle);
     return -errno;
 }
@@ -393,6 +464,22 @@ int MagneticSensor::readEvents(sensors_event_t* data, int count)
         } else if (type == EV_SYN) {
 
             int64_t time = android::elapsedRealtimeNano();
+            if (mInputCompass && (mEnabled & (1 << Orientation)) &&
+                (mPendingMask & (1 << MagneticField)) &&
+                mAllInputDataCompleteFlag[MagneticField] == all_complete) {
+                float gravity[3]; int64_t accTime = 0;
+                sensors_event_t &orientation = mPendingEvent[Orientation];
+                if (NikelBmiFifo::getLatestAcceleration(gravity, &accTime) &&
+                    nikel_orientation(gravity, accTime,
+                        mPendingEvent[MagneticField].data, time, orientation.data)) {
+                    orientation.timestamp = time;
+                    // No claim of calibrated heading accuracy on a new kernel.
+                    orientation.orientation.status = SENSOR_STATUS_UNRELIABLE;
+                    mAllInputDataCompleteFlag[Orientation] = all_complete;
+                    mPendingMask |= 1 << Orientation;
+                }
+            }
+
             //ALOGE("fwqM1....\r\n");
             for (int j=0 ; count && mPendingMask && j<numSensors ; j++)
             {
@@ -401,6 +488,11 @@ int MagneticSensor::readEvents(sensors_event_t* data, int count)
                 {
                     //ALOGE("fwqM3....\r\n");
                     mPendingMask &= ~(1<<j);
+                    if (mInputCompass && !(mEnabled & (1 << j))) {
+                        mAllInputDataCompleteFlag[j] = restart;
+                        continue;
+                    }
+
                     //mPendingEvent[j].timestamp = time;
                     if (mAllInputDataCompleteFlag[j] == all_complete) {
                         mAllInputDataCompleteFlag[j] = restart;
