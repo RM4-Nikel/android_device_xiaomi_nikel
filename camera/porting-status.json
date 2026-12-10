@@ -45,6 +45,16 @@
           "lib": "hold_virtual_contract_review",
           "lib64": "hold_virtual_contract_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -69,6 +79,16 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -91,6 +111,16 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -122,6 +152,16 @@
         "pair": 7,
         "state": "camera32_user_workflow_and_three_reopens_checked_baseline_cancel_warnings_arm64_dlopen_only",
         "report": "validation/2026-12-10-camera-pair7.md"
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -153,6 +193,16 @@
         "group": 8,
         "state": "installed_both_abi_camera32_workflow_five_reopens_checked_hal3_unverified",
         "report": "validation/2026-12-10-camera-group8.md"
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -190,6 +240,16 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -231,6 +291,16 @@
         "pair": 3,
         "state": "camera32_user_workflow_and_three_reopens_checked_arm64_dlopen_only",
         "report": "validation/2026-12-10-camera-pair3.md"
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -257,6 +327,16 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -288,6 +368,16 @@
         "commit": "ed3455d",
         "report": "validation/2026-12-10-camera-pair6.md",
         "state": "corrected_both_abi_installed_camera32_workflow_checked_sdk_effect_unverified"
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -312,6 +402,16 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -336,6 +436,16 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -590,6 +700,16 @@
           "lib": "hold_virtual_contract_review",
           "lib64": "hold_virtual_contract_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -612,6 +732,16 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -636,6 +766,16 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -686,6 +826,16 @@
           "lib": "hold_virtual_contract_review",
           "lib64": "hold_virtual_contract_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -715,6 +865,16 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -791,6 +951,16 @@
         "pair": 5,
         "state": "camera32_user_workflow_and_three_reopens_checked_arm64_dlopen_only",
         "report": "validation/2026-12-10-camera-pair5.md"
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -824,6 +994,16 @@
           "lib": "existing_working_source_baseline",
           "lib64": "existing_working_source_baseline"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -863,6 +1043,16 @@
         "pair": 3,
         "state": "camera32_user_workflow_and_three_reopens_checked_arm64_dlopen_only",
         "report": "validation/2026-12-10-camera-pair3.md"
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -888,6 +1078,16 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -938,7 +1138,17 @@
           "lib64": "pending_runtime_and_private_contract_review"
         }
       },
-      "phone_trial": "validation/2026-12-10-camera-pair1.md"
+      "phone_trial": "validation/2026-12-10-camera-pair1.md",
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
+      }
     },
     {
       "module": "libcam3_app",
@@ -987,6 +1197,16 @@
         "group": 8,
         "state": "installed_both_abi_camera32_workflow_five_reopens_checked_hal3_unverified",
         "report": "validation/2026-12-10-camera-group8.md"
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -1037,6 +1257,16 @@
           "lib": "hold_virtual_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -1064,6 +1294,16 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -1122,6 +1362,16 @@
         "commit": "adca6d6",
         "state": "completed_frame_dispatch_guard_tested_both_abi_build_and_camera32_phone",
         "report": "validation/2026-12-10-camera-group8.md"
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -1173,6 +1423,16 @@
         "pair": 7,
         "state": "camera32_user_workflow_and_three_reopens_checked_baseline_cancel_warnings_arm64_dlopen_only",
         "report": "validation/2026-12-10-camera-pair7.md"
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -1207,6 +1467,16 @@
         "pair": 4,
         "state": "camera32_user_workflow_and_three_reopens_checked_arm64_dlopen_only",
         "report": "validation/2026-12-10-camera-pair4.md"
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -1256,6 +1526,16 @@
           "lib": "existing_working_source_baseline",
           "lib64": "existing_working_source_baseline"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -1294,6 +1574,16 @@
         "commit": "ed3455d",
         "report": "validation/2026-12-10-camera-pair6.md",
         "state": "corrected_both_abi_installed_camera32_workflow_checked_sdk_effect_unverified"
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -1349,6 +1639,16 @@
         "commit": "ed3455d",
         "report": "validation/2026-12-10-camera-pair6.md",
         "state": "corrected_both_abi_installed_camera32_workflow_checked_sdk_effect_unverified"
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -1375,7 +1675,17 @@
           "lib64": "pending_runtime_and_private_contract_review"
         }
       },
-      "phone_trial": "validation/2026-12-10-camera-pair1.md"
+      "phone_trial": "validation/2026-12-10-camera-pair1.md",
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
+      }
     },
     {
       "module": "libcamdrv_isp",
@@ -1405,6 +1715,16 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -1429,6 +1749,16 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -1455,6 +1785,16 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -1501,6 +1841,16 @@
         "pair": 4,
         "state": "camera32_user_workflow_and_three_reopens_checked_arm64_dlopen_only",
         "report": "validation/2026-12-10-camera-pair4.md"
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -1528,6 +1878,16 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -1564,6 +1924,16 @@
         "commit": "ed3455d",
         "report": "validation/2026-12-10-camera-pair6.md",
         "state": "corrected_both_abi_installed_camera32_workflow_checked_sdk_effect_unverified"
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -1588,6 +1958,16 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -1613,6 +1993,16 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -1638,6 +2028,16 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -1663,6 +2063,16 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -1687,6 +2097,16 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -1729,6 +2149,16 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -1753,6 +2183,16 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -1778,6 +2218,16 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -1805,6 +2255,16 @@
           "lib": "hold_coupled_imageio_driver_review",
           "lib64": "hold_coupled_imageio_driver_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -1870,6 +2330,16 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false,
+        "report": "validation/2026-12-10-camera-full-phone.md"
       }
     },
     {
@@ -1950,5 +2420,16 @@
     "Prepare canonical SONAME only for one validated candidate",
     "Install and test one library at a time; capture logs and preserve rollback",
     "Promote only after camera/photo/video/EXIF tests; never switch a whole batch blindly"
-  ]
+  ],
+  "full_phone_trial": {
+    "date": "2026-12-10",
+    "source_names": 47,
+    "abi_files": 94,
+    "status": "normal_camera_photo_video_gallery_audio_and_five_reopens_passed",
+    "production_package_selection_changed": false,
+    "report": "validation/2026-12-10-camera-full-phone.md",
+    "limits": "Group normal Camera test; not individual function/OEM/ARM64 capture coverage",
+    "five_reopens": "passed",
+    "loaded_source_names_camera32": 43
+  }
 }
