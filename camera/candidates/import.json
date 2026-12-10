@@ -1429,5 +1429,11 @@
     "source": "middleware/common/v3/pipeline/PipelineNodeMapControlImp.cpp",
     "destination": "camera/candidates/batch6/pipeline/middleware/common/v3/pipeline/PipelineNodeMapControlImp.cpp",
     "sha256": "b807f9dff9ec04a32962f820771fded1f9468d8a80aeb455a408a36e7538eb63"
+  },
+  {
+    "source_root": "ALPS external/aee/binary/inc",
+    "source": "aee.h",
+    "destination": "camera/candidates/sdk/alps-aee/aee.h",
+    "sha256": "8bf2b107b5a951dfcf1f17838542f9bdc705bf427a8966c0b278823e318820b0"
   }
 ]
