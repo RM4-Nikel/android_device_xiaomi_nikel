@@ -1265,10 +1265,12 @@ MERROR MorphoHhtShot::postProcessing() {
     int profile=strcmp(device,"nikel")==0 ? 2 : strcmp(device,"omega")==0 ? 1 : 0;
     long cores=sysconf(_SC_NPROCESSORS_ONLN);
     if (cores < 1 || cores > 30) return BAD_VALUE;
-    if (PhotoSolid_Function(packed[0],packed[0]+y,
+    const int backendResult = PhotoSolid_Function(packed[0],packed[0]+y,
         packed[1],packed[1] ? packed[1]+y : NULL,
         packed[2],packed[2] ? packed[2]+y : NULL,
-        size.w,size.h,0,mTuningLevel,count,int(cores),profile) != 0) return BAD_VALUE;
+        size.w,size.h,0,mTuningLevel,count,int(cores),profile);
+    MY_LOGI("Morpho HHT backend: frames=%d result=%d size=%dx%d", count, backendResult, size.w, size.h);
+    if (backendResult != 0) return BAD_VALUE;
     IImageBuffer* dst=mEncJob.pSrc_main.get();
     if (!dst->lockBuf(LOG_TAG,eBUFFER_USAGE_SW_WRITE_MASK)) return BAD_VALUE;
     bool ok=nikel_morpho::copyRows(reinterpret_cast<uint8_t*>(dst->getBufVA(0)),
