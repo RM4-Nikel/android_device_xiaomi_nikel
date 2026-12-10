@@ -55,7 +55,7 @@ struct Base {
 struct MorphoHdrShot:Base{bool onCmd_capture();};struct MorphoHhtShot:Base{bool onCmd_capture();};
 """+body('MorphoHdrShot')+body('MorphoHhtShot')+r"""
 template<class Shot>void test(){for(int count:{1,2,3})for(int type:{2,3}){fail="";Shot s;s.type=type;s.mFrameCount=count;int old=restores;assert(s.onCmd_capture());assert(s.selected==count&&s.submitted==count&&s.mCapReqNo==count&&s.ended==1&&s.finished==1&&s.mEncJob.count==0&&restores==old+1);if(type==2){assert(s.prefixes.size()==size_t(count+2));for(int i=0;i<count+2;++i)assert(s.prefixes[i]==i+1);}else assert(s.prefixes.empty());}
-for(const char*stage:{"provider","3a","settings","streams","pool","pipeline","selector","submit","callbacks","encode"}){fail=stage;{Shot s;assert(!s.onCmd_capture());assert(s.finished==1&&s.mEncJob.count==0);}assert(allocated==0);}
+for(const char*stage:{"provider","3a","settings","streams","pool","pipeline","selector","submit","callbacks","encode"}){fail=stage;{Shot s;assert(!s.onCmd_capture());assert(s.finished==1&&s.mEncJob.count==0&&s.mvFutures.empty());fail="";assert(s.onCmd_capture());assert(s.finished==2&&s.mvFutures.empty());}assert(allocated==0);}
 for(int n:{0,-1,4}){fail="";Shot s;s.mFrameCount=n;assert(!s.onCmd_capture()&&s.finished==1);}}
 int main(){test<MorphoHdrShot>();test<MorphoHhtShot>();}
 """
