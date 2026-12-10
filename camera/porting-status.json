@@ -1,5 +1,5 @@
 {
-  "scope": "Stock camera-related module names with literal recipes under ALPS mtkcam; not all are MT6797-active or complete",
+  "scope": "Stock camera-prefixed library names for both ABIs, including source recipe inventory and preserved OEM/algorithm/customization binaries; source preparation is not runtime approval.",
   "libraries": [
     {
       "module": "libcam.camadapter",
@@ -1366,6 +1366,41 @@
         }
       ],
       "next_phase": "ABI_review_then_single_library_phone_test"
+    },
+    {
+      "module": "libcam.client.facebeauty",
+      "status": "preserve_stock_no_matching_alps_recipe",
+      "note": "No exact LOCAL_MODULE recipe found in ALPS vendor tree; retain Xiaomi extension binary.",
+      "recipes": [],
+      "next_phase": "retain_working_stock_boundary"
+    },
+    {
+      "module": "libcam.cpuperf",
+      "status": "preserve_stock_no_matching_alps_recipe",
+      "note": "No exact LOCAL_MODULE recipe found in ALPS vendor tree; retain stock CPU performance extension.",
+      "recipes": [],
+      "next_phase": "retain_working_stock_boundary"
+    },
+    {
+      "module": "libcam.watermark",
+      "status": "preserve_stock_no_matching_alps_recipe",
+      "note": "No exact LOCAL_MODULE recipe found in ALPS vendor tree; retain Xiaomi watermark extension.",
+      "recipes": [],
+      "next_phase": "retain_working_stock_boundary"
+    },
+    {
+      "module": "libcamalgo",
+      "status": "preserve_stock_prebuilt_algorithm",
+      "note": "ALPS vendor/nb recipe is BUILD_PREBUILT for both ABIs; no algorithm source implementation supplied by that recipe.",
+      "recipes": [],
+      "next_phase": "retain_working_stock_boundary"
+    },
+    {
+      "module": "libcameracustom",
+      "status": "preserve_stock_b6_customization",
+      "note": "ALPS has a source customization recipe, but rebuilding it would replace protected B6 tuning/default data; keep stock.",
+      "recipes": [],
+      "next_phase": "retain_working_stock_boundary"
     }
   ],
   "sequence": [
