@@ -4273,5 +4273,2237 @@
     "source": "bionic/libc/kernel/uapi/asm-arm64/asm/cache.h",
     "destination": "camera/candidates/remaining/uapi/arm64/asm/cache.h",
     "sha256": "d3cefc2e0c7c05e416218779380dcb4bc36702b79d798d3e2fbad3e8969b69dc"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "device/mediatek/common/kernel-headers/linux/cache.h",
+    "destination": "camera/candidates/remaining/src/alps/device/mediatek/common/kernel-headers/linux/cache.h",
+    "sha256": "e44d1f6c0a5e7c23ed89214e0ad22895f32aa8bc5e80ad9ddf973d0164a46907"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "device/mediatek/common/kernel-headers/linux/mt_sched.h",
+    "destination": "camera/candidates/remaining/src/alps/device/mediatek/common/kernel-headers/linux/mt_sched.h",
+    "sha256": "c01fb485735d128ee9942789a4aae116087e276cdba2554a38379b60819fd6b3"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "device/mediatek/common/kernel-headers/linux/mt_sched_ioctl.h",
+    "destination": "camera/candidates/remaining/src/alps/device/mediatek/common/kernel-headers/linux/mt_sched_ioctl.h",
+    "sha256": "198ba1193962313bb21902deeb5dbcfefbf4eb3f14722c40091a3c7269a4b05c"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "device/mediatek/mt6797/kernel-headers/camera_dpe.h",
+    "destination": "camera/candidates/remaining/src/alps/device/mediatek/mt6797/kernel-headers/camera_dpe.h",
+    "sha256": "ae8cc3364f1b3cd105fc77a4e83f0f834026f5722bde749d17003fc31333666f"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "device/mediatek/mt6797/kernel-headers/camera_sysram.h",
+    "destination": "camera/candidates/remaining/src/alps/device/mediatek/mt6797/kernel-headers/camera_sysram.h",
+    "sha256": "5d1d9def1c9e033821153f7e03c2bbca91aaba80183b5e51c4c70bbe4d5fb72c"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/android/log.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/android/log.h",
+    "sha256": "f91ec17e99bb8fbfb7b3aa843c8047b3756d7b9a17ecdb03292ce7a888bc996e"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/cutils/alelog.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/cutils/alelog.h",
+    "sha256": "6baac25b740cef494beec6f1db22662bdd925e919f332e0bc830f233038825e2"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/cutils/atomic.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/cutils/atomic.h",
+    "sha256": "611e35ef97f30b9cc06cce86b3675eba988d8121b631c179a3c4b7de67225ba6"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/cutils/compiler.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/cutils/compiler.h",
+    "sha256": "b544a1f41e0ec7592773af661cd21ba53c3e1165dd4a67c32d6cd9d79cf2abd6"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/cutils/log.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/cutils/log.h",
+    "sha256": "73abb3a501626b16b0dc2eb77947aec6ab27f294f478b5f3828e4eada2dd601e"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/cutils/native_handle.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/cutils/native_handle.h",
+    "sha256": "dc40921bf7e369619be1fe67b8b4e5280bcc0b402c71107050f8546bb4c745e7"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/cutils/properties.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/cutils/properties.h",
+    "sha256": "5b84c76c1842b53e8d106443fe931a548e80fd3b46e30cf486902259b89cd592"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/cutils/trace.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/cutils/trace.h",
+    "sha256": "44e1ed47086733fdbb0015f0c8fcf1b0edf02b1665467c716b98991b72a5e950"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/cutils/xlog.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/cutils/xlog.h",
+    "sha256": "b58ee631c6f9ec35cf14e3ed43388cd20fb5bfda29c738a50daea4368bd8d20f"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/log/log.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/log/log.h",
+    "sha256": "6010a0ffb983e5a985607228f016d603063f673625bc8a1faf2f2f5e20ad9c62"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/log/logd.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/log/logd.h",
+    "sha256": "9c3d926a3aab7880ef8b8a1fc107b95b44ee21a65c152892c41bdf2d1e02991b"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/log/uio.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/log/uio.h",
+    "sha256": "c8c6265e30f22109fbbf6c3d6be2523e84117926fefc1e7aa191481be539496d"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/system/camera.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/system/camera.h",
+    "sha256": "79a9da0aac3da858a4edd6887339e14a68a4228561320326711700ef16f82fa6"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/system/graphics.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/system/graphics.h",
+    "sha256": "b30a70783d284a62d56088b99e4972b2ad476e246513e0d93c204cc71564247e"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/system/thread_defs.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/system/thread_defs.h",
+    "sha256": "4166e8dae8ee7cb8620c549d02390d7dc9c3c981a9d691d74a720d075b508df4"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/system/window.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/system/window.h",
+    "sha256": "60a947480a64d6ab173162f03f6f7f58eba860be43cf11cb8c3624ac093d9696"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/utils/AndroidThreads.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/utils/AndroidThreads.h",
+    "sha256": "bdf79e8acd396f3a9a2b13677ea142b2ebc8ce997adbd7bf091f900197e5be7c"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/utils/BitSet.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/utils/BitSet.h",
+    "sha256": "d1f5f7eb69ab84f5c30b0a0befdd12ddb83d3f0f6297629ceac2d4597277ebe9"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/utils/Compat.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/utils/Compat.h",
+    "sha256": "6941e32b204c91fa1a687567b7d7f02aa1e7d9a991c8b31876b958c6e5886481"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/utils/Condition.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/utils/Condition.h",
+    "sha256": "5fd68654a647b0a34057c91774536aa8663e94161c36484fce8b6601c967a2db"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/utils/Debug.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/utils/Debug.h",
+    "sha256": "7ea7cae93880ddeca9e966fc9a67e790b764a0bfebe3bf231941651fe33526dc"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/utils/Errors.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/utils/Errors.h",
+    "sha256": "24fb9c268528a080a53daa916ce8d5e291fc5ed93e255a7ee65b50d1e064bf91"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/utils/Flattenable.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/utils/Flattenable.h",
+    "sha256": "f2b92a49f5332fe29941cc79091c8b95df5682e046b3bc5d5be80a57af0c8625"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/utils/KeyedVector.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/utils/KeyedVector.h",
+    "sha256": "2d68b26a35e2084575a5253706bcd3c843884c3eab02cc9b0f4b7b5ecb6a2dd8"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/utils/List.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/utils/List.h",
+    "sha256": "4b8c75af7e7136f4c7e7fe6e3495e570a0c0911d79185f8e3a8a6eb10c0825cd"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/utils/Log.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/utils/Log.h",
+    "sha256": "2c08767cc89633244e345b6cf78551e9a1c2401c63b7e4fb24f8bf966425152d"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/utils/Mutex.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/utils/Mutex.h",
+    "sha256": "ce6d3a499c7f6580708ce399457cd95da5e830be266a3b0171656fd1ebc37b49"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/utils/RWLock.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/utils/RWLock.h",
+    "sha256": "f0da151d0e1d925be96ff81f11ba029739c23808ec0b4cf4f24c29e896539dc7"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/utils/RefBase.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/utils/RefBase.h",
+    "sha256": "5c95ab1cbaaf3287d76b567b19bee1285c8eb9b2993d454b3b535cd01057ad42"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/utils/SharedBuffer.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/utils/SharedBuffer.h",
+    "sha256": "b2d7a3909b2e60b2e2a1d3ba7ef64f3a31dd23d6d7257c1bac952fd94644a6d4"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/utils/SortedVector.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/utils/SortedVector.h",
+    "sha256": "e9a306e7e6b5c338a2c221516d9dc0b92ef29753a75f8b7dcc7463126f53b99a"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/utils/String16.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/utils/String16.h",
+    "sha256": "802e81fb64d94a43bb1475b431b1657e7c6f580990d82b113769e0620309c78b"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/utils/String8.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/utils/String8.h",
+    "sha256": "b99516e7575092489777f9132b06a7f20cfb35e23a51831649ed144db6347bc7"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/utils/StrongPointer.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/utils/StrongPointer.h",
+    "sha256": "7e833ca130de3524ecae17f74dd274c46e06c814f64afbbf32bbc1ca1aac790b"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/utils/SystemClock.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/utils/SystemClock.h",
+    "sha256": "39b93032b3bac489a600787d96a50bac0f78af33444243264cb529a5b534f107"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/utils/Thread.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/utils/Thread.h",
+    "sha256": "a65e7abb33d0a5709303aedd1be894938f4d9dd3f84d54290bc67e29a550de00"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/utils/ThreadDefs.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/utils/ThreadDefs.h",
+    "sha256": "49c748917857ccbfb01adc192369328f75eb97ba92ce88dd1ce21bff02a61dc3"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/utils/Timers.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/utils/Timers.h",
+    "sha256": "2bb6416ee7ca1ad5ec2f8abc11b9b18b4c1432e5ea0e2de6e8a7fa712a97688e"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/utils/Trace.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/utils/Trace.h",
+    "sha256": "2f9f4722bbb50ee5a1013da291344052314261d8e545b4e842bc136aba2beea9"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/utils/TypeHelpers.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/utils/TypeHelpers.h",
+    "sha256": "c88e1e955cb8a34f06b8164b9d3eb8dfc2d067b286614da7107527870691a6f8"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/utils/Unicode.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/utils/Unicode.h",
+    "sha256": "08df46d7fbab57fd619f5279d0ce286ef1e81baab6ac12509c400e105f531dea"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/utils/Vector.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/utils/Vector.h",
+    "sha256": "b8443fdb99ee4f6c321e7dfb52e0dedb95f17759a969a6df9c56d467c65478e1"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/utils/VectorImpl.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/utils/VectorImpl.h",
+    "sha256": "bf1a313a1a21064845e10050ed01c34e6b3eb9fd8bc478708f0a1cd5653ce266"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "system/core/include/utils/threads.h",
+    "destination": "camera/candidates/remaining/src/alps/system/core/include/utils/threads.h",
+    "sha256": "5041ef681318648bbe35dee6c703823a693270c104f3592a9ce7bdcb956dfbeb"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/common/hal/inc/camera_custom_isp_limitation.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/common/hal/inc/camera_custom_isp_limitation.h",
+    "sha256": "21ed086c105ba7e3dd600d39b7335938097a5c66ca2cef01f5746f42ccf953a6"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/common/hal/inc/camera_custom_smvr.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/common/hal/inc/camera_custom_smvr.h",
+    "sha256": "ef8befee6120a8f5a7c3cdc9bdd7b06ce88aa40d85df2790df433f4330da58bd"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/common/hal/inc/camera_custom_vt.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/common/hal/inc/camera_custom_vt.h",
+    "sha256": "3276f6b7c8ae0a750cd6f2eef092bf4fe851abcd8bba35c6a656e2e5dc6ecb96"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/common/hal/inc/camera_custom_zsd.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/common/hal/inc/camera_custom_zsd.h",
+    "sha256": "00891469635b784b73c561b98bcfb7e459009bd0885d04fbd3660b53120e1e8e"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/aaa/../camera_custom_AEPlinetable.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/aaa/../camera_custom_AEPlinetable.h",
+    "sha256": "203e00ae687e4f5fadd4ebb72f9543fbf2db255a3e5b1a1fb45174a8a90b6cfd"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/aaa/flicker_param.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/aaa/flicker_param.h",
+    "sha256": "2ef29d6ad8bb7c7b85e56e4ec60efd13da9eed741a00c2f6ff9f4d2161666a88"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/aaa/pd_buf_common.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/aaa/pd_buf_common.h",
+    "sha256": "b213e1aa0c62ff18d74cb50c39cd1c720068e35b82ffcf198c64ebfa32d2cf82"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/aaa/shading_tuning_custom.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/aaa/shading_tuning_custom.h",
+    "sha256": "505e52dea1f7520ce00b5bd2e538f83bd0b22488db0503c42e279b7958dbf6b2"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/camera_custom_AEPlinetable.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/camera_custom_AEPlinetable.h",
+    "sha256": "203e00ae687e4f5fadd4ebb72f9543fbf2db255a3e5b1a1fb45174a8a90b6cfd"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/camera_custom_asd.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/camera_custom_asd.h",
+    "sha256": "9bbd24ffec2b77abeb806e32a87a31115704dd60e56daa38264747c674cae536"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/camera_custom_capture_nr.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/camera_custom_capture_nr.h",
+    "sha256": "36954615dc4f2153959c141fef76a8104cf9cfac5e92855ff11111eca542c8a7"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/camera_custom_fb.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/camera_custom_fb.h",
+    "sha256": "f8b303c330deec60d156703dec5f9c6d89d499e2e0c67087e9ff925cf5e6aef3"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/camera_custom_fd.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/camera_custom_fd.h",
+    "sha256": "8d282a0668d9073dbe9c0db8523227840598a505f6ce03920f6ec6ae73284e39"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/camera_custom_gesture.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/camera_custom_gesture.h",
+    "sha256": "62e19f92b90c474958760c9b45e197187cb359de95e9739d4a0cc6be021f2098"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/camera_custom_hdr.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/camera_custom_hdr.h",
+    "sha256": "0c842a2711da1e18d7c97d71d978a5eacbd6b953e7e6a34727c8ceb14f94b529"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/camera_custom_hrd.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/camera_custom_hrd.h",
+    "sha256": "8c2f78b30654f4ab179c31d2b4ca8be5f13910bf2be50f889e9d6f498a580da2"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/debug_exif/aaa/../dbg_id_param.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/debug_exif/aaa/../dbg_id_param.h",
+    "sha256": "605a7bfaace27a5cd572f0f8d9bb6d4b5ff9ab4ab627a98b6e9750d23fb0ffc5"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/debug_exif/aaa/dbg_aaa_param.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/debug_exif/aaa/dbg_aaa_param.h",
+    "sha256": "942479cc3197342adda7fb856af7512d1489de5ac2889592e7c969d0a86be73a"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/debug_exif/aaa/dbg_ae_param.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/debug_exif/aaa/dbg_ae_param.h",
+    "sha256": "9b375c21c4adb7932340a0b35bcb0fb7b98739ea0d581958b9e7f2754c8786d2"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/debug_exif/aaa/dbg_af_param.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/debug_exif/aaa/dbg_af_param.h",
+    "sha256": "aa55c2b831f49a0acf9bac7c3e84dbc301d9ae4c9f2ad9b844bb0be7e680ad75"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/debug_exif/aaa/dbg_awb_param.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/debug_exif/aaa/dbg_awb_param.h",
+    "sha256": "8c1753e620574a68f070ab49d7fc40700b272feb98ce4676cdc4194fc610cf97"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/debug_exif/aaa/dbg_flash_param.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/debug_exif/aaa/dbg_flash_param.h",
+    "sha256": "d69e22608108e1a6d8c4e6c0d31fe2156e8d4eab82304a81a1613c73b6e7e1f2"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/debug_exif/aaa/dbg_flicker_param.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/debug_exif/aaa/dbg_flicker_param.h",
+    "sha256": "6555711240413a3421ac4a0faa3096793f7f04a89849a9958049351222951772"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/debug_exif/aaa/dbg_isp_param.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/debug_exif/aaa/dbg_isp_param.h",
+    "sha256": "955aa8ed31ffd0e21535196988bc9275892421bbed7f17a5c75e746168d5a3be"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/debug_exif/aaa/dbg_shading_param.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/debug_exif/aaa/dbg_shading_param.h",
+    "sha256": "aae4f87a46314310eb801a12f58282db8a637f7ea0ff84d1ebe5b9b90524a4f0"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/isp_tuning/isp_tuning_custom.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/isp_tuning/isp_tuning_custom.h",
+    "sha256": "c4188093e06feba5366eede2525f046bc446eb614e7b52825a25df0363bbaade"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/isp_tuning/isp_tuning_custom_instance.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/isp_tuning/isp_tuning_custom_instance.h",
+    "sha256": "9fcd3dba496512ad025472e42e53a9a1af4bd9fbf4ca4f441ce8a783328e31a6"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/isp_tuning/isp_tuning_idx.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/isp_tuning/isp_tuning_idx.h",
+    "sha256": "9aae4be335ae0b8f75b42680661da1ab284a5a70864d46accd431cad26a7fe81"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/F1977_gamma_BR.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/F1977_gamma_BR.h",
+    "sha256": "284b01ab988a6c8536f827013cd5477009a36e9ee0f4ac42793637189048c370"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/F1977_gamma_G.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/F1977_gamma_G.h",
+    "sha256": "a76fba701b3d2cf4116c8556ecd5df1b052add0a46ade0a3360a647308fab3a8"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/Hefe_gamma_BR.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/Hefe_gamma_BR.h",
+    "sha256": "7830d46891d38c2c3212919708d23972a756cf44de71bd941657a31df22c5e18"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/Hefe_gamma_G.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/Hefe_gamma_G.h",
+    "sha256": "6c99f8d3b307c0b3dee32b38cec5a12551729ad0151c4fa3179bfdc587b7cd8e"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/Kelvin_gamma_BR.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/Kelvin_gamma_BR.h",
+    "sha256": "47d57fc2e64018923172c2332ba4691916317b76f1cedad4c6e8a759c143dabc"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/Kelvin_gamma_G.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/Kelvin_gamma_G.h",
+    "sha256": "1022e802a6d3a9b42765f6656c0c8ecb716897e05662dbf05c8a994c3dc5056e"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/Lofi_gamma_BR.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/Lofi_gamma_BR.h",
+    "sha256": "d650940d604c45dcacca999ab31af2e44dc8f707d043ac03da0142ddeb1fde9a"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/Lofi_gamma_G.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/Lofi_gamma_G.h",
+    "sha256": "c5c6fb0ca135e6e3674f0766a2bc3cde1859d4000ed6312e4e5a8a9014872a4f"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/Nashville_gamma_BR.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/Nashville_gamma_BR.h",
+    "sha256": "3eb56798db0d7ad90bdcb64423d481883c02262b12ffa2849495bde0eea9f902"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/Nashville_gamma_G.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/Nashville_gamma_G.h",
+    "sha256": "b6f359ef8c0b51265fb884f327a5957ded79bb0c4c003c03264e9321b7cb702a"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/Sierra_gamma_BR.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/Sierra_gamma_BR.h",
+    "sha256": "d7cd18f690e22f4a96b9a164f6a911484ca020c2d77cc37d41a0bc196a287d63"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/Sierra_gamma_G.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/Sierra_gamma_G.h",
+    "sha256": "d8607061c281633c0cab89553e284a2fe50bc806df1ef365a2ceeeb9a55151c1"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/Valencia_gamma_BR.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/Valencia_gamma_BR.h",
+    "sha256": "d50bb450c3cdf6bb01fc00b73b9d50a9c6ded0ccdce7c343cfc80f66a10c07f0"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/Valencia_gamma_G.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/Valencia_gamma_G.h",
+    "sha256": "71eeec8ac7e609be0bb858e02a7620cc1a5288fdd1e031a966332f9f9a93d1b4"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/XproII_gamma_BR.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/XproII_gamma_BR.h",
+    "sha256": "558074fa98d231ee51b612e6c39e76ce13590e8b9549ce2c1dcd2a9a95fad92f"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/XproII_gamma_G.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/XproII_gamma_G.h",
+    "sha256": "c018e20df4bc74ed86556e710a73fcd237b577636b8360f3e72c44d9f21c9c42"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/camera_custom_lomo_param.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/camera_custom_lomo_param.h",
+    "sha256": "72d68cfa4ac7c843fc50d2abd29575c6a77d8fdfe0d05542c6c1120ae7e3d10e"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/walden_gamma_BR.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/walden_gamma_BR.h",
+    "sha256": "5e64b5f48b541e4d961f010befdd777476228ae90927ddde8ad70368e8471659"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/walden_gamma_G.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo/walden_gamma_G.h",
+    "sha256": "f8ad0096bac44c6b0fa3e26e3d3d4015c14b62f2f47b623b71e68966074e1bf6"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/F1977_gamma_BR_jni.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/F1977_gamma_BR_jni.h",
+    "sha256": "754483538e047372207903cfcc47f2096e3c53f7af5e9bcec0180e5a3f7cdd2c"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/F1977_gamma_G_jni.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/F1977_gamma_G_jni.h",
+    "sha256": "09f2f9950bcd78c6a7be10e491ec56fd270f361cb317594bbb22919feee32fe3"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/Hefe_gamma_BR_jni.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/Hefe_gamma_BR_jni.h",
+    "sha256": "526ebdd2fa5803cf0fefeee67acfbab9b7478c54e41e5605ca1c7de7abfcceac"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/Hefe_gamma_G_jni.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/Hefe_gamma_G_jni.h",
+    "sha256": "545accbe866bcfdcd8bf93333e6e613a0de4db601ec3f0553fb634856c92a167"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/Kelvin_gamma_BR_jni.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/Kelvin_gamma_BR_jni.h",
+    "sha256": "0e2f4b5f517394b22f654c29899de367e2ad1df389d61a341b3f8a3bcb51f3fd"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/Kelvin_gamma_G_jni.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/Kelvin_gamma_G_jni.h",
+    "sha256": "68daa8c306e0288a805c9307960e4d12ef579fa8b0777318eca46bdb647bb526"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/Linear_gamma_BR_jni.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/Linear_gamma_BR_jni.h",
+    "sha256": "ef2ab07a85f80704ba2ae31d2a368c2cedebde100cdd219edfccc931d665dfea"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/Linear_gamma_G_jni.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/Linear_gamma_G_jni.h",
+    "sha256": "cd96eb757bb7e360e9d4ef724b850da741514f3d7101cce2104abdd34c69d538"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/Lofi_gamma_BR_jni.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/Lofi_gamma_BR_jni.h",
+    "sha256": "82660468b9301c11abf902ee95add58cdbce1dad6c034357adfe36d7cc762827"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/Lofi_gamma_G_jni.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/Lofi_gamma_G_jni.h",
+    "sha256": "dae0d58aca6f06fc6aac82a7b3206a50f58402db7c93da639186903805d3c53a"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/Nashville_gamma_BR_jni.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/Nashville_gamma_BR_jni.h",
+    "sha256": "5ab61febb88616250c64cf6c45c3ba8f267a48dd399d021e7aceb7c28f6f553c"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/Nashville_gamma_G_jni.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/Nashville_gamma_G_jni.h",
+    "sha256": "176e9d4a67bd8e13529388af7109eb011f5fd259d497a32537dbc7e35a836029"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/Sierra_gamma_BR_jni.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/Sierra_gamma_BR_jni.h",
+    "sha256": "92b811f893ae0835c45676bcc53ad370151f6be594ede1b2680618ee89d6ee30"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/Sierra_gamma_G_jni.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/Sierra_gamma_G_jni.h",
+    "sha256": "76af1f91a7e29bba55576824de2f3d269abb6220f60bafc7772cd3d0c66a3a1e"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/Valencia_gamma_BR_jni.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/Valencia_gamma_BR_jni.h",
+    "sha256": "f31f025efd53970667348148a006974ad0d79370dbb91ecc4a924bf682af023c"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/Valencia_gamma_G_jni.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/Valencia_gamma_G_jni.h",
+    "sha256": "e257981606f260cb30d047a720e63a9d67c802ab1640149b8ec4997859d4f7f5"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/XproII_gamma_BR_jni.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/XproII_gamma_BR_jni.h",
+    "sha256": "bd45488ffee1109470feddd01eeb6423226199d521d7b8deb87a5a67907fecaa"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/XproII_gamma_G_jni.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/XproII_gamma_G_jni.h",
+    "sha256": "16800e776cdec0bc7aa44a48142407c74a4614b83215a6ede00edb2194fc5fa8"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/camera_custom_lomo_param_jni.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/camera_custom_lomo_param_jni.h",
+    "sha256": "299d113b720124cc719e7a6de1e9217ca6300363fede0830f5e2b65605af3c80"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/walden_gamma_BR_jni.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/walden_gamma_BR_jni.h",
+    "sha256": "59b06bfe165133fb8212674d9eacd8756830fd2db9dd9df3f64e4a23810d0da7"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/walden_gamma_G_jni.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/custom/mt6797/hal/inc/lomo_jni/walden_gamma_G_jni.h",
+    "sha256": "ff47561fea8c3eedc35d78cd3b1ff169e021f89e80fe734531c8049d6ad891eb"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/external/libion_mtk/include/ion.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/external/libion_mtk/include/ion.h",
+    "sha256": "8ce92ed39b8c6db38e7f45220bf3eae17f10c6a97c410bebe312fd1afeebef69"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/bwc/inc/bandwidth_control.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/bwc/inc/bandwidth_control.h",
+    "sha256": "8cf071657f09e8d564aa6158d4041e399f91b2c80464ed7b469170c9a247fbc7"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libasd/AppAsd.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libasd/AppAsd.h",
+    "sha256": "fb7c94d0dfc69b4fa8a1cd7ba9a816a0a3ff6b3f290219d0848cc68479708794"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libasd/MTKAsd.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libasd/MTKAsd.h",
+    "sha256": "9b724f322bc3feb43384af08c6a624e793d9b7d727d003a7109f08b48e76f7c0"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libasd/MTKAsdErrCode.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libasd/MTKAsdErrCode.h",
+    "sha256": "3a4dc3d5830cc1371e6d110bc8aae57bddc4d4282f293efa3e6eca83b44bddad"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libasd/MTKAsdType.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libasd/MTKAsdType.h",
+    "sha256": "2f6515e2cd0b7a4c092d7ef166de476361d0ab363df7a3d55a8a0f86b67f098f"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libfdft/MTKDetection.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libfdft/MTKDetection.h",
+    "sha256": "7316639394b4865ce52098ba41c84e446fe81a345d54bbe2dabb2e88003f94cd"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libgd/MTKGD.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libgd/MTKGD.h",
+    "sha256": "72bbe1822cf4cc7ed08d8971ae2155bae08fafe1b165eac60e62bf6764262b3b"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libhrd/MTKHrd.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libhrd/MTKHrd.h",
+    "sha256": "1696881f03bdfe0297f8cc5384fa46692f96434ce469308a335d9531344b9bc5"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libhrd/MTKHrdErrCode.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libhrd/MTKHrdErrCode.h",
+    "sha256": "37fd73f9e1e6065a657076af5020f2a4ba38711f7f1128fbbc74666ec4b4f679"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libhrd/MTKHrdType.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libhrd/MTKHrdType.h",
+    "sha256": "ac4cf72ee303bdd151647145f110b834dfc5a2c1064dc36bef055949dcc6b0d9"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/include/IPv1.1/Hal3/ILscMgr.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/include/IPv1.1/Hal3/ILscMgr.h",
+    "sha256": "59ad7d3b22f17a8bda482a6e2a03c797e70f518699118f69eaae4af984fb4784"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/include/IPv1.1/capturenr.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/include/IPv1.1/capturenr.h",
+    "sha256": "97522b5e3f80823388415d773b44722daa7f2ce4f64228b3aa50a92173dc76c8"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/Local.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/Local.h",
+    "sha256": "0878df9b5c917d49992e6a82692b2d9d63fac78806ce924a43a9cf5a3a0b7910"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/aaa_timer.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/aaa_timer.h",
+    "sha256": "5bc3ed65b235e730e3267a37385cf23ac1cbbf0fe06bfe9803343b10fb2b4d27"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr.h",
+    "sha256": "27b01a2c4f5eb46ebf4957e21e72c2a154b5d22d7b4b2015a4657fec71886771"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_ae_stat.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_ae_stat.h",
+    "sha256": "be8353ac19228dd1cf92a5b879030e5fb64b41a2d2a6672b142bb2314e3cc4bb"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_af_stat.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_af_stat.h",
+    "sha256": "02d26f7187a5de94a387ed925305a4a2f4e2db9c8546c8b99a36aa9ef12180bd"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_awb_stat.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_awb_stat.h",
+    "sha256": "2b35ba3151c49b2783a1c6ac02a7de69f50ecaefd32d08a174a7be3fc4845749"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_bnr.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_bnr.h",
+    "sha256": "3e20fa3bf5d65be780150a125d0665ef66da8132e9f18168f0dfb494db6a38f2"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_ccm.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_ccm.h",
+    "sha256": "14b258479a2cd6be56b949e3e63f82db3bdc7b70a053277e25411af7a8b78c86"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_ctl.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_ctl.h",
+    "sha256": "6eabdf0aee6da1b06a282d1234b02d7c07ae483d25f65f67b678a088469d0bd8"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_dbs.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_dbs.h",
+    "sha256": "2b096422c91a5a40ab480cedc22724abd0d69b91409f5f63faaf064aa7db43f7"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_flk.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_flk.h",
+    "sha256": "8d7568a7e1ff2b22b333411604f4f0e57a3653cb18d0b7b1f777851a0c56f0d6"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_g2c.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_g2c.h",
+    "sha256": "d54f4695bf9cfa1afffe4ef274ef0422dbbb861d928e8da467857c4215df4744"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_ggm.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_ggm.h",
+    "sha256": "be5917c330530776658a3957ac46ffdbb3dc07dd6d913e03396e249dbd268779"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_helper.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_helper.h",
+    "sha256": "7423c4b74b536e79b9743a89156554efd0370acba4bf375a42ee3dd4ff4b97df"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_lce.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_lce.h",
+    "sha256": "a73f710edd03f11a51d7d0e1232a351eea63c3607da025701f17d49405d0b8f5"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_lsc.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_lsc.h",
+    "sha256": "ff8db6749e606c0f0cf45760b0129789e8a3d5ac350c2a8f9593fe47e4c72a7f"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_mfb.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_mfb.h",
+    "sha256": "08e9148d85d604f8b775589e2a07e257ec26bf0ba9899c3ef7ef850d6f84da5e"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_mixer3.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_mixer3.h",
+    "sha256": "d27e69e18895bfa4c06f69cf8127c7fcb8c196d2c4700f6a37f89d29ed970a8d"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_nbc.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_nbc.h",
+    "sha256": "b68a9161e1767f0ca56f451b036894a637927cf3320357908804ab40a6c32713"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_nbc2.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_nbc2.h",
+    "sha256": "cc49008dc05ab0034e99aa6d44361f1e90bf3fab1421353f493aa5fb7798365f"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_nr3d.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_nr3d.h",
+    "sha256": "023f50db50a2c92d7024d81c1fd71dfec657e2e0e48a6815a0f43ceddab6d087"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_obc.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_obc.h",
+    "sha256": "faa9ee0f4502067ed9c9ae23c20f309e6513cce2a5dfa294fd6742b9045a2c2d"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_pca.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_pca.h",
+    "sha256": "034ca372fdc1f692731f0919c80f194b2f112891ef71831c9234af8ec774ec84"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_pdo.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_pdo.h",
+    "sha256": "e3b0d875b48962a87259af627917caea66a165ea9c9df3200d1ef763c0f4bd8f"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_pgn.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_pgn.h",
+    "sha256": "a286d76d451dca5ed255a0470f13423b6ad3e673027d640a3267ac8cff6a0aac"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_rmg.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_rmg.h",
+    "sha256": "ead83de6a1a0646de3c0242a726ba19cde7af595bd9af75a3d1cc9f62681c0f6"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_rmm.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_rmm.h",
+    "sha256": "bdbf764033ce667a993ccda071850f92a3c8e029c44ffa613a791f9ca3589393"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_rpg.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_rpg.h",
+    "sha256": "6db7677142d28d0e5350f2161a1fb88c5aa7d3e44a58a2b85908f96860a9f373"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_seee.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_seee.h",
+    "sha256": "ebbb113dafe0cf7a581a9599b7c7903415086a97b55ee2b84e404de695aeeac4"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_sl2.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_sl2.h",
+    "sha256": "4ec60a89724208bfc5895339cdf6c20755b568da88047a00c05b58c8f6a71c9d"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_udm.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_mgr/isp_mgr_udm.h",
+    "sha256": "5243eacc13ee77ba0c640aceee7434727d5a668f96fad988c2d69eb9bd70de8a"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_tuning/paramctrl/ggm_mgr/ggm_mgr.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_tuning/paramctrl/ggm_mgr/ggm_mgr.h",
+    "sha256": "483de8ff31b3202353012fefd828ebd68f8f4e57cdeeb02abcd32fe4f9073b69"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_tuning/paramctrl/inc/paramctrl.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_tuning/paramctrl/inc/paramctrl.h",
+    "sha256": "73f71bcbcab182b0b929c5a2b57c09fc1e7e8c8c776c1a77bc9905a8bb03beea"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_tuning/paramctrl/inc/paramctrl_if.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/isp_tuning/paramctrl/inc/paramctrl_if.h",
+    "sha256": "0b70cca7e0c8bff62ecb0aa14ae5de90707f666b89466ae583dcbbcb5a48d02e"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/ispdrv_mgr/ispdrv_mgr.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/aaa/source/IPv1.1/ispdrv_mgr/ispdrv_mgr.h",
+    "sha256": "dafad49a4a9e12825249d4a97b4ec46d313b6ca8879e322bd0a522497595618a"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/common/include/exif/IDbgInfoContainer.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/common/include/exif/IDbgInfoContainer.h",
+    "sha256": "971afca2051fc705791f8587c54d5ebead3425066af8fb7d748f3a56eebb5c0e"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/common/include/sensor_hal.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/common/include/sensor_hal.h",
+    "sha256": "4835b7e748d8f715eecf540d7445a863be44b38ea8764ca87151389bef4fca8c"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/common/include/stl_utility.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/common/include/stl_utility.h",
+    "sha256": "415044f34291e4053222e920dfba7031cef4f80bf69a7ea2fa0ccad038301261"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/Sen/hwsync_drv.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/Sen/hwsync_drv.h",
+    "sha256": "ecf07b62b27925ba9cc5c65bc26187b7649778a7a28bcb3b2551ad8fcf633db5"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv/dpe_drv.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv/dpe_drv.h",
+    "sha256": "3332530b88f061c3a609a5ec9f60fbaf5f0152945a7725d921223e369cc82a7b"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv/dpe_reg.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv/dpe_reg.h",
+    "sha256": "3950b1325716f551a57bdaf1b8ca7f5fd53bddd5b1c3dee6a96667c5e9aad5a8"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv/dpecommon.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv/dpecommon.h",
+    "sha256": "d1bdb7780f7de363fe8006d00990f24e7bc4ed67a4f53c2970a7a28929a445e7"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv/dpeunittest.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv/dpeunittest.h",
+    "sha256": "3f6ef3d8f7a1b696aeed2d2fd93f34c3e893eddea9c18090729b6773ab766878"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv/hwutils.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv/hwutils.h",
+    "sha256": "0b6ccb7e12693642cfd0ed58a130fa6373a8c86aa66a1022fce9120e5d0299e8"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv/imem_buffer.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv/imem_buffer.h",
+    "sha256": "8742cb79862146e052e9e912283e698867b54876c470f99d5a5676fcf4759f70"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv/imem_drv.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv/imem_drv.h",
+    "sha256": "ceb6d258a3ca30d7db29ebfb86479170f687b37b817101799ab17103314608cd"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv/isp_drv.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv/isp_drv.h",
+    "sha256": "ab34d01e6aec74fe7e0f425113bab5922d8a9d226675bdaae3dec9f4e41b9a16"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv/isp_drv_camsv.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv/isp_drv_camsv.h",
+    "sha256": "7eed0e61a566dfcedd25478c43ef131f30d517df36708986be55b2727a9eab1d"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv/isp_drv_dip_platform.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv/isp_drv_dip_platform.h",
+    "sha256": "d6a8615d21eab4c9a42580c78f3ddc9a5cc0b71094415d6e9885016da1059914"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv/isp_drv_stddef.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv/isp_drv_stddef.h",
+    "sha256": "a86d2dcba03d104fbf9fc8c287deb806ba89e19bb305dc2c1a11a66e1e6260cb"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv/isp_reg.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv/isp_reg.h",
+    "sha256": "5af1966321d7b2c9bda888a7fe61f65f9cfa9a0f6e490cbe58e5177b9d2536ad"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv/tpipe_config.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv/tpipe_config.h",
+    "sha256": "2397bbc19068744ca137e20daa64ee5fec3e3432b587f38e9ac043448099a45d"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv/tuning_mgr.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv/tuning_mgr.h",
+    "sha256": "10801436320a90c3fb94fdc54d870d680e33f01b1d6f4276933edabe17a19f30"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/imageio/Cam_Notify_datatype.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/imageio/Cam_Notify_datatype.h",
+    "sha256": "e6dfae229a721c1f3093b631e461461f6c4beb2728ab948459dd8204316e6214"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/imageio/Dip_Notify_datatype.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/imageio/Dip_Notify_datatype.h",
+    "sha256": "feb2c7d300a109fefd1c0440f5d0b64f58cf2fa59b1fbc89b0dc74c399d03650"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/imageio/ICamIOPipe.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/imageio/ICamIOPipe.h",
+    "sha256": "9b1ac7cbf1406b920ffed6d89f1248ff07f042e6de26febea56e1be7f4915982"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/imageio/IPipe.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/imageio/IPipe.h",
+    "sha256": "56cf8d2ae090ac9d487d89830c607ddb719c70984a280beb620e4114d5c02b7c"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/imageio/IPostProcPipe.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/imageio/IPostProcPipe.h",
+    "sha256": "e2a3ef1888ad9b4a5ea8c3e63646d7beb2c7b7f08cece7c7768ec7f7634f5a0e"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/imageio/ispio_pipe_buffer.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/imageio/ispio_pipe_buffer.h",
+    "sha256": "3aec54a65f072d0e8c1d1ab145369e291bf28cb970a1643dfce1ca13cbda2c54"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/imageio/ispio_pipe_ports.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/imageio/ispio_pipe_ports.h",
+    "sha256": "725c9bf38e15ebb68d36cb03971e283b700e7c4d76b5895648725a37b158bdb6"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/imageio/ispio_pipe_scenario.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/imageio/ispio_pipe_scenario.h",
+    "sha256": "438ff82ee81f3d60fef3be94304a1f721b192a2b20fe472d03798c3543242167"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/imageio/ispio_stddef.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/imageio/ispio_stddef.h",
+    "sha256": "6075c4c6833b653a6c01dbfb2399836886892b8fa38580cc511c6e92cbd02796"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/imageio/ispio_utility.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/imageio/ispio_utility.h",
+    "sha256": "80a658b15b525334d22d220418f032a53607c347d35fded0b50541a87c446464"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/CamIO/ICamsvStatisticPipe.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/CamIO/ICamsvStatisticPipe.h",
+    "sha256": "f27ff63608d3aef92198730dd5c79b99544c8a0f7cfb4c9abe4db3cdb3d1fc90"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/CamIO/IHalCamIO.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/CamIO/IHalCamIO.h",
+    "sha256": "57b4054f53f64a72ed2ca3bbf7826e0b2d82e97b98eb1864efbe36ef038ea384"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/CamIO/IStatisticPipe.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/CamIO/IStatisticPipe.h",
+    "sha256": "e9f593cc26c39c816485cd9c7b3f40d660608f494f8c86a244a3c0c1a76a4b9f"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/PostProc/../../drv/dpecommon.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/PostProc/../../drv/dpecommon.h",
+    "sha256": "d1bdb7780f7de363fe8006d00990f24e7bc4ed67a4f53c2970a7a28929a445e7"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/PostProc/../../drv/imem_buffer.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/PostProc/../../drv/imem_buffer.h",
+    "sha256": "8742cb79862146e052e9e912283e698867b54876c470f99d5a5676fcf4759f70"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/PostProc/../../drv/imem_drv.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/PostProc/../../drv/imem_drv.h",
+    "sha256": "ceb6d258a3ca30d7db29ebfb86479170f687b37b817101799ab17103314608cd"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/PostProc/../Port.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/PostProc/../Port.h",
+    "sha256": "841adb257994beafdb9cfe0ccc0313c31a97928a2ef20cfcb28ea9a21b6eded7"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/PostProc/DpeUtility.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/PostProc/DpeUtility.h",
+    "sha256": "761773a6ff443a855e562651c90ca8dfd9c57bf439d1413f3620c8115d6bd4ce"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/PostProc/IDpeStream.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/PostProc/IDpeStream.h",
+    "sha256": "ce4d082b59ccef3ec4770dd6bce35a712519d4c0b7c296c7561d87c49cf8ec71"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/PostProc/IFeatureStream.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/PostProc/IFeatureStream.h",
+    "sha256": "a411253e093a6b5175593c93a09e7f739ecf91fa111f8498eef240eabd7f1992"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/PostProc/IHalDpePipe.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/PostProc/IHalDpePipe.h",
+    "sha256": "bc9e97481d176d126f3303394400eb75338bc0f828003ec6c4985dd57d12a79f"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/PostProc/IHalPostProcPipe.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/PostProc/IHalPostProcPipe.h",
+    "sha256": "0378f520ff77c07d46c9fa05dd21ef5542cd5d8b7e1e755427a71d0bd24893cf"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/PostProc/INormalStream.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/PostProc/INormalStream.h",
+    "sha256": "bc4b5bf7108c6d1c050cdcc9436f0da6755fa6565c1e870b70b3b0729c02ce0c"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/PostProc/IPortEnum.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/PostProc/IPortEnum.h",
+    "sha256": "ef62ed522b12050d2abc9ce75e68e5307482b2a3403b3abed42ff07c8537072b"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/SImager/IImageTransform.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe/SImager/IImageTransform.h",
+    "sha256": "ed01f3e4e4de4959edc2b4fdf7c536da41cccba37a247662c7d718bfe44547eb"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/cam_dupCmdQMgr.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/cam_dupCmdQMgr.h",
+    "sha256": "6f447c8e5f5165b3756c1690bd23fa49e034cbb81bf2153988f1de0c6d5db3de"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/cam_path.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/cam_path.h",
+    "sha256": "44456d1b2406a1677787e1919a624ab4493f80057e11174399185196aed756e6"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/cam_path_cam.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/cam_path_cam.h",
+    "sha256": "715531da1ddc8cc65707f941bfc963e0b1bd56a8ed3811bda1a312afc26a4206"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/cam_path_dip.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/cam_path_dip.h",
+    "sha256": "245904f42e56d85849025d92c904a1592cfb41460121d1073c4ab54b13729a49"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/crz_drv.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/crz_drv.h",
+    "sha256": "4215fdc6eb23a4a68ee553d0c6803bab17fddee9d2a70140dcdd3cf3f865e198"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/dip_CmdQMgr.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/dip_CmdQMgr.h",
+    "sha256": "1803c90ffc6184bc2a3666d0fb19f5d7a95c3abb956580127b3e9d48f0b40278"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/imageio_log.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/imageio_log.h",
+    "sha256": "b771e28e8e4ee8ea46faf038d41bad6073f69b9a74ab84ff74a258f270beff60"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/isp_datatypes.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/isp_datatypes.h",
+    "sha256": "a5391f549a69965a24a422888458a90eed9aadb602a18e0f83fbd66b99e5c110"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/isp_function.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/isp_function.h",
+    "sha256": "63652e42dfcebb39b9b5fd8835604f03e441ac0b1488b89ec8ab84a58e5026ac"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/isp_function_cam.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/isp_function_cam.h",
+    "sha256": "089666bf98c5ca84ef4afc56b3549e5c2bdaa8ab3db6801f4d7c9f9ab6567ae8"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/isp_function_camsv.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/isp_function_camsv.h",
+    "sha256": "6170d54179f03dd0c4a5e060cfda3d597982d9181adeb6e00aee2e636058b712"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/isp_function_dip.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/isp_function_dip.h",
+    "sha256": "2c4a54e31e838cc78e51c9d3700ac04916e9a41464d910fb63da7de11f010922"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/mdp_mgr.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/mdp_mgr.h",
+    "sha256": "7c0ce1fb44d0eef064ae0c651fe325ac922f982e7ff36a73d1b9db7cea9feb8d"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/twin_mgr.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/twin_mgr.h",
+    "sha256": "916e8be21a4fc46a6b4344bc593462fb665041db8d1c8a299db8f6692936e3f7"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/uni_mgr.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/inc/uni_mgr.h",
+    "sha256": "458ed88a4d7552a76c187e442d0b4acd1093a869e4b65170a6f86879681e7fd6"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/pipe/inc/CamIOPipe.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/pipe/inc/CamIOPipe.h",
+    "sha256": "0e5ac6bc33e7e10208e471fa791381c8e27d7f4b4f5291b7504b3a878dc10d01"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/pipe/inc/CamsvIOPipe.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/pipe/inc/CamsvIOPipe.h",
+    "sha256": "d05dc596a69459a92e9c8809ef156166fa468a1ffd0648710a8400a85005be48"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/pipe/inc/PostProcPipe.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/pipe/inc/PostProcPipe.h",
+    "sha256": "ab7089624d7966e1adacb9f07c6705db08c5de28e648944a5283c4b457091a1e"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/pipe/inc/StatisticIOPipe.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/pipe/inc/StatisticIOPipe.h",
+    "sha256": "5f64dc6386b6008826acd1bc33d3dd9ecc79ff06674af803dabd8aea3cc2fbb2"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/inc/dual_isp_config.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/inc/dual_isp_config.h",
+    "sha256": "2006892ee06b1a37605ab3fcffd0b8e41e5a33b5089802f0261df4cc2f02304d"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/inc/isp_drv_cam.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/inc/isp_drv_cam.h",
+    "sha256": "f6e1a41d3ad90c4fe231a0b422b557756ce64bffede9c85ab626a8af208ce49f"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/inc/isp_drv_dip.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/inc/isp_drv_dip.h",
+    "sha256": "3f3780d5e865a62a70ab4d6ef9342b1987eec689a841a651aa2a88515cddb8d5"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/inc/isp_drv_dip_com.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/inc/isp_drv_dip_com.h",
+    "sha256": "a5e9896a0423e6b57cb8386f41bc6ab5407f722d016e93986f0fc987d1b905e6"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/inc/isp_drv_dip_phy.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/inc/isp_drv_dip_phy.h",
+    "sha256": "a735d51af4f683daf796992e51c64a99d12f5c65b98d0cc30ea165098218547e"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/inc/tuning_drv.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/inc/tuning_drv.h",
+    "sha256": "f0ba1d5818635f02275ba651270c1150ac3d04b5391b540c75e7320cb6afb6ce"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/inc/twin_drv.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/inc/twin_drv.h",
+    "sha256": "ea015c91f8e2402c69e033a3d26719f6957ff9a2e5ff9438dc8b4d38ef1f0bd5"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/inc/twin_drv_reg.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/inc/twin_drv_reg.h",
+    "sha256": "d68a988bcc089baf6e2eec9a41595f252ff34d1ec87f84245c52ac3fd3093e27"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/inc/uni_drv.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/inc/uni_drv.h",
+    "sha256": "471716e327efbce9e6bab8ff1afe3e8dd98ee76e974bd6231e40550ded0b9b4e"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/CamIO/../../../../sensor/mt6797/sensor_drv.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/CamIO/../../../../sensor/mt6797/sensor_drv.h",
+    "sha256": "41a7f505139e32b4db4eb9b5646e85f12cf44e7da0964edf4f58e5cf032377f1"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/CamIO/../../inc/isp_drv_cam.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/CamIO/../../inc/isp_drv_cam.h",
+    "sha256": "f6e1a41d3ad90c4fe231a0b422b557756ce64bffede9c85ab626a8af208ce49f"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/CamIO/../../inc/uni_drv.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/CamIO/../../inc/uni_drv.h",
+    "sha256": "471716e327efbce9e6bab8ff1afe3e8dd98ee76e974bd6231e40550ded0b9b4e"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/SImager/ImageTransform/inc/ImageTransform.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/SImager/ImageTransform/inc/ImageTransform.h",
+    "sha256": "80ac11efd7b2a4b1e3869ff13ba381bbf92787ddf93bca854a40878bf8e90a3d"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/SImager/JpegCodec/inc/JpegCodec.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/SImager/JpegCodec/inc/JpegCodec.h",
+    "sha256": "ad4b1f0ad112e6ea8b01f79c3368f068a46711776908e552dd32a021ede412da"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/common/faceeffect/include/FaceEffectHal.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/faceeffect/include/FaceEffectHal.h",
+    "sha256": "ae98084a423f10ad3aa49569135c6d18c6f997b380ebb11757343bd6de6d6897"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/common/fb/cfb_effecthal_pp/include/FaceBeautyEffectHal.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/fb/cfb_effecthal_pp/include/FaceBeautyEffectHal.h",
+    "sha256": "ae69ca3af7181bdc812a34e5d36a893d5f8a7da5f7957a01e8ebe14ed1d06922"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/common/fb/cfb_effecthal_pp/include/IFaceBeautySDKHal.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/fb/cfb_effecthal_pp/include/IFaceBeautySDKHal.h",
+    "sha256": "a8d2bc83ea7b5a87587801cec97453e3d689a4a87ac105aff6f8182afb7ab9eb"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/common/fb/cfb_effecthal_pp/include/SDKFaceBeauty.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/fb/cfb_effecthal_pp/include/SDKFaceBeauty.h",
+    "sha256": "58fde8bab9cedb2c2bcf4141dbd294d55155d7af8209db11ca1686dc5b2c35f9"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/3dnr/3dnr_hal_base.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/3dnr/3dnr_hal_base.h",
+    "sha256": "8f910bf58574e3d768b83232d1befef3772907e203970176ee04f20171b3de65"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/ASD/ASD1.0/asd_hal_base.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/ASD/ASD1.0/asd_hal_base.h",
+    "sha256": "376ec1cf40ccb321262b1c4291d62d5d21d7ca79447fee7c473f3f5ad3804be0"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/FaceDetection/FD4.0/fd_hal_base.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/FaceDetection/FD4.0/fd_hal_base.h",
+    "sha256": "0a99cbb816219275df9d92cf1c0fa17356bc1b38d56e12a7e511a244137979dc"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/Gesture/GS1.0/gs_hal_base.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/Gesture/GS1.0/gs_hal_base.h",
+    "sha256": "9013b01e2fc600c60e64130d2b758d21c80d7d4dcdbe1f223b038a232498c01d"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/HeartRate/HRD1.0/hr_hal_base.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/HeartRate/HRD1.0/hr_hal_base.h",
+    "sha256": "95db5055f8765c83136571102887d7ae57c1175a8d0c7aecff62ecbd597fc0dc"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/eis/eis_ext.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/eis/eis_ext.h",
+    "sha256": "2ecfab70e1dcbce58bdffc20fe8a5661342d0a1b7a814a83f26ca8fdc0215d10"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/hdr/2.2/HDRDefs.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/hdr/2.2/HDRDefs.h",
+    "sha256": "79e4c435f6b6da33a08172fb88b42620101dac504e71e7e8b5e03d762257c6f2"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/hdr/2.2/IHDRProc.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/hdr/2.2/IHDRProc.h",
+    "sha256": "1a96d1772e8b03a6ec30f28700919a0cf3e8059a1474baa1976544172671dd47"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/hdr/Platform.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/hdr/Platform.h",
+    "sha256": "12cab058a0c7aa3078a61911270a8f46fd333336eb8d57d687665f6be2deb4d5"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/hdr/utils/Debug.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/hdr/utils/Debug.h",
+    "sha256": "58ef27de4f9662c4049d1777d6969b66b6b7963d6fcc02ab30f0993826a309c8"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/mfnr/IMfllCapturer.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/mfnr/IMfllCapturer.h",
+    "sha256": "d8d98584c7278174abee7cfde68bdae5aa7e9234e816ed42090cdf757dfceced"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/mfnr/IMfllCore.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/mfnr/IMfllCore.h",
+    "sha256": "8282ebafd51c79f31df69092f008dfb6c4a050ba16e496982687a0febf5cca56"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/mfnr/IMfllEventListener.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/mfnr/IMfllEventListener.h",
+    "sha256": "7fcab35d16dfba8b049b9dcdf5b2990fad41e5825a1bf54d12e44e8d663a711f"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/mfnr/IMfllEvents.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/mfnr/IMfllEvents.h",
+    "sha256": "f1602f894e2f08ea6119ebd2b80ec8032c4ada6d509c435710bf1621b1e0a75e"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/mfnr/IMfllExifInfo.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/mfnr/IMfllExifInfo.h",
+    "sha256": "e9e5e567a9c7962bb9d265216ff1e89534b93fe9fe131857b8c43e1dc810c5ff"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/mfnr/IMfllImageBuffer.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/mfnr/IMfllImageBuffer.h",
+    "sha256": "0fb4f420c1565346decc00b4639499b3837d4321fa9fa69464211e47b19d0714"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/mfnr/IMfllMfb.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/mfnr/IMfllMfb.h",
+    "sha256": "9b45e851580a28719414d28acbb5d62783949916cf8de212bcedd06067ace76d"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/mfnr/IMfllNvram.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/mfnr/IMfllNvram.h",
+    "sha256": "b2e9162b97c3a144b120c0c8abe6405da4a7305d3e6713bfc35b4d8185659abf"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/mfnr/MfllDefs.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/mfnr/MfllDefs.h",
+    "sha256": "3aa65df6d1290114d3078ad841e99c82cb84b81500f46a8451dc08a01a0e7173"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/mfnr/MfllTypes.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/mfnr/MfllTypes.h",
+    "sha256": "281353c22e80dd200165054cf31af6f5e7b80609ae64c6f531e4081e4863a456"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/vhdr/1.0/vhdr_debug.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/vhdr/1.0/vhdr_debug.h",
+    "sha256": "fbf251d154c7ea8004934b65e8a6cea5df206ffab6c4bace350376581356499d"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/vhdr/1.0/vhdr_hal.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/vhdr/1.0/vhdr_hal.h",
+    "sha256": "e6c72ab6ce21b782bf257eb7a587ccb86d6a845d8ec2b8f27cc53be0e589b816"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/vhdr/1.0/vhdr_helper.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/vhdr/1.0/vhdr_helper.h",
+    "sha256": "9b7b74fb365d1bf7fd844150c5e0192f848bf8f606241bd294bd8c5d8d28aa2a"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/vhdr/1.0/vhdr_type.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/common/vhdr/1.0/vhdr_type.h",
+    "sha256": "4813334f5492e01b3d0c564eb754cfccaf8d7b2f932f8b2b14d1708807703001"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/featurePipe/IStreamingFeaturePipe.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/featurePipe/IStreamingFeaturePipe.h",
+    "sha256": "c83e398e7bed51b095a64452807c5ab2635bb962236e1d41f75c5731ed54ad61"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/featurePipe/util/VarMap.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/featurePipe/util/VarMap.h",
+    "sha256": "1b2b0773564221ed9ad732f9636ed21855bca2b1c4b405c60525be3291ac8004"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/include/sdk/IFaceBeautySDKHal.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/sdk/IFaceBeautySDKHal.h",
+    "sha256": "a8d2bc83ea7b5a87587801cec97453e3d689a4a87ac105aff6f8182afb7ab9eb"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/feature/lomo_hal_jni/include/lomo_hal_jni.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/lomo_hal_jni/include/lomo_hal_jni.h",
+    "sha256": "ac05376521c7992b4d566eef8bdd16c8f5e66f78ac06e69db5708185c44ed37a"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libdngop/MTKDngOp.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libdngop/MTKDngOp.h",
+    "sha256": "6b109c57cac6ac421251a477cf07fd9136e59ab62f38089d49607aa78ac88537"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libdngop/MTKDngOpErrCode.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libdngop/MTKDngOpErrCode.h",
+    "sha256": "1303c705bd0cf3836b54e40ee6a29d8b91406f65597866024251f987b8bfa254"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libdngop/MTKDngOpType.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libdngop/MTKDngOpType.h",
+    "sha256": "be156bbba46f1b0ffd8329ae61772c9a412c78f1584493ba6ad558c430df8dc6"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libhdr/MTKHdr.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libhdr/MTKHdr.h",
+    "sha256": "7f568c11f5f65db0d5e4846e681c0f4856f266bd06264254c1569e4fafd567ea"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libhdr/MTKHdrErrCode.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libhdr/MTKHdrErrCode.h",
+    "sha256": "827d42c80ca1adba8c7f28fe7a1370220662523b8dbf4cd4008dfb55d6867472"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libhdr/MTKHdrType.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797/libhdr/MTKHdrType.h",
+    "sha256": "419aaa69f3af0de9f7c44b0c66c8ffe6db92de828694389ff1787e1f9fb54ab5"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/include/v1/ExtImgProc/ExtImgProc.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/include/v1/ExtImgProc/ExtImgProc.h",
+    "sha256": "460f23a3067a5bafc165f1d6f37157334e103381bffce5d1b20899ca8100ff56"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/include/v1/ExtImgProc/IExtImgProc.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/include/v1/ExtImgProc/IExtImgProc.h",
+    "sha256": "78176cc34db31bcdb3d7d2cad8298af45a22f8e6e1095c92e04fa1bb2d2a8947"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/include/v1/PriorityDefs.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/include/v1/PriorityDefs.h",
+    "sha256": "3a38bd93e57844f3364b94ead9d8815f2e1baa2d757eda92603012f65d84952a"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/include/v1/camutils/CamFormat.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/include/v1/camutils/CamFormat.h",
+    "sha256": "e38f5379363fabf72c76bd0e69cf1a5ac351d2f65fe9c3943b8fd9b357371c32"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/include/v1/client/IFDClient.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/include/v1/client/IFDClient.h",
+    "sha256": "91c5ef35b0c68bd4dca6f73abd78137a91ee80d6cefe175766a5294a3c35f3b4"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/include/v1/client/IOTClient.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/include/v1/client/IOTClient.h",
+    "sha256": "6817cf15e1831ef337cd6091498eec64e1b3ac3d9831c68212cd87d4c4adb667"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/include/v1/client/IPreviewClient.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/include/v1/client/IPreviewClient.h",
+    "sha256": "3761034ece1317161c1f1804aae2b9c13fe7f4af5ad5c2e46f69008658189b6d"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/include/v1/client/IPreviewFeatureClient.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/include/v1/client/IPreviewFeatureClient.h",
+    "sha256": "b2df9f9e9bcb16b2cb7b5acca910cbcd1f742698b31e24c517edd4d3026c7193"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/include/v1/client/IRecordClient.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/include/v1/client/IRecordClient.h",
+    "sha256": "1acbf9475adf8324bbc9ee566b284fb28a32e94b90a01617ce066c9c8c32447e"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewFeature/inc/IFeatureClient.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewFeature/inc/IFeatureClient.h",
+    "sha256": "893aad3a71f334571932cd6fa797da1da1f0bc396b8f34bcbfb515b352f80ed2"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/Record/../MyUtils.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/Record/../MyUtils.h",
+    "sha256": "1c53c0b7fdc6588e5c5d45b93b886e6ad6250c9f5eb532555d098bae852cffce"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/../v1/adapter/Scenario/Shot/inc/ImpShot.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/../v1/adapter/Scenario/Shot/inc/ImpShot.h",
+    "sha256": "9b9662a68f38088ef5181ba7673429824ef39e23685fc1e05db9150b1b8d74b9"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/../v1/camshot/inc/CamShotUtils.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/../v1/camshot/inc/CamShotUtils.h",
+    "sha256": "22edc805472fc9d06c4bad8d988bf18d599740b1ecbb63a78f79ce1fd27f57dc"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/../v3/hwnode/hwnode_utilities.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/../v3/hwnode/hwnode_utilities.h",
+    "sha256": "3f243f9bd11b1cdaf82b0fde85b6f1bcd19bf75fa7e99b008c57f357cff9c1e5"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/ILegacyPipeline.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/ILegacyPipeline.h",
+    "sha256": "e041c07918a66997f561fc9306ce5692bbce061150617c2ab11045164653a35c"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/IResourceContainer.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/IResourceContainer.h",
+    "sha256": "0994cb988982711f2e7f79488a297a6b99d1aefe1c4b8534903748cf71cf0f4b"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/LegacyPipelineBuilder.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/LegacyPipelineBuilder.h",
+    "sha256": "bc49d194b508a54777c4df3960221a884542e67d03c5e812bbed71701a6ef73b"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/LegacyPipelineUtils.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/LegacyPipelineUtils.h",
+    "sha256": "aaaa064703c4c79b47dc7e88984a4f8115cebe19ad5029dbd275a30da1c7a11d"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/NodeId.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/NodeId.h",
+    "sha256": "0808748a42e0494f1e416790bb6950c4c3536ac994db1719c1093eb92acdbd36"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/StreamId.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/StreamId.h",
+    "sha256": "5e10952baa5fd5487116d610742f327ac9bb845d5726b3f832fa73a24bd19777"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/buffer/BufferPoolImp.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/buffer/BufferPoolImp.h",
+    "sha256": "19c5fda8c455fd2730d01542d1cd75bd2afeb9427d77512a36b8c5c153db6ace"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/buffer/NormalCShotSelector.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/buffer/NormalCShotSelector.h",
+    "sha256": "38eb53237e7066df3f7cff56a5da2c2cb3371b59fa1bc73c17eade9fef54f52b"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/buffer/Selector.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/buffer/Selector.h",
+    "sha256": "79f276cc295ac1d748e616d54194932f1671432d6ba7042715453a70d9ffabb7"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/buffer/StreamBufferProvider.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/buffer/StreamBufferProvider.h",
+    "sha256": "d26c48c11dd103e0907e97b16d672a701f44fc0b55143da4c2f28cb9f427d254"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/buffer/StreamBufferProviderFactory.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/buffer/StreamBufferProviderFactory.h",
+    "sha256": "72485fc2f973bf9b8f5d6d47fc6ed8432267fac327ed871438f4f5f6b3ebfdf1"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/buffer/VirtualBufferPool.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/buffer/VirtualBufferPool.h",
+    "sha256": "e46b20dfd39a6144f59c5e17575deb0e41adec086685281ef40724b672c7dee5"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/mfc/buffer/Selector.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/mfc/buffer/Selector.h",
+    "sha256": "373ee4f301d9c1c3bf744a20664aa616bcec2961803ad613961405a6f138cb91"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/processor/ResultProcessor.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/processor/ResultProcessor.h",
+    "sha256": "66304efdd930aabdcc730cb3dfd1dfc4da868ae21fc2a354d670c949258ffe90"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/processor/StreamingProcessor.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/processor/StreamingProcessor.h",
+    "sha256": "a72e9f09c5fdea41e3423a1f407d0d9d6869d16b00a00fdf19dc37e62d9b9a4e"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/processor/TimestampProcessor.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/processor/TimestampProcessor.h",
+    "sha256": "317e5f5d7446edd69e743a8e0c7cdfc7af28e98657d0dcd2d6ed1fbc93dbdc89"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/request/IRequestController.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/request/IRequestController.h",
+    "sha256": "7ca3a982469b198dff14f5f78c3797ed7c4fc175c5977c1df279cda3d88add2c"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/request/RequestSettingBuilder.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/LegacyPipeline/request/RequestSettingBuilder.h",
+    "sha256": "ca5a1e470c212a61c98cd8faad800b809223e4e9419e67bd2979a33f48c0da26"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/Scenario/IFlowControl.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/Scenario/IFlowControl.h",
+    "sha256": "eb138326b286d58996979f366df0da37559f9eb96a3033d981e6267ea3195660"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/Shot/IShot.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/Shot/IShot.h",
+    "sha256": "d5da5e1bc9a43bf499c8d56d97da5f1481d540d342a393b144fa44a2899723e0"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/camshot/BufferCallbackHandler.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/camshot/BufferCallbackHandler.h",
+    "sha256": "042cd6ca995595dc3431e05143da5fa4e235a738c28fa86d68812aeedc42eaf3"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/camshot/ICamShot.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/camshot/ICamShot.h",
+    "sha256": "015de562c199b593b68dc9903d9eca882028aee6daae44817282b165d274dbbc"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/camshot/IMultiShot.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/camshot/IMultiShot.h",
+    "sha256": "9e318ec67f0f6419970810f8d26e5d1cd0dba6af9700b243e08c663951cc967d"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/camshot/ISingleShot.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/camshot/ISingleShot.h",
+    "sha256": "1ddc4735aa0581e1bc9986fc56e77527a4c6dfba8d31a5ab268c23af39a01e80"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/camshot/ISmartShot.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/camshot/ISmartShot.h",
+    "sha256": "946eb43d3c3a563a71747f2b1605861c9c2e77ebb67ac203d9929019c2de77e0"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/camshot/IStereoShot.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/camshot/IStereoShot.h",
+    "sha256": "c4a91fd43ac2831664c7ed992059185ed3008976f3a038f7f05af9d5f057ede1"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/camshot/_callbacks.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/camshot/_callbacks.h",
+    "sha256": "ba2d17de901208e45297d892ad6d6923460bd87c93cf1b337909102a3cf284ec"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/camshot/_params.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/camshot/_params.h",
+    "sha256": "f8241861cc30d4fe6822716ecc99fed425649bcaebf14134473f8f5efb38e10a"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/v3/hwnode/DummyNode.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/v3/hwnode/DummyNode.h",
+    "sha256": "67d1372e8c7457062850fcdcc70391ac280670b88fc502ee463c6ff98f04be84"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/v3/hwnode/FDNode.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/v3/hwnode/FDNode.h",
+    "sha256": "23824f341b35cee73000e4c546e837ae33027df2d5db3289fa1ba24b6b4e79e1"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/v3/hwnode/HDRNode.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/v3/hwnode/HDRNode.h",
+    "sha256": "0dcc7f51cb2e1e410b9e55c9333882e9b1302b65770343acddb8885d59089ba6"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/v3/hwnode/JpegNode.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/v3/hwnode/JpegNode.h",
+    "sha256": "d557e4a235371f21c64eb74503a3c43b68bd25ce5b657784d7f3a41a2c4e5712"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/v3/hwnode/MFCNode.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/v3/hwnode/MFCNode.h",
+    "sha256": "874ea561402e137efec2fa75a30aeccdb472b3d1a6e25b470389fb1501d924f3"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/v3/hwnode/MfllNode.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/v3/hwnode/MfllNode.h",
+    "sha256": "525902b5e86ddaa65f4196939befcac185d3c3844b91bd905eb364048e4bfa3b"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/v3/hwnode/P1Node.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/v3/hwnode/P1Node.h",
+    "sha256": "82c21c9eda877ca23c824f23c2f7c82b56e86a8a506b01ed4a69a6c211029ba2"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/v3/hwnode/P2FeatureNode.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/v3/hwnode/P2FeatureNode.h",
+    "sha256": "c5228433ce6b64e7fccc936bf69ce6d337d7625583ffe52130d915a526f55ded"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/v3/hwnode/P2Node.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/v3/hwnode/P2Node.h",
+    "sha256": "5654ed3838436a2ddc997eb967d9b4c59098edd08e1fe8c0200d81ed1fde20a4"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/v3/hwnode/RAW16Node.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/v3/hwnode/RAW16Node.h",
+    "sha256": "56e9c2607ab770bee85903e57dc0f86d0ea8f6493fcd0aa2677682e96fdbbc67"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/v3/hwpipeline/NodeId.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/v3/hwpipeline/NodeId.h",
+    "sha256": "de12beba5600a4fef316d664ef47a7e042fc6603f05eb4422bb0543902b8caff"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/v3/hwpipeline/StreamId.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/v3/hwpipeline/StreamId.h",
+    "sha256": "1e6da975789419ac09e7c10c49ce48dfea1d462405145919010e69c0c689ae83"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/inc/v3/CaptureCmdQueThread.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/inc/v3/CaptureCmdQueThread.h",
+    "sha256": "11d71b3854fea5027814c459e7c5e0212731199b12f424306f9f01d786ee525d"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/inc/v3/DefaultAdapter.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/inc/v3/DefaultAdapter.h",
+    "sha256": "eb8a1509004820175ed5588c8605190d28cc747b8e055f8b704a4e6e27a6ba54"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/inc/v3/ImpShotCallback.inl",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/inc/v3/ImpShotCallback.inl",
+    "sha256": "717b35481d174de9f14bf142c913d21c08c13464a2f5194a32956198bebcf796"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/inc/v3/ZipImageCallbackThread.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/inc/v3/ZipImageCallbackThread.h",
+    "sha256": "a83da1c0f5ef705329f3ac4b3b5dae839b4ad948748f287710351fccf7ade131"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/inc/../NormalShot/NormalShot.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/inc/../NormalShot/NormalShot.h",
+    "sha256": "f1a6828a035a71f2f446ba099a44a7b6950ba6d3037e328f69f162b80ee00e60"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/inc/ImpShot.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/inc/ImpShot.h",
+    "sha256": "9b9662a68f38088ef5181ba7673429824ef39e23685fc1e05db9150b1b8d74b9"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/flowControl/default/../inc/FlowControlBase.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/flowControl/default/../inc/FlowControlBase.h",
+    "sha256": "19895e5f3e784975b4b8ee10383925950db417016c8262dee14eb4568f062764"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/flowControl/inc/FlowControlBase.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/flowControl/inc/FlowControlBase.h",
+    "sha256": "19895e5f3e784975b4b8ee10383925950db417016c8262dee14eb4568f062764"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/State/../inc/CamUtils.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/State/../inc/CamUtils.h",
+    "sha256": "d6dd0836c09710d0877f936b16bdb254170cf1fd575f25d0d8300eee94036770"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/State/../inc/IState.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/State/../inc/IState.h",
+    "sha256": "e3cc1bb7dbf57e7c727f752e93aba8c1dcf685f1a4be08cb78fab530470c1a8a"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/buffer/../inc/ImgBufProvidersManager.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/buffer/../inc/ImgBufProvidersManager.h",
+    "sha256": "e2734bcfba584410f1310d2cc83100928610cd4cff0628fc3802e185f2b54aee"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/inc/../inc/ImgBufProvidersManager.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/inc/../inc/ImgBufProvidersManager.h",
+    "sha256": "e2734bcfba584410f1310d2cc83100928610cd4cff0628fc3802e185f2b54aee"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/inc/BaseCamAdapter.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/inc/BaseCamAdapter.h",
+    "sha256": "c6ccd71f2b27f459f5fa69cb800b9c670279c609bd89775211ec4c7d812dee20"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/inc/CamUtils.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/inc/CamUtils.h",
+    "sha256": "d6dd0836c09710d0877f936b16bdb254170cf1fd575f25d0d8300eee94036770"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/inc/IState.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/inc/IState.h",
+    "sha256": "e3cc1bb7dbf57e7c727f752e93aba8c1dcf685f1a4be08cb78fab530470c1a8a"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/inc/ImgBufProvidersManager.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/inc/ImgBufProvidersManager.h",
+    "sha256": "e2734bcfba584410f1310d2cc83100928610cd4cff0628fc3802e185f2b54aee"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/inc/CamShotImp.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/inc/CamShotImp.h",
+    "sha256": "b3a7db1f4c8a350a898b9d75d398a4a7b97e3119553eab71ef8ecb915541d8ff"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/SingleShot/../inc/CamShotImp.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/SingleShot/../inc/CamShotImp.h",
+    "sha256": "b3a7db1f4c8a350a898b9d75d398a4a7b97e3119553eab71ef8ecb915541d8ff"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/SingleShot/../inc/CamShotUtils.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/SingleShot/../inc/CamShotUtils.h",
+    "sha256": "22edc805472fc9d06c4bad8d988bf18d599740b1ecbb63a78f79ce1fd27f57dc"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/SingleShot/../inc/MultiShot.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/SingleShot/../inc/MultiShot.h",
+    "sha256": "92e13cbecb2287de2d8bbb9bb5e114f55452813d37dbd1977169ee1a2c144b8c"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/SingleShot/../inc/SingleShot.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/SingleShot/../inc/SingleShot.h",
+    "sha256": "c27e757ed8bcf0c793e321655efac0dc4fa9f523cef8f4df882db0f15f8a0c8b"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/SingleShot/../inc/StereoShot.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/SingleShot/../inc/StereoShot.h",
+    "sha256": "9ced79a31c91ca578ad94f4b77dae79e0352370f35abeba659bb53ace371ccdb"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/inc/CamShotUtils.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/inc/CamShotUtils.h",
+    "sha256": "22edc805472fc9d06c4bad8d988bf18d599740b1ecbb63a78f79ce1fd27f57dc"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/FD/../inc/CamUtils.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/FD/../inc/CamUtils.h",
+    "sha256": "79572f7ae8d018a99b6445f4896c4f72072a2d4bc0a15378a1773ca9c80bf997"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/FD/Asd/../../inc/CamUtils.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/FD/Asd/../../inc/CamUtils.h",
+    "sha256": "79572f7ae8d018a99b6445f4896c4f72072a2d4bc0a15378a1773ca9c80bf997"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/FD/Asd/../inc/IAsdClient.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/FD/Asd/../inc/IAsdClient.h",
+    "sha256": "8d450e1229ca71bf289f9af896110d9df0bc8dfb0035722931ce18c6386375ee"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/FD/inc/IAsdClient.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/FD/inc/IAsdClient.h",
+    "sha256": "8d450e1229ca71bf289f9af896110d9df0bc8dfb0035722931ce18c6386375ee"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/OT/../inc/CamUtils.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/OT/../inc/CamUtils.h",
+    "sha256": "79572f7ae8d018a99b6445f4896c4f72072a2d4bc0a15378a1773ca9c80bf997"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/p2node/proc/../FrameUtils.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/p2node/proc/../FrameUtils.h",
+    "sha256": "f3a007d6ce96ad0711e0476f766c11e63bb8992da7715023603de31d65850c5c"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/p2node/proc/../P2Common.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/p2node/proc/../P2Common.h",
+    "sha256": "c60cdf6f403f1f6bf1b68694bc6bad0bc54cef3c87ad68c87afbd6d6b031b438"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/p2node/proc/../Processor.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/p2node/proc/../Processor.h",
+    "sha256": "6861150c22105e5a6405b870c734326a1724ebf4c657e19053dce9003b7577f6"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/p2node/proc/plugin/../../P2Common.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/p2node/proc/plugin/../../P2Common.h",
+    "sha256": "c60cdf6f403f1f6bf1b68694bc6bad0bc54cef3c87ad68c87afbd6d6b031b438"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/p2node/proc/plugin/PostProcessing.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/p2node/proc/plugin/PostProcessing.h",
+    "sha256": "29fc7824552ee2a9e11011cd01cb1d90d7f10f8e4fea2734aa9d70ba5b8d0cc2"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/perfservice/perfservicenative/PerfServiceNative.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/perfservice/perfservicenative/PerfServiceNative.h",
+    "sha256": "8a7cb80f261642f6cebc0ad2fc480101ea8b6e9d83ac0a9af0a0755ec28993c9"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/mediatek/proprietary/hardware/perfservice/perfservicenative/perfservice_types.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/perfservice/perfservicenative/perfservice_types.h",
+    "sha256": "92ca983d1544c247e7a7b30609124b16761bbdd125f43fd625cf92282a712fc3"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/nb/libs/mt6797_64/libdpframework/include/DpConfig.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/nb/libs/mt6797_64/libdpframework/include/DpConfig.h",
+    "sha256": "d9f57ae1bca96d1d2594ffa59f1976b8d88f64a702825610fda8c40a90887a43"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/nb/libs/mt6797_64/libdpframework/include/DpDataType.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/nb/libs/mt6797_64/libdpframework/include/DpDataType.h",
+    "sha256": "dff4dcfcecff80e6e2fbc8e6672b47162abfb4eaa167006fa8598412f0694799"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/nb/libs/mt6797_64/libdpframework/include/DpIspStream.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/nb/libs/mt6797_64/libdpframework/include/DpIspStream.h",
+    "sha256": "03a41a7796417c63663fa4db0892c01766311aa2a01608b2171753798d7727ce"
+  },
+  {
+    "source_root": "ALPS tree",
+    "source": "vendor/nb/libs/mt6797_64/libdpframework/include/DpVEncStream.h",
+    "destination": "camera/candidates/remaining/src/alps/vendor/nb/libs/mt6797_64/libdpframework/include/DpVEncStream.h",
+    "sha256": "b079d74e1db832b5b331f6e59dfdaec06fb5c0d832da98ee8a181c242689441d"
   }
 ]
