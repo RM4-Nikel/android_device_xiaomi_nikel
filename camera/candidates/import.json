@@ -6608,5 +6608,11 @@
     "source_root": "ALPS tree",
     "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/MfllShot/MfllShotEng.h",
     "sha256": "30d3d2719dc857b568ff35884e7a30829af514c81808d31eb52ecd6a3df6d1f6"
+  },
+  {
+    "source": "vendor/mediatek/proprietary/hardware/mtkcam/common/include/Semaphore.h",
+    "source_root": "ALPS tree",
+    "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/common/include/Semaphore.h",
+    "sha256": "9e1d1e433cd1331394721dfa2bf1d3f1da5943a78d6903f172ff47c5e9f972d7"
   }
 ]
