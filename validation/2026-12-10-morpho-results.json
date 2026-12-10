@@ -1,0 +1,177 @@
+{
+  "scope": "Standalone reconstructed algorithm-call layer only; no Morpho shot classes/factories/pipeline integration",
+  "module": "libcam.morpho.nikel_candidate",
+  "build_exit_code": 0,
+  "build_seconds": 35,
+  "abi": [
+    {
+      "abi": "lib",
+      "sha256": "93c17e2041898657b22fa091a46b1ce9580ee3a838129c36c80b2b4b30e1320e",
+      "elfclass": 32,
+      "soname": "libcam.morpho.nikel_candidate.so",
+      "needed": [
+        "libcutils.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so",
+        "libmorpho_easy_hdr.so",
+        "libmorpho_image_stab4.so"
+      ],
+      "exports": [
+        "HDR_Function",
+        "PhotoSolid_Function",
+        "get_hht_param"
+      ],
+      "algorithm_imports": [
+        "morpho_EasyHDR_finalize",
+        "morpho_EasyHDR_getBufferSize",
+        "morpho_EasyHDR_getMergeStatus",
+        "morpho_EasyHDR_initialize",
+        "morpho_EasyHDR_merge",
+        "morpho_EasyHDR_process",
+        "morpho_EasyHDR_setAutoScalingStatus",
+        "morpho_EasyHDR_setFMColorCorrectionLevels",
+        "morpho_EasyHDR_setFailSoftMergingStatus",
+        "morpho_EasyHDR_setGhostDetectionSensitivityLevel",
+        "morpho_EasyHDR_setGhostRemovalStatus",
+        "morpho_EasyHDR_setImageAlignmentStatus",
+        "morpho_EasyHDR_setImageFormat",
+        "morpho_ImageStabilizer4_addImage",
+        "morpho_ImageStabilizer4_finalize",
+        "morpho_ImageStabilizer4_getBufferSize",
+        "morpho_ImageStabilizer4_getResult",
+        "morpho_ImageStabilizer4_initialize",
+        "morpho_ImageStabilizer4_reset",
+        "morpho_ImageStabilizer4_setChromaNoiseReductionLevel",
+        "morpho_ImageStabilizer4_setCoreSetting",
+        "morpho_ImageStabilizer4_setGain",
+        "morpho_ImageStabilizer4_setGamma",
+        "morpho_ImageStabilizer4_setImageFormat",
+        "morpho_ImageStabilizer4_setLumaNoiseReductionLevel",
+        "morpho_ImageStabilizer4_setNumberOfMergeImages",
+        "morpho_ImageStabilizer4_setObjBlurCorrectionLevel",
+        "morpho_ImageStabilizer4_setRemoveSpikeNoiseLevel",
+        "morpho_ImageStabilizer4_setSharpnessEnhanceLevel",
+        "morpho_ImageStabilizer4_start"
+      ],
+      "missing_dependencies": [],
+      "unresolved_imports": [],
+      "camadapter_replacement_approved": false
+    },
+    {
+      "abi": "lib64",
+      "sha256": "a75050bdf4b3f67532a941eae5f7f766846babf550eb3ac17e899b108a921862",
+      "elfclass": 64,
+      "soname": "libcam.morpho.nikel_candidate.so",
+      "needed": [
+        "libcutils.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so",
+        "libmorpho_easy_hdr.so",
+        "libmorpho_image_stab4.so"
+      ],
+      "exports": [
+        "HDR_Function",
+        "PhotoSolid_Function",
+        "get_hht_param"
+      ],
+      "algorithm_imports": [
+        "morpho_EasyHDR_finalize",
+        "morpho_EasyHDR_getBufferSize",
+        "morpho_EasyHDR_getMergeStatus",
+        "morpho_EasyHDR_initialize",
+        "morpho_EasyHDR_merge",
+        "morpho_EasyHDR_process",
+        "morpho_EasyHDR_setAutoScalingStatus",
+        "morpho_EasyHDR_setFMColorCorrectionLevels",
+        "morpho_EasyHDR_setFailSoftMergingStatus",
+        "morpho_EasyHDR_setGhostDetectionSensitivityLevel",
+        "morpho_EasyHDR_setGhostRemovalStatus",
+        "morpho_EasyHDR_setImageAlignmentStatus",
+        "morpho_EasyHDR_setImageFormat",
+        "morpho_ImageStabilizer4_addImage",
+        "morpho_ImageStabilizer4_finalize",
+        "morpho_ImageStabilizer4_getBufferSize",
+        "morpho_ImageStabilizer4_getResult",
+        "morpho_ImageStabilizer4_initialize",
+        "morpho_ImageStabilizer4_reset",
+        "morpho_ImageStabilizer4_setChromaNoiseReductionLevel",
+        "morpho_ImageStabilizer4_setCoreSetting",
+        "morpho_ImageStabilizer4_setGain",
+        "morpho_ImageStabilizer4_setGamma",
+        "morpho_ImageStabilizer4_setImageFormat",
+        "morpho_ImageStabilizer4_setLumaNoiseReductionLevel",
+        "morpho_ImageStabilizer4_setNumberOfMergeImages",
+        "morpho_ImageStabilizer4_setObjBlurCorrectionLevel",
+        "morpho_ImageStabilizer4_setRemoveSpikeNoiseLevel",
+        "morpho_ImageStabilizer4_setSharpnessEnhanceLevel",
+        "morpho_ImageStabilizer4_start"
+      ],
+      "missing_dependencies": [],
+      "unresolved_imports": [],
+      "camadapter_replacement_approved": false
+    }
+  ],
+  "host_test": "Actual sources with mocked algorithms/properties passed ASan/UBSan, detect_leaks=0; does not execute proprietary algorithms",
+  "hht_table": [
+    {
+      "abi": "lib",
+      "stock_file_offset": 484520,
+      "sha256": "1b292e07efbc2fc11278a01b94c95cd7d3a4ffc2f216e5fde6ce6322d037c6fe"
+    },
+    {
+      "abi": "lib64",
+      "stock_file_offset": 718864,
+      "sha256": "1b292e07efbc2fc11278a01b94c95cd7d3a4ffc2f216e5fde6ce6322d037c6fe"
+    }
+  ],
+  "preservation": {
+    "stock-blob-inventory.json": {
+      "checked": 118,
+      "mismatches": []
+    },
+    "stock-baseline.json": {
+      "checked": 20,
+      "mismatches": []
+    },
+    "provenance": {
+      "checked": 1135,
+      "mismatches": []
+    },
+    "algorithm_blobs": [
+      {
+        "path": "lib/libmorpho_easy_hdr.so",
+        "sha256": "cfe26e507b19cbfb547b6c71cd322b463f9ec6f001ecf58e256cb727b2533077",
+        "matches_git_head": true
+      },
+      {
+        "path": "lib/libmorpho_image_stab4.so",
+        "sha256": "66b1f4f5cb26e7a36b6e18bb86709db7f678de2a7a12236054db0e7b605f38e4",
+        "matches_git_head": true
+      },
+      {
+        "path": "lib64/libmorpho_easy_hdr.so",
+        "sha256": "38df1f208fb49713c75f7baebe14300ce53ed063006421920e84c2f18df6ebb6",
+        "matches_git_head": true
+      },
+      {
+        "path": "lib64/libmorpho_image_stab4.so",
+        "sha256": "050bdf5779053fea4845ca030dae5b4a1ca3bff4100842f18fbb09865198fe0d",
+        "matches_git_head": true
+      }
+    ]
+  },
+  "known_restrictions": [
+    "even tightly packed YUV420 SP geometry; caller supplies valid buffer lengths",
+    "HDR count 2/3, HHT count 1..3 and cores 1..30",
+    "stricter setter/error/output checks than stock",
+    "no MorphoHdrShot/MorphoHhtShot or camera pipeline integration"
+  ],
+  "camadapter_replacement_approved": false,
+  "runtime_validated": false,
+  "phone_installed": false,
+  "pushed": false
+}
