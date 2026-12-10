@@ -4,7 +4,7 @@
     {
       "module": "libcam.camadapter",
       "status": "remaining_built_both_abi_stock_feature_exports_incomplete",
-      "note": "Both ABIs build with OEM takePicture(int)/five-argument factory and real ALPS MFLL against stock libmfllcore. Camadapter-scoped ConfigParams, IShotCallback and ShotParam contracts restored; MFLL table fingerprints match both ABIs. 139 stock exports remain absent per ABI, primarily Morpho HDR/HHT. Not runtime-approved.",
+      "note": "Both ABIs build with OEM capture interfaces, source MFLL against stock core, restored callback/ShotParam layouts and ZsdVendorShot exposure/selector/HDR-preview contracts. ZsdVendorShot stock exports/tables match. 137 stock exports remain absent per ABI, primarily Morpho HDR/HHT. Not runtime-approved.",
       "recipes": [
         {
           "module": "libcam.camadapter",
@@ -16,13 +16,15 @@
           "status": "built_both_abi_candidate_oem_mfll_morpho_incomplete"
         }
       ],
-      "next_phase": "recover_morpho_hdr_hht_wrappers_and_audit_zsd_vendor_contracts_before_runtime_testing",
+      "next_phase": "recover_morpho_hdr_hht_wrappers_before_runtime_testing",
       "oem_callback_followup": "Stock OT and IHal3ACb receiver/lifetime restored. OEM takePicture(int) and five-argument factory now implemented; missing Morpho HDR is explicitly rejected using the stock selection predicate.",
       "oem_callback_report": "validation/2026-12-10-camadapter-oem.md",
       "three_a_followup": "Stock IHal3ACb receiver, OT packet and constructor/destructor subscription lifetime restored; actual-source host ASan/UBSan checks pass. Device operation remains unverified.",
       "three_a_report": "validation/2026-12-10-camadapter-3a-lifetime.md",
       "oem_mfll_report": "validation/2026-12-10-camadapter-oem-mfll.md",
-      "stock_compatibility_approved": false
+      "stock_compatibility_approved": false,
+      "zsd_vendor_followup": "Stock two-argument exposure method, settings/count RAW selector, delayed exposure append and HDR preview submissions restored. Both ABIs build; all stock ZsdVendorShot exports and table fingerprints match. Actual-source host ASan/UBSan checks pass; hardware behavior untested.",
+      "zsd_vendor_report": "validation/2026-12-10-zsdvendor.md"
     },
     {
       "module": "libcam.camshot",
