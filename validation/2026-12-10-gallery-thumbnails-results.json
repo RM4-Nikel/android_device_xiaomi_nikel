@@ -1,0 +1,111 @@
+{
+  "files": [
+    {
+      "abi": "lib",
+      "before_sha256": "eea900ce95aa75c98a8ab627cf0cafe5f29ba61769219327ad94108ec90ed7d7",
+      "new_sha256": "01fb52cbcb0453bf72260ab12b1fad4165e42d1f92a135ddf39c6e5b758ede79"
+    },
+    {
+      "abi": "lib64",
+      "before_sha256": "b1fd62a8544950f23abb02b4fe265cd67550c0e173054adc4b34e71c4b3c2b22",
+      "new_sha256": "5b95e6db12c8646b58509fe636eb88687eb61507fa1bdf733dccb1979834dc29"
+    }
+  ],
+  "thumbnail_results": {
+    "app_process32": [
+      {
+        "round": 0,
+        "clip": 0,
+        "width": 1280,
+        "height": 720,
+        "ms": 369
+      },
+      {
+        "round": 0,
+        "clip": 1,
+        "width": 1920,
+        "height": 1080,
+        "ms": 764
+      },
+      {
+        "round": 1,
+        "clip": 0,
+        "width": 1280,
+        "height": 720,
+        "ms": 353
+      },
+      {
+        "round": 1,
+        "clip": 1,
+        "width": 1920,
+        "height": 1080,
+        "ms": 566
+      },
+      {
+        "round": 2,
+        "clip": 0,
+        "width": 1280,
+        "height": 720,
+        "ms": 330
+      },
+      {
+        "round": 2,
+        "clip": 1,
+        "width": 1920,
+        "height": 1080,
+        "ms": 682
+      }
+    ],
+    "app_process64": [
+      {
+        "round": 0,
+        "clip": 0,
+        "width": 1280,
+        "height": 720,
+        "ms": 281
+      },
+      {
+        "round": 0,
+        "clip": 1,
+        "width": 1920,
+        "height": 1080,
+        "ms": 670
+      },
+      {
+        "round": 1,
+        "clip": 0,
+        "width": 1280,
+        "height": 720,
+        "ms": 312
+      },
+      {
+        "round": 1,
+        "clip": 1,
+        "width": 1920,
+        "height": 1080,
+        "ms": 712
+      },
+      {
+        "round": 2,
+        "clip": 0,
+        "width": 1280,
+        "height": 720,
+        "ms": 266
+      },
+      {
+        "round": 2,
+        "clip": 1,
+        "width": 1920,
+        "height": 1080,
+        "ms": 921
+      }
+    ]
+  },
+  "camera_pairs_retained_sha256_verified": true,
+  "system_read_only_after_reboot": true,
+  "selinux": "Enforcing",
+  "final_user_confirmation": {
+    "albums_and_photos_display_normally": true,
+    "video_opens": true
+  }
+}

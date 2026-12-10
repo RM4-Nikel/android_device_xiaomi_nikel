@@ -478,3 +478,9 @@ Morpho callback/retry follow-up: late and duplicate results are serialized again
 Full camera candidate pass: 47 modules / 94 ARM+ARM64 shared objects built; all 59 inventory names audited. Stock rollback and gated canonical copies prepared offline. Eleven protected/binary-only names remain stock; private/virtual/NVRAM and paired-ImageIO holds remain explicit. No phone installation. [Complete inventory and trial order](validation/2026-12-10-camera-all.md).
 
 Phone trial 1 passed for source libcamdrv_imem + libcam1_utils: rear/front photo/video workflow and repeated camera opens work on the 32-bit camera service; ARM64 dlopen passes. Actual-phone rollback preserved; no ZIP/product promotion. [Report](validation/2026-12-10-camera-pair1.md).
+
+Gallery gray album tiles after video capture were traced to a blocked hardware
+video-thumbnail shutdown. Apply `frameworks-av-thumbnail-eos.patch` and
+`frameworks-av-mtk-thumbnail-mode.patch` to `frameworks/av` after the existing
+video patches. Nikel enables `TARGET_MTK_THUMBNAIL_MODE`; this does not enable
+the optional AVC software renderer. See [validation](validation/2026-12-10-gallery-thumbnails.md).
