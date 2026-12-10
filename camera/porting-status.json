@@ -19,8 +19,8 @@
       "next_phase": "stock_shot_factory_notification_and_mfll_oem_interface_audit",
       "oem_callback_followup": "Stock OT byte-sized receiver restored and both ABIs rebuilt; host ASan/UBSan passed. takePicture(int), five-argument factory and 3A producer still incomplete; not approved for device installation.",
       "oem_callback_report": "validation/2026-12-10-camadapter-oem.md",
-      "three_a_followup": "IHal3ACb receiver restored; verified vptr+24 ARM64 address point resolves the OT virtual call. Both ABIs built; host ASan/UBSan passed. Callback registration/lifetime and full OEM compatibility remain unverified.",
-      "three_a_report": "validation/2026-12-10-camadapter-3a.md"
+      "three_a_followup": "Stock IHal3ACb receiver, OT packet forwarding and constructor/destructor subscription lifetime restored. Both ABIs built; lifetime and packet host ASan/UBSan tests pass. Device operation and full OEM ABI remain unverified; takePicture/factory/Morpho unchanged.",
+      "three_a_report": "validation/2026-12-10-camadapter-3a-lifetime.md"
     },
     {
       "module": "libcam.camshot",
