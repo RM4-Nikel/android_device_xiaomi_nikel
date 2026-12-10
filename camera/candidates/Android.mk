@@ -364,3 +364,7 @@ LOCAL_LDFLAGS_arm64 := -Lvendor/xiaomi/nikel/proprietary/lib64 -lcam.device1 -lc
 LOCAL_MODULE_TAGS := optional
 include $(BUILD_SHARED_LIBRARY)
 endif
+
+ifeq ($(NIKEL_BUILD_CAMERA_REMAINING),true)
+include $(NIKEL_CAMERA_CANDIDATE_PATH)/remaining/modules.mk
+endif

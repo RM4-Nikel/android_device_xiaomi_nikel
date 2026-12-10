@@ -1,0 +1,324 @@
+{
+  "nikel.remaining.archive.libcam.camadapter.default": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/CaptureCmdQueThread.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/DefaultAdapter.3A.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/DefaultAdapter.Capture.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/DefaultAdapter.CaptureCallback.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/DefaultAdapter.Preview.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/DefaultAdapter.Record.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/DefaultAdapter.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/DefaultAdapter.Param.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/ZipImageCallbackThread.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Default/v3/DefaultAdapter.dump.cpp"
+  ],
+  "nikel.remaining.archive.libcam.camadapter.flowControl": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/flowControl/FlowControl.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/flowControl/FlowControlBase.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/flowControl/default/DefaultFlowControl.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/flowControl/default/DefaultFlowControl.pipeline.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/flowControl/eng/EngFlowControl.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/flowControl/eng/EngFlowControl.pipeline.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/flowControl/feature/FeatureFlowControl.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/flowControl/feature/FeatureFlowControl.pipeline.cpp"
+  ],
+  "nikel.remaining.archive.libcam.camadapter.buffer": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/buffer/ClientBufferPool.cpp"
+  ],
+  "nikel.remaining.archive.libcam.camadapter.scenario": [],
+  "nikel.remaining.archive.libcam.camadapter.scenario.shot": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ImpShot.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ShotFactory.fb.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ShotFactory.eng.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ShotFactory.hdr.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ShotFactory.cpp"
+  ],
+  "nikel.remaining.archive.libcam.camadapter.scenario.shot.testshot": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/TestShot/dummy.cpp"
+  ],
+  "nikel.remaining.archive.libcam.camadapter.scenario.shot.normalshot": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/NormalShot/NormalShot.cpp"
+  ],
+  "nikel.remaining.archive.libcam.camadapter.scenario.shot.zsdshot": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ZsdShot/ZsdShot.cpp"
+  ],
+  "nikel.remaining.archive.libcam.camadapter.scenario.shot.zsdvendorshot": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ZsdVendorShot/ZsdVendorShot.cpp"
+  ],
+  "nikel.remaining.archive.libcam.camadapter.scenario.shot.vendorshot": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/VendorShot/VendorShot.cpp"
+  ],
+  "nikel.remaining.archive.libcam.camadapter.scenario.shot.continuousshot": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ContinuousShot/ContinuousShot.cpp"
+  ],
+  "nikel.remaining.archive.libcam.camadapter.scenario.shot.facebeautyshot": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/FBShot/FaceBeautySDKHal.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/FBShot/Facebeauty.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/FBShot/control.cpp"
+  ],
+  "nikel.remaining.archive.libcam.camadapter.scenario.shot.hdrshot": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/HDRShot/HDRShot.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/HDRShot/VHDRShot.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/HDRShot/utils/WorkerThread.cpp"
+  ],
+  "nikel.remaining.archive.libcam.camadapter.scenario.shot.engshot": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/EngShot/EngShot.cpp"
+  ],
+  "nikel.remaining.archive.libcam.camadapter.scenario.shot.stereoshot": [],
+  "nikel.remaining.archive.libcam.camadapter.scenario.shot.vssshot": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/VssShot/VssShot.cpp"
+  ],
+  "nikel.remaining.archive.libcam.camadapter.utils.exifjpeg": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/utils/ExifJpeg/ExifJpegUtils.cpp"
+  ],
+  "nikel.remaining.archive.libcam.camadapter.state": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/State/StateBase.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/State/StateIdle.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/State/StatePreview.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/State/StateRecording.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/State/StatePreCapture.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/State/StateNormalCapture.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/State/StateZSLCapture.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/State/StateVideoSnapshot.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/State/StateManager.cpp"
+  ],
+  "nikel.remaining.archive.libsched": [
+    "remaining/src/alps/vendor/mediatek/proprietary/external/libsched/libsched.c"
+  ],
+  "nikel.remaining.archive.libcam.client.camclient.generic": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/CamClient.cpp"
+  ],
+  "nikel.remaining.archive.libcam.extimgproc": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/common/ExtImgProc/ExtImgProcImp.cpp"
+  ],
+  "nikel.remaining.archive.libcam.client.camclient.previewfeature": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewFeature/PreviewFeature.Thread.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewFeature/PreviewFeatureBase.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewFeature/PreviewFeatureBufMgr.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewFeature/PreviewFeatureClient.BufOps.cpp"
+  ],
+  "nikel.remaining.archive.libcam.client.camclient.featurebase.companorama": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewFeature/Panorama/PanoramaClient.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewFeature/Panorama/PanoramaClient.Scenario.cpp"
+  ],
+  "nikel.remaining.archive.libcam.client.camclient.previewcallback": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewCallback/PreviewClient.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewCallback/PreviewClient.dump.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewCallback/PreviewClient.BufOps.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewCallback/PreviewClient.Thread.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/PreviewCallback/ImgBufManager.cpp"
+  ],
+  "nikel.remaining.archive.libcam.client.displayclient": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/DisplayClient/DisplayClient.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/DisplayClient/DisplayClient.dump.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/DisplayClient/DisplayClient.BufOps.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/DisplayClient/DisplayClient.Stream.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/DisplayClient/DisplayThread.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/DisplayClient/StreamImgBuf.cpp"
+  ],
+  "nikel.remaining.archive.libcam.client.camclient.record.common": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/Record/RecBufManager.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/Record/RecordClient.BufOps.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/Record/RecordClient.Thread.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/Record/RecordClient.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/client/CamClient/Record/RecordClient.dump.cpp"
+  ],
+  "nikel.remaining.archive.libcam.client.camclient.record.platform": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/Record/RecordClient.Platform.cpp"
+  ],
+  "nikel.remaining.archive.libcam.client.camclient.fd": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/FD/FDBufMgr.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/FD/FDClient.BufOps.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/FD/FDClient.Scenario.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/FD/FDClient.Thread.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/FD/FDClient.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/FD/FDClient.CBThread.cpp"
+  ],
+  "nikel.remaining.archive.libcam.client.camclient.asd": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/FD/Asd/AsdClient.cpp"
+  ],
+  "nikel.remaining.archive.libcam.client.camclient.ot": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/OT/OTBufMgr.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/OT/OTClient.BufOps.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/OT/OTClient.Scenario.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/OT/OTClient.Thread.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/client/CamClient/OT/OTClient.cpp"
+  ],
+  "nikel.remaining.archive.libcam.iopipe.postproc": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/PostProc/NormalStream.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/PostProc/HalPipeWrapper.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/PostProc/HalPipeEnqueNode.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/PostProc/HalPipeDequeNode.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/PostProc/FeatureStream.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/PostProc/DpeUtility.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/PostProc/DpeStream.Thread.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/PostProc/DpeStream.cpp"
+  ],
+  "nikel.remaining.archive.libcam.iopipe.camio": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/CamIO/NormalPipe.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/CamIO/StatisticPipe.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/CamIO/CamsvStatisticPipe.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/CamIO/FakeSensor.cpp"
+  ],
+  "nikel.remaining.archive.libcam.iopipe.simager": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/SImager/ImageTransform/IImageTransformBridge.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/SImager/ImageTransform/ImageTransform.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/SImager/JpegCodec/IJpegCodecBridge.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/SImager/JpegCodec/JpegCodec.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/SImager/SImager.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/iopipe/SImager/ISImagerBridge.cpp"
+  ],
+  "nikel.remaining.archive.libcam1_utils": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/common/camutils/ImgBufQueue.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/v1/common/camutils/CamFormatTransform.cpp"
+  ],
+  "nikel.remaining.archive.libcam.utils.platform": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/common/camutils/platform/CamFormat.cpp"
+  ],
+  "nikel.remaining.archive.libcam3_pipeline.fdNode": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/FDNode/FDNodeImp.cpp"
+  ],
+  "nikel.remaining.archive.libcamdrv_tuning": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/tuning/drv/tuning_drv.cpp"
+  ],
+  "nikel.remaining.archive.libfeature.fdft": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/faceeffect/FaceDetection/FD4.0/fd_hal_base.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/faceeffect/FaceDetection/FD4.0/fdvt_hal.cpp"
+  ],
+  "nikel.remaining.archive.libfeature.gesture": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/faceeffect/Gesture/GS1.0/gs_hal_base.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/faceeffect/Gesture/GS1.0/gs_hal.cpp"
+  ],
+  "nikel.remaining.archive.libfeature.asd": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/faceeffect/ASD/ASD1.0/asd_hal_base.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/faceeffect/ASD/ASD1.0/asd/asd_hal.cpp"
+  ],
+  "nikel.remaining.archive.libfeature.hrd": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/faceeffect/HeartRate/HRD1.0/hr_hal_base.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/faceeffect/HeartRate/HRD1.0/hr_hal.cpp"
+  ],
+  "libcam.camadapter.nikel_candidate": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/BaseCamAdapter.Instance.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/BaseCamAdapter.cpp"
+  ],
+  "libcam.camshot.nikel_candidate": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/CamShotImp.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/SingleShot/ISingleShotBridge.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/SingleShot/SingleShot.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/MultiShot/IMultiShotBridge.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/MultiShot/MultiShot.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/MultiShot/MShotPreviewThread.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/MultiShot/MShotDispatcher.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/CamShotUtils.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/SmartShot/ISmartShotBridge.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/StereoShot/IStereoShotBridge.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/StereoShot/StereoShot.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/buffer/BufferCallbackHandler.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/camshot/buffer/CallbackBufferPool.cpp"
+  ],
+  "libcam.client.nikel_candidate": [],
+  "libcam.iopipe.nikel_candidate": [],
+  "libcam.jni.lomohaljni.nikel_candidate": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/lomo_hal_jni/source/lomo_hal_jni.cpp"
+  ],
+  "libcam.legacypipeline.nikel_candidate": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/LegacyPipelineBuilder.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/PipelineBuilderBase.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/PipelineBuilderPreview.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/PipelineBuilderCapture.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/LegacyPipelinePreview.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/LegacyPipelineCapture.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/ResourceContainer.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/request/RequestControllerImp.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/request/RequestControllerImp.request.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/request/RequestSettingBuilder.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/processor/StreamingProcessor.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/processor/ResultProcessor.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/processor/TimestampProcessor.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/buffer/StreamBufferProviderFactory.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/buffer/StreamBufferProviderImp.provider.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/buffer/PairMetadataImp.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/buffer/BufferPoolImp.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/buffer/VirtualBufferPool.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/buffer/Selector.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/buffer/zsdRequestSelector.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/buffer/NormalCShotSelector.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/LegacyPipelineUtils.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/mfc/LegacyPipelineMFC.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/mfc/PipelineBuilderMFC.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/mfc/buffer/Selector.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/PipelineBuilderFeaturePreview.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/LegacyPipeline/PipelineBuilderFeatureCapture.cpp"
+  ],
+  "libcam.utils.nikel_candidate": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/common/camutils/FrameworkCBThread.cpp"
+  ],
+  "libcam.vhdr.nikel_candidate": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/vhdr/1.0/vhdr_drv.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/vhdr/1.0/vhdr_hal.cpp"
+  ],
+  "libcam3_hwnode.nikel_candidate": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/ScenarioControl.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/DummyNode.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/BaseNode.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/P1Node.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/p2node/P2Node.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/p2node/FrameUtils.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/p2node/proc/P2Procedure.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/p2node/proc/SwnrProcedure.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/p2node/proc/MdpProcedure.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/p2node/proc/PluginProcedure.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/JpegNode.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/RAW16Node.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/P2_utils.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/P2FeatureNode.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/HDRNode.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/MFCNode.cpp"
+  ],
+  "libcam3_hwpipeline.nikel_candidate": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwpipeline/PipelineModelMgr.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwpipeline/PipelineModelFactory.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwpipeline/PipelineModel_Default.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwpipeline/PipelineModel_Hdr.cpp"
+  ],
+  "libcamdrv_isp.nikel_candidate": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/isp/isp_drv.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/isp/uni_drv.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/isp/isp_drv_cam.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/isp/isp_drv_camsv.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/isp/isp_drv_dip.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/isp/isp_drv_dip_phy.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/isp/dpe_drv.cpp"
+  ],
+  "libcamdrv_tuning_mgr.nikel_candidate": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/tuning/mgr/tuning_mgr.cpp"
+  ],
+  "libcamdrv_twin.nikel_candidate": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/twin/dual_cal.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/twin/dual_isp_driver.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/twin/twin_drv.cpp"
+  ],
+  "libeffecthal.cfb.nikel_candidate": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/fb/cfb_effecthal_pp/1.0/CFBcontrol.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/fb/cfb_effecthal_pp/1.0/CFB.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/fb/cfb_effecthal_pp/1.0/FaceBeautyEffectHal.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/fb/cfb_effecthal_pp/1.0/FaceBeautySDKHal.cpp"
+  ],
+  "libfeature.face.nikel_candidate": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/faceeffect/FaceEffectHal.cpp"
+  ],
+  "libhdrproc.nikel_candidate": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/hdr/2.2/HDRProc.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/hdr/2.2/HDRAlgo.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/hdr/2.2/HDRUtils.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/hdr/2.2/hal/hdr_hal_base.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/hdr/2.2/hal/hdr_hal.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/feature/common/hdr/mt6797/Platform.cpp"
+  ],
+  "libimageio.nikel_candidate": [],
+  "libimageio_plat_pipe.nikel_candidate": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/pipe/CamIOPipe/CamIOPipe.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/pipe/CamsvIOPipe/CamsvIOPipe.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/pipe/PostProcPipe/PostProcPipe.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/pipe/StatisticIOPipe/StatisticIOPipe.cpp"
+  ]
+}

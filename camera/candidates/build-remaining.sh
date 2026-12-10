@@ -1,0 +1,7 @@
+#!/bin/bash
+set -e
+export OUT_DIR=out-nikel-exif-candidate
+export NIKEL_BUILD_CAMERA_REMAINING=true
+source build/envsetup.sh
+lunch lineage_nikel-userdebug
+make -k -j"${NIKEL_BUILD_JOBS:-4}" libcam.camadapter.nikel_candidate libcam.camadapter.nikel_candidate_32 libcam.camshot.nikel_candidate libcam.camshot.nikel_candidate_32 libcam.client.nikel_candidate libcam.client.nikel_candidate_32 libcam.iopipe.nikel_candidate libcam.iopipe.nikel_candidate_32 libcam.jni.lomohaljni.nikel_candidate libcam.jni.lomohaljni.nikel_candidate_32 libcam.legacypipeline.nikel_candidate libcam.legacypipeline.nikel_candidate_32 libcam.utils.nikel_candidate libcam.utils.nikel_candidate_32 libcam.vhdr.nikel_candidate libcam.vhdr.nikel_candidate_32 libcam3_hwnode.nikel_candidate libcam3_hwnode.nikel_candidate_32 libcam3_hwpipeline.nikel_candidate libcam3_hwpipeline.nikel_candidate_32 libcamdrv_isp.nikel_candidate libcamdrv_isp.nikel_candidate_32 libcamdrv_tuning_mgr.nikel_candidate libcamdrv_tuning_mgr.nikel_candidate_32 libcamdrv_twin.nikel_candidate libcamdrv_twin.nikel_candidate_32 libeffecthal.cfb.nikel_candidate libeffecthal.cfb.nikel_candidate_32 libfeature.face.nikel_candidate libfeature.face.nikel_candidate_32 libhdrproc.nikel_candidate libhdrproc.nikel_candidate_32 libimageio.nikel_candidate libimageio.nikel_candidate_32 libimageio_plat_pipe.nikel_candidate libimageio_plat_pipe.nikel_candidate_32

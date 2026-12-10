@@ -3,8 +3,8 @@
   "libraries": [
     {
       "module": "libcam.camadapter",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "remaining_build_prepared",
+      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
       "recipes": [
         {
           "module": "libcam.camadapter",
@@ -16,12 +16,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libcam.camshot",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "remaining_build_prepared",
+      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
       "recipes": [
         {
           "module": "libcam.camshot",
@@ -33,12 +33,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libcam.client",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "remaining_build_prepared",
+      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
       "recipes": [
         {
           "module": "libcam.client",
@@ -48,7 +48,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libcam.device1",
@@ -437,8 +437,8 @@
     },
     {
       "module": "libcam.iopipe",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "remaining_build_prepared",
+      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
       "recipes": [
         {
           "module": "libcam.iopipe",
@@ -448,12 +448,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libcam.jni.lomohaljni",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "remaining_build_prepared",
+      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
       "recipes": [
         {
           "module": "libcam.jni.lomohaljni",
@@ -465,12 +465,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libcam.legacypipeline",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "remaining_build_prepared",
+      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
       "recipes": [
         {
           "module": "libcam.legacypipeline",
@@ -508,7 +508,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libcam.metadata",
@@ -549,8 +549,8 @@
     },
     {
       "module": "libcam.paramsmgr",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "remaining_held_dependency_review",
+      "note": "Protected generated custgen.config.ftbl.h feature tables; no ALPS B6 table generation",
       "recipes": [
         {
           "module": "libcam.paramsmgr",
@@ -562,12 +562,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "protected_dependency_or_source_recipe_review"
     },
     {
       "module": "libcam.utils",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "remaining_build_prepared",
+      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
       "recipes": [
         {
           "module": "libcam.utils",
@@ -579,7 +579,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libcam.utils.cpuctrl",
@@ -635,8 +635,8 @@
     },
     {
       "module": "libcam.vhdr",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "remaining_build_prepared",
+      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
       "recipes": [
         {
           "module": "libcam.vhdr",
@@ -649,7 +649,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libcam1_utils",
@@ -731,8 +731,8 @@
     },
     {
       "module": "libcam3_hwnode",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "remaining_build_prepared",
+      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
       "recipes": [
         {
           "module": "libcam3_hwnode",
@@ -770,12 +770,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libcam3_hwpipeline",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "remaining_build_prepared",
+      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
       "recipes": [
         {
           "module": "libcam3_hwpipeline",
@@ -790,7 +790,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libcam3_pipeline",
@@ -1010,8 +1010,8 @@
     },
     {
       "module": "libcamdrv_isp",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "remaining_build_prepared",
+      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
       "recipes": [
         {
           "module": "libcamdrv_isp",
@@ -1029,12 +1029,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libcamdrv_tuning_mgr",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "remaining_build_prepared",
+      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
       "recipes": [
         {
           "module": "libcamdrv_tuning_mgr",
@@ -1046,12 +1046,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libcamdrv_twin",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "remaining_build_prepared",
+      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
       "recipes": [
         {
           "module": "libcamdrv_twin",
@@ -1065,7 +1065,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libeffecthal.base",
@@ -1102,8 +1102,8 @@
     },
     {
       "module": "libeffecthal.cfb",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "remaining_build_prepared",
+      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
       "recipes": [
         {
           "module": "libeffecthal.cfb",
@@ -1118,7 +1118,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libeffecthal.jpg",
@@ -1140,8 +1140,8 @@
     },
     {
       "module": "libfeature.face",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "remaining_build_prepared",
+      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
       "recipes": [
         {
           "module": "libfeature.face",
@@ -1153,7 +1153,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libfeature_cfb",
@@ -1228,8 +1228,8 @@
     },
     {
       "module": "libhdrproc",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "remaining_build_prepared",
+      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
       "recipes": [
         {
           "module": "libhdrproc",
@@ -1259,12 +1259,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libimageio",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "remaining_build_prepared",
+      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
       "recipes": [
         {
           "module": "libimageio",
@@ -1276,12 +1276,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libimageio_plat_drv",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "remaining_held_dependency_review",
+      "note": "Missing source /home/ma3axata/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/LOCAL_SRC_FILES; Missing source /home/ma3axata/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/drv/+=",
       "recipes": [
         {
           "module": "libimageio_plat_drv",
@@ -1294,12 +1294,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "protected_dependency_or_source_recipe_review"
     },
     {
       "module": "libimageio_plat_pipe",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "remaining_build_prepared",
+      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
       "recipes": [
         {
           "module": "libimageio_plat_pipe",
@@ -1314,12 +1314,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "build_and_stock_abi_review"
     },
     {
       "module": "libmtkcam.featurepipe.streaming",
-      "status": "not_attempted",
-      "note": "Recipe existence is not a verified build; conditional platform/source selection needs resolution.",
+      "status": "remaining_held_dependency_review",
+      "note": "Protected camera customization archive: retain stock tuning/metadata",
       "recipes": [
         {
           "module": "libmtkcam.featurepipe.streaming",
@@ -1348,7 +1348,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "source_recipe_and_dependency_closure"
+      "next_phase": "protected_dependency_or_source_recipe_review"
     },
     {
       "module": "libmtkcamera_client",
