@@ -1,0 +1,16 @@
+diff --git a/camera2/portability/src/com/android/ex/camera2/portability/AndroidCamera2Settings.java b/camera2/portability/src/com/android/ex/camera2/portability/AndroidCamera2Settings.java
+index cf17072..2aa5341 100644
+--- a/camera2/portability/src/com/android/ex/camera2/portability/AndroidCamera2Settings.java
++++ b/camera2/portability/src/com/android/ex/camera2/portability/AndroidCamera2Settings.java
+@@ -476,6 +476,11 @@ public class AndroidCamera2Settings extends CameraSettings {
+             }
+         }
+         mRequestSettings.set(CONTROL_SCENE_MODE, mode);
++        // Camera2 only applies CONTROL_SCENE_MODE when scene control is enabled.
++        // Restore AUTO when the scene is disabled or cannot be represented.
++        mRequestSettings.set(CONTROL_MODE,
++                mode == null || mode == CONTROL_SCENE_MODE_DISABLED
++                        ? CONTROL_MODE_AUTO : CONTROL_MODE_USE_SCENE_MODE);
+     }
+ 
+     private void updateRequestWhiteBalance() {
