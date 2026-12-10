@@ -23,7 +23,7 @@ for abi,bits in [('lib',32),('lib64',64)]:
  p=root/'out-nikel-exif-candidate/target/product/nikel/system'/abi/'libcam.camadapter.nikel_candidate.so';c=load(p)
  stock=load(root/'vendor/xiaomi/nikel/proprietary'/abi/'libcam.camadapter.so')
  assert c['elfclass']==bits and c['soname']=='libcam.camadapter.nikel_candidate.so'
- assert {'HDR_Function','PhotoSolid_Function','createInstance_MorphoHdrShot','createInstance_MorphoHhtShot'}<=c['defined']
+ assert {'HDR_Function','PhotoSolid_Function','createInstance_MorphoHdrShot','createInstance_MorphoHhtShot','_Z18isMorphoHHTEnabledji','g_hht_num','g_hht_luma','g_hht_anti_shake'}<=c['defined']
  assert {'libmorpho_easy_hdr.so','libmorpho_image_stab4.so'}<=set(c['needed'])
  assert 'libcam.camadapter.so' not in c['needed']
  classes=[]
@@ -46,7 +46,7 @@ for abi,bits in [('lib',32),('lib64',64)]:
   d=load(dep);defs|=d['defined'];q.extend(d['needed'])
  unresolved=sorted(c['undefined']-defs)
  assert 'libcam.camadapter.so' not in seen, 'Stock camadapter would mask unresolved class methods'
- rows.append({'abi':abi,'sha256':c['sha256'],'elfclass':bits,'soname':c['soname'],'needed':c['needed'],'classes':classes,'algorithm_imports':sorted(n for n in c['undefined'] if n.startswith('morpho_')),'missing_dependencies':missing,'unresolved_imports':unresolved,'linked':True,'runtime_tested':False,'production_routing_enabled':False})
+ rows.append({'abi':abi,'sha256':c['sha256'],'elfclass':bits,'soname':c['soname'],'needed':c['needed'],'classes':classes,'algorithm_imports':sorted(n for n in c['undefined'] if n.startswith('morpho_')),'missing_dependencies':missing,'unresolved_imports':unresolved,'linked':True,'runtime_tested':False,'candidate_factory_routing_enabled':True,'production_packages_changed':False})
  dest=out/'artifacts'/abi/p.name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,dest)
  print(abi,'missing dependencies',missing,'unresolved',unresolved,'all stock Morpho direct methods defined')
 (out/'shot-abi-results.json').write_text(json.dumps(rows,indent=2)+'\n')

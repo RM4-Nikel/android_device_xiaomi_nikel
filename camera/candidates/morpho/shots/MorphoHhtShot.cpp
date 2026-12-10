@@ -1027,12 +1027,12 @@ onCmd_capture()
         //
     }
     //
-#warning "TODO: set yuv & jpeg format / size / buffer in createStreams()"
+// Main NV21 and thumbnail YUY2 streams are prepared by createStreams.
     if ( ! createStreams(YuvBufferCount) ) {
         MY_LOGE("createStreams failed");
         return MFALSE;
     }
-#warning "TODO: create jpeg buffer here"
+// Allocate the JPEG destination before submitting RAW frames.
     mpJpegPool = new BufferPoolImp(mpInfo_Jpeg);
     if (mpJpegPool->allocateBuffer(LOG_TAG, mpInfo_Jpeg->getMaxBufNum(),
         mpInfo_Jpeg->getMinInitBufNum()) != OK) return false;
