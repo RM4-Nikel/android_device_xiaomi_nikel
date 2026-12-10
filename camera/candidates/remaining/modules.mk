@@ -17,6 +17,7 @@ LOCAL_C_INCLUDES := $(LOCAL_PATH)/remaining/compat/camadapter $(LOCAL_PATH)/sdk/
 LOCAL_WHOLE_STATIC_LIBRARIES := 
 LOCAL_STATIC_LIBRARIES := 
 LOCAL_MODULE_TAGS := optional
+LOCAL_CFLAGS += -DNIKEL_CAMERA_MORPHO_ROUTING=$(if $(filter true,$(NIKEL_BUILD_CAMERA_MORPHO_SHOTS)),1,0)
 include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
@@ -85,6 +86,7 @@ LOCAL_C_INCLUDES := $(LOCAL_PATH)/remaining/compat/camadapter $(LOCAL_PATH)/sdk/
 LOCAL_WHOLE_STATIC_LIBRARIES := nikel.remaining.archive.libcam.camadapter.scenario.shot.testshot nikel.remaining.archive.libcam.camadapter.scenario.shot.normalshot nikel.remaining.archive.libcam.camadapter.scenario.shot.zsdshot nikel.remaining.archive.libcam.camadapter.scenario.shot.zsdvendorshot nikel.remaining.archive.libcam.camadapter.scenario.shot.vendorshot nikel.remaining.archive.libcam.camadapter.scenario.shot.continuousshot nikel.remaining.archive.libcam.camadapter.scenario.shot.facebeautyshot nikel.remaining.archive.libcam.camadapter.scenario.shot.hdrshot nikel.remaining.archive.libcam.camadapter.scenario.shot.engshot nikel.remaining.archive.libcam.camadapter.scenario.shot.stereoshot nikel.remaining.archive.libcam.camadapter.scenario.shot.vssshot
 LOCAL_STATIC_LIBRARIES := 
 LOCAL_MODULE_TAGS := optional
+LOCAL_CFLAGS += -DNIKEL_CAMERA_MORPHO_ROUTING=$(if $(filter true,$(NIKEL_BUILD_CAMERA_MORPHO_SHOTS)),1,0)
 include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)

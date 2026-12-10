@@ -1,3 +1,4 @@
+#include <MorphoRouting.h>
 /* Copyright Statement:
  *
  * This software/firmware and related documentation ("MediaTek Software") are
@@ -113,6 +114,19 @@ createShotInstance(
 /******************************************************************************
 *
 *******************************************************************************/
+#if NIKEL_CAMERA_MORPHO_ROUTING
+int isMorphoHHTEnabled(unsigned openId, int antiMotion) {
+    char value[PROPERTY_VALUE_MAX]={};
+    property_get("persist.camera.hht.disable",value,"0");
+    if (atoi(value)>0) return 0;
+    NS3Av3::IHal3A* hal=NS3Av3::IHal3A::createInstance(NS3Av3::IHal3A::E_Camera_3,openId,LOG_TAG);
+    if (!hal) return 3; // Observed stock fallback.
+    int result=hal->isMorphoHHTEnabled(antiMotion);
+    hal->destroyInstance(LOG_TAG);
+    return result;
+}
+#endif
+
 void
 CamAdapter::
 updateShotMode()
@@ -136,7 +150,20 @@ updateShotMode()
             {
                 s8ShotMode = "ZSD";
                 u4ShotMode = NSCam::eShotMode_ZsdShot;
-                //u4ShotMode = NSCam::eShotMode_ZsdVendorShot;
+#if NIKEL_CAMERA_MORPHO_ROUTING
+                const bool stereo = !strcmp(getParamsManager()->getStr(MtkCameraParameters::KEY_STEREO_REFOCUS_MODE),MtkCameraParameters::ON) ||
+                                    !strcmp(getParamsManager()->getStr(MtkCameraParameters::KEY_STEREO_VSDOF_MODE),MtkCameraParameters::ON);
+                const bool night = !strcmp(getParamsManager()->getStr("night-shot"),MtkCameraParameters::ON);
+                const bool anti = !strcmp(getParamsManager()->getStr("night-anti-motion"),MtkCameraParameters::ON);
+                if (!stereo && (night || anti)) {
+                    const int packet=isMorphoHHTEnabled(getOpenId(),anti);
+                    if (packet>0) {
+                        g_hht_num=packet&255; g_hht_luma=(unsigned(packet)>>8)&255;
+                        g_hht_anti_shake=anti; u4ShotMode=nikel_morpho::kHhtShotMode;
+                        s8ShotMode="ZSD HHT";
+                    }
+                }
+#endif
             }
         }
         if (msAppMode == MtkCameraParameters::APP_MODE_NAME_MTK_ENG)
@@ -360,6 +387,7 @@ takePicture(int captureOptions)
     }
     //
     updateShotMode();
+#if !NIKEL_CAMERA_MORPHO_ROUTING
     // The stock option is consumed by Morpho HDR, absent from this ALPS tree.
     // The stock default selects Morpho even when the option is zero.
     // Reject before changing capture state instead of substituting MTK HDR.
@@ -370,6 +398,7 @@ takePicture(int captureOptions)
         return INVALID_OPERATION;
     }
     //
+#endif
     // State:Recording->VideoSnapShot
     if(mpStateManager->isState(IState::eState_Recording))
     {

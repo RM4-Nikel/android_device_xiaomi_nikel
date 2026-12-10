@@ -1,3 +1,4 @@
+#include <MorphoRouting.h>
 /* Copyright Statement:
  *
  * This software/firmware and related documentation ("MediaTek Software") are
@@ -241,6 +242,12 @@ createInstance_VssShot(
  *      true indicates success; false indicates failure.
  *
  ******************************************************************************/
+#if NIKEL_CAMERA_MORPHO_ROUTING
+int g_hht_num = 0, g_hht_luma = 0, g_hht_anti_shake = 0;
+extern "C" sp<IShot> createInstance_MorphoHdrShot(char const*const, uint32_t const, int32_t const, int);
+extern "C" sp<IShot> createInstance_MorphoHhtShot(char const*const, uint32_t const, int32_t const, int, int, int);
+#endif
+
 // Recovered from stock: <= 0 selects Morpho; > 0 selects MTK HDR.
 bool isMorphoHdrEnabled()
 {
@@ -258,6 +265,7 @@ createShotInstance(
     int const           captureOptions
 )
 {
+#if !NIKEL_CAMERA_MORPHO_ROUTING
     if ((u4ShotMode == eShotMode_HdrShot || u4ShotMode == eShotMode_ZsdHdrShot) &&
         isMorphoHdrEnabled())
     {
@@ -265,13 +273,20 @@ createShotInstance(
         return false;
     }
 
+#endif
+
     // if refocus mode or vsdof mode is on, using stereo shot.
         MBOOL const isStereoShot = (::strcmp(pParamsMgr->getStr(MtkCameraParameters::KEY_STEREO_REFOCUS_MODE), MtkCameraParameters::ON) == 0)||
                                    (::strcmp(pParamsMgr->getStr(MtkCameraParameters::KEY_STEREO_VSDOF_MODE), MtkCameraParameters::ON) == 0) ? MTRUE : MFALSE;
 
     if  ( rpShot != 0 )
     {
-        if  ( rpShot->getShotMode() == u4ShotMode )
+        if  ( rpShot->getShotMode() == u4ShotMode
+#if NIKEL_CAMERA_MORPHO_ROUTING
+              && u4ShotMode != eShotMode_HdrShot && u4ShotMode != eShotMode_ZsdHdrShot
+              && u4ShotMode != nikel_morpho::kHhtShotMode
+#endif
+            )
         {
             MY_LOGI("No change ShotMode: <%#x>", u4ShotMode);
             return  true;
@@ -332,8 +347,19 @@ createShotInstance(
     //  High-dynamic-range Shot
     case eShotMode_ZsdHdrShot:
     case eShotMode_HdrShot:
-        rpShot = createHdrShotInstance(u4ShotMode, i4OpenId, pParamsMgr);
+#if NIKEL_CAMERA_MORPHO_ROUTING
+        if (isMorphoHdrEnabled())
+            rpShot = createInstance_MorphoHdrShot("MorphoHdrShot",u4ShotMode,i4OpenId,captureOptions);
+        else
+#endif
+            rpShot = createHdrShotInstance(u4ShotMode,i4OpenId,pParamsMgr);
         break;
+#if NIKEL_CAMERA_MORPHO_ROUTING
+    case nikel_morpho::kHhtShotMode:
+        rpShot = createInstance_MorphoHhtShot("MorphoHhtShot",u4ShotMode,i4OpenId,
+                                            g_hht_num,g_hht_luma,g_hht_anti_shake);
+        break;
+#endif
     //
     //  Zero-shutter-delay Shot
     case eShotMode_ZsdShot:
