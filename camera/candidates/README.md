@@ -89,3 +89,13 @@ stock reads remain. ARM64 hidden EIS/VFB methods and calibration/algorithm layou
 need review before runtime use. No production replacement is selected. There are
 27 unattempted inventory module names. See the
 [fifth-group report](../../validation/2026-12-10-camera-batch5.md).
+
+## Sixth group
+
+`build-batch6.sh` builds libcam3_utils, libcam3_app and libcam3_pipeline for
+ARM32/ARM64. Required imports/dependencies resolve. The stock pipeline callback
+interface is restored in batch6-local headers; compared critical tables match
+exactly. Utils/app exports match stock; pipeline differs only in 28 unused stock
+logging objects per ABI. Hidden methods, buffer/fence lifetimes and runtime still
+require review. 24 inventory module names remain unattempted. See the
+[sixth-group report](../../validation/2026-12-10-camera-batch6.md).

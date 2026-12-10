@@ -695,8 +695,8 @@
     },
     {
       "module": "libcam3_app",
-      "status": "batch_6_preparation",
-      "note": "Separate middleware/common/v3 candidates; stock dependencies retained, no runtime selection.",
+      "status": "built_both_abi_pending_hidden_method_and_buffer_review",
+      "note": "Exact stock export sets, named table slots and sizes match; required imports/dependencies resolve. Hidden ARM64 destructors and camera3/Gralloc buffer return behavior require review.",
       "recipes": [
         {
           "module": "libcam3_app",
@@ -727,7 +727,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "hidden_method_structure_fence_and_runtime_review"
     },
     {
       "module": "libcam3_hwnode",
@@ -794,8 +794,8 @@
     },
     {
       "module": "libcam3_pipeline",
-      "status": "batch_6_preparation",
-      "note": "Separate middleware/common/v3 candidates; stock dependencies retained, no runtime selection.",
+      "status": "built_both_abi_pending_hidden_method_and_buffer_review",
+      "note": "Stock callback ABI restored in batch6-local headers; critical callback tables now match exactly. All stock function exports retained; 28 unused stock logging objects absent per ABI. Remaining hidden methods and graph/flush/fence behavior require review.",
       "recipes": [
         {
           "module": "libcam3_pipeline",
@@ -830,12 +830,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "hidden_method_structure_fence_and_runtime_review"
     },
     {
       "module": "libcam3_utils",
-      "status": "batch_6_preparation",
-      "note": "Separate middleware/common/v3 candidates; stock dependencies retained, no runtime selection.",
+      "status": "built_both_abi_pending_hidden_method_and_buffer_review",
+      "note": "Exact stock export sets and named table slots/sizes match; required imports/dependencies resolve. Hidden ARM32/ARM64 signatures and stream buffer/fence lifecycle remain unverified.",
       "recipes": [
         {
           "module": "libcam3_utils",
@@ -868,7 +868,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "hidden_method_structure_fence_and_runtime_review"
     },
     {
       "module": "libcam_hwutils",
