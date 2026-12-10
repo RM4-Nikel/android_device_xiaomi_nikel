@@ -1155,6 +1155,12 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "phone_trial": {
+        "date": "2026-12-10",
+        "pair": 4,
+        "state": "installed_both_abi_boot_verified_manual_camera_check_pending",
+        "report": "validation/2026-12-10-camera-pair4.md"
       }
     },
     {
@@ -1421,6 +1427,12 @@
           "lib": "pending_runtime_and_private_contract_review",
           "lib64": "pending_runtime_and_private_contract_review"
         }
+      },
+      "phone_trial": {
+        "date": "2026-12-10",
+        "pair": 4,
+        "state": "installed_both_abi_boot_verified_manual_camera_check_pending",
+        "report": "validation/2026-12-10-camera-pair4.md"
       }
     },
     {
