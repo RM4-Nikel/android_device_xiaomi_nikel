@@ -583,5 +583,7 @@
       "abi": "lib64",
       "sha256": "9505d105eb6a8073c30441219931a28b34ff8a01bb5bec31fd9818c5fc71369c"
     }
-  ]
+  ],
+  "preserved_stock_abi_files_hash_checked": 12,
+  "physical_confirmation": "waiting_for_user"
 }
