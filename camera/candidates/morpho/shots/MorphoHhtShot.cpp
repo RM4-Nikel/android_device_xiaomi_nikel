@@ -1111,7 +1111,7 @@ MVOID MorphoHhtShot::onMetaReceived(MUINT32 requestNo, StreamId_T streamId,
                 if (streamId == eSTREAMID_META_HAL_DYNAMIC_P2) set.halResultMetadata=result;
                 else {
                     set.appResultMetadata += result;
-                    app=set.selectorAppMetadata; app+=result;
+                    app=set.selectorAppMetadata; app+=set.appResultMetadata;
                 }
             }
         }
