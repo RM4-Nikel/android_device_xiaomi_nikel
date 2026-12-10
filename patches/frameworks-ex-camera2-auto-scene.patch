@@ -1,0 +1,22 @@
+diff --git a/camera2/portability/src/com/android/ex/camera2/portability/AndroidCamera2Capabilities.java b/camera2/portability/src/com/android/ex/camera2/portability/AndroidCamera2Capabilities.java
+index 9601d03..25c1c6d 100644
+--- a/camera2/portability/src/com/android/ex/camera2/portability/AndroidCamera2Capabilities.java
++++ b/camera2/portability/src/com/android/ex/camera2/portability/AndroidCamera2Capabilities.java
+@@ -105,6 +105,17 @@ public class AndroidCamera2Capabilities extends CameraCapabilities {
+     }
+ 
+     private void buildSceneModes(CameraCharacteristics p) {
++        // AUTO is a control mode, not necessarily an available scene. Expose
++        // the portability AUTO choice when the device advertises that control.
++        int[] controls = p.get(CONTROL_AVAILABLE_MODES);
++        if (controls != null) {
++            for (int control : controls) {
++                if (control == CONTROL_MODE_AUTO) {
++                    mSupportedSceneModes.add(SceneMode.AUTO);
++                    break;
++                }
++            }
++        }
+         int[] scenes = p.get(CONTROL_AVAILABLE_SCENE_MODES);
+         if (scenes != null) {
+             for (int scene : scenes) {
