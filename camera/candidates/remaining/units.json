@@ -340,5 +340,9 @@
     "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/pipe/CamsvIOPipe/CamsvIOPipe.cpp",
     "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/pipe/PostProcPipe/PostProcPipe.cpp",
     "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/drv/src/isp/mt6797/imageio/pipe/StatisticIOPipe/StatisticIOPipe.cpp"
+  ],
+  "nikel.remaining.archive.libcam.camadapter.scenario.shot.mfllshot": [
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/MfllShot/MfllShot.cpp",
+    "remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/MfllShot/MfllShotEng.cpp"
   ]
 }
