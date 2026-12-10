@@ -383,7 +383,7 @@ createPipeline()
                                             LPBConfigParams);
     CHECK_OBJECT(pBuilder);
 
-    mpImageCallback = new ImageCallback(this, 0);
+    mpImageCallback = new MorphoImageCallback(this, 0);
     CHECK_OBJECT(mpImageCallback);
 
     sp<BufferCallbackHandler> pCallbackHandler = new BufferCallbackHandler(getOpenId());
@@ -572,7 +572,7 @@ constructCapturePipeline()
     CHECK_OBJECT(pResultProcessor);
 
     // metadata
-    mpMetadataListener = new MetadataListener(this);
+    mpMetadataListener = new MorphoMetadataListener(this);
     pResultProcessor->registerListener( 0, 1000, true, mpMetadataListener);
 
     return MTRUE;

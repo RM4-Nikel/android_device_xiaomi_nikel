@@ -1,9 +1,9 @@
 #pragma once
-#include "ZsdVendorShot.h"
+#include "Callbacks.h"
 namespace android { namespace NSShot {
 class MorphoHhtShot
     : public ImpShot
-    , public CallbackListener
+    , public MorphoCallbackListener
 {
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 //  Interfaces.
@@ -228,9 +228,9 @@ protected:
     MUINT32                                             mu4Bitdepth;
     //
     sp<NSCam::v1::NSLegacyPipeline::ILegacyPipeline>    mpPipeline;
-    sp<ImageCallback>                                   mpImageCallback;
+    sp<MorphoImageCallback>                                   mpImageCallback;
     sp<BufferCallbackHandler>                           mpCallbackHandler;
-    sp<MetadataListener>                                mpMetadataListener;
+    sp<MorphoMetadataListener>                                mpMetadataListener;
     //
     sp<IImageStreamInfo>                                mpInfo_FullRaw;
     sp<IImageStreamInfo>                                mpInfo_ResizedRaw;
@@ -254,9 +254,18 @@ protected:
     std::vector< std::future<MERROR> >                  mvFutures;
 
 private:    //// debug
+    friend struct MorphoHhtShotLayoutChecks;
     MUINT32                                             mDumpFlag;
     MINT32 mFrameCount; MINT32 mTuningLevel; MINT32 mProfile; MINT32 mSettingType;
 
 };
 static_assert(sizeof(MorphoHhtShot) == (sizeof(void*)==4 ? 384 : 784), "Stock MorphoHhtShot object size");
+struct MorphoHhtShotLayoutChecks {
+static_assert(__builtin_offsetof(MorphoHhtShot,mDumpFlag) == (sizeof(void*)==4 ? 356 : 744), "Stock mDumpFlag offset");
+static_assert(__builtin_offsetof(MorphoHhtShot,mFrameCount) == (sizeof(void*)==4 ? 360 : 748), "Stock mFrameCount offset");
+static_assert(__builtin_offsetof(MorphoHhtShot,mTuningLevel) == (sizeof(void*)==4 ? 364 : 752), "Stock mTuningLevel offset");
+static_assert(__builtin_offsetof(MorphoHhtShot,mProfile) == (sizeof(void*)==4 ? 368 : 756), "Stock mProfile offset");
+static_assert(__builtin_offsetof(MorphoHhtShot,mSettingType) == (sizeof(void*)==4 ? 372 : 760), "Stock mSettingType offset");
+};
+
 }}

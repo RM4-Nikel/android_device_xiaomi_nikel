@@ -1,9 +1,9 @@
 #pragma once
-#include "ZsdVendorShot.h"
+#include "Callbacks.h"
 namespace android { namespace NSShot {
 class MorphoHdrShot
     : public ImpShot
-    , public CallbackListener
+    , public MorphoCallbackListener
 {
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 //  Interfaces.
@@ -228,9 +228,9 @@ protected:
     MUINT32                                             mu4Bitdepth;
     //
     sp<NSCam::v1::NSLegacyPipeline::ILegacyPipeline>    mpPipeline;
-    sp<ImageCallback>                                   mpImageCallback;
+    sp<MorphoImageCallback>                                   mpImageCallback;
     sp<BufferCallbackHandler>                           mpCallbackHandler;
-    sp<MetadataListener>                                mpMetadataListener;
+    sp<MorphoMetadataListener>                                mpMetadataListener;
     //
     sp<IImageStreamInfo>                                mpInfo_FullRaw;
     sp<IImageStreamInfo>                                mpInfo_ResizedRaw;
@@ -254,9 +254,19 @@ protected:
     std::vector< std::future<MERROR> >                  mvFutures;
 
 private:    //// debug
+    friend struct MorphoHdrShotLayoutChecks;
     MUINT32                                             mDumpFlag;
     MINT32 mFrameCount; MINT32 mCaptureOptions; MINT32 mLowEV; MINT32 mHighEV; MINT32 mExposureEV[3];
 
 };
 static_assert(sizeof(MorphoHdrShot) == (sizeof(void*)==4 ? 396 : 792), "Stock MorphoHdrShot object size");
+struct MorphoHdrShotLayoutChecks {
+static_assert(__builtin_offsetof(MorphoHdrShot,mDumpFlag) == (sizeof(void*)==4 ? 356 : 744), "Stock mDumpFlag offset");
+static_assert(__builtin_offsetof(MorphoHdrShot,mFrameCount) == (sizeof(void*)==4 ? 360 : 748), "Stock mFrameCount offset");
+static_assert(__builtin_offsetof(MorphoHdrShot,mCaptureOptions) == (sizeof(void*)==4 ? 364 : 752), "Stock mCaptureOptions offset");
+static_assert(__builtin_offsetof(MorphoHdrShot,mLowEV) == (sizeof(void*)==4 ? 368 : 756), "Stock mLowEV offset");
+static_assert(__builtin_offsetof(MorphoHdrShot,mHighEV) == (sizeof(void*)==4 ? 372 : 760), "Stock mHighEV offset");
+static_assert(__builtin_offsetof(MorphoHdrShot,mExposureEV) == (sizeof(void*)==4 ? 376 : 764), "Stock mExposureEV offset");
+};
+
 }}
