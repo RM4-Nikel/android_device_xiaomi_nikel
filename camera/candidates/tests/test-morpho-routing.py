@@ -79,7 +79,7 @@ a.params->values["night-anti-motion"]="on";a.updateShotMode();assert(a.mShotMode
 props["persist.camera.hht.disable"]="1";a.updateShotMode();assert(a.mShotMode==eShotMode_ZsdShot);props.clear();
 a.params->values["refocus"]="on";a.updateShotMode();assert(a.mShotMode==eShotMode_ZsdShot);a.params->values["refocus"]="off";
 a.params->mode=eShotMode_HdrShot;a.updateShotMode();assert(a.mShotMode==eShotMode_ZsdHdrShot);
-a.params->mode=eShotMode_NormalShot;a.mpStateManager->recording=true;a.updateShotMode();assert(a.mShotMode==eShotMode_VideoSnapShot);a.mpStateManager->recording=false;
+a.params->mode=eShotMode_NormalShot;a.params->values["mi-hdr"]="true";a.updateShotMode();assert(a.mShotMode==eShotMode_ZsdHdrShot);a.params->values["mi-hdr"]="false";a.mpStateManager->recording=true;a.updateShotMode();assert(a.mShotMode==eShotMode_VideoSnapShot);a.mpStateManager->recording=false;
 a.msAppMode="eng";a.updateShotMode();assert(a.mShotMode==eShotMode_EngShot);a.msAppMode="zsd";
 NS3Av3::IHal3A::present=false;assert(isMorphoHHTEnabled(1,0)==3);NS3Av3::IHal3A::present=true;int n=NS3Av3::IHal3A::destroyed;assert(isMorphoHHTEnabled(0,1)==((27<<8)|3));assert(NS3Av3::IHal3A::destroyed==n+1&&NS3Av3::IHal3A::open==0);
 a.params->mode=eShotMode_HdrShot;assert(a.takePicture(23)==OK&&a.mCaptureOptions==23&&a.mShotMode==eShotMode_ZsdHdrShot);a.active=true;assert(a.takePicture(-23)==OK&&a.mCaptureOptions==-23);

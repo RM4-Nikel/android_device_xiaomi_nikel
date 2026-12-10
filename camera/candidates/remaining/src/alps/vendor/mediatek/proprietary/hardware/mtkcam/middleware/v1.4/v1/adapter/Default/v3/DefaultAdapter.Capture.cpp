@@ -141,7 +141,11 @@ updateShotMode()
                 s8ShotMode = "ZSD CShot";
                 u4ShotMode = eShotMode_ContinuousShot;
             }
-            else if (u4ShotMode == eShotMode_HdrShot)
+            else if (u4ShotMode == eShotMode_HdrShot
+#if NIKEL_CAMERA_MORPHO_ROUTING
+                     || !strcmp(getParamsManager()->getStr("mi-hdr"),"true")
+#endif
+                    )
             {
                 s8ShotMode = "ZSD HDR";
                 u4ShotMode = eShotMode_ZsdHdrShot;
