@@ -36,7 +36,8 @@ extern "C" int HDR_Function(int count, uint8_t* first, uint8_t* second,
     if (ok) {
         int status=morpho_EasyHDR_merge(&context,&result,refs,count);
         while (status==1) status=morpho_EasyHDR_process(&context);
-        ok=status==0;
+        ok=status==0 && result.width==width && result.height==height &&
+            result.dat.semi_planar.y==bytes && result.dat.semi_planar.uv==bytes+y;
         if (ok) {
             // Stock queries this diagnostic status but copies even if nonzero.
             (void)morpho_EasyHDR_getMergeStatus(&context);

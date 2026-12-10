@@ -60,15 +60,18 @@ extern "C" int PhotoSolid_Function(uint8_t* y0,uint8_t* uv0,
     if (ok) {
         auto* bytes=static_cast<uint8_t*>(output.get());
         result=image(width,height,bytes,bytes+y);
+        morpho_ImageData inputs[3]={};
+        for (int i=0;i<count;++i) inputs[i]=image(width,height,planesY[i],planesUV[i]);
         ok=morpho_ImageStabilizer4_start(&context,&result,count)==0;
+        const bool started=ok;
         for (int i=0;ok && i<count;++i) {
-            morpho_ImageData input=image(width,height,planesY[i],planesUV[i]);
-            ok=morpho_ImageStabilizer4_addImage(&context,&input)==0;
+            ok=morpho_ImageStabilizer4_addImage(&context,&inputs[i])==0;
         }
         if (ok) ok=morpho_ImageStabilizer4_getResult(&context)==0;
         // Stock resets before copying the output.
-        int resetStatus=morpho_ImageStabilizer4_reset(&context);
-        ok=ok && resetStatus==0;
+        int resetStatus=started ? morpho_ImageStabilizer4_reset(&context) : 0;
+        ok=ok && resetStatus==0 && result.width==width && result.height==height &&
+            result.dat.semi_planar.y==bytes && result.dat.semi_planar.uv==bytes+y;
         if (ok) {
             memcpy(y0,result.dat.semi_planar.y,y);
             memcpy(uv0,result.dat.semi_planar.uv,y/2);
