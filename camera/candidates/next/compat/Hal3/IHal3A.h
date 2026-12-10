@@ -106,7 +106,13 @@ public:
             _ext3:
         */
         eID_NOTIFY_VSYNC_DONE       = 4,
-        eID_MSGTYPE_NUM
+        // Stock Nikel callback IDs: OT receiver is 5; HHT scene is 8.
+        // 6/7 remain reserved until their payload contracts are recovered.
+        eID_NOTIFY_NIKEL_OT         = 5,
+        eID_RESERVED_NIKEL_6        = 6,
+        eID_RESERVED_NIKEL_7        = 7,
+        eID_NOTIFY_NIKEL_HHT        = 8,
+        eID_MSGTYPE_NUM             = 9
     };
 };
 

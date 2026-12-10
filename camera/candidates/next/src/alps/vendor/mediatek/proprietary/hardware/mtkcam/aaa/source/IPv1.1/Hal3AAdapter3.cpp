@@ -3245,6 +3245,10 @@ MINT32
 Hal3AAdapter3::
 attachCb(IHal3ACb::ECb_T eId, IHal3ACb* pCb)
 {
+    if (static_cast<unsigned>(eId) >= IHal3ACb::eID_MSGTYPE_NUM || !pCb) {
+        MY_ERR("Invalid 3A callback id=%d receiver=%p", static_cast<int>(eId), pCb);
+        return -22;
+    }
     MY_LOG_IF((mu4LogEn & HAL3AADAPTER3_LOG_PF), "[%s] eId(%d), pCb(%p)", __FUNCTION__, eId, pCb);
     return m_CbSet[eId].addCallback(pCb);
 }
@@ -3253,6 +3257,10 @@ MINT32
 Hal3AAdapter3::
 detachCb(IHal3ACb::ECb_T eId, IHal3ACb* pCb)
 {
+    if (static_cast<unsigned>(eId) >= IHal3ACb::eID_MSGTYPE_NUM || !pCb) {
+        MY_ERR("Invalid 3A callback id=%d receiver=%p", static_cast<int>(eId), pCb);
+        return -22;
+    }
     MY_LOG_IF((mu4LogEn & HAL3AADAPTER3_LOG_PF), "[%s] eId(%d), pCb(%p)", __FUNCTION__, eId, pCb);
     return m_CbSet[eId].removeCallback(pCb);
 }
