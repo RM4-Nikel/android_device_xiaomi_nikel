@@ -3,6 +3,7 @@
 #include <memory>
 #include <unistd.h>
 #include <SImager/ISImager.h>
+#include <common/utils/ImageBufferUtils.h>
 #include "../wrappers.h"
 #include "../buffers.h"
 #include "FrameCopy.h"
@@ -252,7 +253,7 @@ extern "C" sp<IShot> createInstance_MorphoHdrShot(const char* name, uint32_t mod
     return new IShot(impl);
 }
 
-// Provisional ALPS pipeline substrate; capture/callback integration remains absent.
+// ALPS pipeline substrate with recovered stock Morpho entry and result processing.
 MBOOL
 MorphoHdrShot::
 createStreams( MINT32 aBufferCount )
@@ -287,7 +288,7 @@ createStreams( MINT32 aBufferCount )
                     usage, format, size, transform
                     );
         if( pStreamInfo == nullptr ) {
-            return BAD_VALUE;
+            return MFALSE;
         }
         //
         mpInfo_YuvPostview = pStreamInfo;
@@ -309,7 +310,7 @@ createStreams( MINT32 aBufferCount )
                     usage, format, size, transform
                     );
         if( pStreamInfo == nullptr ) {
-            return BAD_VALUE;
+            return MFALSE;
         }
         //
         mpInfo_Yuv = pStreamInfo;
@@ -330,7 +331,7 @@ createStreams( MINT32 aBufferCount )
                     usage, format, size, transform
                     );
         if( pStreamInfo == nullptr ) {
-            return BAD_VALUE;
+            return MFALSE;
         }
         //
         mpInfo_YuvThumbnail = pStreamInfo;
@@ -351,7 +352,7 @@ createStreams( MINT32 aBufferCount )
                     usage, format, size, transform
                     );
         if( pStreamInfo == nullptr ) {
-            return BAD_VALUE;
+            return MFALSE;
         }
         //
         mpInfo_Jpeg = pStreamInfo;
@@ -802,20 +803,22 @@ updateCaptureParams(
     Vector<CaptureParam_T>& vHdrCaptureParams
 )
 {
+    if (shotCount < 1 || shotCount > 3) return BAD_VALUE;
     IHal3A *hal3A = IHal3A::createInstance(
                     IHal3A::E_Camera_3, getOpenId(), LOG_TAG);
     //
-    if (!hal3A || shotCount < 1 || shotCount > 3) return BAD_VALUE;
+    if (!hal3A) return NO_INIT;
+    std::shared_ptr<void> release3A(hal3A, [hal3A](void*) { hal3A->destroyInstance(LOG_TAG); });
     ExpSettingParam_T rExpSetting = {};
-    hal3A->send3ACtrl( E3ACtrl_GetExposureInfo,
-        reinterpret_cast<MINTPTR>(&rExpSetting), 0);
+    if (hal3A->send3ACtrl(E3ACtrl_GetExposureInfo,
+        reinterpret_cast<MINTPTR>(&rExpSetting),0) < 0) return BAD_VALUE;
     CaptureParam_T tmpCap3AParam = {};
-    hal3A->send3ACtrl( E3ACtrl_GetExposureParam,
-        reinterpret_cast<MINTPTR>(&tmpCap3AParam), 0);
+    if (hal3A->send3ACtrl(E3ACtrl_GetExposureParam,
+        reinterpret_cast<MINTPTR>(&tmpCap3AParam),0) < 0) return BAD_VALUE;
     //
     MUINT32 delayedFrames = 0;
-    hal3A->send3ACtrl( E3ACtrl_GetCaptureDelayFrame,
-        reinterpret_cast<MINTPTR>(&delayedFrames), 0);
+    if (hal3A->send3ACtrl(E3ACtrl_GetCaptureDelayFrame,
+        reinterpret_cast<MINTPTR>(&delayedFrames),0) < 0 || delayedFrames > 64) return BAD_VALUE;
     //
     for (MINT32 i = 0; i < shotCount; i++)
     {
@@ -834,7 +837,7 @@ updateCaptureParams(
                     i, tmpCap3AParam.u4Eposuretime, tmpCap3AParam.u4AfeGain);
         vHdrCaptureParams.push_back(modifiedCap3AParam);
     }
-    if (hal3A != NULL) hal3A->destroyInstance(LOG_TAG);
+    release3A.reset();
     // Nikel stock appends unchanged exposure settings for delayed frames.
     for (MUINT32 i = 0; i < delayedFrames; ++i)
     {
@@ -1078,7 +1081,7 @@ onCmd_capture()
 
 MVOID MorphoHdrShot::finishCapture() {
     Mutex::Autolock job(mEncJobLock);
-    Vector<sp<IImageBuffer> > pending;
+    std::vector<sp<IImageBuffer> > pending;
     {
         Mutex::Autolock results(mResultMetadataSetLock);
         for (size_t i=0; i<mResultMetadataSetMap.size(); ++i)
@@ -1189,12 +1192,26 @@ MBOOL MorphoHdrShot::CDPResize_simple(IImageBuffer* src, IImageBuffer* dst, MUIN
 }
 MBOOL MorphoHdrShot::CDPResize(IImageBuffer* src, IImageBuffer* dst, MUINT32 transform) {
     if (!src || !dst) return MFALSE;
-    // Stock splits resizes exceeding the hardware's 32x scale limit.
-    // Camera thumbnail downscaling stays within one pass; reject unsupported
-    // extreme upscaling rather than silently emit an unconverted image.
     MSize a=src->getImgSize(), b=dst->getImgSize();
-    if (a.w <= 0 || a.h <= 0 || b.w <= 0 || b.h <= 0 ||
-        int64_t(b.w)>int64_t(a.w)*32 || int64_t(b.h)>int64_t(a.h)*32) return MFALSE;
+    if (a.w <= 0 || a.h <= 0 || b.w <= 0 || b.h <= 0) return MFALSE;
+    // Stock uses locked ImageBufferUtils intermediates when upscaling >32x.
+    // Apply rotation only on the final pass, preserving NV21 until conversion.
+    sp<IImageBuffer> intermediate;
+    std::shared_ptr<void> cleanup(this, [&intermediate](void*) {
+        if (intermediate != NULL) ImageBufferUtils::getInstance().deallocBuffer(intermediate);
+    });
+    while (int64_t(b.w)>int64_t(a.w)*32 || int64_t(b.h)>int64_t(a.h)*32) {
+        MSize next(int64_t(b.w)>int64_t(a.w)*32 ? a.w*32 : b.w,
+                   int64_t(b.h)>int64_t(a.h)*32 ? a.h*32 : b.h);
+        next.w=(next.w+1)&~1; next.h=(next.h+1)&~1;
+        sp<IImageBuffer> tmp;
+        if (!ImageBufferUtils::getInstance().allocBuffer(tmp,next.w,next.h,src->getImgFormat())) return MFALSE;
+        if (!CDPResize_simple(src,tmp.get(),0)) {
+            ImageBufferUtils::getInstance().deallocBuffer(tmp); return MFALSE;
+        }
+        if (intermediate != NULL) ImageBufferUtils::getInstance().deallocBuffer(intermediate);
+        intermediate=tmp; src=intermediate.get(); a=next;
+    }
     return CDPResize_simple(src,dst,transform);
 }
 MERROR MorphoHdrShot::postProcessing() {

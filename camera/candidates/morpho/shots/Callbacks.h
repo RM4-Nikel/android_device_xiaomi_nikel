@@ -49,10 +49,10 @@ public:   ////    interface of IImageCallback
                                             MBOOL   const           errorBuffer,
                                             android::sp<IImageBuffer>& pBuffer
                                         ) {
-                                            if( mpListener )
-                                                mpListener->onDataReceived(
-                                                    RequestNo, streamId, pBuffer
-                                                    );
+                                            if (mpListener) {
+                                                sp<IImageBuffer> result = errorBuffer ? NULL : pBuffer;
+                                                mpListener->onDataReceived(RequestNo,streamId,result);
+                                            }
                                             return OK;
                                         }
 protected:
