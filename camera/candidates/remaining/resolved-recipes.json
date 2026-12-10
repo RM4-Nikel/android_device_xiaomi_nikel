@@ -988,7 +988,10 @@
     ],
     "issues": [],
     "build_enabled": true,
-    "missing_link_dependencies": []
+    "missing_link_dependencies": [],
+    "feature_corrections": [
+      "Define MTK_CAM_VHDR_SUPPORT to compile the actual HAL instead of the disabled feature variant."
+    ]
   },
   {
     "module": "libcam3_hwnode",
@@ -996,11 +999,11 @@
       "kind": "shared",
       "LOCAL_MODULE": "libcam3_hwnode",
       "LOCAL_PATH": "${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode",
-      "LOCAL_SRC_FILES": "ScenarioControl.cpp DummyNode.cpp BaseNode.cpp P1Node.cpp p2node/P2Node.cpp p2node/FrameUtils.cpp p2node/proc/P2Procedure.cpp p2node/proc/SwnrProcedure.cpp p2node/proc/MdpProcedure.cpp p2node/proc/PluginProcedure.cpp JpegNode.cpp RAW16Node.cpp P2_utils.cpp P2FeatureNode.cpp HDRNode.cpp MFCNode.cpp",
+      "LOCAL_SRC_FILES": "ScenarioControl.cpp DummyNode.cpp BaseNode.cpp P1Node.cpp p2node/P2Node.cpp p2node/FrameUtils.cpp p2node/proc/P2Procedure.cpp p2node/proc/SwnrProcedure.cpp p2node/proc/MdpProcedure.cpp p2node/proc/PluginProcedure.cpp JpegNode.cpp RAW16Node.cpp P2_utils.cpp P2FeatureNode.cpp HDRNode.cpp MFCNode.cpp MfllNode.cpp",
       "LOCAL_C_INCLUDES": "${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/common/include ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/include ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/gralloc_extra/include ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/ext/include ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/include ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/include ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/feature/include ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/common/include ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/common/include/metadata ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/utils/include ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/middleware/common/include ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/include/algorithm/mt6797 ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/include/mt6797 ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797 ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/iopipe ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/drv/include/mt6797/drv ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/include/metadata ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/aaa/include/IPv1.1 ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/aaa/include/IPv1.1/Hal3 ${ALPS_ROOT}/system/media/camera/include ${ALPS_ROOT}/vendor/mediatek/proprietary/external/mtkjpeg ${ALPS_ROOT}/vendor/mediatek/proprietary/external/libion_mtk/include vendor/mediatek/proprietary/custom/mt6797/hal/inc vendor/mediatek/proprietary/custom/mt6797/hal/inc/isp_tuning ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/bwc/inc ${ALPS_ROOT}/vendor/mediatek/proprietary/external/aee/binary/inc ${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/feature/include/effectHalBase/1.0 vendor/mediatek/proprietary/hardware/perfservice",
-      "LOCAL_CFLAGS": "-DMTK_CAMERA_IP_BASE -DHWNODE_HAVE_AEE_FEATURE=0 -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=0 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0   -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3 -DENABLE_PERFSERVICE -DUSING_3A_SIMULATOR=0 -DUSING_3A_SIMULATOR_SOF=0",
+      "LOCAL_CFLAGS": "-DMTK_CAMERA_IP_BASE -DHWNODE_HAVE_AEE_FEATURE=0 -DMTKCAM_HAVE_AEE_FEATURE=0 -DMTKCAM_BASIC_PACKAGE=0 -DMTKCAM_HAVE_MFB_SUPPORT=1 -DMTKCAM_HAVE_ZSDMFB_SUPPORT=0 -DMTKCAM_HAVE_MFB_BUILDIN_SUPPORT=0 -DMTK_CAM_HAVE_ZSDHDR_SUPPORT=0 -DMTKCAM_HAVE_CAMERAMOUNT=0 -DMTKCAM_HAVE_RR_PRIORITY=0   -DL1_CACHE_BYTES=32 -DMTKCAM_LOG_LEVEL_DEFAULT=3 -DENABLE_PERFSERVICE -DUSING_3A_SIMULATOR=0 -DUSING_3A_SIMULATOR_SOF=0",
       "LOCAL_CPPFLAGS": "",
-      "LOCAL_SHARED_LIBRARIES": "libperfservicenative liblog libutils libcutils libbinder libcam_utils libcam3_utils libcam_hwutils libcam.metadata libcam.metadataprovider libcam.feature_utils libstdc++ libbwc libcam.iopipe libcam.halsensor libfeature_eis libion_mtk libion libcam.iopipe libcam.exif.v3 libmtkjpeg libcam.utils.sensorlistener libhdrproc libcam.vhdr libdngop libfeature.face libeffecthal.base libmtkcam.featurepipe.streaming libcam.hal3a.v3",
+      "LOCAL_SHARED_LIBRARIES": "libperfservicenative liblog libutils libcutils libbinder libcam_utils libcam3_utils libcam_hwutils libcam.metadata libcam.metadataprovider libcam.feature_utils libstdc++ libbwc libcam.iopipe libcam.halsensor libfeature_eis libion_mtk libion libcam.iopipe libcam.exif.v3 libmtkjpeg libcam.utils.sensorlistener libhdrproc libcam.vhdr libdngop libfeature.face libeffecthal.base libmtkcam.featurepipe.streaming libcam.hal3a.v3 libmfllcore",
       "LOCAL_STATIC_LIBRARIES": "",
       "LOCAL_WHOLE_STATIC_LIBRARIES": "libcam3_pipeline.fdNode",
       "LOCAL_ARM_MODE": "",
@@ -1041,11 +1044,15 @@
       "${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/P2FeatureNode.cpp",
       "${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/HDRNode.cpp",
       "${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/MFCNode.cpp",
-      "${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/FDNode/FDNodeImp.cpp"
+      "${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/FDNode/FDNodeImp.cpp",
+      "${ALPS_ROOT}/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v3/hwnode/MfllNode.cpp"
     ],
     "issues": [],
     "build_enabled": true,
-    "missing_link_dependencies": []
+    "missing_link_dependencies": [],
+    "feature_corrections": [
+      "Compile MfllNode.cpp with MTKCAM_HAVE_MFB_SUPPORT=1 and retain stock libmfllcore dependency; stock consumers require its factory/capture exports."
+    ]
   },
   {
     "module": "libcam3_hwpipeline",

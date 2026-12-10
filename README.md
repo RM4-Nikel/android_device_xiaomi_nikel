@@ -6,6 +6,12 @@ Device tree for LineageOS 13.0 based on Android 6.0.1, targeting MediaTek MT6797
 The build product is `lineage_nikel`, with ARM64 and ARM32 support.
 Development proceeds incrementally, with separate commits for each subsystem.
 
+All 59 stock camera library names are now indexed. The remaining source pass
+produced 14 further ARM32/ARM64 candidates; five source attempts have stock API
+blockers and two are held at customization boundaries. ABI/layout/runtime gates
+remain, with no new phone installation or production selection. See the
+[complete camera source report](validation/2026-12-10-camera-remaining.md).
+
 A separate ALPS `libcam.halsensor` candidate is built for both ABIs, preserving
 stock B6 metadata/tuning and kernel OTP. It is installed for phone tests; both cameras passed the user check in normal Camera, including rear focus
 and front recording/playback. It is included in the new `e49de68b7e` ZIP, installed through TWRP without wiping Data; both cameras passed photo/video

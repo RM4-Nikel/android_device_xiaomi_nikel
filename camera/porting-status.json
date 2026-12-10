@@ -3,8 +3,8 @@
   "libraries": [
     {
       "module": "libcam.camadapter",
-      "status": "remaining_build_prepared",
-      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
+      "status": "remaining_link_incompatible_stock",
+      "note": "getDualPDAFSupported is absent from stock libcam_hwutils; newer ALPS ZsdShot requires it.",
       "recipes": [
         {
           "module": "libcam.camadapter",
@@ -16,12 +16,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "stock_hwutils_and_zsd_interface_audit"
     },
     {
       "module": "libcam.camshot",
-      "status": "remaining_build_prepared",
-      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
+      "status": "remaining_link_incompatible_stock",
+      "note": "Newer DispatcherBase/onEarlyCallback/VTT contract is absent from stock pipeline.",
       "recipes": [
         {
           "module": "libcam.camshot",
@@ -33,12 +33,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "adapt_multishot_to_stock_dispatcher_api"
     },
     {
       "module": "libcam.client",
-      "status": "remaining_build_prepared",
-      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
+      "status": "remaining_built_both_abi_stock_export_review",
+      "note": "Both ABIs build; required consumer imports and strong dependency imports resolve. Some stock function exports are absent although direct required imports resolve; dynamic/OEM users need review.",
       "recipes": [
         {
           "module": "libcam.client",
@@ -48,7 +48,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "per_library_abi_private_layout_and_runtime_review"
     },
     {
       "module": "libcam.device1",
@@ -437,8 +437,8 @@
     },
     {
       "module": "libcam.iopipe",
-      "status": "remaining_build_prepared",
-      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
+      "status": "remaining_built_both_abi_named_slot_review",
+      "note": "Both ABIs build; required consumer imports and strong dependency imports resolve. Named virtual slot labels differ; disassembly/alias review required before replacement.",
       "recipes": [
         {
           "module": "libcam.iopipe",
@@ -448,12 +448,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "per_library_abi_private_layout_and_runtime_review"
     },
     {
       "module": "libcam.jni.lomohaljni",
-      "status": "remaining_build_prepared",
-      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
+      "status": "remaining_link_incompatible_stock",
+      "note": "IspTuningCustom::RGB2WMatrix is absent from protected stock customization; no replacement tuning library or stub supplied.",
       "recipes": [
         {
           "module": "libcam.jni.lomohaljni",
@@ -465,12 +465,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "b6_isp_tuning_interface_audit"
     },
     {
       "module": "libcam.legacypipeline",
-      "status": "remaining_build_prepared",
-      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
+      "status": "remaining_link_incompatible_stock",
+      "note": "PipelineContext::setDataCallback is absent from stock libcam3_pipeline.",
       "recipes": [
         {
           "module": "libcam.legacypipeline",
@@ -508,7 +508,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "adapt_legacy_pipeline_to_stock_callback_api"
     },
     {
       "module": "libcam.metadata",
@@ -549,7 +549,7 @@
     },
     {
       "module": "libcam.paramsmgr",
-      "status": "remaining_held_dependency_review",
+      "status": "remaining_held_protected_customization",
       "note": "Protected generated custgen.config.ftbl.h feature tables; no ALPS B6 table generation",
       "recipes": [
         {
@@ -562,12 +562,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "protected_dependency_or_source_recipe_review"
+      "next_phase": "isolate_stock_customization_contract_without_regenerating_b6_data"
     },
     {
       "module": "libcam.utils",
-      "status": "remaining_build_prepared",
-      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
+      "status": "remaining_built_both_abi_static_match_pending_runtime",
+      "note": "Both ABIs build; required consumer imports and strong dependency imports resolve. Inspected exports/tables match; private layouts, ioctl protocols and runtime behavior are not established.",
       "recipes": [
         {
           "module": "libcam.utils",
@@ -579,7 +579,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "per_library_abi_private_layout_and_runtime_review"
     },
     {
       "module": "libcam.utils.cpuctrl",
@@ -635,8 +635,8 @@
     },
     {
       "module": "libcam.vhdr",
-      "status": "remaining_build_prepared",
-      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
+      "status": "remaining_built_both_abi_hidden_method_review",
+      "note": "Both ABIs build; required consumer imports and strong dependency imports resolve. Short hidden-method signatures differ; full target/private layout review remains.",
       "recipes": [
         {
           "module": "libcam.vhdr",
@@ -649,7 +649,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "per_library_abi_private_layout_and_runtime_review"
     },
     {
       "module": "libcam1_utils",
@@ -731,8 +731,8 @@
     },
     {
       "module": "libcam3_hwnode",
-      "status": "remaining_build_prepared",
-      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
+      "status": "remaining_built_both_abi_layout_incompatible",
+      "note": "Both ABIs build; required consumer imports and strong dependency imports resolve. Virtual table sizes differ from stock: do not replace the working binary.",
       "recipes": [
         {
           "module": "libcam3_hwnode",
@@ -770,12 +770,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "per_library_abi_private_layout_and_runtime_review"
     },
     {
       "module": "libcam3_hwpipeline",
-      "status": "remaining_build_prepared",
-      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
+      "status": "remaining_built_both_abi_hidden_method_review",
+      "note": "Both ABIs build; required consumer imports and strong dependency imports resolve. Short hidden-method signatures differ; full target/private layout review remains.",
       "recipes": [
         {
           "module": "libcam3_hwpipeline",
@@ -790,7 +790,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "per_library_abi_private_layout_and_runtime_review"
     },
     {
       "module": "libcam3_pipeline",
@@ -1010,8 +1010,8 @@
     },
     {
       "module": "libcamdrv_isp",
-      "status": "remaining_build_prepared",
-      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
+      "status": "remaining_built_both_abi_hidden_method_review",
+      "note": "Both ABIs build; required consumer imports and strong dependency imports resolve. Short hidden-method signatures differ; full target/private layout review remains. Driver ioctl, structure and buffer/register contracts require separate audit.",
       "recipes": [
         {
           "module": "libcamdrv_isp",
@@ -1029,12 +1029,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "per_library_abi_private_layout_and_runtime_review"
     },
     {
       "module": "libcamdrv_tuning_mgr",
-      "status": "remaining_build_prepared",
-      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
+      "status": "remaining_built_both_abi_hidden_method_review",
+      "note": "Both ABIs build; required consumer imports and strong dependency imports resolve. Short hidden-method signatures differ; full target/private layout review remains. Driver ioctl, structure and buffer/register contracts require separate audit.",
       "recipes": [
         {
           "module": "libcamdrv_tuning_mgr",
@@ -1046,12 +1046,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "per_library_abi_private_layout_and_runtime_review"
     },
     {
       "module": "libcamdrv_twin",
-      "status": "remaining_build_prepared",
-      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
+      "status": "remaining_built_both_abi_logging_export_review",
+      "note": "Both ABIs build; required consumer imports and strong dependency imports resolve. Unused stock logging record exports differ; hidden/private interfaces remain unverified. Driver ioctl, structure and buffer/register contracts require separate audit.",
       "recipes": [
         {
           "module": "libcamdrv_twin",
@@ -1065,7 +1065,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "per_library_abi_private_layout_and_runtime_review"
     },
     {
       "module": "libeffecthal.base",
@@ -1102,8 +1102,8 @@
     },
     {
       "module": "libeffecthal.cfb",
-      "status": "remaining_build_prepared",
-      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
+      "status": "remaining_built_both_abi_hidden_method_review",
+      "note": "Both ABIs build; required consumer imports and strong dependency imports resolve. Short hidden-method signatures differ; full target/private layout review remains.",
       "recipes": [
         {
           "module": "libeffecthal.cfb",
@@ -1118,7 +1118,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "per_library_abi_private_layout_and_runtime_review"
     },
     {
       "module": "libeffecthal.jpg",
@@ -1140,8 +1140,8 @@
     },
     {
       "module": "libfeature.face",
-      "status": "remaining_build_prepared",
-      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
+      "status": "remaining_built_both_abi_hidden_method_review",
+      "note": "Both ABIs build; required consumer imports and strong dependency imports resolve. Short hidden-method signatures differ; full target/private layout review remains.",
       "recipes": [
         {
           "module": "libfeature.face",
@@ -1153,7 +1153,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "per_library_abi_private_layout_and_runtime_review"
     },
     {
       "module": "libfeature_cfb",
@@ -1228,8 +1228,8 @@
     },
     {
       "module": "libhdrproc",
-      "status": "remaining_build_prepared",
-      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
+      "status": "remaining_built_both_abi_static_match_pending_runtime",
+      "note": "Both ABIs build; required consumer imports and strong dependency imports resolve. Inspected exports/tables match; private layouts, ioctl protocols and runtime behavior are not established.",
       "recipes": [
         {
           "module": "libhdrproc",
@@ -1259,12 +1259,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "per_library_abi_private_layout_and_runtime_review"
     },
     {
       "module": "libimageio",
-      "status": "remaining_build_prepared",
-      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
+      "status": "remaining_built_both_abi_static_match_pending_runtime",
+      "note": "Both ABIs build; required consumer imports and strong dependency imports resolve. Inspected exports/tables match; private layouts, ioctl protocols and runtime behavior are not established. Driver ioctl, structure and buffer/register contracts require separate audit.",
       "recipes": [
         {
           "module": "libimageio",
@@ -1276,12 +1276,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "per_library_abi_private_layout_and_runtime_review"
     },
     {
       "module": "libimageio_plat_drv",
-      "status": "remaining_build_prepared",
-      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
+      "status": "remaining_built_both_abi_named_slot_review",
+      "note": "Both ABIs build; required consumer imports and strong dependency imports resolve. Named virtual slot labels differ; disassembly/alias review required before replacement. Driver ioctl, structure and buffer/register contracts require separate audit.",
       "recipes": [
         {
           "module": "libimageio_plat_drv",
@@ -1294,12 +1294,12 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "per_library_abi_private_layout_and_runtime_review"
     },
     {
       "module": "libimageio_plat_pipe",
-      "status": "remaining_build_prepared",
-      "note": "Resolved MT6797 recipe and source archives; isolated dual-ABI build pending.",
+      "status": "remaining_link_incompatible_stock",
+      "note": "CamPathPass1::updateFrameTime is absent from stock libimageio_plat_drv; coupled driver API differs.",
       "recipes": [
         {
           "module": "libimageio_plat_pipe",
@@ -1314,11 +1314,11 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "build_and_stock_abi_review"
+      "next_phase": "imageio_frame_timing_and_driver_interface_audit"
     },
     {
       "module": "libmtkcam.featurepipe.streaming",
-      "status": "remaining_held_dependency_review",
+      "status": "remaining_held_protected_customization",
       "note": "Protected camera customization archive: retain stock tuning/metadata",
       "recipes": [
         {
@@ -1348,7 +1348,7 @@
           "status": "not_yet_attempted"
         }
       ],
-      "next_phase": "protected_dependency_or_source_recipe_review"
+      "next_phase": "isolate_stock_customization_contract_without_regenerating_b6_data"
     },
     {
       "module": "libmtkcamera_client",

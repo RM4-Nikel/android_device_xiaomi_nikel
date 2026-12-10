@@ -108,3 +108,18 @@ imports/dependencies, inspected table sizes/named slots and factory names match
 stock. Hidden methods and device/session lifetimes still require review. No
 production replacement is selected; 21 inventory names remain unattempted. See
 the [seventh-group report](../../validation/2026-12-10-camera-batch7.md).
+
+## Complete remaining-library preparation
+
+The [full camera audit](../../validation/2026-12-10-camera-remaining.md) covers
+all 59 stock camera module names. Of the 21 previously unattempted names, 14 now
+build for both ABIs, five are blocked by stock API differences and two are held
+at customization boundaries. VHDR and MFLL are enabled where stock imports
+require them. All 28 final artifacts resolve required imports, but layout/export,
+hidden-method, ioctl and runtime gates remain. No production replacement or phone
+installation is enabled. Earlier dated group counts describe their historical state.
+
+Use `build-remaining-linked.sh` for the 14-module successful checkpoint.
+`build-remaining.sh` intentionally includes the five failing stock-API attempts
+and returns nonzero. Both require the usual existing CM13 environment and keep
+output isolated. See remaining/resolved-recipes.json for source selection/corrections.

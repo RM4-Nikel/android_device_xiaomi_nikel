@@ -137,3 +137,9 @@ restored locally; hidden methods and buffer/fence lifetimes remain review gates.
 The [seventh group](../validation/2026-12-10-camera-batch7.md) prepares HAL1/HAL3
 device and platform entry candidates, including common source units and offline
 factory checks. Hidden targets and runtime device lifetimes remain review gates.
+
+The [complete remaining-library review](../validation/2026-12-10-camera-remaining.md)
+now indexes all 59 camera module names: 14 further dual-ABI candidates, five
+stock API blockers and two protected customization holds among the 21 remaining
+recipe names. B6 data and production selection are unchanged. Build success is
+not runtime approval; current states are in porting-status.json.
