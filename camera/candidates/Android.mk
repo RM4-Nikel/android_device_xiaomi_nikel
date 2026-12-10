@@ -385,3 +385,8 @@ LOCAL_LDFLAGS_arm64 := -Lvendor/xiaomi/nikel/proprietary/lib64 -lmorpho_easy_hdr
 LOCAL_MODULE_TAGS := optional
 include $(BUILD_SHARED_LIBRARY)
 endif
+
+ifeq ($(NIKEL_BUILD_CAMERA_MORPHO_SHOTS),true)
+NIKEL_REMAINING_PATH := $(NIKEL_CAMERA_CANDIDATE_PATH)
+include $(NIKEL_CAMERA_CANDIDATE_PATH)/morpho/shots/Android.mk
+endif

@@ -1,3 +1,4 @@
+#include <stdio.h>
 /* Copyright Statement:
  *
  * This software/firmware and related documentation ("MediaTek Software") are
@@ -117,7 +118,6 @@ using namespace NS3Av3;
  ******************************************************************************/
 
 // Pipeline entry/callback methods are intentionally unresolved at this stage.
- ******************************************************************************/
 MorphoHdrShot::
 MorphoHdrShot(
     char const*const pszShotName,
@@ -141,7 +141,6 @@ MorphoHdrShot(
     }
 }
 
- ******************************************************************************/
 MorphoHdrShot::
 ~MorphoHdrShot()
 {
@@ -158,7 +157,6 @@ MorphoHdrShot::
     mResultMetadataSetMap.clear();
 }
 
- ******************************************************************************/
 bool
 MorphoHdrShot::
 onCreate()
@@ -167,7 +165,6 @@ onCreate()
     return ret;
 }
 
- ******************************************************************************/
 void
 MorphoHdrShot::
 onDestroy()
@@ -175,7 +172,6 @@ onDestroy()
 
 }
 
- ******************************************************************************/
 bool
 MorphoHdrShot::
 onCmd_reset()
@@ -184,14 +180,12 @@ onCmd_reset()
     return ret;
 }
 
- ******************************************************************************/
 void
 MorphoHdrShot::
 onCmd_cancel()
 {
 }
 
- ******************************************************************************/
 bool
 MorphoHdrShot::
 sendCommand(
