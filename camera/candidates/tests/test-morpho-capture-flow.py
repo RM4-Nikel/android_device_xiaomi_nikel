@@ -23,7 +23,7 @@ code=r"""
 #define MY_LOGE(...) ((void)0)
 #define LOG_TAG "test"
 using MINT32=int;using MUINT8=uint8_t;using MBOOL=bool;using status_t=int;
-constexpr int OK=0,MTRUE=1,MFALSE=0;
+constexpr int OK=0,MTRUE=1,MFALSE=0,eShotMode_HdrShot=6;
 constexpr int MTK_3A_AE_CAP_PARAM=0x30002,MTK_FOCUS_PAUSE=0x3000c,MTK_CONTROL_SCENE_MODE=0x10010,MTK_CONTROL_SCENE_MODE_HDR=18;
 namespace NS3Av3 {struct CaptureParam_T{uint32_t values[9];};}
 template<class T>using Vector=std::vector<T>;template<class T>struct Type2Type{};
@@ -52,7 +52,7 @@ struct Base {
  void endCapture(){++ended;if(fail!="callbacks")mvFutures.push_back(std::async(std::launch::async,[]{return fail=="encode"?-1:0;}));}
  void finishCapture(){++finished;}
 };
-struct MorphoHdrShot:Base{bool onCmd_capture();};struct MorphoHhtShot:Base{bool onCmd_capture();};
+struct MorphoHdrShot:Base{int getShotMode(){return 18;}bool captureFromSensor(){assert(false);return false;}bool onCmd_capture();};struct MorphoHhtShot:Base{bool onCmd_capture();};
 """+body('MorphoHdrShot')+body('MorphoHhtShot')+r"""
 template<class Shot>void test(){for(int count:{1,2,3})for(int type:{2,3}){fail="";Shot s;s.type=type;s.mFrameCount=count;int old=restores;assert(s.onCmd_capture());assert(s.selected==count&&s.submitted==count&&s.mCapReqNo==count&&s.ended==1&&s.finished==1&&s.mEncJob.count==0&&restores==old+1);if(type==2){assert(s.prefixes.size()==size_t(count+2));for(int i=0;i<count+2;++i)assert(s.prefixes[i]==i+1);}else assert(s.prefixes.empty());}
 for(const char*stage:{"provider","3a","settings","streams","pool","pipeline","selector","submit","callbacks","encode"}){fail=stage;{Shot s;assert(!s.onCmd_capture());assert(s.finished==1&&s.mEncJob.count==0&&s.mvFutures.empty());fail="";assert(s.onCmd_capture());assert(s.finished==2&&s.mvFutures.empty());}assert(allocated==0);}

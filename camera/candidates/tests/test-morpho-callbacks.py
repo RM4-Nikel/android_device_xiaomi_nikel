@@ -22,7 +22,7 @@ code=r"""
 #include <random>
 #include <cassert>
 using MVOID=void;using MUINT32=unsigned;using StreamId_T=int;using MBOOL=bool;
-constexpr int eSTREAMID_META_HAL_DYNAMIC_P2=1,eSTREAMID_META_APP_DYNAMIC_P2=2,eSTREAMID_IMAGE_PIPE_YUV_JPEG=7,eSTREAMID_IMAGE_PIPE_YUV_THUMBNAIL=8;
+constexpr int eShotMode_HdrShot=6,eSTREAMID_META_APP_DYNAMIC_P1=3,eSTREAMID_META_HAL_DYNAMIC_P2=1,eSTREAMID_META_APP_DYNAMIC_P2=2,eSTREAMID_IMAGE_PIPE_YUV_JPEG=7,eSTREAMID_IMAGE_PIPE_YUV_THUMBNAIL=8;
 struct Mutex{std::mutex m;struct Autolock{std::unique_lock<std::mutex>l;Autolock(Mutex&v):l(v.m){}};};
 struct Condition{std::atomic<int>signals{0};void broadcast(){++signals;}};
 namespace android{template<class T>struct sp:std::shared_ptr<T>{sp(){}sp(T*p):std::shared_ptr<T>(p){}sp&operator=(T*p){this->reset(p);return *this;}};}
@@ -35,7 +35,7 @@ struct Consumer{sp<StreamBufferProvider>provider=sp<StreamBufferProvider>(new St
 template<class T>struct Map{std::map<unsigned,T>v;int indexOfKey(unsigned k){return v.count(k)?0:-1;}T&editValueFor(unsigned k){return v.at(k);}T valueFor(unsigned k){return v.at(k);}size_t size(){return v.size();}T&operator[](size_t i){auto it=v.begin();std::advance(it,i);return it->second;}void clear(){v.clear();}};
 struct Job{enum{STREAM_HAL_META=1,STREAM_APP_META=2,STREAM_IMAGE_MAIN=4,STREAM_IMAGE_THUMB=8};int mSrcCnt=0,adds=0;std::map<unsigned,int>flags,apps;void setSourceCnt(int n){mSrcCnt=n;}void add(unsigned n,int kind,IMetadata v){++adds;flags[n]|=kind;if(kind==STREAM_APP_META)apps[n]=v.bits;}void add(unsigned n,int kind,sp<IImageBuffer>){++adds;flags[n]|=kind;}bool ready(){if(mSrcCnt<1||flags.size()!=size_t(mSrcCnt))return false;for(auto p:flags)if(p.second!=15)return false;return true;}};
 struct Base{using EncJob=Job;struct ResultSet_T{IMetadata halResultMetadata,appResultMetadata,selectorAppMetadata;sp<IImageBuffer>selectorGetBuf;};Mutex mEncJobLock,mResultMetadataSetLock;Map<ResultSet_T>mResultMetadataSetMap;Job mEncJob;std::vector<int>mvFutures;Consumer mpConsumer;Condition mEncDoneCond;int starts=0;void checkStreamAndEncodeLocked(unsigned){if(mvFutures.empty()&&mEncJob.ready()){++starts;mvFutures.push_back(1);}};void prepare(int n){mEncJob.setSourceCnt(n);for(int i=0;i<n;++i){ResultSet_T set;set.selectorAppMetadata.bits=16;set.selectorGetBuf=new IImageBuffer(i);mResultMetadataSetMap.v[i]=set;}};};
-struct MorphoHdrShot:Base{void finishCapture();void onMetaReceived(unsigned,int,bool,IMetadata);void onDataReceived(unsigned,int,sp<IImageBuffer>&);};
+struct MorphoHdrShot:Base{int mode=18;int getShotMode(){return mode;}void finishCapture();void onMetaReceived(unsigned,int,bool,IMetadata);void onDataReceived(unsigned,int,sp<IImageBuffer>&);};
 struct MorphoHhtShot:Base{void finishCapture();void onMetaReceived(unsigned,int,bool,IMetadata);void onDataReceived(unsigned,int,sp<IImageBuffer>&);};
 """
 for cls in ['MorphoHdrShot','MorphoHhtShot']:
@@ -52,7 +52,14 @@ for(bool image:{false,true}){Shot s;s.prepare(3);IMetadata meta;if(image){sp<IIm
 {Shot s;s.prepare(1);s.mpConsumer.provider->selector->reenter=[&]{IMetadata m;s.onMetaReceived(999,1,false,m);};send(s,0,2);s.finishCapture();assert(s.mpConsumer.provider->selector->returned.at(0)==1);}
 // Concurrent duplicate callbacks versus abort: no restart or duplicate RAW return.
 for(int trial=0;trial<100;++trial){Shot s;s.prepare(3);std::thread a([&]{for(int i=0;i<3;++i)for(int k=0;k<4;++k)send(s,i,k);});std::thread b([&]{for(int i=2;i>=0;--i)for(int k=3;k>=0;--k)send(s,i,k);});std::thread c([&]{s.finishCapture();});a.join();b.join();c.join();s.finishCapture();assert(s.starts<=1&&!s.mEncJob.mSrcCnt);for(int i=0;i<3;++i)assert(s.mpConsumer.provider->selector->returned.at(i)==1);}}
-int main(){run<MorphoHdrShot>();run<MorphoHhtShot>();}
+int main(){run<MorphoHdrShot>();run<MorphoHhtShot>();
+ {MorphoHdrShot s;s.mode=6;s.prepare(1);s.mResultMetadataSetMap.v[0].selectorGetBuf=nullptr;
+  IMetadata p1;p1.bits=64;s.onMetaReceived(0,3,false,p1);
+  for(int k=0;k<4;++k)send(s,0,k);
+  assert(s.starts==1&&s.mEncJob.apps.at(0)==66);
+  s.finishCapture();int adds=s.mEncJob.adds;s.onMetaReceived(0,3,false,p1);assert(s.mEncJob.adds==adds&&s.mResultMetadataSetMap.size()==0);
+ }
+}
 """
 with tempfile.TemporaryDirectory(prefix='morpho-callbacks-') as tmp:
     p=Path(tmp)/'test.cpp';exe=Path(tmp)/'test';p.write_text(code)

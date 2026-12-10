@@ -409,7 +409,27 @@ createPipeline()
     //
     Vector<PipelineImageParam> vImageParam;
     //
-    {
+    if (getShotMode() == eShotMode_HdrShot) {
+        HwInfoHelper helper(getOpenId());
+        MINT32 fps = 0;
+        MUINT32 pixelMode = 0;
+        if (!helper.updateInfos() || !helper.getSensorFps(mu4Scenario, fps) ||
+            !helper.queryPixelMode(mu4Scenario, fps, pixelMode)) return MFALSE;
+        PipelineSensorParam sensor = {
+            .mode = mu4Scenario, .rawType = NSCamShot::ECamShot_RAWTYPE_PURE,
+            .size = mSensorSize, .fps = MUINT32(fps), .pixelMode = pixelMode,
+            .vhdrMode = SENSOR_VHDR_MODE_NONE
+        };
+        if (pBuilder->setSrc(sensor) != OK) return MFALSE;
+        sp<CallbackBufferPool> pool = new CallbackBufferPool(mpInfo_FullRaw);
+        if (pool->allocateBuffer(LOG_TAG, mpInfo_FullRaw->getMaxBufNum(),
+            mpInfo_FullRaw->getMinInitBufNum()) != OK) return MFALSE;
+        pCallbackHandler->setBufferPool(pool);
+        pFactory->setImageStreamInfo(mpInfo_FullRaw);
+        pFactory->setUsersPool(pool);
+        vImageParam.push_back(PipelineImageParam{mpInfo_FullRaw, pFactory->create(), 0});
+        MY_LOGI("Morpho HDR source: sensor P1 -> P2 (non-ZSD)");
+    } else {
         MY_LOGD("createPipeline for ZSD vendor shot");
         // zsd flow
         sp<IImageStreamInfo> pStreamInfo = mpInfo_FullRaw;
@@ -937,6 +957,7 @@ MorphoHdrShot::
 onCmd_capture()
 {
     CAM_TRACE_NAME("Zsd vendor Capture");
+    if (getShotMode() == eShotMode_HdrShot) return captureFromSensor();
 
     // TODO: decide different shot. Ex. zsh with flash light, HDR..
     MINT32 type;
@@ -1088,6 +1109,91 @@ onCmd_capture()
 }
 
 
+
+bool MorphoHdrShot::captureFromSensor() {
+    // No ZSD consumer or preview flow is alive after normal capture stops preview.
+    // Build a real P1/P2 sensor pipeline, retaining the same Morpho/EXIF stage.
+    std::shared_ptr<void> cleanup(this, [this](void*) {
+        if (mpPipeline != NULL) mpPipeline->waitUntilDrainedAndFlush();
+        for (auto& task : mvFutures) if (task.valid()) task.wait();
+        mvFutures.clear();
+        finishCapture();
+        mEncJob.clear();
+        mpPipeline.clear();
+        mpConsumer.clear();
+    });
+    mEncJob.clear();
+    mpConsumer.clear();
+    mCapReqNo = 0;
+    MINT32 type;
+    decideSettingType(type);
+    if (mFrameCount < 1 || mFrameCount > 3) return false;
+    mu4Scenario = SENSOR_SCENARIO_ID_NORMAL_CAPTURE;
+    mu4Bitdepth = 10;
+    mJpegsize = (mShotParam.mu4Transform & eTransform_ROT_90) ?
+        MSize(mShotParam.mi4PictureHeight, mShotParam.mi4PictureWidth) :
+        MSize(mShotParam.mi4PictureWidth, mShotParam.mi4PictureHeight);
+    HwInfoHelper helper(getOpenId());
+    MINT32 fps = 0, format = 0;
+    MUINT32 pixelMode = 0;
+    if (!helper.updateInfos() || !helper.getSensorSize(mu4Scenario, mSensorSize) ||
+        !helper.getSensorFps(mu4Scenario, fps) ||
+        !helper.queryPixelMode(mu4Scenario, fps, pixelMode)) return false;
+    MSize rawSize = mSensorSize;
+    size_t stride = 0;
+    if (!helper.getImgoFmt(mu4Bitdepth, format) ||
+        !helper.alignPass1HwLimitation(pixelMode, format, true, rawSize, stride)) return false;
+    mpInfo_FullRaw = createRawImageStreamInfo("MorphoHdrShot:SensorRaw",
+        eSTREAMID_IMAGE_PIPE_RAW_OPAQUE, eSTREAMTYPE_IMAGE_INOUT, mFrameCount, 1,
+        eBUFFER_USAGE_SW_READ_OFTEN | eBUFFER_USAGE_HW_CAMERA_READWRITE,
+        format, rawSize, stride);
+    mpInfo_ResizedRaw = NULL;
+    if (mpInfo_FullRaw == NULL || !createStreams(mFrameCount)) return false;
+    mpJpegPool = new BufferPoolImp(mpInfo_Jpeg);
+    if (mpJpegPool->allocateBuffer(LOG_TAG, mpInfo_Jpeg->getMaxBufNum(),
+        mpInfo_Jpeg->getMinInitBufNum()) != OK) return false;
+    Vector<CaptureParam_T> exposures;
+    // Query before building P1, whose 3A initialization changes live AE state.
+    if (updateCaptureParams(mFrameCount, exposures) != OK ||
+        exposures.size() < size_t(mFrameCount)) return false;
+    mEncJob.setSourceCnt(mFrameCount);
+    if (!createPipeline() || mpPipeline == NULL) return false;
+    sp<ResultProcessor> processor = mpPipeline->getResultProcessor().promote();
+    if (processor == NULL) return false;
+    mpMetadataListener = new MorphoMetadataListener(this);
+    processor->registerListener(0, mFrameCount, true, mpMetadataListener);
+    // Register every expected frame before submitting any asynchronous work.
+    {
+        Mutex::Autolock lock(mResultMetadataSetLock);
+        for (MINT32 i = 0; i < mFrameCount; ++i) {
+            ResultSet_T result;
+            result.requestNo = i;
+            mResultMetadataSetMap.add(i, result);
+        }
+    }
+    for (MINT32 i = 0; i < mFrameCount; ++i) {
+        IMetadata app = mShotParam.mAppSetting;
+        IMetadata hal = mShotParam.mHalSetting;
+        IMetadata::Memory bytes;
+        bytes.resize(sizeof(CaptureParam_T));
+        memcpy(bytes.editArray(), &exposures[i], sizeof(CaptureParam_T));
+        IMetadata::IEntry exposure(MTK_3A_AE_CAP_PARAM);
+        exposure.push_back(bytes, Type2Type<IMetadata::Memory>());
+        hal.update(exposure.tag(), exposure);
+        IMetadata::IEntry sensorSize(MTK_HAL_REQUEST_SENSOR_SIZE);
+        sensorSize.push_back(mSensorSize, Type2Type<MSize>());
+        hal.update(sensorSize.tag(), sensorSize);
+        if (mpPipeline->submitSetting(i, app, hal) != OK) return false;
+        ++mCapReqNo;
+    }
+    endCapture();
+    if (mvFutures.empty()) return false;
+    bool ok = true;
+    for (auto& task : mvFutures) if (task.valid() && task.get() != OK) ok = false;
+    mvFutures.clear();
+    return ok;
+}
+
 MVOID MorphoHdrShot::finishCapture() {
     std::vector<sp<IImageBuffer> > pending;
     {
@@ -1109,6 +1215,14 @@ MVOID MorphoHdrShot::finishCapture() {
 }
 MVOID MorphoHdrShot::onMetaReceived(MUINT32 requestNo, StreamId_T streamId,
                            MBOOL errorResult, IMetadata const result) {
+    if (getShotMode() == eShotMode_HdrShot && streamId == eSTREAMID_META_APP_DYNAMIC_P1) {
+        Mutex::Autolock job(mEncJobLock);
+        if (!mEncJob.mSrcCnt || !mvFutures.empty()) return;
+        Mutex::Autolock lock(mResultMetadataSetLock);
+        if (!errorResult && mResultMetadataSetMap.indexOfKey(requestNo) >= 0)
+            mResultMetadataSetMap.editValueFor(requestNo).selectorAppMetadata = result;
+        return;
+    }
     if (streamId != eSTREAMID_META_HAL_DYNAMIC_P2 && streamId != eSTREAMID_META_APP_DYNAMIC_P2) return;
     {
         // Same job -> results lock order as completion. Check membership while

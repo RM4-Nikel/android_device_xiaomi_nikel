@@ -71,6 +71,7 @@ protected:
     MVOID           endCapture();
     MBOOL           constructCapturePipeline();
     MBOOL           createPipeline();
+    bool            captureFromSensor();
     MERROR          submitCaptureSetting(
                         IMetadata appSetting,
                         IMetadata halSetting
