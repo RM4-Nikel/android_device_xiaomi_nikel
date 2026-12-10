@@ -211,8 +211,7 @@ protected:  //// handle setting
     MBOOL           applyRawBufferSettings( Vector< SettingSet > vSettings );
     MERROR          updateCaptureParams(
                         MINT32 shotCount,
-                        Vector<NS3Av3::CaptureParam_T>& vHdrCaptureParams,
-                        Vector<NS3Av3::CaptureParam_T>* vOrigCaptureParams
+                        Vector<NS3Av3::CaptureParam_T>& vHdrCaptureParams
                     );
 
 protected:

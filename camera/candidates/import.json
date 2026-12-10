@@ -2038,13 +2038,17 @@
     "source_root": "ALPS tree",
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ZsdVendorShot/ZsdVendorShot.cpp",
     "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ZsdVendorShot/ZsdVendorShot.cpp",
-    "sha256": "e82b58a043b8eb603ed5f6ce5f26d78d5cb75c17098d56034241e56497c4106d"
+    "sha256": "e82b58a043b8eb603ed5f6ce5f26d78d5cb75c17098d56034241e56497c4106d",
+    "adapted_sha256": "16c63fe5aa14bfbfb104f6c6006ae8dce742acdcb61ab4398819a5c782aa6a5d",
+    "adaptation": "Restore stock two-argument ZsdVendorShot updateCaptureParams and append unchanged delayed-frame exposures to the same output vector."
   },
   {
     "source_root": "ALPS tree",
     "source": "vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ZsdVendorShot/ZsdVendorShot.h",
     "destination": "camera/candidates/remaining/src/alps/vendor/mediatek/proprietary/hardware/mtkcam/middleware/v1.4/v1/adapter/Scenario/Shot/ZsdVendorShot/ZsdVendorShot.h",
-    "sha256": "697495f62e49de60cd864f4caec23380eb3e52eb18d76443d472e8b4e1716423"
+    "sha256": "697495f62e49de60cd864f4caec23380eb3e52eb18d76443d472e8b4e1716423",
+    "adapted_sha256": "c54eced24967859f95fff199a7e13f5852159a4dbb6043a2eb491b89f2d8dc3c",
+    "adaptation": "Restore stock two-argument ZsdVendorShot updateCaptureParams and append unchanged delayed-frame exposures to the same output vector."
   },
   {
     "source_root": "ALPS tree",

@@ -338,7 +338,6 @@ onCmd_capture()
     MINT32 shotCount = VENDORSHOT_SOURCE_COUNT;
     MINT32 YuvBufferCount = shotCount;
     Vector<NS3Av3::CaptureParam_T> vHdrCaptureParams;
-    Vector<NS3Av3::CaptureParam_T> vOrigCaptureParams;
     mEncJob.setSourceCnt(shotCount);
     {
         MBOOL res = MTRUE;
@@ -363,7 +362,7 @@ onCmd_capture()
             case SETTING_HDR:
                 {
                     updateCaptureParams(shotCount,
-                        vHdrCaptureParams, &vOrigCaptureParams);
+                        vHdrCaptureParams);
                     //append another blank EVs in tails
                     shotCount = vHdrCaptureParams.size();
                     mEncJob.setSourceCnt(shotCount);
@@ -563,8 +562,7 @@ MERROR
 ZsdVendorShot::
 updateCaptureParams(
     MINT32 shotCount,
-    Vector<CaptureParam_T>& vHdrCaptureParams,
-    Vector<CaptureParam_T>* vOrigCaptureParams
+    Vector<CaptureParam_T>& vHdrCaptureParams
 )
 {
     IHal3A *hal3A = IHal3A::createInstance(
@@ -578,15 +576,8 @@ updateCaptureParams(
         reinterpret_cast<MINTPTR>(&tmpCap3AParam), 0);
     //
     MUINT32 delayedFrames = 0;
-    if (vOrigCaptureParams)
-    {
-        hal3A->send3ACtrl( E3ACtrl_GetCaptureDelayFrame,
-            reinterpret_cast<MINTPTR>(&delayedFrames), 0);
-        // resize to the amount of delayed frames
-        vOrigCaptureParams->resize(delayedFrames);
-        for (MUINT32 i = 0; i < delayedFrames; i++)
-            vOrigCaptureParams->editItemAt(i) = tmpCap3AParam;
-    }
+    hal3A->send3ACtrl( E3ACtrl_GetCaptureDelayFrame,
+        reinterpret_cast<MINTPTR>(&delayedFrames), 0);
     //
     for (MINT32 i = 0; i < shotCount; i++)
     {
@@ -603,6 +594,11 @@ updateCaptureParams(
         vHdrCaptureParams.push_back(modifiedCap3AParam);
     }
     if (hal3A != NULL) hal3A->destroyInstance(LOG_TAG);
+    // Nikel stock appends unchanged exposure settings for delayed frames.
+    for (MUINT32 i = 0; i < delayedFrames; ++i)
+    {
+        vHdrCaptureParams.push_back(tmpCap3AParam);
+    }
     //
     return OK;
 }
