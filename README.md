@@ -1,6 +1,6 @@
 # Xiaomi Redmi Note 4 — Nikel
 
-Camera follow-up: source 3A launch/capture ABI corrections are installed; both cameras, photos and video with sound pass the ordinary-app test. Explicit HDR/HHT/MFLL tests found failures; see [mode results](validation/2026-12-10-camera-modes.md). See [the report](validation/2026-12-10-camera-next.md).
+Camera status: native HDR/HHT/MFLL main-camera captures now pass. Ordinary Camera HDR-on selects three-frame Morpho HDR; HDR-off returns to AUTO/NormalShot after two Camera2 portability fixes. Both ordinary-app JPEGs decode; working APK is installed and saved for rollback. See the [current HDR UI report](validation/2026-12-11-camera-ui-hdr-fix.md), [native HDR report](validation/2026-12-11-camera-hdr-sensor.md) and [HHT/MFLL results](validation/2026-12-10-camera-pdaf-contract.md). Earlier failed checks below are historical checkpoints.
 
 
 English | [Русский](README.ru.md)
@@ -9,7 +9,7 @@ Device tree for LineageOS 13.0 based on Android 6.0.1, targeting MediaTek MT6797
 The build product is `lineage_nikel`, with ARM64 and ARM32 support.
 Development proceeds incrementally, with separate commits for each subsystem.
 
-The full available ALPS camera set is installed for phone testing: 47 names / 94 ARM32+ARM64 files; 12 stock libraries remain at source/protected boundaries. After fixing pipeline/QBufInfo/callback contracts, both cameras passed preview, switching, saved photos and video playback with sound in normal Camera/Gallery. Five repeated opens also passed with a stable mediaserver and no new tombstones; OEM HDR/HHT/MFLL and long exposures remain unverified. See the [current full-set report](validation/2026-12-10-camera-full-phone.md). Earlier reports below describe individual checkpoints.
+At the earlier full-set checkpoint, the ALPS camera set installed for phone testing comprised: 47 names / 94 ARM32+ARM64 files; 12 stock libraries remain at source/protected boundaries. After fixing pipeline/QBufInfo/callback contracts, both cameras passed preview, switching, saved photos and video playback with sound in normal Camera/Gallery. Five repeated opens also passed with a stable mediaserver and no new tombstones; OEM HDR/HHT/MFLL and long exposures remain unverified. See the [current full-set report](validation/2026-12-10-camera-full-phone.md). Earlier reports below describe individual checkpoints.
 
 All 59 stock camera names are indexed. Historical source/ABI reports are linked from the current report; their former installation blockers are superseded by the full-set trial and its stated limits.
 

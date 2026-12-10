@@ -26,3 +26,5 @@ Next work is to trace actual outgoing Camera.Parameters and readback through
 PhotoModule / portability / ParamsManager. Explicit native HDR tests from the
 [previous report](2026-12-11-camera-hdr-sensor.md) remain valid; the ordinary UI
 toggle still does not exercise that path in this test.
+
+The two causes were subsequently fixed; see the [successful ordinary-app HDR-on/off check](2026-12-11-camera-ui-hdr-fix.md).
