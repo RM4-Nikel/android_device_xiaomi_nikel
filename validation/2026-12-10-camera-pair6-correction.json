@@ -1,0 +1,75 @@
+{
+  "modules": [
+    "libcam_utils",
+    "libcam_platform"
+  ],
+  "required_dependency_rebuilds": [
+    "libcam.feature_utils",
+    "libeffecthal.jpg"
+  ],
+  "fix_commit": "ed3455d",
+  "files": [
+    {
+      "abi": "lib",
+      "module": "libcam_utils",
+      "backup_sha256": "1f2003a59b1ae28ae2db02c215204f003acd4a97326fc7de1f46aa7b3c27668b",
+      "candidate_sha256": "ac358043cc22d9d2839c1be15112cd620486409ae7704edd5a85f2859b7aed07"
+    },
+    {
+      "abi": "lib",
+      "module": "libcam_platform",
+      "backup_sha256": "445a5c098b981db52e014820c6a91081d245d6a7f408225f4966181e9c4fd6b1",
+      "candidate_sha256": "41601c07bdba2bfceafbda6a425922daa883e9c4a11bcccb2223f1ccdd9a25a6"
+    },
+    {
+      "abi": "lib64",
+      "module": "libcam_utils",
+      "backup_sha256": "41d2aaba444c5993c73ec01e2f3f32dc97d9f76c5760b450bb93cc5936a8494b",
+      "candidate_sha256": "17fdb280dd3328a6bcfd2fc0a3e5ac3a884756a4cc0d55694a1169ed0e9d04e2"
+    },
+    {
+      "abi": "lib64",
+      "module": "libcam_platform",
+      "backup_sha256": "ee399f699b05961b16a55aa26f492dbe86aee3afe5d47e25580b6f48dad8994b",
+      "candidate_sha256": "f975ac77e3921c7a760b27542b0beffc51a2325bc690b77630a2f1bbe180a141"
+    },
+    {
+      "abi": "lib",
+      "module": "libcam.feature_utils",
+      "backup_sha256": "717552ab2216392e230b630517e9f7c9ce1859b4255f520268a352ffcea3c09e",
+      "candidate_sha256": "1745cdf59b1e92290be8aafc3627d47732cda950ec02065c826c3dbfa1762dbc"
+    },
+    {
+      "abi": "lib",
+      "module": "libeffecthal.jpg",
+      "backup_sha256": "43e82e1b48017ed3cb46a2eb293c25039cd8156a4ca075d6a77ffd3546af7416",
+      "candidate_sha256": "52d6b4fc77c3f94adf3d5fe7e9036f99efd7aad269a9a384838e2ab012cfab26"
+    },
+    {
+      "abi": "lib64",
+      "module": "libcam.feature_utils",
+      "backup_sha256": "9f8b85a085ee57f216c427151a9c8f7b6dddf0865f0b10edd4c499c6ccd0f2bd",
+      "candidate_sha256": "a77b9240b32b1211e111ce59c20536a02330d1405c5b2562ac6b3d3457b0c92c"
+    },
+    {
+      "abi": "lib64",
+      "module": "libeffecthal.jpg",
+      "backup_sha256": "6d1fdc2219311c5271435f49b8cedd485ab79fa52c9c2645fea1919fcef2a5bb",
+      "candidate_sha256": "e99c34d6e173dfb90feaee3609ce7762849334c82c300308ddaad7cc523b8555"
+    }
+  ],
+  "stock_format_count": 34,
+  "stock_format_contract_matches": {
+    "arm": true,
+    "arm64": true
+  },
+  "dlopen_corrected_four_modules": {
+    "arm": true,
+    "arm64": true
+  },
+  "named_virtual_slot_and_size_differences": 0,
+  "initial_trial": "mediaserver repeatedly crashed in stock LscImgBuf after rejecting 1024-byte STA_BYTE stride as 16-bit Bayer",
+  "corrected_boot_new_tombstones": false,
+  "corrected_boot_lsc_stride_errors": 0,
+  "manual_camera_test": "pending"
+}
