@@ -1,5 +1,12 @@
 # Xiaomi Redmi Note 4 — Nikel
 
+Camera brightness follow-up: both cameras now use the advertised variable
+photo FPS range; Nikel also opts into variable normal-video FPS for brighter
+low-light capture, per user preference. Both-camera preview/photo/video and
+playback with sound were user-confirmed. Apply the two Camera2 patches listed
+in the [brightness report](validation/2026-12-11-camera-brightness.md); kernel,
+B6 OTP and tuning are unchanged.
+
 ## Current custom-kernel checkpoint — 11 December 2026
 
 Kernel#9 is working on the phone with the matching ALPS sensors HAL: correct

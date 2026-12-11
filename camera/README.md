@@ -1,5 +1,7 @@
 # ALPS sensor-controller candidate for Nikel
 
+Brightness follow-up: [adaptive photo/video FPS](../validation/2026-12-11-camera-brightness.md) is user-confirmed on both cameras; this is an app-only correction.
+
 Current source-kernel B6 status: both cameras enumerate; photo/video operation
 passed during bring-up, and Boot#9 restores stock orientation companion writes
 to remove front red shadows. User confirmed clean black and normal front photo.

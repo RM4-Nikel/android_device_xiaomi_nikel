@@ -1,0 +1,13 @@
+{
+  "status": "user confirmed both cameras normal after preview/photo/video/audio-playback check",
+  "apk_sha256": "31e353d3e6ca0832103fe34eb236a20a1cd5691084a6e4b56749bfbf10d465a6",
+  "rollback_apk_sha256": "5575da27fe03f6fe6ba2bca1416f3be85a73a4875b15cc75cdac5f4e2f719a2e",
+  "camera2_commits": [
+    "f20953947",
+    "23eac38a2"
+  ],
+  "variable_video_fps_user_preference": true,
+  "kernel_modified": false,
+  "tuning_otp_modified": false,
+  "data_wiped": false
+}
