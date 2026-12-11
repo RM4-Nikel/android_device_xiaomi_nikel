@@ -1,0 +1,41 @@
+From f209539473e0eccbec006af9585907182368e852 Mon Sep 17 00:00:00 2001
+From: Ma3a_XaTa <v.radulevich@gmail.com>
+Date: Fri, 11 Dec 2026 15:17:24 +0200
+Subject: [PATCH] Camera2: select variable photo preview FPS in Camera2
+ capability units
+
+Change-Id: I19ee0f460d561844c1364f104051f995f525e3f7
+---
+ src/com/android/camera/util/CameraUtil.java | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/src/com/android/camera/util/CameraUtil.java b/src/com/android/camera/util/CameraUtil.java
+index 639e63593..58717bd69 100644
+--- a/src/com/android/camera/util/CameraUtil.java
++++ b/src/com/android/camera/util/CameraUtil.java
+@@ -816,13 +816,19 @@ public class CameraUtil {
+             return null;
+         }
+ 
+-        // Find the lowest min rate in supported ranges who can cover 30fps.
++        // Camera1 capabilities use millifps; Camera2 capabilities use fps.
++        // Compare in the reported unit so Camera2 can select a variable range
++        // instead of falling back to the fixed-FPS preview template in low light.
++        int preferredFps = frameRates.get(0)[1] < 1000
++                ? PREFERRED_PREVIEW_FPS_TIMES_1000 / 1000
++                : PREFERRED_PREVIEW_FPS_TIMES_1000;
++        // Find the lowest min rate in supported ranges which cover 30fps.
+         int lowestMinRate = MAX_PREVIEW_FPS_TIMES_1000;
+         for (int[] rate : frameRates) {
+             int minFps = rate[0];
+             int maxFps = rate[1];
+-            if (maxFps >= PREFERRED_PREVIEW_FPS_TIMES_1000 &&
+-                    minFps <= PREFERRED_PREVIEW_FPS_TIMES_1000 &&
++            if (maxFps >= preferredFps &&
++                    minFps <= preferredFps &&
+                     minFps < lowestMinRate) {
+                 lowestMinRate = minFps;
+             }
+-- 
+2.43.0
+

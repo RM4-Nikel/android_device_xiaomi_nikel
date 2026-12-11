@@ -1,0 +1,48 @@
+From 23eac38a249c96a2bde0895e351c91caf9d0b453 Mon Sep 17 00:00:00 2001
+From: Ma3a_XaTa <v.radulevich@gmail.com>
+Date: Fri, 11 Dec 2026 15:19:19 +0200
+Subject: [PATCH] Camera2: allow product opt-in to supported variable FPS for
+ normal video
+
+Change-Id: I66cf70d519bb694ff99e79ab2d2efde51ccab919
+---
+ res/values/bool.xml                     |  2 ++
+ src/com/android/camera/VideoModule.java | 10 ++++++++++
+ 2 files changed, 12 insertions(+)
+
+diff --git a/res/values/bool.xml b/res/values/bool.xml
+index 464842ab4..4e9665c26 100644
+--- a/res/values/bool.xml
++++ b/res/values/bool.xml
+@@ -15,4 +15,6 @@
+ -->
+ <resources>
+     <bool name="show_action_bar_title">false</bool>
++    <!-- Opt-in: allow longer supported exposures for low-light normal video. -->
++    <bool name="camera_variable_video_fps">false</bool>
+ </resources>
+\ No newline at end of file
+diff --git a/src/com/android/camera/VideoModule.java b/src/com/android/camera/VideoModule.java
+index 8a0f0a9ee..cb8d767c9 100644
+--- a/src/com/android/camera/VideoModule.java
++++ b/src/com/android/camera/VideoModule.java
+@@ -1657,6 +1657,16 @@ public class VideoModule extends CameraModule
+         }
+         int[] fpsRange =
+                 CameraUtil.getMaxPreviewFpsRange(mCameraCapabilities.getSupportedPreviewFpsRange());
++        if (mActivity.getResources().getBoolean(R.bool.camera_variable_video_fps)
++                && mProfile.videoFrameRate > 0 && mProfile.videoFrameRate <= 30) {
++            int[] variableRange = CameraUtil.getPhotoPreviewFpsRange(mCameraCapabilities);
++            // Preserve the encoder's nominal upper rate and only request a
++            // range actually advertised by this camera. High-FPS stays unchanged.
++            if (variableRange != null && variableRange[1] == mProfile.videoFrameRate
++                    * (variableRange[1] < 1000 ? 1 : 1000)) {
++                fpsRange = variableRange;
++            }
++        }
+         if (fpsRange.length > 0) {
+             mCameraSettings.setPreviewFpsRange(fpsRange[0], fpsRange[1]);
+         } else {
+-- 
+2.43.0
+

@@ -4,4 +4,6 @@
     <bool name="camera_hdr_front_supported">false</bool>
     <!-- Use direct Camera API1 with the stock HAL1 capture pipeline. -->
     <bool name="camera_use_capture_module">false</bool>
+    <!-- User preference: brighter low-light video using an advertised variable range. -->
+    <bool name="camera_variable_video_fps">true</bool>
 </resources>
