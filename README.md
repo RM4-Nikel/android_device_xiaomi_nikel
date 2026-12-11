@@ -375,6 +375,21 @@ Calibration and factory data were not modified.
 [BMI160 protocol research and validation](validation/2026-12-08-bmi160-fifo.md).
 [Audit, rollback and build verification](validation/2026-12-08-sensors-alps.md).
 
+### Custom source-kernel compass candidate (11 December 2026)
+
+The source-built kernel exposes YAS537 through the MTK magnetic input and its
+Euler callback returns zeros. The HAL now derives orientation from that same
+working magnetic stream and fresh shared BMI160 gravity, including orientation-only
+clients. It does not start a second rawdata reader. Stock yas537_raw selection
+remains first. Heading accuracy is not calibrated; orientation status stays UNRELIABLE.
+
+For the current source-kernel register-ring candidate, explicitly enable
+`NIKEL_SENSORS_CUSTOM_KERNEL_BMI_FRAME=true` before lunch/building sensors.mt6797.
+This applies the measured 90-degree mounting correction to both acceleration and
+angular velocity. Leave it unset for the validated stock-kernel FIFO build.
+The experimental HAL must be rolled back along with a switch back to stock Boot.
+[Build flags, runtime checks and rollback](validation/2026-12-11-custom-kernel-compass.md).
+
 ## ALPS power HAL
 
 The opt-in ALPS MT6797 power HAL is installed and tested with matching Boot/init/
