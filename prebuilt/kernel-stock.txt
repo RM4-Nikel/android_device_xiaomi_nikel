@@ -1,4 +1,0 @@
-Kernel extracted from the original Nikel MIUI V10.2.1.0.MBFMIXM Boot backup.
-Validated with the LineageOS 13 ramdisk on 2026-12-08: Wi-Fi, SIM, LTE data and two-way voice calls.
-SHA256: fe3d4f60ebf16cd515bdc1e71a385a495852cc78050e967c819e1993facaf661
-Original source-built kernel remains at prebuilt/kernel.

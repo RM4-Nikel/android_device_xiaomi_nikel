@@ -1,3 +1,7 @@
+# Path
+DEVICE_PATH := device/xiaomi/nikel
+
+# Platform
 TARGET_BOARD_PLATFORM := mt6797
 # Stock MTK HALs require the xlog entry point in platform liblog.
 TARGET_USES_MTK_XLOG := true
@@ -6,6 +10,7 @@ TARGET_USES_MTK_THERMAL_THROTTLE := true
 TARGET_BOOTLOADER_BOARD_NAME := mt6797
 TARGET_NO_BOOTLOADER := true
 
+# Architecture
 TARGET_ARCH := arm64
 TARGET_ARCH_VARIANT := armv8-a
 TARGET_CPU_VARIANT := cortex-a53
@@ -26,9 +31,13 @@ BOARD_KERNEL_PAGESIZE := 2048
 BOARD_MKBOOTIMG_ARGS := --kernel_offset 0x00008000 \
     --ramdisk_offset 0x04f88000 \
     --tags_offset 0x03f88000
-# Stock kernel with the reviewed step-counter resume correction.
-# Original kernel-stock and source-built kernel remain available for rollback/testing.
-TARGET_PREBUILT_KERNEL ?= device/xiaomi/nikel/prebuilt/kernel-stock-step-resume
+# Kernel
+TARGET_KERNEL_SOURCE := kernel/xiaomi/nikel
+TARGET_KERNEL_CONFIG := nikel_defconfig
+TARGET_KERNEL_ARCH := arm64
+BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
+KERNEL_TOOLCHAIN := $(abspath prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9/bin)
+TARGET_KERNEL_CROSS_COMPILE_PREFIX := aarch64-linux-android-
 
 # Partition sizes from MT6797_Android_scatter.txt.
 BOARD_BOOTIMAGE_PARTITION_SIZE := 16777216
@@ -39,14 +48,14 @@ BOARD_FLASH_BLOCK_SIZE := 131072
 
 BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
 TARGET_USERIMAGES_USE_EXT4 := true
-TARGET_RECOVERY_FSTAB := device/xiaomi/nikel/rootdir/recovery.fstab
-BOARD_SEPOLICY_DIRS += device/xiaomi/nikel/sepolicy
-BOARD_RIL_CLASS := ../../../device/xiaomi/nikel/ril-cm13
+TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/recovery.fstab
+BOARD_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy
+BOARD_RIL_CLASS := ../../../$(DEVICE_PATH)/mtk/ril
 
-TARGET_SYSTEM_PROP := device/xiaomi/nikel/system.prop
+TARGET_SYSTEM_PROP := $(DEVICE_PATH)/system.prop
 
 # Bluedroid defaults for Nikel.
-BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := device/xiaomi/nikel/bluetooth
+BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := $(DEVICE_PATH)/bluetooth
 
 # MT6797 connectivity uses the WMT character device for power and mode.
 BOARD_WPA_SUPPLICANT_DRIVER := NL80211
@@ -63,7 +72,7 @@ WIFI_DRIVER_FW_PATH_P2P := P2P
 # MT6797 voltage_now is already in millivolts.
 TARGET_BATTERY_VOLTAGE_IN_MILLIVOLTS := true
 
-# Optional fallback: the validated default now presents block NV12 through HWC.
+# Software-renderer fallback.
 TARGET_MTK_AVC_SOFTWARE_RENDERER ?= false
 
 # Keep block NV12 on HWC; stock Mali cannot sample it as a GLES texture.
@@ -73,11 +82,11 @@ TARGET_MTK_NV12_HWC_ONLY := true
 TARGET_MTK_THUMBNAIL_MODE := true
 
 # Hardware color calibration after overlay composition.
-BOARD_HARDWARE_CLASS += device/xiaomi/nikel/cmhw
+BOARD_HARDWARE_CLASS += $(DEVICE_PATH)/cmhw
 
 # Route VibratorService through the ALPS timed-output HAL.
 TARGET_USES_VIBRATOR_HAL := true
 
 ifeq ($(NIKEL_BUILD_POWER_FROM_SOURCE),true)
-BOARD_SEPOLICY_DIRS += device/xiaomi/nikel/power/sepolicy
+BOARD_SEPOLICY_DIRS += $(DEVICE_PATH)/mtk/power/sepolicy
 endif

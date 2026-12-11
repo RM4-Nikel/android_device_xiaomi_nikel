@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+    <remote name="rm4-nikel" fetch="https://github.com/" />
+    <project name="RM4-Nikel/android_device_xiaomi_nikel" path="device/xiaomi/nikel" remote="rm4-nikel" revision="cm-13.0" />
+    <project name="RM4-Nikel/android_vendor_xiaomi_nikel" path="vendor/xiaomi/nikel" remote="rm4-nikel" revision="cm-13.0" />
+    <project name="RM4-Nikel/android_kernel_xiaomi_nikel" path="kernel/xiaomi/nikel" remote="rm4-nikel" revision="cm-13.0" />
+</manifest>

@@ -1,0 +1,2381 @@
+{
+  "scope": "Stock camera-prefixed library names for both ABIs, including source recipe inventory and preserved OEM/algorithm/customization binaries; source preparation is not runtime approval.",
+  "libraries": [
+    {
+      "module": "libcam.camadapter",
+      "status": "morpho_factory_routed_both_abi_host_verified_not_device_tested",
+      "note": "Both ABIs link source Morpho HDR/HHT capture, callbacks, exposure policies, NV21 processing and JPEG/thumbnail conversion with stock algorithm DSOs. All stock direct Morpho class methods are defined; no own-method imports or stock camadapter dependency. Other OEM exports/runtime behavior still require validation.",
+      "recipes": [
+        {
+          "module": "libcam.camadapter",
+          "recipe": "middleware/v1.4/v1/adapter/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "BaseCamAdapter.Instance.cpp      BaseCamAdapter.cpp  "
+          ],
+          "status": "built_both_abi_candidate_oem_mfll_morpho_incomplete"
+        }
+      ],
+      "next_phase": "device_validation_of_isolated_morpho_factory_candidate_when_authorized",
+      "oem_callback_followup": "Stock OT and IHal3ACb receiver/lifetime restored. OEM takePicture(int) and five-argument factory now implemented; missing Morpho HDR is explicitly rejected using the stock selection predicate.",
+      "three_a_followup": "Stock IHal3ACb receiver, OT packet and constructor/destructor subscription lifetime restored; actual-source host ASan/UBSan checks pass. Device operation remains unverified.",
+      "stock_compatibility_approved": false,
+      "zsd_vendor_followup": "Stock two-argument exposure method, settings/count RAW selector, delayed exposure append and HDR preview submissions restored. Both ABIs build; all stock ZsdVendorShot exports and table fingerprints match. Actual-source host ASan/UBSan checks pass; hardware behavior untested.",
+      "morpho_leaf_candidate": {
+        "module": "libcam.morpho.nikel_candidate",
+        "status": "isolated_both_abi_built_not_integrated",
+        "note": "Leaf wrappers are also integrated into the opt-in source camadapter build, using unchanged stock algorithm DSOs."
+      },
+      "morpho_shot_recovery": {
+        "module": "libcam.camadapter.nikel_candidate",
+        "status": "shared_objects_factory_routed_both_abi_host_verified",
+        "note": "Parent factory and ZSD HDR/HHT selection connected in the opt-in candidate; slot-26 stock HHT 3A receiver checked. Host tests cover capture/JPEG segments with fake providers. Production packages and phone unchanged. Callback/retry follow-up serializes late results, returns RAW outside locks and retains P1/partial P2; host stress and same-object failure retry tests pass."
+      },
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "hold_virtual_contract_review",
+          "lib64": "hold_virtual_contract_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam.camshot",
+      "status": "built_both_abi_stock_dispatcher_contract_pending_runtime",
+      "note": "Stock IDispatcher inheritance and pipeline headers restored; dispatcher table sizes/inspected named slots now match. No device validation.",
+      "recipes": [
+        {
+          "module": "libcam.camshot",
+          "recipe": "middleware/v1.4/v1/camshot/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "CamShotImp.cpp      SingleShot/ISingleShotBridge.cpp      SingleShot/SingleShot.cpp      MultiShot/IMultiShotBridge.cpp      MultiShot/MultiShot.cpp      MultiShot/MShotPreviewThread.cpp      MultiShot/MShotDispatcher.cpp      CamShotUtils.cpp      SmartShot/ISmartShotBridge.cpp      StereoShot/IStereoShotBridge.cpp      StereoShot/StereoShot.cpp      buffer/BufferCallbackHandler.cpp      buffer/CallbackBufferPool.cpp  "
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "adapt_multishot_to_stock_dispatcher_api",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam.client",
+      "status": "remaining_built_both_abi_stock_export_review",
+      "note": "Both ABIs build; required consumer imports and strong dependency imports resolve. Some stock function exports are absent although direct required imports resolve; dynamic/OEM users need review.",
+      "recipes": [
+        {
+          "module": "libcam.client",
+          "recipe": "middleware/v1.4/v1/client/Android.mk",
+          "kind": "shared",
+          "sources": [],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "per_library_abi_private_layout_and_runtime_review",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam.device1",
+      "status": "built_both_abi_pending_hidden_method_and_device_runtime_review",
+      "note": "Exact stock exports, inspected table sizes/named slots and factory names match. Required imports/dependencies resolve. ARM64 hidden AutoCPTLog/ReferenceMover signatures differ; camera1 device/client lifetime and runtime remain unverified.",
+      "recipes": [
+        {
+          "module": "libcam.device1",
+          "recipe": "middleware/v1.4/v1/device/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "DefaultCam1Device.cpp",
+            "StereoCam1Device.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "hidden_method_object_layout_and_device_runtime_review",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "phone_trial": {
+        "date": "2026-12-10",
+        "pair": 7,
+        "state": "camera32_user_workflow_and_three_reopens_checked_baseline_cancel_warnings_arm64_dlopen_only"
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam.device3",
+      "status": "built_both_abi_pending_hidden_method_and_device_runtime_review",
+      "note": "Exact stock exports, inspected table sizes/named slots and factory names match. Required imports/dependencies resolve. ARM64 hidden Cam3DeviceImp/ReferenceMover signatures differ; camera3 session/flush/buffer lifecycle remains unverified.",
+      "recipes": [
+        {
+          "module": "libcam.device3",
+          "recipe": "middleware/v1.4/v3/device/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "default/Cam3DeviceImp.cpp",
+            "external/Cam3ExternalDeviceImp.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "hidden_method_object_layout_and_device_runtime_review",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "phone_trial": {
+        "date": "2026-12-10",
+        "group": 8,
+        "state": "installed_both_abi_camera32_workflow_five_reopens_checked_hal3_unverified"
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam.exif",
+      "status": "phone_checked",
+      "note": "Existing source port; preserve current working runtime and stock rollback.",
+      "recipes": [
+        {
+          "module": "libcam.exif",
+          "recipe": "legacy/exif/camera/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "CamExif.cpp",
+            "CamExif.Debug.cpp",
+            "DbgInfoContainer.cpp"
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam.exif",
+          "recipe": "common/exif/camera/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "CamExif.cpp",
+            "CamExif.Debug.cpp",
+            "DbgInfoContainer.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "already_working",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam.exif.v3",
+      "status": "built_hidden_methods_need_review",
+      "note": "Both ABIs build and consumer imports resolve; two ARM64 hidden ExifIdMap destructor code signatures differ, possibly relocation-related.",
+      "recipes": [
+        {
+          "module": "libcam.exif.v3",
+          "recipe": "legacy/exif/v3/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "StdExif.cpp",
+            "DbgInfoContainer.cpp"
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam.exif.v3",
+          "recipe": "common/exif/v3/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "StdExif.cpp",
+            "DbgInfoContainer.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "ABI_review_then_single_library_phone_test",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "phone_trial": {
+        "date": "2026-12-10",
+        "pair": 3,
+        "state": "camera32_user_workflow_and_three_reopens_checked_arm64_dlopen_only"
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam.feature.ot",
+      "status": "built_both_abi_static_checked",
+      "note": "Stock exports and inspected virtual tables match; required imports/dependencies resolve. Stock camalgo/cameracustom/DP retained; private algorithm/DP layout and runtime tracking untested.",
+      "recipes": [
+        {
+          "module": "libcam.feature.ot",
+          "recipe": "feature/common/ObjectTracking/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "ot_hal_base.cpp",
+            "ot_hal.cpp",
+            "ObjectTracking.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "algorithm_dp_layout_and_tracking_runtime_review",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam.feature_utils",
+      "status": "built_static_compatible_logging_records_differ",
+      "note": "Both ABIs build and resolve required imports; resolved tables match. Two stock template _xlog_rec data records absent, not imported by scanned consumers. No runtime test.",
+      "recipes": [
+        {
+          "module": "libcam.feature_utils",
+          "recipe": "feature/common/utils/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "BufAllocUtil.cpp",
+            "MetaConvert.cpp",
+            "ImageBufferUtils.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "ABI_review_then_single_library_phone_test",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "stock_format_followup": {
+        "commit": "ed3455d",
+        "state": "corrected_both_abi_installed_camera32_workflow_checked_sdk_effect_unverified"
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam.featureio.pipe.panorama",
+      "status": "built_both_abi_static_checked",
+      "note": "Stock exports and inspected virtual tables match; required imports/dependencies resolve. Stock camalgo/3A/halsensor/SensorListener retained; algorithm structures and runtime panorama behavior untested.",
+      "recipes": [
+        {
+          "module": "libcam.featureio.pipe.panorama",
+          "recipe": "feature/common/autorama/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "autorama_hal_base.cpp      autorama/autorama_hal.cpp    "
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "algorithm_structure_and_panorama_runtime_review",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam.featureio.pipe.utility",
+      "status": "built_both_abi_static_checked",
+      "note": "Stock exports and inspected virtual tables match. Internal native-width VA truncation fixed; public panorama JPEG address arguments remain 32-bit for stock ABI. No runtime approval.",
+      "recipes": [
+        {
+          "module": "libcam.featureio.pipe.utility",
+          "recipe": "feature/common/utility/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "utility_hal_base.cpp      utility/utility_hal.cpp    "
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "legacy_address_contract_and_exif_buffer_audit",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam.hal3a.v3",
+      "status": "built_both_abi_normal_camera32_coherent_group_passed",
+      "note": "Do not replace B6 metadata factories, NVRAM, tuning or OTP paths with generic defaults.",
+      "recipes": [
+        {
+          "module": "libcam.hal3a.v3",
+          "recipe": "aaa/source/IPv1.1/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "Hal3AAdapter3.cpp",
+            "Hal3AAdapter3Meta.cpp",
+            "IHal3A.cpp",
+            "EventIrq/HwEventIrq.cpp",
+            "aaa_hal_if.cpp",
+            "Hal3AFlowCtrl.cpp",
+            "Hal3AFlowCtrl_SMVR.cpp",
+            "Thread3AImp.cpp",
+            "ThreadRawImp.cpp",
+            "ThreadRawSMVRImp.cpp",
+            "wrapper/Dft3AImp.cpp",
+            "wrapper/Hal3ARawImp.cpp",
+            "wrapper/Hal3ARawSMVRImp.cpp",
+            "wrapper/I3AWrapper.cpp",
+            "aaa_hal_sttCtrl.cpp",
+            "ResultBufMgr/ResultBufMgr.cpp",
+            "state_mgr/aaa_state.cpp",
+            "state_mgr/aaa_state_camera_preview.cpp",
+            "state_mgr/aaa_state_af.cpp",
+            "state_mgr/aaa_state_precapture.cpp",
+            "state_mgr/aaa_state_mgr.cpp",
+            "state_mgr_af/af_state_mgr.cpp",
+            "state_mgr_af/af_state.cpp",
+            "state_mgr_af/af_state_caf.cpp",
+            "state_mgr_af/af_state_taf.cpp",
+            "sensor_mgr/aaa_sensor_mgr.cpp",
+            "sensor_mgr/aaa_sensor_buf_mgr.cpp",
+            "nvram_mgr/nvram_drv_mgr.cpp",
+            "awb_mgr/awb_mgr.cpp",
+            "awb_mgr/awb_cct_feature.cpp",
+            "awb_mgr/awb_state.cpp",
+            "awb_mgr/awb_mgr_if.cpp",
+            "ae_mgr/ae_mgr.cpp",
+            "ae_mgr/ae_mgr_ctrl.cpp",
+            "ae_mgr/ae_mgr_pline.cpp",
+            "ae_mgr/ae_cct_feature.cpp",
+            "ae_mgr/ae_mgr_if.cpp",
+            "af_mgr/af_mgr.cpp",
+            "af_mgr/af_mgr_if.cpp",
+            "isp_mgr/isp_mgr.cpp",
+            "isp_mgr/isp_mgr_ctl.cpp",
+            "isp_mgr/isp_mgr_obc.cpp",
+            "isp_mgr/isp_mgr_dbs.cpp",
+            "isp_mgr/isp_mgr_bnr.cpp",
+            "isp_mgr/isp_mgr_lsc.cpp",
+            "isp_mgr/isp_mgr_rpg.cpp",
+            "isp_mgr/isp_mgr_pgn.cpp",
+            "isp_mgr/isp_mgr_udm.cpp",
+            "isp_mgr/isp_mgr_sl2.cpp",
+            "isp_mgr/isp_mgr_ccm.cpp",
+            "isp_mgr/isp_mgr_ggm.cpp",
+            "isp_mgr/isp_mgr_g2c.cpp",
+            "isp_mgr/isp_mgr_nbc.cpp",
+            "isp_mgr/isp_mgr_nbc2.cpp",
+            "isp_mgr/isp_mgr_pca.cpp",
+            "isp_mgr/isp_mgr_seee.cpp",
+            "isp_mgr/isp_mgr_nr3d.cpp",
+            "isp_mgr/isp_mgr_mfb.cpp",
+            "isp_mgr/isp_mgr_rmm.cpp",
+            "isp_mgr/isp_mgr_rmg.cpp",
+            "isp_mgr/isp_mgr_lce.cpp",
+            "isp_mgr/isp_mgr_mixer3.cpp",
+            "isp_mgr/isp_mgr_awb_stat.cpp",
+            "isp_mgr/isp_mgr_ae_stat.cpp",
+            "isp_mgr/isp_mgr_af_stat.cpp",
+            "isp_mgr/isp_mgr_pdo.cpp",
+            "isp_mgr/isp_mgr_flk.cpp",
+            "isp_mgr/isp_mgr_helper.cpp",
+            "isp_mgr/isp_debug.cpp",
+            "buf_mgr/IBufMgr.cpp",
+            "buf_mgr/AAOBufMgr.cpp",
+            "buf_mgr/AFOBufMgr.cpp",
+            "buf_mgr/FLKOBufMgr.cpp",
+            "buf_mgr/PDOBufMgr.cpp",
+            "buf_mgr/MVHDRBufMgr.cpp",
+            "buf_mgr/StatisticBuf.cpp",
+            "ispdrv_mgr/ispdrv_mgr.cpp",
+            "isp_tuning/isp_tuning_mgr.cpp",
+            "isp_tuning/paramctrl/paramctrl_lifetime.cpp",
+            "isp_tuning/paramctrl/paramctrl_user.cpp",
+            "isp_tuning/paramctrl/paramctrl_attributes.cpp",
+            "isp_tuning/paramctrl/paramctrl_validate.cpp",
+            "isp_tuning/paramctrl/paramctrl_per_frame.cpp",
+            "isp_tuning/paramctrl/paramctrl_frameless.cpp",
+            "isp_tuning/paramctrl/paramctrl_exif.cpp",
+            "isp_tuning/paramctrl/pca_mgr/pca_mgr.cpp",
+            "isp_tuning/paramctrl/ccm_mgr/ccm_mgr.cpp",
+            "isp_tuning/paramctrl/ggm_mgr/ggm_mgr.cpp",
+            "isp_tuning/paramctrl/gma_mgr/gma_mgr.cpp",
+            "isp_tuning/paramctrl/lce_mgr/lce_mgr.cpp",
+            "isp_tuning/capturenr/capturenr.cpp",
+            "lsc_mgr/LscBufImp.cpp",
+            "lsc_mgr/LscNvramImp.cpp",
+            "lsc_mgr/LscMgrDefault.cpp",
+            "lsc_mgr/LscMgrDefault.misc.cpp",
+            "lsc_mgr/OpenShading.cpp",
+            "lsc_mgr/TsfDft.cpp",
+            "lsc_mgr/TsfRto2.cpp",
+            "lsc_mgr/LscTsf.cpp",
+            "lsc_mgr/LscMgr.cpp",
+            "flash_mgr/flash_mgr.cpp",
+            "flash_mgr/flash_mgr_m.cpp",
+            "flash_mgr/flash_util.cpp",
+            "flash_mgr/flash_pline_tool.cpp",
+            "flash_mgr/flash_cct_quick2.cpp",
+            "flash_mgr/flash_cct.cpp",
+            "flash_mgr/flash_hal.cpp",
+            "flicker/flicker_hal.cpp",
+            "flicker/flicker_hal_base.cpp",
+            "flicker/flicker_util.cpp",
+            "Thread/ThreadSensorGainImp.cpp",
+            "Thread/ThreadSensorI2CImp.cpp",
+            "Thread/ThreadStatisticBufImp.cpp",
+            "Thread/ThreadSensorBufferModeImp.cpp",
+            "lens/gaflens_drv.cpp",
+            "lens/lens_drv.cpp",
+            "lens/mcu_drv.cpp",
+            "lens/lens_sensor_drv.cpp",
+            "strobe/flashlight_drv.cpp",
+            "strobe/strobe_drv.cpp",
+            "strobe/strobe_global_driver.cpp",
+            "pd_mgr/pd_mgr.cpp",
+            "pd_mgr/pd_mgr_if.cpp",
+            "pd_mgr/pd_mgr_pdomerge.cpp",
+            "laser_mgr/laser_drv.cpp",
+            "laser_mgr/laser_mgr_if.cpp",
+            "debug/IDebugEntry.cpp",
+            "debug/DebugUtil.cpp",
+            "Sync3A.cpp",
+            "state_mgr_n3d/aaa_state_n3d.cpp",
+            "state_mgr_n3d/aaa_state_camera_preview_n3d.cpp",
+            "state_mgr_n3d/aaa_state_af_n3d.cpp",
+            "state_mgr_n3d/aaa_state_precapture_n3d.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "advanced_capture_mode_validation",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "preserve_stock",
+          "lib64": "preserve_stock"
+        }
+      },
+      "next_stack_followup": {
+        "isolated_loader_both_abi": "passed",
+        "normal_camera_runtime": "passed_in_coherent_set",
+        "advanced_mode_runtime": "pending",
+        "complete_runtime_path_coverage": false
+      }
+    },
+    {
+      "module": "libcam.hal3a.v3.dng",
+      "status": "built_both_abi_pending_nvram_layout_audit",
+      "note": "Stock exports and checked virtual slots match. Reads stock ISP/shading/3A through NvBufUtil; B6 NVRAM/LSC layout compatibility remains unverified.",
+      "recipes": [
+        {
+          "module": "libcam.hal3a.v3.dng",
+          "recipe": "aaa/source/IPv1.1/dngInfo/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "dngInfoImp.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "b6_nvram_lsc_structure_audit",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "hold_protected_nvram_layout_review",
+          "lib64": "hold_protected_nvram_layout_review"
+        }
+      }
+    },
+    {
+      "module": "libcam.hal3a.v3.lsctbl",
+      "status": "built_both_abi_normal_camera32_coherent_group_passed",
+      "note": "Do not replace B6 metadata factories, NVRAM, tuning or OTP paths with generic defaults.",
+      "recipes": [
+        {
+          "module": "libcam.hal3a.v3.lsctbl",
+          "recipe": "aaa/source/IPv1.1/lsc_mgr/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "LscTbl.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "advanced_capture_mode_validation",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "preserve_stock",
+          "lib64": "preserve_stock"
+        }
+      },
+      "next_stack_followup": {
+        "isolated_loader_both_abi": "passed",
+        "normal_camera_runtime": "passed_in_coherent_set",
+        "advanced_mode_runtime": "pending",
+        "complete_runtime_path_coverage": false
+      }
+    },
+    {
+      "module": "libcam.hal3a.v3.nvram",
+      "status": "built_both_abi_normal_camera32_coherent_group_passed",
+      "note": "Do not replace B6 metadata factories, NVRAM, tuning or OTP paths with generic defaults.",
+      "recipes": [
+        {
+          "module": "libcam.hal3a.v3.nvram",
+          "recipe": "aaa/source/IPv1.1/nvram/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "nvbuf_util.cpp",
+            "nvram_buf_mgr.cpp",
+            "nvram_drv.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "advanced_capture_mode_validation",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "preserve_stock",
+          "lib64": "preserve_stock"
+        }
+      },
+      "next_stack_followup": {
+        "isolated_loader_both_abi": "passed",
+        "normal_camera_runtime": "passed_in_coherent_set",
+        "advanced_mode_runtime": "pending",
+        "complete_runtime_path_coverage": false
+      }
+    },
+    {
+      "module": "libcam.halsensor",
+      "status": "phone_checked",
+      "note": "Existing source port; preserve current working runtime and stock rollback.",
+      "recipes": [
+        {
+          "module": "libcam.halsensor",
+          "recipe": "drv/src/sensor/mt6797/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "HalSensor.control.cpp      HalSensor.cpp      HalSensorList.buildStaticInfo.cpp      HalSensorList.cpp      HalSensorList.enumList.cpp      HalSensorList.getInfo.cpp      HalSensorList.openList.cpp      hwsync_drv.cpp      hwsync_drv.init.cpp      hwsync_drv.Thread.cpp      imgsensor_drv.cpp      seninf_drv.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "already_working",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "hold_virtual_contract_review",
+          "lib64": "hold_virtual_contract_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam.iopipe",
+      "status": "remaining_built_both_abi_named_slot_review",
+      "note": "Both ABIs build; required consumer imports and strong dependency imports resolve. Named virtual slot labels differ; disassembly/alias review required before replacement.",
+      "recipes": [
+        {
+          "module": "libcam.iopipe",
+          "recipe": "drv/src/isp/mt6797/iopipe/Android.mk",
+          "kind": "shared",
+          "sources": [],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "per_library_abi_private_layout_and_runtime_review",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam.jni.lomohaljni",
+      "status": "built_both_abi_stock_customization_header_pending_runtime",
+      "note": "Lomo-local customization header omits the absent stock RGB2WMatrix virtual slot. No generic customization library or B6 table replacement; real effect/customization behavior untested.",
+      "recipes": [
+        {
+          "module": "libcam.jni.lomohaljni",
+          "recipe": "feature/lomo_hal_jni/source/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "lomo_hal_jni.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "b6_isp_tuning_interface_audit",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam.legacypipeline",
+      "status": "built_both_abi_stock_callbacks_pending_mfll_and_runtime",
+      "note": "Uses stock ordinary frame metadata callbacks, matching ResourceContainer/StreamingProcessor virtual layout. Some stock MFLL NodeActor tables remain absent; ARM private buffer helper review remains. No runtime approval.",
+      "recipes": [
+        {
+          "module": "libcam.legacypipeline",
+          "recipe": "middleware/v1.4/LegacyPipeline/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "LegacyPipelineBuilder.cpp",
+            "PipelineBuilderBase.cpp",
+            "PipelineBuilderPreview.cpp",
+            "PipelineBuilderCapture.cpp",
+            "LegacyPipelinePreview.cpp",
+            "LegacyPipelineCapture.cpp",
+            "ResourceContainer.cpp",
+            "request/RequestControllerImp.cpp",
+            "request/RequestControllerImp.request.cpp",
+            "request/RequestSettingBuilder.cpp",
+            "processor/StreamingProcessor.cpp",
+            "processor/ResultProcessor.cpp",
+            "processor/TimestampProcessor.cpp",
+            "buffer/StreamBufferProviderFactory.cpp",
+            "buffer/StreamBufferProviderImp.provider.cpp",
+            "buffer/PairMetadataImp.cpp",
+            "buffer/BufferPoolImp.cpp",
+            "buffer/VirtualBufferPool.cpp",
+            "buffer/Selector.cpp",
+            "buffer/zsdRequestSelector.cpp",
+            "buffer/NormalCShotSelector.cpp",
+            "LegacyPipelineUtils.cpp",
+            "mfc/LegacyPipelineMFC.cpp",
+            "mfc/PipelineBuilderMFC.cpp",
+            "mfc/buffer/Selector.cpp",
+            "PipelineBuilderFeaturePreview.cpp",
+            "PipelineBuilderFeatureCapture.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "adapt_legacy_pipeline_to_stock_callback_api",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "hold_virtual_contract_review",
+          "lib64": "hold_virtual_contract_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam.metadata",
+      "status": "built_imports_and_entry_abi_fixed_needs_tagset_review",
+      "note": "Both ABIs now satisfy consumer imports; MUINT64=4 and MDOUBLE=5 added in candidate-local headers. IEntry/Implementor virtual slots match. Tagset hidden destructors/table content and runtime roundtrips still require review.",
+      "recipes": [
+        {
+          "module": "libcam.metadata",
+          "recipe": "legacy/metadata/Android.mk",
+          "kind": "shared",
+          "sources": [],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam.metadata",
+          "recipe": "common/metadata/Android.mk",
+          "kind": "shared",
+          "sources": [],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "ABI_review_then_single_library_phone_test",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam.metadataprovider",
+      "status": "preserve_stock_until_boundary_audit",
+      "note": "Do not replace B6 metadata factories, NVRAM, tuning or OTP paths with generic defaults.",
+      "recipes": [
+        {
+          "module": "libcam.metadataprovider",
+          "recipe": "middleware/v1.4/metadata/Android.mk",
+          "kind": "shared",
+          "sources": [],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "B6_boundary_audit",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "preserve_stock",
+          "lib64": "preserve_stock"
+        }
+      }
+    },
+    {
+      "module": "libcam.paramsmgr",
+      "status": "built_both_abi_normal_camera32_coherent_group_passed",
+      "note": "Protected generated custgen.config.ftbl.h feature tables; no ALPS B6 table generation",
+      "recipes": [
+        {
+          "module": "libcam.paramsmgr",
+          "recipe": "middleware/v1.4/v1/common/paramsmgr/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "#-----------------------------------------------------------"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "advanced_capture_mode_validation",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "preserve_stock",
+          "lib64": "preserve_stock"
+        }
+      },
+      "next_stack_followup": {
+        "isolated_loader_both_abi": "passed",
+        "normal_camera_runtime": "passed_in_coherent_set",
+        "advanced_mode_runtime": "pending",
+        "complete_runtime_path_coverage": false
+      }
+    },
+    {
+      "module": "libcam.utils",
+      "status": "remaining_built_both_abi_static_match_pending_runtime",
+      "note": "Both ABIs build; required consumer imports and strong dependency imports resolve. Inspected exports/tables match; private layouts, ioctl protocols and runtime behavior are not established.",
+      "recipes": [
+        {
+          "module": "libcam.utils",
+          "recipe": "middleware/v1.4/v1/common/camutils/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "FrameworkCBThread.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "per_library_abi_private_layout_and_runtime_review",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "phone_trial": {
+        "date": "2026-12-10",
+        "pair": 5,
+        "state": "camera32_user_workflow_and_three_reopens_checked_arm64_dlopen_only"
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam.utils.cpuctrl",
+      "status": "in_working_alps_zip",
+      "note": "Already selected by existing ALPS build flags.",
+      "recipes": [
+        {
+          "module": "libcam.utils.cpuctrl",
+          "recipe": "legacy/utils/CpuCtrl/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "CpuCtrl.cpp"
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam.utils.cpuctrl",
+          "recipe": "utils/CpuCtrl/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "CpuCtrl.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "already_working",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "existing_working_source_baseline",
+          "lib64": "existing_working_source_baseline"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam.utils.sensorlistener",
+      "status": "built_hidden_methods_need_review",
+      "note": "Both ABIs build and consumer imports resolve; ARM64 SensorListenerImpThread hidden destructor signatures need full disassembly review.",
+      "recipes": [
+        {
+          "module": "libcam.utils.sensorlistener",
+          "recipe": "legacy/utils/SensorListener/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "SensorListener.cpp"
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam.utils.sensorlistener",
+          "recipe": "utils/SensorListener/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "SensorListener.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "ABI_review_then_single_library_phone_test",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "phone_trial": {
+        "date": "2026-12-10",
+        "pair": 3,
+        "state": "camera32_user_workflow_and_three_reopens_checked_arm64_dlopen_only"
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam.vhdr",
+      "status": "remaining_built_both_abi_hidden_method_review",
+      "note": "Both ABIs build; required consumer imports and strong dependency imports resolve. Short hidden-method signatures differ; full target/private layout review remains.",
+      "recipes": [
+        {
+          "module": "libcam.vhdr",
+          "recipe": "feature/common/vhdr/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "$(VHDR_DIR)/vhdr_drv.cpp",
+            "$(VHDR_DIR)/vhdr_hal.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "per_library_abi_private_layout_and_runtime_review",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam1_utils",
+      "status": "phone_checked_pair1_camera32_arm64_dlopen_only",
+      "note": "Installed together on Nikel; user rear/front photo/video tests and three preview reopen cycles pass; media PID stable. ARM64 dlopen only. Actual-phone rollback saved; no product/ZIP promotion.",
+      "recipes": [
+        {
+          "module": "libcam1_utils",
+          "recipe": "middleware/common/v1/common/camutils/Android.mk",
+          "kind": "static_or_other",
+          "sources": [
+            "ImgBufQueue.cpp",
+            "CamFormatTransform.cpp"
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam1_utils",
+          "recipe": "middleware/common/v1/common/camutils/Android.mk",
+          "kind": "shared",
+          "sources": [],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam1_utils",
+          "recipe": "legacy/v1/common/camutils/Android.mk",
+          "kind": "static_or_other",
+          "sources": [
+            "ImgBufQueue.cpp",
+            "CamFormatTransform.cpp"
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam1_utils",
+          "recipe": "legacy/v1/common/camutils/Android.mk",
+          "kind": "shared",
+          "sources": [],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "ABI_review_then_single_library_phone_test",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "phone_trial": "validation/2026-12-10-camera-pair1.md",
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam3_app",
+      "status": "built_both_abi_pending_hidden_method_and_buffer_review",
+      "note": "Exact stock export sets, named table slots and sizes match; required imports/dependencies resolve. Hidden ARM64 destructors and camera3/Gralloc buffer return behavior require review.",
+      "recipes": [
+        {
+          "module": "libcam3_app",
+          "recipe": "middleware/common/v3/app/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "Cam3ImageStreamInfo.cpp",
+            "AppStreamBuffers.cpp",
+            "AppStreamManager.cpp",
+            "AppStreamManager.FrameHandler.cpp",
+            "AppStreamMgr.cpp",
+            "AppStreamMgr.FrameHandler.cpp"
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam3_app",
+          "recipe": "legacy/v3/app/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "Cam3ImageStreamInfo.cpp",
+            "AppStreamBuffers.cpp",
+            "AppStreamManager.cpp",
+            "AppStreamManager.FrameHandler.cpp",
+            "AppStreamMgr.cpp",
+            "AppStreamMgr.FrameHandler.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "hidden_method_structure_fence_and_runtime_review",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "phone_trial": {
+        "date": "2026-12-10",
+        "group": 8,
+        "state": "installed_both_abi_camera32_workflow_five_reopens_checked_hal3_unverified"
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam3_hwnode",
+      "status": "built_both_abi_stock_node_table_sizes_pending_private_review",
+      "note": "Stock BaseNode virtual shape restored by removing unsupported early-metadata virtual callback. All previously differing table sizes match. ARM private processor helper targets and real buffer/control behavior require review.",
+      "recipes": [
+        {
+          "module": "libcam3_hwnode",
+          "recipe": "middleware/v1.4/v3/hwnode/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "ScenarioControl.cpp",
+            "DummyNode.cpp",
+            "BaseNode.cpp",
+            "P1Node.cpp",
+            "p2node/P2Node.cpp",
+            "p2node/FrameUtils.cpp",
+            "p2node/proc/P2Procedure.cpp",
+            "p2node/proc/SwnrProcedure.cpp",
+            "p2node/proc/MdpProcedure.cpp",
+            "p2node/proc/PluginProcedure.cpp",
+            "JpegNode.cpp",
+            "RAW16Node.cpp",
+            "P2_utils.cpp",
+            "P2FeatureNode.cpp",
+            "HDRNode.cpp",
+            "MfllNode.cpp",
+            "MFCNode.cpp",
+            "BufferReceiveNode.cpp",
+            "StereoRootNode.cpp",
+            "DepthMapNode.cpp",
+            "BokehNode.cpp",
+            "DualImageTransformNode.cpp",
+            "TemperatureMonitor.cpp",
+            "DualYUVNode.cpp",
+            "BMDeNoiseNode.cpp",
+            "BMDepthMapNode.cpp",
+            "BMPreProcessNode.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "per_library_abi_private_layout_and_runtime_review",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "hold_virtual_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam3_hwpipeline",
+      "status": "remaining_built_both_abi_hidden_method_review",
+      "note": "Both ABIs build; required consumer imports and strong dependency imports resolve. Short hidden-method signatures differ; full target/private layout review remains.",
+      "recipes": [
+        {
+          "module": "libcam3_hwpipeline",
+          "recipe": "middleware/v1.4/v3/hwpipeline/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "PipelineModelMgr.cpp",
+            "PipelineModelFactory.cpp",
+            "PipelineModel_Default.cpp",
+            "PipelineModel_Hdr.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "per_library_abi_private_layout_and_runtime_review",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam3_pipeline",
+      "status": "built_both_abi_pending_hidden_method_and_buffer_review",
+      "note": "Stock callback ABI restored in batch6-local headers; critical callback tables now match exactly. All stock function exports retained; 28 unused stock logging objects absent per ABI. Remaining hidden methods and graph/flush/fence behavior require review.",
+      "recipes": [
+        {
+          "module": "libcam3_pipeline",
+          "recipe": "middleware/common/v3/pipeline/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "PipelineDAGImp.cpp",
+            "PipelineNodeMapControlImp.cpp",
+            "PipelineFrameNodeMapControlImp.cpp",
+            "PipelineFrameControlImp.cpp",
+            "PipelineBufferSetFrameControlImp.cpp",
+            "PipelineFrameNumberGenerator.cpp",
+            "InFlightRequest.cpp",
+            "PipelineContext.cpp",
+            "PipelineContextImpl.cpp",
+            "PipelineContextBuilders.cpp"
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam3_pipeline",
+          "recipe": "legacy/v3/pipeline/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "PipelineDAGImp.cpp",
+            "PipelineNodeMapControlImp.cpp",
+            "PipelineFrameNodeMapControlImp.cpp",
+            "PipelineFrameControlImp.cpp",
+            "PipelineBufferSetFrameControlImp.cpp",
+            "PipelineFrameNumberGenerator.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "hidden_method_structure_fence_and_runtime_review",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "phone_trial": {
+        "date": "2026-12-10",
+        "group": 8,
+        "state": "installed_both_abi_camera32_workflow_five_reopens_checked_hal3_unverified"
+      },
+      "dispatch_followup": {
+        "commit": "adca6d6",
+        "state": "completed_frame_dispatch_guard_tested_both_abi_build_and_camera32_phone"
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam3_utils",
+      "status": "built_both_abi_pending_hidden_method_and_buffer_review",
+      "note": "Exact stock export sets and named table slots/sizes match; required imports/dependencies resolve. Hidden ARM32/ARM64 signatures and stream buffer/fence lifecycle remain unverified.",
+      "recipes": [
+        {
+          "module": "libcam3_utils",
+          "recipe": "middleware/common/v3/utils/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "streaminfo/MetaStreamInfo.cpp",
+            "streaminfo/ImageStreamInfo.cpp",
+            "streambuf/UsersManagerImp.cpp",
+            "streambuf/StreamBuffers.cpp",
+            "streambuf/StreamBufferSetControlImp.cpp",
+            "streambuf/StreamBufferPoolImpl.cpp",
+            "streambuf/StreamBufferProvider.cpp"
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam3_utils",
+          "recipe": "legacy/v3/utils/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "streaminfo/MetaStreamInfo.cpp",
+            "streaminfo/ImageStreamInfo.cpp",
+            "streambuf/UsersManagerImp.cpp",
+            "streambuf/StreamBuffers.cpp",
+            "streambuf/StreamBufferSetControlImp.cpp",
+            "streambuf/StreamBufferPoolImpl.cpp",
+            "FeatureMgr/FeatureMgr.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "hidden_method_structure_fence_and_runtime_review",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "phone_trial": {
+        "date": "2026-12-10",
+        "pair": 7,
+        "state": "camera32_user_workflow_and_three_reopens_checked_baseline_cancel_warnings_arm64_dlopen_only"
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam_hwutils",
+      "status": "built_both_abi_pending_hidden_method_review",
+      "note": "All stock exports retained, required imports and dependencies resolve. ARM64 AutoCPTLog hidden destructor signatures differ; no runtime approval. Extra getDualPDAFSupported export.",
+      "recipes": [
+        {
+          "module": "libcam_hwutils",
+          "recipe": "middleware/v1.4/hwutils/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "HwMisc.cpp",
+            "CamManager.cpp",
+            "CameraProfile.cpp",
+            "HwInfoHelper.cpp",
+            "HwTransform.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "hidden_method_and_layout_audit",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "phone_trial": {
+        "date": "2026-12-10",
+        "pair": 4,
+        "state": "camera32_user_workflow_and_three_reopens_checked_arm64_dlopen_only"
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam_mmp",
+      "status": "in_working_alps_zip",
+      "note": "Already selected by existing ALPS build flags.",
+      "recipes": [
+        {
+          "module": "libcam_mmp",
+          "recipe": "legacy/mmp/Android.mk",
+          "kind": "static_or_other",
+          "sources": [
+            "Profile.cpp",
+            "mmp.cpp"
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam_mmp",
+          "recipe": "legacy/mmp/Android.mk",
+          "kind": "shared",
+          "sources": [],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam_mmp",
+          "recipe": "utils/mmp/Android.mk",
+          "kind": "static_or_other",
+          "sources": [
+            "Profile.cpp",
+            "mmp.cpp"
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam_mmp",
+          "recipe": "utils/mmp/Android.mk",
+          "kind": "shared",
+          "sources": [],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "already_working",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "existing_working_source_baseline",
+          "lib64": "existing_working_source_baseline"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam_platform",
+      "status": "built_both_abi_pending_hidden_method_and_device_runtime_review",
+      "note": "Exact stock exports, inspected table sizes/named slots and embedded device library names match. PlatformEntry hidden signatures differ in both ABIs; real dlopen/open/close selection and runtime remain untested.",
+      "recipes": [
+        {
+          "module": "libcam_platform",
+          "recipe": "middleware/v1.4/entry/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "PlatformEntry.cpp",
+            "PlatformEntry.Cam1Device.cpp",
+            "PlatformEntry.Cam3Device.cpp",
+            "PlatformEntry.Cam3ExternalDevice.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "hidden_method_object_layout_and_device_runtime_review",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "phone_trial": {
+        "date": "2026-12-10",
+        "pair": 6,
+        "state": "corrected_camera32_workflow_and_three_reopens_checked_arm64_format_or_loader_only"
+      },
+      "stock_format_followup": {
+        "commit": "ed3455d",
+        "state": "corrected_both_abi_installed_camera32_workflow_checked_sdk_effect_unverified"
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam_utils",
+      "status": "built_hidden_methods_need_review",
+      "note": "Both ABIs build with stock Nikel wire IDs. All 34 stock primitive format contracts match on ARM/ARM64. Corrected ARM32 camera workflow and three reopens pass; ARM64 hidden methods, real buffer allocation, fences and full hardware-format support remain unproven. ALPS-only UNPAK/RGB48 formats are not registered.",
+      "recipes": [
+        {
+          "module": "libcam_utils",
+          "recipe": "utils/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "Misc.cpp",
+            "Format.cpp",
+            "Profile.cpp",
+            "Property.cpp",
+            "Sync.cpp",
+            "DebugScanLine.cpp",
+            "Time.cpp"
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libcam_utils",
+          "recipe": "legacy/utils/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "Misc.cpp",
+            "Format.cpp",
+            "Profile.cpp",
+            "Property.cpp",
+            "Sync.cpp",
+            "DebugScanLine.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "ABI_review_then_single_library_phone_test",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "phone_trial": {
+        "date": "2026-12-10",
+        "pair": 6,
+        "state": "corrected_camera32_workflow_and_three_reopens_checked_arm64_format_or_loader_only"
+      },
+      "stock_format_followup": {
+        "commit": "ed3455d",
+        "state": "corrected_both_abi_installed_camera32_workflow_checked_sdk_effect_unverified"
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcamdrv_imem",
+      "status": "phone_checked_pair1_camera32_arm64_dlopen_only",
+      "note": "Installed together on Nikel; user rear/front photo/video tests and three preview reopen cycles pass; media PID stable. ARM64 dlopen only. Actual-phone rollback saved; no product/ZIP promotion.",
+      "recipes": [
+        {
+          "module": "libcamdrv_imem",
+          "recipe": "drv/src/isp/mt6797/imem/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "imem_drv.cpp",
+            "hwutils.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "ABI_review_then_single_library_phone_test",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "phone_trial": "validation/2026-12-10-camera-pair1.md",
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcamdrv_isp",
+      "status": "remaining_built_both_abi_hidden_method_review",
+      "note": "Both ABIs build; required consumer imports and strong dependency imports resolve. Short hidden-method signatures differ; full target/private layout review remains. Driver ioctl, structure and buffer/register contracts require separate audit.",
+      "recipes": [
+        {
+          "module": "libcamdrv_isp",
+          "recipe": "drv/src/isp/mt6797/isp/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "isp_drv.cpp",
+            "uni_drv.cpp",
+            "isp_drv_cam.cpp",
+            "isp_drv_camsv.cpp",
+            "isp_drv_dip.cpp",
+            "isp_drv_dip_phy.cpp",
+            "dpe_drv.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "per_library_abi_private_layout_and_runtime_review",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcamdrv_tuning_mgr",
+      "status": "remaining_built_both_abi_hidden_method_review",
+      "note": "Both ABIs build; required consumer imports and strong dependency imports resolve. Short hidden-method signatures differ; full target/private layout review remains. Driver ioctl, structure and buffer/register contracts require separate audit.",
+      "recipes": [
+        {
+          "module": "libcamdrv_tuning_mgr",
+          "recipe": "drv/src/isp/mt6797/tuning/mgr/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "tuning_mgr.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "per_library_abi_private_layout_and_runtime_review",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcamdrv_twin",
+      "status": "remaining_built_both_abi_logging_export_review",
+      "note": "Both ABIs build; required consumer imports and strong dependency imports resolve. Unused stock logging record exports differ; hidden/private interfaces remain unverified. Driver ioctl, structure and buffer/register contracts require separate audit.",
+      "recipes": [
+        {
+          "module": "libcamdrv_twin",
+          "recipe": "drv/src/isp/mt6797/twin/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "dual_cal.cpp",
+            "dual_isp_driver.cpp",
+            "twin_drv.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "per_library_abi_private_layout_and_runtime_review",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libeffecthal.base",
+      "status": "built_both_abi_static_checked",
+      "note": "Stock exports and inspected virtual slots match, required imports/dependencies resolve. Static checks do not establish parcel/private layout or runtime behavior.",
+      "recipes": [
+        {
+          "module": "libeffecthal.base",
+          "recipe": "feature/core/effectHalBase/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "$(EFFECTHAL_FW_VER)/BasicParameters.cpp",
+            "$(EFFECTHAL_FW_VER)/EffectHalBase.cpp",
+            "$(EFFECTHAL_FW_VER)/EffectHalClient.cpp",
+            "$(EFFECTHAL_FW_VER)/EffectHalVersion.cpp",
+            "$(EFFECTHAL_FW_VER)/EffectRequest.cpp",
+            "$(EFFECTHAL_FW_VER)/IEffectFactory.cpp",
+            "$(EFFECTHAL_FW_VER)/IEffectHalClient.cpp",
+            "$(EFFECTHAL_FW_VER)/IEffectListener.cpp"
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libeffecthal.base",
+          "recipe": "legacy/feature/effectHalBase/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "$(call all-c-cpp-files-under, .)"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "parcel_layout_and_controlled_runtime_review",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "phone_trial": {
+        "date": "2026-12-10",
+        "pair": 4,
+        "state": "camera32_user_workflow_and_three_reopens_checked_arm64_dlopen_only"
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libeffecthal.cfb",
+      "status": "remaining_built_both_abi_hidden_method_review",
+      "note": "Both ABIs build; required consumer imports and strong dependency imports resolve. Short hidden-method signatures differ; full target/private layout review remains.",
+      "recipes": [
+        {
+          "module": "libeffecthal.cfb",
+          "recipe": "feature/common/fb/cfb_effecthal_pp/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "$(CFB_DIR)/CFBcontrol.cpp",
+            "$(CFB_DIR)/CFB.cpp",
+            "$(CFB_DIR)/FaceBeautyEffectHal.cpp",
+            "$(CFB_DIR)/FaceBeautySDKHal.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "per_library_abi_private_layout_and_runtime_review",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libeffecthal.jpg",
+      "status": "built_both_abi_pending_hidden_method_review",
+      "note": "Stock exports match exactly; required imports and dependencies resolve. ARM64 Mhal_jpg/SDK_jpg hidden destructor signatures differ; runtime JPEG/buffer tests not performed.",
+      "recipes": [
+        {
+          "module": "libeffecthal.jpg",
+          "recipe": "feature/common/jpg/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "$(JPG_DIR)/JPG.cpp",
+            "$(JPG_DIR)/JPGEffectHal.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "hidden_destructor_and_jpeg_buffer_audit",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "phone_trial": {
+        "date": "2026-12-10",
+        "pair": 5,
+        "state": "installed_both_abi_dlopen_checked_host_bounds_test_sdk_effect_not_observed"
+      },
+      "stock_format_followup": {
+        "commit": "ed3455d",
+        "state": "corrected_both_abi_installed_camera32_workflow_checked_sdk_effect_unverified"
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libfeature.face",
+      "status": "remaining_built_both_abi_hidden_method_review",
+      "note": "Both ABIs build; required consumer imports and strong dependency imports resolve. Short hidden-method signatures differ; full target/private layout review remains.",
+      "recipes": [
+        {
+          "module": "libfeature.face",
+          "recipe": "feature/common/faceeffect/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "FaceEffectHal.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "per_library_abi_private_layout_and_runtime_review",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libfeature_cfb",
+      "status": "built_both_abi_static_checked",
+      "note": "Exact stock export sets and inspected virtual tables match; required imports/dependencies resolve. Stock camalgo/customization retained; private face-beauty structures, buffer behavior and runtime remain untested.",
+      "recipes": [
+        {
+          "module": "libfeature_cfb",
+          "recipe": "feature/common/fb/cfb_hal/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "cfb_hal_base.cpp",
+            "cfb_hal.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "facebeauty_algorithm_structure_and_buffer_review",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libfeature_eis",
+      "status": "built_both_abi_pending_calibration_and_hidden_method_review",
+      "note": "Exact stock export sets; required imports/dependencies resolve. ARM64 hidden EIS methods/callback signatures differ. Candidate omits GIS shared-cache and persistent NVRAM writeback; stock calibration reads retained, layout and ISP callback behavior unverified.",
+      "recipes": [
+        {
+          "module": "libfeature_eis",
+          "recipe": "feature/common/eis/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "eis_hal.cpp",
+            "eis_drv.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "gis_nvram_layout_isp_callback_and_hidden_method_audit",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libfeature_vfb",
+      "status": "built_both_abi_pending_hidden_method_review",
+      "note": "Exact stock export sets; required imports/dependencies resolve. ARM64 halVFBTmp hidden slot instruction signature differs with equal table size. Stock camalgo/customization retained; private structures and runtime untested.",
+      "recipes": [
+        {
+          "module": "libfeature_vfb",
+          "recipe": "feature/common/fb/vfb_hal/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "vfb_hal.cpp",
+            "vfb_hal_base.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "hidden_method_and_video_facebeauty_layout_review",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libfeatureio.featurefactory",
+      "status": "built_both_abi_pending_hidden_method_review",
+      "note": "Stock exports and named virtual slots match. Hidden EffectFactory thunk signatures differ in both ABIs; needs disassembly review.",
+      "recipes": [
+        {
+          "module": "libfeatureio.featurefactory",
+          "recipe": "feature/core/effectFactory/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "EffectFactory.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "hidden_thunk_and_factory_behavior_audit",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libhdrproc",
+      "status": "remaining_built_both_abi_static_match_pending_runtime",
+      "note": "Both ABIs build; required consumer imports and strong dependency imports resolve. Inspected exports/tables match; private layouts, ioctl protocols and runtime behavior are not established.",
+      "recipes": [
+        {
+          "module": "libhdrproc",
+          "recipe": "feature/common/hdr/2.0/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "HDRProc.cpp  \tHDRAlgo.cpp  \tHDRUtils.cpp  \t$(MTK_PATH_HDR_PLATFORM)/Platform.cpp  \tutils/ImageBufferUtils.cpp  \tutils/Timer.cpp"
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libhdrproc",
+          "recipe": "feature/common/hdr/2.2/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "HDRProc.cpp  \tHDRAlgo.cpp  \tHDRUtils.cpp  \thal/hdr_hal_base.cpp  \thal/hdr_hal.cpp  \t$(MTK_PATH_HDR_PLATFORM)/Platform.cpp  "
+          ],
+          "status": "not_yet_attempted"
+        },
+        {
+          "module": "libhdrproc",
+          "recipe": "feature/common/hdr/1.0/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "HdrProc.cpp  \tHdr.cpp  \tHDRAlgo.cpp  \tHDRUtils.cpp  \tutils/ImageBufferUtils.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "per_library_abi_private_layout_and_runtime_review",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libimageio",
+      "status": "remaining_built_both_abi_static_match_pending_runtime",
+      "note": "Both ABIs build; required consumer imports and strong dependency imports resolve. Inspected exports/tables match; private layouts, ioctl protocols and runtime behavior are not established. Driver ioctl, structure and buffer/register contracts require separate audit.",
+      "recipes": [
+        {
+          "module": "libimageio",
+          "recipe": "drv/src/isp/mt6797/imageio/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "#-----------------------------------------------------------"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "per_library_abi_private_layout_and_runtime_review",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libimageio_plat_drv",
+      "status": "remaining_built_both_abi_named_slot_review",
+      "note": "Both ABIs build; required consumer imports and strong dependency imports resolve. Named virtual slot labels differ; disassembly/alias review required before replacement. Driver ioctl, structure and buffer/register contracts require separate audit.",
+      "recipes": [
+        {
+          "module": "libimageio_plat_drv",
+          "recipe": "drv/src/isp/mt6797/imageio/drv/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "cam/cam_dupCmdQMgr.cpp      cam/cam_path.cpp      cam/cam_path_pass1.cpp      cam/cam_path_pass2.cpp      cam/dip_CmdQMgr.cpp      cam/dip_path.cpp      cam/isp_function.cpp      cam/isp_function_cam.buf_ctrl.cpp      cam/isp_function_cam.cpp      cam/isp_function_cam.dmax.cpp      cam/isp_function_cam.pipechk.cpp      cam/isp_function_camsv.cpp      cam/isp_function_dip.cpp      cam/twin_mgr.cpp      cam/uni_Mgr.cpp  LOCAL_SRC_FILES += crz/crz_drv.cpp",
+            "mdp/mdp_mgr.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "per_library_abi_private_layout_and_runtime_review",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libimageio_plat_pipe",
+      "status": "built_both_abi_requires_source_imageio_driver_pair",
+      "note": "Links source-only updateFrameTime against a copied source libimageio_plat_drv with canonical SONAME. Must be tested with the exact source driver pair; not compatible with stock provider for that API.",
+      "recipes": [
+        {
+          "module": "libimageio_plat_pipe",
+          "recipe": "drv/src/isp/mt6797/imageio/pipe/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "CamIOPipe/CamIOPipe.cpp",
+            "CamsvIOPipe/CamsvIOPipe.cpp",
+            "PostProcPipe/PostProcPipe.cpp",
+            "StatisticIOPipe/StatisticIOPipe.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "imageio_frame_timing_and_driver_interface_audit",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "hold_coupled_imageio_driver_review",
+          "lib64": "hold_coupled_imageio_driver_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libmtkcam.featurepipe.streaming",
+      "status": "built_both_abi_normal_camera32_coherent_group_passed",
+      "note": "Protected camera customization archive: retain stock tuning/metadata",
+      "recipes": [
+        {
+          "module": "libmtkcam.featurepipe.streaming",
+          "recipe": "feature/core/featurePipe/streaming/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "StreamingFeature_Common.cpp",
+            "StreamingFeatureTimer.cpp",
+            "StreamingFeatureData.cpp",
+            "StreamingFeatureNode.cpp",
+            "GpuWarpBase.cpp",
+            "GpuWarp_v1.cpp",
+            "P2ANode.cpp",
+            "P2A_VHDR.cpp",
+            "P2BNode.cpp",
+            "GPUNode.cpp",
+            "FDNode.cpp",
+            "VFBNode.cpp",
+            "MDPNode.cpp",
+            "EISNode.cpp",
+            "HelperNode.cpp",
+            "StreamingFeaturePipe.cpp",
+            "IStreamingFeaturePipe.cpp",
+            "P2A_3DNR.cpp"
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "advanced_capture_mode_validation",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "preserve_stock",
+          "lib64": "preserve_stock"
+        }
+      },
+      "next_stack_followup": {
+        "isolated_loader_both_abi": "passed",
+        "normal_camera_runtime": "passed_in_coherent_set",
+        "advanced_mode_runtime": "pending",
+        "complete_runtime_path_coverage": false
+      }
+    },
+    {
+      "module": "libmtkcamera_client",
+      "status": "built_static_compatible",
+      "note": "Both ABIs resolve required imports; restored all 13 Xiaomi keys. All 279 string objects and helper constructor bytes/field offsets match stock. Nine additional ALPS parameter keys remain; no new feature support is claimed.",
+      "recipes": [
+        {
+          "module": "libmtkcamera_client",
+          "recipe": "ext/Android.mk",
+          "kind": "shared",
+          "sources": [
+            "MtkCamera.cpp      MtkCameraParameters.cpp  #    MtkCameraProfile.cpp  #    MtkCameraMMP.cpp  "
+          ],
+          "status": "not_yet_attempted"
+        }
+      ],
+      "next_phase": "ABI_review_then_single_library_phone_test",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "pending_runtime_and_private_contract_review",
+          "lib64": "pending_runtime_and_private_contract_review"
+        }
+      },
+      "full_phone_trial": {
+        "date": "2026-12-10",
+        "installed_abis": [
+          "arm",
+          "arm64"
+        ],
+        "normal_camera_group_test": "passed",
+        "all_functions_verified": false
+      }
+    },
+    {
+      "module": "libcam.client.facebeauty",
+      "status": "preserve_stock_no_matching_alps_recipe",
+      "note": "No exact LOCAL_MODULE recipe found in ALPS vendor tree; retain Xiaomi extension binary.",
+      "recipes": [],
+      "next_phase": "retain_working_stock_boundary",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "preserve_stock",
+          "lib64": "preserve_stock"
+        }
+      }
+    },
+    {
+      "module": "libcam.cpuperf",
+      "status": "built_both_abi_normal_camera32_coherent_group_passed",
+      "note": "No exact LOCAL_MODULE recipe found in ALPS vendor tree; retain stock CPU performance extension.",
+      "recipes": [],
+      "next_phase": "advanced_capture_mode_validation",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "preserve_stock",
+          "lib64": "preserve_stock"
+        }
+      },
+      "next_stack_followup": {
+        "isolated_loader_both_abi": "passed",
+        "normal_camera_runtime": "passed_in_coherent_set",
+        "advanced_mode_runtime": "pending",
+        "complete_runtime_path_coverage": false
+      }
+    },
+    {
+      "module": "libcam.watermark",
+      "status": "preserve_stock_no_matching_alps_recipe",
+      "note": "No exact LOCAL_MODULE recipe found in ALPS vendor tree; retain Xiaomi watermark extension.",
+      "recipes": [],
+      "next_phase": "retain_working_stock_boundary",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "preserve_stock",
+          "lib64": "preserve_stock"
+        }
+      }
+    },
+    {
+      "module": "libcamalgo",
+      "status": "preserve_stock_prebuilt_algorithm",
+      "note": "ALPS vendor/nb recipe is BUILD_PREBUILT for both ABIs; no algorithm source implementation supplied by that recipe.",
+      "recipes": [],
+      "next_phase": "retain_working_stock_boundary",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "preserve_stock",
+          "lib64": "preserve_stock"
+        }
+      }
+    },
+    {
+      "module": "libcameracustom",
+      "status": "preserve_stock_b6_customization",
+      "note": "ALPS has a source customization recipe, but rebuilding it would replace protected B6 tuning/default data; keep stock.",
+      "recipes": [],
+      "next_phase": "retain_working_stock_boundary",
+      "all_camera_followup": {
+        "abi_states": {
+          "lib": "preserve_stock",
+          "lib64": "preserve_stock"
+        }
+      }
+    }
+  ],
+  "sequence": [
+    "Preserve current halsensor/EXIF and original rollback binaries",
+    "Build isolated candidates by dependency layers",
+    "Reject missing imports or incompatible virtual ABI before any installation",
+    "Prepare canonical SONAME only for one validated candidate",
+    "Install and test one library at a time; capture logs and preserve rollback",
+    "Promote only after camera/photo/video/EXIF tests; never switch a whole batch blindly"
+  ],
+  "full_phone_trial": {
+    "date": "2026-12-10",
+    "source_names": 47,
+    "abi_files": 94,
+    "status": "normal_camera_photo_video_gallery_audio_and_five_reopens_passed",
+    "production_package_selection_changed": false,
+    "limits": "Group normal Camera test; not individual function/OEM/ARM64 capture coverage",
+    "five_reopens": "passed",
+    "loaded_source_names_camera32": 43
+  },
+  "coherent_next_trial": {
+    "date": "2026-12-10",
+    "new_modules": [
+      "libcam.cpuperf",
+      "libcam.hal3a.v3",
+      "libcam.hal3a.v3.lsctbl",
+      "libcam.hal3a.v3.nvram",
+      "libcam.paramsmgr",
+      "libmtkcam.featurepipe.streaming"
+    ],
+    "built_abis": [
+      "arm",
+      "arm64"
+    ],
+    "strong_import_checks": "passed",
+    "coherent_files": 108,
+    "source_names": 53,
+    "preserved_names": [
+      "libcam.client.facebeauty",
+      "libcam.hal3a.v3.dng",
+      "libcam.metadataprovider",
+      "libcam.watermark",
+      "libcamalgo",
+      "libcameracustom"
+    ],
+    "producer_consumer_mode": "ALPS extended CapParam_T; NIKEL_CAMERA_SOURCE_3A=true",
+    "mfll_enabled": true,
+    "ordinary_camera_runtime": "passed_both_cameras_photo_video_gallery_sound",
+    "hdr_hht_mfll_runtime": "tested_failures_HDR_timeout_HHT_pause_block_MFLL_null_MFCNode",
+    "b6_tuning_metadata_kernel_otp": "preserved",
+    "notes": [
+      "Private source-owned virtual tables differ; import closure is not complete ABI equivalence.",
+      "Stock algorithm DSOs remain dependencies.",
+      "ARM64 loader test does not validate an actual ARM64 camera capture.",
+      "DNG source builds but protected-field review remains open."
+    ],
+    "installed": true,
+    "corrected_boot": "passed",
+    "callback_fix_commit": "faf5e03",
+    "runtime_abi": "arm32",
+    "arm64_status": "built_installed_loader_passed_capture_not_exercised",
+    "ordinary_control_after_advanced_tests": "JPEG_saved_decoded_media_stable"
+  }
+}

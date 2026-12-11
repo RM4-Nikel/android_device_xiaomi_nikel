@@ -1,0 +1,26 @@
+From 63708425c0f2d1be48b6631aaa2f6ee89a572ee6 Mon Sep 17 00:00:00 2001
+From: Ma3a_XaTa <v.radulevich@gmail.com>
+Date: Fri, 11 Dec 2026 15:58:55 +0200
+Subject: [PATCH] kernel: use an absolute output path for out-of-tree builds
+
+Change-Id: I50956f9671299a0d05507e9944f83844f5159526
+---
+ core/tasks/kernel.mk | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/core/tasks/kernel.mk b/core/tasks/kernel.mk
+index 368e1a389..e0579828c 100644
+--- a/core/tasks/kernel.mk
++++ b/core/tasks/kernel.mk
+@@ -66,7 +66,7 @@ VARIANT_DEFCONFIG := $(TARGET_KERNEL_VARIANT_CONFIG)
+ SELINUX_DEFCONFIG := $(TARGET_KERNEL_SELINUX_CONFIG)
+ 
+ ## Internal variables
+-KERNEL_OUT := $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ
++KERNEL_OUT := $(abspath $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ)
+ KERNEL_CONFIG := $(KERNEL_OUT)/.config
+ KERNEL_OUT_STAMP := $(KERNEL_OUT)/.mkdir_stamp
+ 
+-- 
+2.43.0
+
