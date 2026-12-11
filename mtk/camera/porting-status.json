@@ -1101,7 +1101,6 @@
           "lib64": "pending_runtime_and_private_contract_review"
         }
       },
-      "phone_trial": "validation/2026-12-10-camera-pair1.md",
       "full_phone_trial": {
         "date": "2026-12-10",
         "installed_abis": [
@@ -1609,7 +1608,6 @@
           "lib64": "pending_runtime_and_private_contract_review"
         }
       },
-      "phone_trial": "validation/2026-12-10-camera-pair1.md",
       "full_phone_trial": {
         "date": "2026-12-10",
         "installed_abis": [
