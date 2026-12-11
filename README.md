@@ -1,6 +1,25 @@
 # Xiaomi Redmi Note 4 — Nikel
 
-Camera status: native HDR/HHT/MFLL main-camera captures now pass. Ordinary Camera HDR-on selects three-frame Morpho HDR; HDR-off returns to AUTO/NormalShot after two Camera2 portability fixes. Both ordinary-app JPEGs decode; working APK is installed and saved for rollback. See the [current HDR UI report](validation/2026-12-11-camera-ui-hdr-fix.md), [native HDR report](validation/2026-12-11-camera-hdr-sensor.md) and [HHT/MFLL results](validation/2026-12-10-camera-pdaf-contract.md). Earlier failed checks below are historical checkpoints.
+## Current custom-kernel checkpoint — 11 December 2026
+
+Kernel#9 is working on the phone with the matching ALPS sensors HAL: correct
+BMI160 axes, compass and auto-rotation; both cameras detected, photo/video
+operation confirmed during bring-up, and the B6 front red cast fixed. Final#9
+covered-lens and normal front photos pass. The user also confirms **FM radio
+and wired headphones work**. Final#9 video and advanced modes were not
+separately rerun after the orientation-register fix. See the
+[working-state report](validation/2026-12-11-custom-kernel-working.md) for exact
+evidence, hashes, test limits and rollback, and the
+[kernel cm-13.0 branch](https://github.com/RM4-Nikel/android_kernel_xiaomi_nikel/tree/cm-13.0)
+for the full source history.
+
+Pair this source kernel with `NIKEL_SENSORS_CUSTOM_KERNEL_BMI_FRAME=true`
+and source sensors enabled. The default still selects
+`prebuilt/kernel-stock-step-resume`; explicitly select the new Image through
+`TARGET_PREBUILT_KERNEL` for a future firmware build. No new ZIP was built
+for this checkpoint, and stock B6 tuning/metadata are retained.
+
+Earlier stock-kernel camera checkpoint: native HDR/HHT/MFLL main-camera captures now pass. Ordinary Camera HDR-on selects three-frame Morpho HDR; HDR-off returns to AUTO/NormalShot after two Camera2 portability fixes. Both ordinary-app JPEGs decode; working APK is installed and saved for rollback. See the [current HDR UI report](validation/2026-12-11-camera-ui-hdr-fix.md), [native HDR report](validation/2026-12-11-camera-hdr-sensor.md) and [HHT/MFLL results](validation/2026-12-10-camera-pdaf-contract.md). Earlier failed checks below are historical checkpoints.
 
 
 English | [Русский](README.ru.md)
@@ -45,8 +64,10 @@ were subsequently tested; see [camera/video checkpoint](validation/2026-12-08-ca
 for the required Camera2, Gallery2 and stagefright patches and their order.
 HDR and other camera/video modes remain unverified.
 
-FM, fingerprint, encryption, slot 2, incoming/emergency calls,
-Bluetooth/headset calls and long-term stability still need separate validation.
+That earlier stock-kernel checkpoint did not validate every subsystem. Current
+source-kernel FM/wired-headphone results are recorded above; encryption, slot2,
+emergency calls, extended headset controls and long-term stability still need
+separate validation.
 
 Fingerprint userspace includes FPC and Goodix support. The bundled prebuilt kernel
 is configured for Goodix. FPC requires a corresponding kernel configuration.

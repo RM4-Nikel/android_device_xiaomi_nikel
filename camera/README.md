@@ -1,6 +1,13 @@
 # ALPS sensor-controller candidate for Nikel
 
-Explicit [HDR/HHT/MFLL checks](../validation/2026-12-10-camera-modes.md) fail; ordinary photo/video remains the tested working baseline.
+Current source-kernel B6 status: both cameras enumerate; photo/video operation
+passed during bring-up, and Boot#9 restores stock orientation companion writes
+to remove front red shadows. User confirmed clean black and normal front photo.
+Stock B6 tuning/metadata and single kernel OTP application remain intact.
+See the [current kernel/camera checkpoint](../validation/2026-12-11-custom-kernel-working.md).
+Advanced-mode reports below are historical stock-kernel checkpoints.
+
+Earlier explicit [HDR/HHT/MFLL checks](../validation/2026-12-10-camera-modes.md) fail; ordinary photo/video remains the tested working baseline.
 
 Current follow-up: [coherent 53-library candidate, 3A and HDR/HHT/MFLL](../validation/2026-12-10-camera-next.md). Both ABIs build; advanced-mode hardware validation remains pending. Historical stages below retain their original validation limits.
 
@@ -39,7 +46,8 @@ used by the metadata bridge. Missing provider loading fails metadata constructio
 Nikel B6 OTP WB is already applied by the kernel on sensor open. The source HAL
 adds no OTP multiplier. Existing engineering OTP commands are only passed through
 when explicitly requested; normal metadata construction does not issue them.
-Keep the original kernel and B6 default tuning, metadata, 3A and NVRAM.
+Preserve B6 default tuning, metadata, 3A and NVRAM. For the custom kernel use
+the documented B6 source/OTP and matching sensors-HAL checkpoint above.
 
 ## Build
 

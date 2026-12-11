@@ -105,3 +105,7 @@ kernel-test/2026-12-11/compass/confirmed:
 Pre-change rollback copies remain in compass/rollback. This checkpoint changes
 only documentation: no phone write, reboot, build, camera/OTP modification or
 GitHub push was performed. The front B6 camera remains a separate open issue.
+
+Later working checkpoint: [Boot#9 cameras, FM and wired headphones](2026-12-11-custom-kernel-working.md).
+The front-camera issue recorded above was subsequently fixed; the custom BMI
+frame flag and measured axis mapping remain required.
