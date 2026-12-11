@@ -382,6 +382,9 @@ Euler callback returns zeros. The HAL now derives orientation from that same
 working magnetic stream and fresh shared BMI160 gravity, including orientation-only
 clients. It does not start a second rawdata reader. Stock yas537_raw selection
 remains first. Heading accuracy is not calibrated; orientation status stays UNRELIABLE.
+On 11 December the user confirmed that the compass, sides and automatic screen
+rotation work on source kernel #4. Fresh logs show no captured fatal/ANR or
+kernel panic/Oops; the exact working Boot + HAL pair is preserved privately.
 
 For the current source-kernel register-ring candidate, explicitly enable
 `NIKEL_SENSORS_CUSTOM_KERNEL_BMI_FRAME=true` before lunch/building sensors.mt6797.

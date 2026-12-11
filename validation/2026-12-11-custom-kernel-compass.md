@@ -27,8 +27,8 @@ as (rawY,-rawX,rawZ), a proper 90-degree rotation, for both ACC and GYR. Regress
 pose tests cover +Y portrait, -X right edge down and +Z screen up. Stock native
 FIFO mapping remains the default when the flag is unset. This candidate is for
 the current source kernel; do not put it on the stock-kernel build without
-restoring the normal mapping/provider. Physical sides after installation await
-user confirmation; no absolute heading accuracy claim is made.
+restoring the normal mapping/provider. The user subsequently confirmed correct sides and automatic screen rotation.
+No absolute heading accuracy claim is made.
 
 ## Build and installation
 
@@ -54,13 +54,13 @@ Stock/general sensor-test app was stopped before the orientation-only check.
 - Orientation-only, 6 seconds: 142 events, nonzero yaw ~182–184 degrees,
   pitch ~-4.8, roll ~-6.0. No backward or future timestamps.
 - 30-second observation: 742 events, no backward/future timestamps. Small angle
-  span indicates an almost stationary phone; a controlled 90-degree movement
-  has not yet been confirmed by the user and must not be claimed as passed.
+  span indicates an almost stationary phone; this capture alone does not prove
+  a controlled 90-degree movement. Subsequent user confirmation is recorded below.
 - Combined ACC/MAG/ORI/GYR, 6 seconds: 303/142/142/301 events respectively,
   no backward/future timestamps. system_server remained PID 832.
 - After unregister: gsensor/enable_timer=0 and msensor/op_mode=0, demonstrating
   both internal dependencies stopped. No fatal signal/FATAL EXCEPTION in the
-  captured post-update logcat. User-visible compass and corrected sides pending.
+  captured post-update logcat. Subsequent user confirmation is recorded below.
 
 ## Rollback
 
@@ -75,3 +75,33 @@ needed for HAL-only rollback. Original stock Boot/Bosch rollback copies also
 remain available separately. Switching to stock Boot requires a matching HAL
 without the custom register-axis flag.
 No GitHub push or full ZIP build performed.
+
+## Confirmed working checkpoint
+
+The user confirmed: compass works, sides are correct and automatic screen
+rotation is correct. This closes the earlier user-visible validation items;
+absolute calibrated heading accuracy and long-term sleep/drain remain untested.
+
+Fresh read-only inspection on 11 December 2026 confirms kernel #4 and the exact
+installed HAL hash documented above. Android boot_completed=1, SELinux Enforcing,
+System mounted ro. At capture, kernel uptime was 4110.07 seconds. system_server
+remained PID 832, matching the initial post-installation check. This establishes
+continuity between these observations, not continuous monitoring of all services.
+The captured logcat has no FATAL EXCEPTION, Fatal signal, ANR in or watchdog-kill
+matches; captured dmesg has no kernel panic/Oops/old null-LCM failure matches.
+Both buffers are bounded snapshots. SensorService records activation of the
+sensor-test compass and gyro and current WindowOrientationListener acceleration
+and AutomaticBrightnessController lighting subscriptions. No new motion probe
+or settings change was needed for this confirmation.
+
+A fresh exact working pair and private logs are preserved in workspace
+kernel-test/2026-12-11/compass/confirmed:
+- boot-working.raw.img: complete 16 MiB Boot partition, SHA256
+  438206cefede0c7d36d36a1fe8dae8af4ac4532b383f14a153a205ee241dee38.
+- sensors.mt6797.so: 228032 bytes, SHA256
+  9cd9322f5c864d52b8e7d1c69f06c63be923bec20f6aa1e0c766a5adc3df1d3a.
+- verification.json: private artifact hashes and inspection results.
+
+Pre-change rollback copies remain in compass/rollback. This checkpoint changes
+only documentation: no phone write, reboot, build, camera/OTP modification or
+GitHub push was performed. The front B6 camera remains a separate open issue.
