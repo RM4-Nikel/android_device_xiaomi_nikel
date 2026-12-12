@@ -6,3 +6,7 @@ persist.af. u:object_r:audio_prop:s0
 service.nvram_init u:object_r:mtk_init_prop:s0
 service.wcn.driver.ready u:object_r:mtk_init_prop:s0
 persist.mtk.wcn. u:object_r:mtk_init_prop:s0
+
+ctl.gsm0710muxd u:object_r:mtk_modem_ctl_prop:s0
+ctl.ril-daemon-mtk u:object_r:mtk_modem_ctl_prop:s0
+ctl.viarild u:object_r:mtk_modem_ctl_prop:s0

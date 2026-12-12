@@ -3,6 +3,7 @@ on init
 
 on post-fs-data
     mkdir /data/ccci_cfg 0770 system radio
+    restorecon_recursive /data/ccci_cfg
     mkdir /data/nvram/md 0770 root system
     mkdir /data/nvram/md3 0770 root system
     mkdir /data/md3 0770 root system

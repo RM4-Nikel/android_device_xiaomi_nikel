@@ -74,3 +74,6 @@
 # Stock MTK connectivity controls and modem configuration mounts.
 /dev/(wmtdetect|stpwmt) u:object_r:mtk_connectivity_device:s0
 /(protect_f|protect_s|nvcfg)(/.*)? u:object_r:mtk_nvram_data_file:s0
+
+/data/ccci_cfg(/.*)? u:object_r:mtk_ccci_data_file:s0
+/data/agps_supl(/.*)? u:object_r:mtk_agps_data_file:s0
