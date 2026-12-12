@@ -1,5 +1,6 @@
 # Path
 DEVICE_PATH := device/xiaomi/nikel
+include $(DEVICE_PATH)/mtk/hal-config.mk
 
 # Platform
 TARGET_BOARD_PLATFORM := mt6797

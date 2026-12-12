@@ -1,6 +1,5 @@
 # MediaTek HAL selection for the Nikel source kernel
-NIKEL_BUILD_SENSORS_FROM_SOURCE ?= true
-NIKEL_SENSORS_CUSTOM_KERNEL_BMI_FRAME ?= true
+include $(DEVICE_PATH)/mtk/hal-config.mk
 
 # MediaTek HAL modules
 ifneq ($(filter true,$(NIKEL_BUILD_GRALLOC_EXTRA_FROM_SOURCE) $(NIKEL_BUILD_ALPS_LIBRARIES)),)
