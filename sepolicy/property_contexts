@@ -10,3 +10,11 @@ persist.mtk.wcn. u:object_r:mtk_init_prop:s0
 ctl.gsm0710muxd u:object_r:mtk_modem_ctl_prop:s0
 ctl.ril-daemon-mtk u:object_r:mtk_modem_ctl_prop:s0
 ctl.viarild u:object_r:mtk_modem_ctl_prop:s0
+
+mtk.md1. u:object_r:mtk_modem_prop:s0
+mtk.md3. u:object_r:mtk_modem_prop:s0
+net.cdma.mdmstat u:object_r:mtk_modem_prop:s0
+ril.pid. u:object_r:mtk_modem_prop:s0
+ril.mux.report.case u:object_r:mtk_modem_prop:s0
+ril.active.md u:object_r:mtk_modem_prop:s0
+ril.getccci.response u:object_r:mtk_modem_prop:s0
