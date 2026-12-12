@@ -13,8 +13,8 @@ allow mtk_daemon self:netlink_socket create_socket_perms;
 allow mtk_daemon self:udp_socket create_socket_perms;
 allow mtk_daemon mtk_connectivity_device:chr_file rw_file_perms;
 allow mtk_daemon radio_device:chr_file rw_file_perms;
-allow mtk_daemon radio_device:dir { add_name write };
-allow mtk_daemon radio_device:lnk_file create;
+allow mtk_daemon radio_device:dir rw_dir_perms;
+allow mtk_daemon radio_device:lnk_file create_file_perms;
 allow mtk_daemon mtk_daemon_devpts:chr_file setattr;
 r_dir_file(mtk_daemon, mtk_nvram_data_file)
 allow mtk_daemon mtk_nvram_data_file:file { write setattr };
