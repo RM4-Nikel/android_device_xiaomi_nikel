@@ -2,9 +2,30 @@
 type mtk_daemon, domain;
 type mtk_daemon_exec, exec_type, file_type;
 init_daemon_domain(mtk_daemon)
-userdebug_or_eng(
-    permissive mtk_daemon;
-)
 
 # Stock GSM mux creates PTYs used for RIL AT channels.
 create_pty(mtk_daemon)
+
+# Accesses exercised by the stock connectivity, modem and thermal daemons.
+net_domain(mtk_daemon)
+allow mtk_daemon self:capability { chown dac_override fowner setuid };
+allow mtk_daemon self:netlink_socket create_socket_perms;
+allow mtk_daemon self:udp_socket create_socket_perms;
+allow mtk_daemon mtk_connectivity_device:chr_file rw_file_perms;
+allow mtk_daemon radio_device:chr_file rw_file_perms;
+allow mtk_daemon radio_device:dir { add_name write };
+allow mtk_daemon radio_device:lnk_file create;
+allow mtk_daemon mtk_daemon_devpts:chr_file setattr;
+r_dir_file(mtk_daemon, mtk_nvram_data_file)
+allow mtk_daemon mtk_nvram_data_file:file { write setattr };
+allow mtk_daemon proc:file { write setattr };
+allow mtk_daemon sysfs:file write;
+allow mtk_daemon sysfs_wake_lock:file rw_file_perms;
+allow mtk_daemon shell_exec:file rx_file_perms;
+allow mtk_daemon shell_exec:file execute_no_trans;
+allow mtk_daemon system_data_file:dir { open read add_name remove_name write };
+allow mtk_daemon system_data_file:file open;
+allow mtk_daemon system_data_file:sock_file { create setattr unlink write };
+unix_socket_connect(mtk_daemon, property, init)
+
+type mtk_connectivity_device, dev_type;

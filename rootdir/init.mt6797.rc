@@ -25,6 +25,9 @@ on post-fs-data
     mkdir /data/misc/audio/b6a 0700 media audio
     mkdir /data/misc/audio/base 0700 media audio
     restorecon_recursive /data/misc/audio
+    restorecon_recursive /protect_f
+    restorecon_recursive /protect_s
+    restorecon_recursive /nvcfg
     restorecon_recursive /nvdata
     symlink /nvdata /data/nvram
     mkdir /data/agps_supl 0771 gps system
