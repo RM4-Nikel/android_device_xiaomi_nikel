@@ -29,3 +29,10 @@ allow mtk_daemon system_data_file:sock_file { create setattr unlink write };
 unix_socket_connect(mtk_daemon, property, init)
 
 type mtk_connectivity_device, dev_type;
+
+# Stock loaders publish readiness before AudioPolicy/WCN can initialize.
+type mtk_init_prop, property_type;
+set_prop(mtk_daemon, mtk_init_prop)
+allow mtk_daemon mtk_wifi_nvram_file:file rw_file_perms;
+allow mtk_daemon sensors_device:chr_file rw_file_perms;
+allow mtk_daemon nikel_adc_device:chr_file rw_file_perms;

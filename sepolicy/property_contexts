@@ -1,3 +1,8 @@
 # MTK speech HAL state shared by its modem and SCP controllers.
 af. u:object_r:audio_prop:s0
 persist.af. u:object_r:audio_prop:s0
+
+# Readiness and chip identity written by the stock MTK loader/NVRAM daemon.
+service.nvram_init u:object_r:mtk_init_prop:s0
+service.wcn.driver.ready u:object_r:mtk_init_prop:s0
+persist.mtk.wcn. u:object_r:mtk_init_prop:s0
