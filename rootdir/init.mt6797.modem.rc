@@ -7,6 +7,7 @@ on post-fs-data
     mkdir /data/nvram/md 0770 root system
     mkdir /data/nvram/md3 0770 root system
     mkdir /data/md3 0770 root system
+    restorecon_recursive /data/md3
     chown radio radio /sys/kernel/ccci/boot
 
 # CCCI starts this after MD1 is ready, then starts ril-daemon-mtk.
