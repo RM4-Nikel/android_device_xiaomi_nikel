@@ -26,6 +26,9 @@ PRODUCT_PACKAGES += \
     libsoftkeymasterdevice
 endif
 
+# Stock Mali/gralloc load libion dynamically; include it in user builds.
+PRODUCT_PACKAGES += libion
+
 # Display and boot animation.
 PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := xxhdpi
