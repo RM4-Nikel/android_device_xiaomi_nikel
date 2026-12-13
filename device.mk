@@ -132,7 +132,7 @@ PRODUCT_COPY_FILES += \
 
 
 # MediaTek modules
-$(call inherit-product, $(DEVICE_PATH)/mtk/product.mk)
+include $(DEVICE_PATH)/mtk/product.mk
 
 # Binderized HAL adapters for Pie.
 $(call inherit-product, $(DEVICE_PATH)/mtk/hidl-services.mk)
