@@ -57,3 +57,12 @@ These patches are independent of the archived CM13 patch queue.
 kernel fence wait instead of EGL server-side wait. Default behavior is unchanged;
 no fence is skipped and no timeout is shortened. This tests legacy Mali window
 transition tearing while client composition is active. Runtime validation pending.
+
+### 0014: client-frame completion diagnostic (experimental)
+
+`0014-native-client-frame-completion-diagnostic.patch` adds opt-in runtime
+`debug.sf.finish_client_frame=true`. After client composition, RenderEngine
+finishes its GPU work before target handoff. The ordinary synchronization stays
+in place. Default is false; this can cost latency and is not a production fix.
+Patch 0013 did not eliminate visually confirmed transition tearing; leave its
+`debug.sf.cpu_acquire_fence` false when testing 0014 independently.

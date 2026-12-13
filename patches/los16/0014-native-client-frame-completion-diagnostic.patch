@@ -1,0 +1,31 @@
+From fcbc562b4829e1732bedec155227352b98cfff8f Mon Sep 17 00:00:00 2001
+From: Ma3a_XaTa <v.radulevich@gmail.com>
+Date: Sun, 13 Dec 2026 11:21:55 +0200
+Subject: [PATCH] SurfaceFlinger: add opt-in client frame completion diagnostic
+
+Change-Id: I06750d53abe77220e57036f0fff9959eaadd140a
+---
+ services/surfaceflinger/SurfaceFlinger.cpp | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/services/surfaceflinger/SurfaceFlinger.cpp b/services/surfaceflinger/SurfaceFlinger.cpp
+index f513b9f..57312a9 100644
+--- a/services/surfaceflinger/SurfaceFlinger.cpp
++++ b/services/surfaceflinger/SurfaceFlinger.cpp
+@@ -3157,6 +3157,13 @@ bool SurfaceFlinger::doComposeSurfaces(const sp<const DisplayDevice>& displayDev
+ 
+     // disable scissor at the end of the frame
+     getBE().mRenderEngine->disableScissor();
++    // Opt-in diagnostic: complete client composition before handing its target
++    // to the legacy display HAL. Normal asynchronous fence handling is unchanged.
++    if (hasClientComposition && property_get_bool("debug.sf.finish_client_frame", false)) {
++        if (!getRenderEngine().finish()) {
++            ALOGW("Diagnostic client-frame completion wait failed");
++        }
++    }
+     return true;
+ }
+ 
+-- 
+2.43.0
+
