@@ -46,9 +46,9 @@ allow mtk_daemon mtk_ccci_data_file:dir create_dir_perms;
 allow mtk_daemon mtk_ccci_data_file:file create_file_perms;
 
 type mtk_agps_data_file, file_type, data_file_type;
-allow { mtk_daemon gpsd } mtk_agps_data_file:dir create_dir_perms;
-allow { mtk_daemon gpsd } mtk_agps_data_file:file create_file_perms;
-allow { mtk_daemon gpsd } mtk_agps_data_file:sock_file create_file_perms;
+allow { mtk_daemon hal_gnss_default } mtk_agps_data_file:dir create_dir_perms;
+allow { mtk_daemon hal_gnss_default } mtk_agps_data_file:file create_file_perms;
+allow { mtk_daemon hal_gnss_default } mtk_agps_data_file:sock_file create_file_perms;
 
 # CCCI and the RIL exchange modem state through these dedicated properties.
 type mtk_modem_prop, property_type;
