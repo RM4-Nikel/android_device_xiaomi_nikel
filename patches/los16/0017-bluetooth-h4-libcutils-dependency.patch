@@ -1,0 +1,26 @@
+From 7eafd414f34733e1a0058081b4cc1826beaa0153 Mon Sep 17 00:00:00 2001
+From: Ma3a_XaTa <v.radulevich@gmail.com>
+Date: Sun, 13 Dec 2026 12:30:12 +0200
+Subject: [PATCH] bluetooth: declare libcutils dependency for H4 transport
+ property
+
+Change-Id: I3daa1b33a9efc76bdc0bb303e6b3876e1ee65749
+---
+ bluetooth/1.0/default/Android.bp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/bluetooth/1.0/default/Android.bp b/bluetooth/1.0/default/Android.bp
+index 48bbadf..15c2867 100644
+--- a/bluetooth/1.0/default/Android.bp
++++ b/bluetooth/1.0/default/Android.bp
+@@ -65,6 +65,7 @@ cc_library_static {
+     export_include_dirs: ["."],
+     shared_libs: [
+         "libbase",
++        "libcutils",
+         "libhidlbase",
+         "liblog",
+         "libutils",
+-- 
+2.43.0
+

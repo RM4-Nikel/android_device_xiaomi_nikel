@@ -80,3 +80,8 @@ Apply to hardware/interfaces. Nikel HCI bridge selects bluetooth.h4.single_write
 before loading the HAL. It sends type+payload in one driver write, matching ALPS
 H4 and the STP character driver. Default writev path remains for other devices.
 Oversized packets fail; short writes remain errors, never forged completions.
+
+### 0017: explicit H4 property dependency
+
+Apply to hardware/interfaces after 0016. Declares libcutils on the static HCI
+module that now directly uses property_get_bool, including its other consumers.
