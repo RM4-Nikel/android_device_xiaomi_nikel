@@ -12,3 +12,7 @@ These patches are independent of the archived CM13 patch queue.
 
 - system/core: `0003-core-mtk-xlog.patch` restores the bounded legacy MTK
   xlog ABI through the existing liblog writer; includes a host formatting test.
+
+- packages/apps/FMRadio: `0004-fmradio-clang-unused.patch` removes dead locals
+  and marks parameters unused only where the configured implementation ignores them.
+  Compiler warning/error policy is unchanged.
