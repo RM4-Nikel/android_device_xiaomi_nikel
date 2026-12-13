@@ -23,6 +23,8 @@ enum mtk_ion_heap_type {
 };
 #define ION_HEAP_MULTIMEDIA_MASK (1 << ION_HEAP_TYPE_MULTIMEDIA)
 #define ION_HEAP_FB_MASK (1 << ION_HEAP_TYPE_FB)
+#ifndef ION_NUM_HEAP_IDS
 #define ION_NUM_HEAP_IDS sizeof(unsigned int) * 8
+#endif
 #endif
 /* WARNING: DO NOT EDIT, AUTO-GENERATED CODE - SEE TOP FOR INSTRUCTIONS */

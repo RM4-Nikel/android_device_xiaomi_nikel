@@ -259,6 +259,7 @@ impInit(BufInfoVect_t const& rvBufInfo)
     }
     //
     ret = MTRUE;
+lbExit:
     //MY_LOGD_IF(getLogCond(), "- ret:%d", ret);
     return  ret;
 }

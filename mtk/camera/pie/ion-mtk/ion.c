@@ -37,8 +37,7 @@
 
 static int ion_set_client_name(int ion_fd, const char *name)
 {
-    int ret;
-    ion_sys_data_t sys_data;
+    ion_sys_data_t sys_data = {0};
 
     sys_data.sys_cmd = ION_SYS_SET_CLIENT_NAME;
 
@@ -221,7 +220,7 @@ int ion_custom_ioctl(int fd, unsigned int cmd, void* arg)
 
 int ion_cache_sync_flush_all(int fd) {
 	int ret;
-	struct ion_sys_data sys_data;
+	struct ion_sys_data sys_data = {0};
 	sys_data.sys_cmd = ION_SYS_DMA_OP;
 
 	sys_data.dma_param.dma_type = ION_DMA_CACHE_FLUSH_ALL;
@@ -233,7 +232,7 @@ int ion_cache_sync_flush_all(int fd) {
 
 int ion_dma_map_area(int fd, ion_user_handle_t handle, int dir) {
 	int ret;
-	struct ion_sys_data sys_data;
+	struct ion_sys_data sys_data = {0};
 	sys_data.sys_cmd = ION_SYS_DMA_OP;
 	sys_data.dma_param.handle = handle;
 
@@ -247,7 +246,7 @@ int ion_dma_map_area(int fd, ion_user_handle_t handle, int dir) {
 
 int ion_dma_unmap_area(int fd, ion_user_handle_t handle, int dir) {
 	int ret;
-	struct ion_sys_data sys_data;
+	struct ion_sys_data sys_data = {0};
 	sys_data.sys_cmd = ION_SYS_DMA_OP;
 	sys_data.dma_param.handle = handle;
 
@@ -261,9 +260,10 @@ int ion_dma_unmap_area(int fd, ion_user_handle_t handle, int dir) {
 
 int ion_dma_map_area_va(int fd, void *addr, size_t length, int dir) {
 	int ret;
-	struct ion_sys_data sys_data;
+	struct ion_sys_data sys_data = {0};
 	sys_data.sys_cmd = ION_SYS_DMA_OP;
 	sys_data.dma_param.va = addr;
+	sys_data.dma_param.size = length;
 
 	sys_data.dma_param.dma_type = ION_DMA_MAP_AREA_VA;
 	sys_data.dma_param.dma_dir = dir;
@@ -275,9 +275,10 @@ int ion_dma_map_area_va(int fd, void *addr, size_t length, int dir) {
 
 int ion_dma_unmap_area_va(int fd, void * addr, size_t length, int dir) {
 	int ret;
-	struct ion_sys_data sys_data;
+	struct ion_sys_data sys_data = {0};
 	sys_data.sys_cmd = ION_SYS_DMA_OP;
 	sys_data.dma_param.va = addr;
+	sys_data.dma_param.size = length;
 
 	sys_data.dma_param.dma_type = ION_DMA_UNMAP_AREA_VA;
 	sys_data.dma_param.dma_dir = dir;
