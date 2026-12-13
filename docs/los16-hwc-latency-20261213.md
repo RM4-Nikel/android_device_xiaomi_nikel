@@ -84,3 +84,9 @@ To revert the current candidate in TWRP, restore configstore-before-phase6 at
 hal_configstore_default_exec label, then reboot. Revert source 3b68e54 as well.
 Three framebuffer buffers remain present in that rollback service. Data is not
 cleared. None of these experiments has been pushed or included in a new full ZIP.
+
+## Further phase tuning
+
+Subsequent SF10 candidate and preserved SF6 rollback are documented in
+[los16-hwc-phase10-20261213.md](los16-hwc-phase10-20261213.md). SF10 is currently
+installed; the SF6 measurements above remain the earlier comparison baseline.
