@@ -1,7 +1,9 @@
 # Three framebuffer buffers: isolated device test
 
-Status: installed, runtime count confirmed; post-unlock performance and visual
-validation pending after USB disconnected during startup. This is experimental.
+Status: installed and tested with hardware overlays disabled. User confirms
+transition stripes/tearing disappeared and smoothness is normal in this mode.
+Hardware overlays enabled have not yet been revalidated; this is not a claim
+that the native HWC device-layer path or all graphics/video paths are fixed.
 
 Source commit `78b153d` changes only BoardConfig.mk:
 `NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3`. Layer triple buffering remains disabled.
@@ -24,9 +26,24 @@ Candidate SHA256:
 Previous service SHA256:
 89de617e14d2e8ec1bc381f270802c37e1bf65202bc66cbec5c5ed7262622143
 
-Runtime dump before USB loss reports NUM_FRAMEBUFFER_SURFACE_BUFFERS=3 and
-DISABLE_TRIPLE_BUFFERING. At that observation boot animation was still running;
-this is not confirmation of completed boot or an artifact fix.
+After USB reconnection, Android reports boot_completed=1. SurfaceFlinger reports
+NUM_FRAMEBUFFER_SURFACE_BUFFERS=3, DISABLE_TRIPLE_BUFFERING and hardware composer
+disabled (all visible layers client composed). HWUI uses opengl; partial updates
+are false. Both optional fence diagnostics are explicitly false.
+
+Repeated short launcher swipe sample: 141 frames, 58 janky (41.13%), median
+15 ms, p90 18 ms, p95 20 ms, p99 24 ms, zero missed Vsync. Previous two-buffer
+client-composition sample median 16 ms, p90 19 ms. This small numerical difference
+alone is not a robust benchmark result. The visual outcome is independently
+confirmed by the user after Settings/Home/Recents transitions: stripes gone,
+normal smoothness. No SurfaceFlinger crash or fence-wait error was found in the
+collected 1500-line log fragment; unrelated HAL failures remain outside this test.
+
+Installed configstore SHA256 matches the candidate; root:shell 0755 and original
+hal_configstore_default_exec label verified in Android. Boot was not replaced.
+The user-controlled Disable HW overlays switch remains enabled for this test;
+it resets at reboot. A future validation with overlays enabled is still needed.
+No full ZIP was rebuilt or flashed as part of this test.
 
 Backups in the external workspace, phone-firstboot/20261213/rollback:
 - configstore-before-fb3: original installed service for this test.
