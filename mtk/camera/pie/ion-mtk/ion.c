@@ -207,7 +207,7 @@ int ion_custom_ioctl(int fd, unsigned int cmd, void* arg)
 
     int ret = ioctl(fd, ION_IOC_CUSTOM, &custom_data);
     if (ret < 0) {
-        ALOGE("ion_custom_ioctl %x failed with code %d: %s\n", ION_IOC_CUSTOM,
+        ALOGE("ion_custom_ioctl %lx failed with code %d: %s\n", (unsigned long)ION_IOC_CUSTOM,
               ret, strerror(errno));
 #ifdef _MTK_TK_
 	ion_dump_backtrace();

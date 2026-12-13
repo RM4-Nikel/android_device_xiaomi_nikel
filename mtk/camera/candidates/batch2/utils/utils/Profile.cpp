@@ -153,7 +153,7 @@ showFps() const
     CAM_LOGD_IF(
         1, 
         "[%s] fps: %d / %lld ns = %3f", 
-        ms8SubjectName.string(), mi4Count, nsDuration, fFps
+        ms8SubjectName.string(), mi4Count, static_cast<long long>(nsDuration), fFps
     );
 }
 

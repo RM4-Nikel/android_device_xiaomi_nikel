@@ -550,7 +550,7 @@ queryPlaneCount(
     if  ( p != 0 )
     {
         size_t const PlaneCount = p->getPlaneCount();
-        MY_LOGV("[%s] plane count %d", p->getName(), PlaneCount);
+        MY_LOGV("[%s] plane count %zu", p->getName(), PlaneCount);
         return  PlaneCount;
     }
     //
@@ -586,7 +586,7 @@ queryPlaneWidthInPixels(
     if  ( p != 0 )
     {
         size_t const pixels = p->getPlaneWidthInPixels(planeIndex, widthInPixels);
-        MY_LOGV("[%s] Width in pixels %d @ %d-th plane", p->getName(), pixels, planeIndex);
+        MY_LOGV("[%s] Width in pixels %zu @ %zu-th plane", p->getName(), pixels, planeIndex);
         return  pixels;
     }
     //
@@ -622,7 +622,7 @@ queryPlaneHeightInPixels(
     if  ( p != 0 )
     {
         size_t const pixels = p->getPlaneHeightInPixels(planeIndex, heightInPixels);
-        MY_LOGV("[%s] Height in pixels %d @ %d-th plane", p->getName(), pixels, planeIndex);
+        MY_LOGV("[%s] Height in pixels %zu @ %zu-th plane", p->getName(), pixels, planeIndex);
         return  pixels;
     }
     //
@@ -656,7 +656,7 @@ queryPlaneBitsPerPixel(
     if  ( p != 0 )
     {
         int const bitsPerPixel = p->getPlaneBitsPerPixel(planeIndex);
-        MY_LOGV("[%s] bits per pixel %d @ %d-th plane", p->getName(), bitsPerPixel, planeIndex);
+        MY_LOGV("[%s] bits per pixel %d @ %zu-th plane", p->getName(), bitsPerPixel, planeIndex);
         return  bitsPerPixel;
     }
     //
@@ -713,12 +713,12 @@ dumpMapInformation()
     {
         int key;
         sp<IImgFmt> keyValue;
-        MY_LOGW("map size is %d", mapSize);
+        MY_LOGW("map size is %zu", mapSize);
         for( size_t i = 0; i<mapSize; i++)
         {
             key = getMapper().keyAt(i);
             keyValue = getMapper().valueAt(i);
-            MY_LOGW("Index (%d): Key = %#x, value = %s", i, key, keyValue->getName());
+            MY_LOGW("Index (%zu): Key = %#x, value = %s", i, key, keyValue->getName());
         }
     }
 }
