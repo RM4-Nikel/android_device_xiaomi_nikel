@@ -67,7 +67,7 @@
 #define MM_LOGD(fmt, arg...)       ALOGD(fmt, ##arg)
 #define MM_LOGI(fmt, arg...)       ALOGI(fmt, ##arg)
 #define MM_LOGW(fmt, arg...)       ALOGW(fmt, ##arg)
-#define MM_LOGE(fmt, arg...)       ALOGE(" (%s){#%d:%s}" fmt, ##arg, __FUNCTION__, __LINE__, __FILE__, ##arg)
+#define MM_LOGE(fmt, arg...)       ALOGE(" (%s){#%d:%s}" fmt, __FUNCTION__, __LINE__, __FILE__, ##arg)
 //
 #endif
 //

@@ -138,7 +138,7 @@ setListener(Listener func)
         return MFALSE;
     }
     //
-    MY_LOGD("func(0x%08X)",(MUINTPTR)func);
+    MY_LOGD("func(%p)", reinterpret_cast<void*>(func));
     mpListener = func;
     //
     return MTRUE;

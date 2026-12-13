@@ -90,7 +90,7 @@ static volatile int32_t gLogLevel = 0;
 
 static void setLogLevel(int level)
 {
-    ::android_atomic_write(level, &gLogLevel);
+    __atomic_store_n(&gLogLevel, level, __ATOMIC_SEQ_CST);
 }
 
 };  //namespace
@@ -212,7 +212,7 @@ gQueryYCbCr(
     ssize_t const offset_cr_y = ADDRESS_OFFSET(ycbcr.cr, ycbcr.y);
     ssize_t const offset_cb_cr= ADDRESS_OFFSET(ycbcr.cb, ycbcr.cr);
     MY_LOGD_IF(
-        (0<gLogLevel),
+        (0 < __atomic_load_n(&gLogLevel, __ATOMIC_SEQ_CST)),
         "cr-y:%zu cb-cr:%zu y:%p cb:%p cr:%p ystride:%zu cstride:%zu chroma_step:%zu status:%d",
         offset_cr_y, offset_cb_cr,
         ycbcr.y, ycbcr.cb, ycbcr.cr,
@@ -271,7 +271,7 @@ checkPlaneSize(
     //
     bool isEqual = plane.sizeInBytes == plane.rowStrideInBytes * rowNum;
     MY_LOGW_IF(
-        (! isEqual) && (0<gLogLevel),
+        (! isEqual) && (0 < __atomic_load_n(&gLogLevel, __ATOMIC_SEQ_CST)),
         "[%s:%zu] sizeInBytes:%zu != %zu x %zu",
         gQueryPixelFormatName(info.format).string(),
         index,
@@ -353,7 +353,7 @@ queryStaticInfo(buffer_handle_t const bh, MyStaticInfo& info)
                 plane.sizeInBytes = info.allocSize;
                 //
                 checkPlaneSize(info, 0, (extra.rowNum));
-                MY_LOGW_IF(plane.rowStrideInBytes%32!=0, "[YCbCr_422_I] rowStrideInBytes:%d%32!=0", plane.rowStrideInBytes);
+                MY_LOGW_IF(plane.rowStrideInBytes%32!=0, "[YCbCr_422_I] rowStrideInBytes:%d%%32!=0", plane.rowStrideInBytes);
                 MY_LOGW_IF(plane.sizeInBytes<plane.rowStrideInBytes*16, "[YCbCr_422_I] sizeInBytes:%d<rowStrideInBytes:%d*16", plane.sizeInBytes, plane.rowStrideInBytes);
             }
         }break;
@@ -676,7 +676,7 @@ setColorspace_JFIF(
 {
     return setBufferStatus(
         bufHandle,
-        GRALLOC_EXTRA_MASK_YUV_COLORSPACE,
+        static_cast<int>(GRALLOC_EXTRA_MASK_YUV_COLORSPACE),
         GRALLOC_EXTRA_BIT_YUV_BT601_FULL
     );
 }

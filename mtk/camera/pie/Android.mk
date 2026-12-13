@@ -29,6 +29,7 @@ LOCAL_MULTILIB := both
 LOCAL_SRC_FILES := mmutils/gralloc/GrallocHelper.cpp
 LOCAL_C_INCLUDES := $(LOCAL_PATH)/mmutils/include $(LOCAL_PATH)/include frameworks/native/libs/nativewindow/include
 LOCAL_SHARED_LIBRARIES := liblog libutils libcutils libui libgralloc_extra
+LOCAL_HEADER_LIBRARIES := libnativebase_headers libnativewindow_headers
 LOCAL_CFLAGS := -Wall -Werror
 include $(BUILD_SHARED_LIBRARY)
 include $(CLEAR_VARS)
@@ -39,6 +40,7 @@ LOCAL_SRC_FILES := gralloc-extra/GraphicBufferExtra.cpp gralloc-extra/GraphicBuf
 LOCAL_C_INCLUDES := $(LOCAL_PATH)/include frameworks/native/libs/nativewindow/include
 LOCAL_EXPORT_C_INCLUDE_DIRS := $(LOCAL_PATH)/include
 LOCAL_SHARED_LIBRARIES := libhardware libcutils libutils liblog
+LOCAL_HEADER_LIBRARIES := libnativebase_headers libnativewindow_headers
 LOCAL_CFLAGS := -Wall -Werror
 include $(BUILD_SHARED_LIBRARY)
 include $(CLEAR_VARS)
@@ -48,6 +50,7 @@ LOCAL_MULTILIB := both
 LOCAL_SRC_FILES := ion-mtk/ion.c
 LOCAL_C_INCLUDES := $(LOCAL_PATH)/ion-mtk/include $(LOCAL_PATH)/include system/core/libion/include
 LOCAL_SHARED_LIBRARIES := libion liblog
+LOCAL_HEADER_LIBRARIES := libnativebase_headers libnativewindow_headers
 LOCAL_CFLAGS := -Wall -Werror
 include $(BUILD_SHARED_LIBRARY)
 endif
