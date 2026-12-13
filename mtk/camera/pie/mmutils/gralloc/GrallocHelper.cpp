@@ -893,7 +893,7 @@ dump(
 ) const
 {
     MY_LOGD("*****************************************************************************");
-    MY_LOGD("gralloc time: %" PRIdPTR " us", ::nanoseconds_to_microseconds(v.grallocTime));
+    MY_LOGD("gralloc time: %" PRId64 " us", ::nanoseconds_to_microseconds(v.grallocTime));
     MY_LOGD(
         "%dx%d usage:0x%08x(%s) format:0x%08x(%s) -->",
         k.widthInPixels, k.heightInPixels,

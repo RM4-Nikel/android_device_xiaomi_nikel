@@ -38,10 +38,22 @@
 #define LOG_TAG "MtkCam/Utils"
 //
 #include "MyUtils.h"
-#include <camera/MtkCameraParameters.h>
 //
 namespace {
-
+static constexpr char kLegacyFmt_YUV420SP[] = "yuv420sp";
+static constexpr char kLegacyFmt_YUV420P[] = "yuv420p";
+static constexpr char kLegacyFmt_YV12_GPU[] = "yv12-gpu";
+static constexpr char kLegacyFmt_YUV420I[] = "yuv420i-yyuvyy-3plane";
+static constexpr char kLegacyFmt_YUV422SP[] = "yuv422sp";
+static constexpr char kLegacyFmt_YUV422I[] = "yuv422i-yuyv";
+static constexpr char kLegacyFmt_YUV422I_YVYU[] = "yuv422i-yvyu";
+static constexpr char kLegacyFmt_YUV422I_UYVY[] = "yuv422i-uyvy";
+static constexpr char kLegacyFmt_YUV422I_VYUY[] = "yuv422i-vyuy";
+static constexpr char kLegacyFmt_RGB565[] = "rgb565";
+static constexpr char kLegacyFmt_RGBA8888[] = "rgba8888";
+static constexpr char kLegacyFmt_BAYER8[] = "bayer8";
+static constexpr char kLegacyFmt_BAYER10[] = "bayer10";
+static constexpr char kLegacyFmt_JPEG[] = "jpeg";
 }
 using namespace android;
 
@@ -94,7 +106,7 @@ public:     ////            Instantiation.
                                 //
 #define DO_MAP(_format_, _eImageFormat) \
             do { \
-                mvMapper.add(String8(MtkCameraParameters::PIXEL_FORMAT_##_format_), eImgFmt_##_eImageFormat); \
+                mvMapper.add(String8(kLegacyFmt_##_format_), eImgFmt_##_eImageFormat); \
             } while (0)
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                             DO_MAP(YUV420SP         , NV21);
