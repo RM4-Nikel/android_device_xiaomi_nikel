@@ -44,3 +44,5 @@ compilation and neverallow checks remain enabled. `user` builds do not receive
 this command-line override. Runtime mode must still be checked after boot.
 
 [Initial full build and open gates](docs/los16-build-20261213.md).
+
+Wi-Fi bring-up and runtime validation: [2026-12-13 report](docs/los16-wifi-bringup-20261213.md).

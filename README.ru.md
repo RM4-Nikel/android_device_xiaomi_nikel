@@ -42,3 +42,5 @@ neverallow остаются включены. Для `user` этот парам�
 Фактический режим ещё нужно проверить после загрузки.
 
 [Initial full build and open gates](docs/los16-build-20261213.md).
+
+Wi-Fi bring-up and runtime validation: [2026-12-13 report](docs/los16-wifi-bringup-20261213.md).
