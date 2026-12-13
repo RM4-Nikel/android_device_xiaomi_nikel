@@ -101,3 +101,6 @@ DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/configs/manifest-hidl.xml
 
 # Test the framebuffer-target queue independently of layer triple buffering.
 NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
+
+# Test a later compositor wakeup; retain the default application phase.
+SF_VSYNC_EVENT_PHASE_OFFSET_NS := 6000000
