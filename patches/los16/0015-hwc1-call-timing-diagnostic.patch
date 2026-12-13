@@ -1,0 +1,57 @@
+From c0084b3a3e9ada58670ed97e56ddf51d1873493c Mon Sep 17 00:00:00 2001
+From: Ma3a_XaTa <v.radulevich@gmail.com>
+Date: Sun, 13 Dec 2026 11:44:55 +0200
+Subject: [PATCH] graphics: add opt-in HWC1 prepare and set timing diagnostics
+
+Change-Id: Ie74595e51c73fe86040e8899de0399eae526e099
+---
+ .../2.1/utils/hwc2on1adapter/HWC2On1Adapter.cpp   | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/graphics/composer/2.1/utils/hwc2on1adapter/HWC2On1Adapter.cpp b/graphics/composer/2.1/utils/hwc2on1adapter/HWC2On1Adapter.cpp
+index 6551a99..716bffe 100644
+--- a/graphics/composer/2.1/utils/hwc2on1adapter/HWC2On1Adapter.cpp
++++ b/graphics/composer/2.1/utils/hwc2on1adapter/HWC2On1Adapter.cpp
+@@ -29,6 +29,7 @@
+ #include <cstdlib>
+ #include <sstream>
+ 
++#include <cutils/properties.h>
+ #include <hardware/hwcomposer.h>
+ #include <log/log.h>
+ #include <utils/Trace.h>
+@@ -2374,8 +2375,15 @@ bool HWC2On1Adapter::prepareAllDisplays() {
+     ALOGV("Calling HWC1 prepare");
+     {
+         ATRACE_NAME("HWC1 prepare");
++        const bool profile = property_get_bool("debug.hwc.profile_calls", false);
++        const auto start = std::chrono::steady_clock::now();
+         mHwc1Device->prepare(mHwc1Device, mHwc1Contents.size(),
+                 mHwc1Contents.data());
++        if (profile) {
++            const auto elapsed = std::chrono::duration_cast<std::chrono::microseconds>(
++                    std::chrono::steady_clock::now() - start).count();
++            ALOGI("HWC1 timing prepare us=%" PRId64, static_cast<int64_t>(elapsed));
++        }
+     }
+ 
+     for (size_t c = 0; c < mHwc1Contents.size(); ++c) {
+@@ -2505,8 +2513,15 @@ Error HWC2On1Adapter::setAllDisplays() {
+     {
+         ATRACE_NAME("HWC1 set");
+         //dumpHWC1Message(mHwc1Device, mHwc1Contents.size(), mHwc1Contents.data());
++        const bool profile = property_get_bool("debug.hwc.profile_calls", false);
++        const auto start = std::chrono::steady_clock::now();
+         mHwc1Device->set(mHwc1Device, mHwc1Contents.size(),
+                 mHwc1Contents.data());
++        if (profile) {
++            const auto elapsed = std::chrono::duration_cast<std::chrono::microseconds>(
++                    std::chrono::steady_clock::now() - start).count();
++            ALOGI("HWC1 timing set us=%" PRId64, static_cast<int64_t>(elapsed));
++        }
+     }
+ 
+     // Add retire and release fences
+-- 
+2.43.0
+

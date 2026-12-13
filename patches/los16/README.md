@@ -66,3 +66,10 @@ finishes its GPU work before target handoff. The ordinary synchronization stays
 in place. Default is false; this can cost latency and is not a production fix.
 Patch 0013 did not eliminate visually confirmed transition tearing; leave its
 `debug.sf.cpu_acquire_fence` false when testing 0014 independently.
+
+### 0015: HWC1 call timing diagnostic
+
+Apply `0015-hwc1-call-timing-diagnostic.patch` to hardware/interfaces.
+`debug.hwc.profile_calls=true` logs monotonic prepare/set durations in microseconds.
+Default logging is off. Fence ownership, ordering and queue depth are unchanged.
+This measures potential HAL blocking; it is not a latency fix.
