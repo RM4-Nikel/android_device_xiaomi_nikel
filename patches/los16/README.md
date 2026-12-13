@@ -93,3 +93,11 @@ that stalls at LE Read Maximum Data Length (ANR resolved against controller.cc).
 Clear only the optional DLE feature before capability-dependent requests; never
 fabricate a command completion or buffer limit. Other devices default unchanged.
 Runtime validation pending; this does not disable basic BLE.
+
+### 0019: real legacy CCMNI control ABI
+
+Apply to system/core. Adds ifc_set_txq_state and ifc_ccmni_md_cfg using the
+existing Nikel CCMNI kernel ioctls, with local CLOEXEC sockets and real errors.
+Modem indices constrained to kernel MAX_MD_NUM=5. Optional ARM32 negative-path
+probe never operates on a real modem interface. This is not a working-radio claim
+and does not implement the obsolete netd setthrottle protocol.
