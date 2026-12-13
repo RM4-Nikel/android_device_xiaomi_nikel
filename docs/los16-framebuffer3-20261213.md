@@ -2,8 +2,9 @@
 
 Status: installed and tested with hardware overlays disabled. User confirms
 transition stripes/tearing disappeared and smoothness is normal in this mode.
-Hardware overlays enabled have not yet been revalidated; this is not a claim
-that the native HWC device-layer path or all graphics/video paths are fixed.
+With hardware overlays enabled, user confirms no transition stripes but latency
+returns. The native HWC device-layer performance and all graphics/video paths
+must not be marked fixed.
 
 Source commit `78b153d` changes only BoardConfig.mk:
 `NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3`. Layer triple buffering remains disabled.
@@ -42,7 +43,7 @@ collected 1500-line log fragment; unrelated HAL failures remain outside this tes
 Installed configstore SHA256 matches the candidate; root:shell 0755 and original
 hal_configstore_default_exec label verified in Android. Boot was not replaced.
 The user-controlled Disable HW overlays switch remains enabled for this test;
-it resets at reboot. A future validation with overlays enabled is still needed.
+it resets at reboot. The subsequent overlays-enabled validation is recorded below.
 No full ZIP was rebuilt or flashed as part of this test.
 
 Backups in the external workspace, phone-firstboot/20261213/rollback:
@@ -58,3 +59,22 @@ is needed. Revert the separate source commit to make subsequent builds match.
 The MT6785 reference uses three framebuffer buffers, but has different Mali and
 native HWC2. It is configuration evidence, not proof of compatibility or a fix:
 https://github.com/LineageOS/android_device_xiaomi_mt6785-common/blob/f93a39c4f4a51982be591e326324d70b2dc847ab/BoardConfigCommon.mk
+
+## Hardware overlays enabled: comparison
+
+User switched Disable HW overlays off. SurfaceFlinger confirms three framebuffer
+buffers and three visible Device-composed layers; layer triple buffering stays
+disabled. Both fence diagnostics false, boot_completed=1. No system files were
+changed for this comparison.
+
+Same short launcher swipe sequence: 106 frames, 98 janky (92.45%), median 34 ms,
+p90 48 ms, p95 53 ms, p99 65 ms, 34 missed Vsync. Three-buffer overlays-off
+reference: median 15 ms, p90 18 ms, zero missed Vsync. No SurfaceFlinger crash or
+fence-wait error found in collected log fragment. These samples identify a
+substantial composition-path difference, not the precise defective function.
+
+User confirms no stripes/tearing but noticeable lag returns. Thus the current
+three-buffer setting passes this transition visual check in both composition
+modes, while native HWC layer performance remains unresolved. Overlay state is
+left enabled after this test; original service and unchanged Boot backups remain
+available. Full video/camera validation and a rebuilt complete ZIP are pending.
