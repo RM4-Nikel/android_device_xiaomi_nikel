@@ -106,7 +106,7 @@ protected:  ////
     virtual HeapInfoVect_t const&   impGetHeapInfo()                    const   { return *(HeapInfoVect_t*)(&mvHeapInfo); }
 
     virtual MBOOL                   impInit(BufInfoVect_t const& rvBufInfo);
-    virtual MBOOL                   impUninit(BufInfoVect_t const& rvBufInfo);
+    virtual MBOOL                   impUninit(BufInfoVect_t const& /*rvBufInfo*/);
 
 public:     ////
     virtual MBOOL                   impLockBuf(
@@ -156,7 +156,7 @@ protected:  ////                    Buffer Info.
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 protected:  ////
     virtual MBOOL                   doAllocIon(MyHeapInfo& rHeapInfo, MyBufInfo& rBufInfo);
-    virtual MVOID                   doDeallocIon(MyHeapInfo& rHeapInfo, MyBufInfo& rBufInfo);
+    virtual MVOID                   doDeallocIon(MyHeapInfo& rHeapInfo, MyBufInfo& /*rBufInfo*/);
 
     virtual MBOOL                   doMapPhyAddr(char const* szCallerName, MyHeapInfo const& rHeapInfo, BufInfo& rBufInfo);
     virtual MBOOL                   doUnmapPhyAddr(char const* szCallerName, MyHeapInfo const& rHeapInfo, BufInfo& rBufInfo);
@@ -223,8 +223,8 @@ create(
     MBOOL const enableLog
 )
 {
-    MUINT const planeCount = Format::queryPlaneCount(rImgParam.imgFormat);
 #if 0
+    MUINT const planeCount = Format::queryPlaneCount(rImgParam.imgFormat);
     for (MUINT i = 0; i < planeCount; i++)
     {
         CAM_LOGW_IF(
@@ -354,7 +354,7 @@ lbExit:
  ******************************************************************************/
 MBOOL
 IonImageBufferHeap::
-impUninit(BufInfoVect_t const& rvBufInfo)
+impUninit(BufInfoVect_t const& /*rvBufInfo*/)
 {
     for (MUINT32 i = 0; i < mvBufInfo.size(); i++)
     {
@@ -440,7 +440,7 @@ lbExit:
  ******************************************************************************/
 MVOID
 IonImageBufferHeap::
-doDeallocIon(MyHeapInfo& rHeapInfo, MyBufInfo& rBufInfo)
+doDeallocIon(MyHeapInfo& rHeapInfo, MyBufInfo& /*rBufInfo*/)
 {
     //  ion_munmap: virtual address
 #if 0

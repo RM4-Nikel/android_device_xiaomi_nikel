@@ -1,3 +1,4 @@
+#include <inttypes.h>
 /* Copyright Statement:
  *
  * This software/firmware and related documentation ("MediaTek Software") are
@@ -216,6 +217,9 @@ create(
         stream_buffer->stream->width,
         stream_buffer->stream->height,
         staticInfo.format,
+#ifdef NIKEL_PIE_CAMERA_NATIVE
+        1, // single-layer camera buffer, current GraphicBuffer API
+#endif
         stream_buffer->stream->usage,
         0,  //stride in pixels
             //raw format: meaningless
@@ -520,7 +524,7 @@ impLockBuf(
     status_t status = mpGraphicBuffer->lock(usage, &vaddr);
     if  ( OK != status ) {
         MY_LOGE(
-            "%s GraphicBuffer::lock - status:%d(%s) usage:%#x|%#x format:%#x",
+            "%s GraphicBuffer::lock - status:%d(%s) usage:%#x|%#" PRIx64 " format:%#x",
             szCallerName, status, ::strerror(-status),
             usage, mpGraphicBuffer->getUsage(), mpGraphicBuffer->getPixelFormat()
         );
@@ -529,7 +533,7 @@ impLockBuf(
     //
     //  SW Access.
     if  ( 0 != (usage & (eBUFFER_USAGE_SW_MASK)) ) {
-        MY_LOGF_IF(0==vaddr, "SW Access but va=0 - usage:%#x|%#x format:%#x", usage, mpGraphicBuffer->getUsage(), mpGraphicBuffer->getPixelFormat());
+        MY_LOGF_IF(0==vaddr, "SW Access but va=0 - usage:%#x|%#" PRIx64 " format:%#x", usage, mpGraphicBuffer->getUsage(), mpGraphicBuffer->getPixelFormat());
         MY_LOGF_IF(1<mGrallocInfo.ionFds.size(), "[Not Implement] ionFds:#%zu>1", mGrallocInfo.ionFds.size());
     }
     MINTPTR va = reinterpret_cast<MINTPTR>(vaddr);

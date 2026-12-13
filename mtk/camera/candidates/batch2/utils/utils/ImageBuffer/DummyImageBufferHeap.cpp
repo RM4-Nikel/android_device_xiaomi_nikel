@@ -84,7 +84,7 @@ protected:  ////
     virtual HeapInfoVect_t const&   impGetHeapInfo()                    const   { return mvHeapInfo; }
 
     virtual MBOOL                   impInit(BufInfoVect_t const& rvBufInfo);
-    virtual MBOOL                   impUninit(BufInfoVect_t const& rvBufInfo);
+    virtual MBOOL                   impUninit(BufInfoVect_t const& /*rvBufInfo*/);
 
 public:     ////
     virtual MBOOL                   impLockBuf(
@@ -163,8 +163,8 @@ create(
     MBOOL const enableLog
 )
 {
-    MUINT const planeCount = Format::queryPlaneCount(rImgParam.imgFormat);
 #if 0
+    MUINT const planeCount = Format::queryPlaneCount(rImgParam.imgFormat);
     for (MUINT i = 0; i < planeCount; i++)
     {
         CAM_LOGW_IF(
@@ -259,7 +259,6 @@ impInit(BufInfoVect_t const& rvBufInfo)
     }
     //
     ret = MTRUE;
-lbExit:
     //MY_LOGD_IF(getLogCond(), "- ret:%d", ret);
     return  ret;
 }
@@ -270,7 +269,7 @@ lbExit:
  ******************************************************************************/
 MBOOL
 DummyImageBufferHeap::
-impUninit(BufInfoVect_t const& rvBufInfo)
+impUninit(BufInfoVect_t const& /*rvBufInfo*/)
 {
     //
     //MY_LOGD_IF(getLogCond(), "-");
@@ -290,7 +289,6 @@ impLockBuf(
 )
 {
     MBOOL ret = MFALSE;
-    MUINT32 planesSizeInBytes = 0;    // for calculating n-plane pa
     //
     for (MUINT32 i = 0; i < rvBufInfo.size(); i++)
     {
@@ -304,7 +302,6 @@ impLockBuf(
     }
     //
     ret = MTRUE;
-lbExit:
     if  ( ! ret )
     {
         impUnlockBuf(szCallerName, usage, rvBufInfo);

@@ -16,6 +16,7 @@ LOCAL_MODULE := nikel-librilmtk
 LOCAL_MODULE_CLASS := SHARED_LIBRARIES
 LOCAL_MODULE_SUFFIX := .so
 LOCAL_MODULE_STEM := librilmtk.so
+LOCAL_UNINSTALLABLE_MODULE := true
 LOCAL_MULTILIB := 64
 LOCAL_SRC_FILES := ../../../../../../vendor/xiaomi/nikel/proprietary/lib64/librilmtk.so
 include $(BUILD_PREBUILT)
@@ -26,6 +27,7 @@ LOCAL_MODULE := nikel-mtk-ril
 LOCAL_MODULE_CLASS := SHARED_LIBRARIES
 LOCAL_MODULE_SUFFIX := .so
 LOCAL_MODULE_STEM := mtk-ril.so
+LOCAL_UNINSTALLABLE_MODULE := true
 LOCAL_MULTILIB := 64
 LOCAL_SRC_FILES := ../../../../../../vendor/xiaomi/nikel/proprietary/lib64/mtk-ril.so
 include $(BUILD_PREBUILT)

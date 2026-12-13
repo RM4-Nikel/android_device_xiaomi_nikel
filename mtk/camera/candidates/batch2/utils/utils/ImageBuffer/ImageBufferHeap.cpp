@@ -82,8 +82,8 @@ create(
     MBOOL const enableLog
 )
 {
-    MUINT const planeCount = Format::queryPlaneCount(rImgParam.imgFormat);
 #if 0
+    MUINT const planeCount = Format::queryPlaneCount(rImgParam.imgFormat);
     for (MUINT i = 0; i < planeCount; i++)
     {
         CAM_LOGW_IF(
@@ -192,7 +192,7 @@ lbExit:
  ******************************************************************************/
 MBOOL
 ImageBufferHeap::
-impUninit(BufInfoVect_t const& rvBufInfo)
+impUninit(BufInfoVect_t const& /*rvBufInfo*/)
 {
     //
     //MY_LOGD_IF(getLogCond(), "-");

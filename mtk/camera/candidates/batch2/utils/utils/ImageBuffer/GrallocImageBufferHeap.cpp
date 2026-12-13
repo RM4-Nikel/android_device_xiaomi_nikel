@@ -90,7 +90,7 @@ protected:  ////
     virtual HeapInfoVect_t const&   impGetHeapInfo()                    const   { return mvHeapInfo; }
 
     virtual MBOOL                   impInit(BufInfoVect_t const& rvBufInfo);
-    virtual MBOOL                   impUninit(BufInfoVect_t const& rvBufInfo);
+    virtual MBOOL                   impUninit(BufInfoVect_t const& /*rvBufInfo*/);
 
 public:     ////
     virtual MBOOL                   impLockBuf(
@@ -179,8 +179,8 @@ create(
     MBOOL const enableLog
 )
 {
-    MUINT const planeCount = Format::queryPlaneCount(rImgParam.imgFormat);
 #if 0
+    MUINT const planeCount = Format::queryPlaneCount(rImgParam.imgFormat);
     for (MUINT i = 0; i < planeCount; i++)
     {
         CAM_LOGW_IF(
@@ -311,7 +311,7 @@ lbExit:
  ******************************************************************************/
 MBOOL
 GrallocImageBufferHeap::
-impUninit(BufInfoVect_t const& rvBufInfo)
+impUninit(BufInfoVect_t const& /*rvBufInfo*/)
 {
     doDeallocGB();
     mvHeapInfo.clear();
