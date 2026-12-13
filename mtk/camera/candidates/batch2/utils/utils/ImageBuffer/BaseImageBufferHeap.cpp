@@ -99,13 +99,13 @@ BaseImageBufferHeap(char const* szCallerName)
     , mLockUsage(0)
     , mvBufInfo()
     //
-    , mCallerName(szCallerName)
     , mImgSize(0)
     , mImgFormat(0)
     , mPlaneCount(0)
     , mBitstreamSize(0)
     //
     , mEnableLog(MTRUE)
+    , mCallerName(szCallerName)
 {
 }
 
@@ -871,10 +871,7 @@ helpFlushCache(
     {
         MY_LOGD_IF(getLogCond(), "ctrl(%d), num[%d]: mID(0x%x),size(0x%x),VA(x%x),PA(0x%x)", ctrl, i,
             paParam[i].ionFd, paParam[i].size, paParam[i].virAddr, paParam[i].phyAddr);
-        MINTPTR const pa    = paParam[i].phyAddr;
-        MINTPTR const va    = paParam[i].virAddr;
         MINT32 const memID  = paParam[i].ionFd;
-        size_t const size   = paParam[i].size;
         //
         if( 0 > memID)
         {
