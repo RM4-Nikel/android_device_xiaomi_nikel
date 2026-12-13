@@ -103,4 +103,4 @@ DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/configs/manifest-hidl.xml
 NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
 
 # Test a later compositor wakeup; retain the default application phase.
-SF_VSYNC_EVENT_PHASE_OFFSET_NS := 6000000
+SF_VSYNC_EVENT_PHASE_OFFSET_NS := 10000000
