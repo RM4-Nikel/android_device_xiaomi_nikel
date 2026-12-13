@@ -1,0 +1,21 @@
+# Pie adapters around the preserved Nikel legacy HALs.
+# Sensors API 1.3, camera and radio bridges remain separate bring-up tasks.
+PRODUCT_PACKAGES += \
+    android.hardware.graphics.composer@2.1-impl \
+    android.hardware.graphics.composer@2.1-service \
+    android.hardware.graphics.allocator@2.0-impl \
+    android.hardware.graphics.allocator@2.0-service \
+    android.hardware.graphics.mapper@2.0-impl \
+    android.hardware.audio@2.0-impl \
+    android.hardware.audio.effect@2.0-impl \
+    android.hardware.audio@2.0-service \
+    android.hardware.light@2.0-impl \
+    android.hardware.light@2.0-service \
+    android.hardware.vibrator@1.0-impl \
+    android.hardware.vibrator@1.0-service \
+    android.hardware.power@1.0-impl \
+    android.hardware.power@1.0-service \
+    android.hardware.ir@1.0-impl \
+    android.hardware.ir@1.0-service \
+    android.hardware.gnss@1.0-impl \
+    android.hardware.gnss@1.0-service

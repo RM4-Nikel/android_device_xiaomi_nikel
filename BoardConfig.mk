@@ -91,3 +91,6 @@ TARGET_USES_VIBRATOR_HAL := true
 ifeq ($(NIKEL_BUILD_POWER_FROM_SOURCE),true)
 BOARD_SEPOLICY_DIRS += $(DEVICE_PATH)/mtk/power/sepolicy
 endif
+
+# Device HAL declaration for the initial Pie bring-up.
+DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/configs/manifest-hidl.xml
