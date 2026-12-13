@@ -83,3 +83,5 @@
 /system/bin/hw/android\.hardware\.bluetooth@1\.0-service\.nikel u:object_r:hal_bluetooth_default_exec:s0
 
 /nvdata/APCFG/APRDEB/BT_Addr u:object_r:nikel_bt_nvram_file:s0
+
+/system/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.1-service\.nikel u:object_r:hal_fingerprint_default_exec:s0

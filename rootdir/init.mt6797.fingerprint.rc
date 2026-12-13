@@ -18,6 +18,7 @@ service goodixfpd /system/bin/goodixfingerprintd
 
 # The stock daemon selects FPC/Goodix using ro.boot.fpsensor.
 service fingerprintd /system/bin/fingerprintd
+    disabled
     class late_start
     user system
     group system sdcard_rw
