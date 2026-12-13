@@ -85,3 +85,11 @@ Oversized packets fail; short writes remain errors, never forged completions.
 
 Apply to hardware/interfaces after 0016. Declares libcutils on the static HCI
 module that now directly uses property_get_bool, including its other consumers.
+
+### 0018: optional BLE DLE compatibility
+
+Apply to system/bt. Nikel bridge selects bluetooth.legacy_no_dle_max for firmware
+that stalls at LE Read Maximum Data Length (ANR resolved against controller.cc).
+Clear only the optional DLE feature before capability-dependent requests; never
+fabricate a command completion or buffer limit. Other devices default unchanged.
+Runtime validation pending; this does not disable basic BLE.

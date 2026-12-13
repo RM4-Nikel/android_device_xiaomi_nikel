@@ -1,0 +1,40 @@
+From 54d754ac052baa9b57a4081af0f48d4445dc607d Mon Sep 17 00:00:00 2001
+From: Ma3a_XaTa <v.radulevich@gmail.com>
+Date: Sun, 13 Dec 2026 12:40:21 +0200
+Subject: [PATCH] controller: add opt-in legacy MTK BLE data-length quirk
+
+Change-Id: Iacde2f69513bbf22c0b0619e1c097b6e2ca58c7c
+---
+ device/src/controller.cc | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/device/src/controller.cc b/device/src/controller.cc
+index 2cf024f..0cb4bab 100644
+--- a/device/src/controller.cc
++++ b/device/src/controller.cc
+@@ -29,6 +29,7 @@
+ #include "btcore/include/version.h"
+ #include "hcimsgs.h"
+ #include "osi/include/future.h"
++#include "osi/include/properties.h"
+ #include "stack/include/btm_ble_api.h"
+ 
+ const bt_event_mask_t BLE_EVENT_MASK = {
+@@ -219,6 +220,14 @@ static future_t* start_up(void) {
+     packet_parser->parse_ble_read_local_supported_features_response(
+         response, &features_ble);
+ 
++    // Some legacy MTK firmware advertises DLE but never completes Read Maximum
++    // Data Length. Disable that optional capability rather than invent limits
++    // or skip command completion checks. The standard path remains the default.
++    if (osi_property_get_bool("bluetooth.legacy_no_dle_max", false)) {
++      features_ble.as_array[0] &= static_cast<uint8_t>(~0x20);
++      LOG(INFO) << "Legacy controller: BLE Data Length Extension disabled";
++    }
++
+     if (HCI_LE_ENHANCED_PRIVACY_SUPPORTED(features_ble.as_array)) {
+       response =
+           AWAIT_COMMAND(packet_factory->make_ble_read_resolving_list_size());
+-- 
+2.43.0
+

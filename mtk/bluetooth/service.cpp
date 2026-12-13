@@ -44,8 +44,9 @@ static bool publishFactoryAddress() {
 
 int main() {
     if (!publishFactoryAddress()) return EXIT_FAILURE;
-    if (property_set("bluetooth.h4.single_write", "true") != 0) {
-        ALOGE("Cannot select legacy STP packet transport");
+    if (property_set("bluetooth.h4.single_write", "true") != 0 ||
+        property_set("bluetooth.legacy_no_dle_max", "true") != 0) {
+        ALOGE("Cannot select legacy Bluetooth compatibility");
         return EXIT_FAILURE;
     }
     using android::hardware::bluetooth::V1_0::IBluetoothHci;
