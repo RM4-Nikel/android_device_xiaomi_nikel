@@ -1,0 +1,8 @@
+# LineageOS 16 platform patches
+
+Apply with git am from the indicated platform checkout before building Nikel.
+These patches are independent of the archived CM13 patch queue.
+
+- build/make: `0001-build-copy-overrides.patch` registers and imports
+  PRODUCT_COPY_FILES_OVERRIDES, then filters copied prebuilts by destination.
+  This prevents stock copies from replacing selected source HAL modules.
