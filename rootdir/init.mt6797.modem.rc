@@ -18,7 +18,9 @@ service gsm0710muxd /system/bin/gsm0710muxd -s /dev/ttyC0 -f 512 -n 8 -m basic
     disabled
     oneshot
 
-service ril-daemon-mtk /system/bin/mtkrild
+service ril-daemon-mtk /system/bin/hw/nikel-rild
+    interface android.hardware.radio@1.0::IRadio slot1
+    interface android.hardware.radio@1.0::IRadio slot2
     class core
     disabled
     socket mrild stream 660 root radio

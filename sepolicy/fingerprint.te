@@ -8,3 +8,9 @@ allow fingerprintd self:netlink_socket create_socket_perms_no_ioctl;
 allow fingerprintd uhid_device:chr_file rw_file_perms;
 binder_call(fingerprintd, fingerprintd)
 unix_socket_connect(fingerprintd, property, init)
+
+# Pie HIDL bridge talks to the existing Goodix companion and real devices.
+allow hal_fingerprint_default fingerprint_device:chr_file rw_file_perms;
+allow hal_fingerprint_default tee_device:chr_file rw_file_perms;
+allow hal_fingerprint_default fingerprintd_service:service_manager find;
+binder_call(hal_fingerprint_default, fingerprintd)

@@ -36,3 +36,5 @@ PRODUCT_PACKAGES += libnikel_icu55_compat libnikel_audio_compat
 PRODUCT_PACKAGES += android.hardware.camera.provider@2.4-impl android.hardware.camera.provider@2.4-service
 
 PRODUCT_PACKAGES += android.hardware.biometrics.fingerprint@2.1-service.nikel
+
+PRODUCT_PACKAGES += nikel-rild
