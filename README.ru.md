@@ -46,3 +46,5 @@ neverallow остаются включены. Для `user` этот парам�
 Wi-Fi bring-up and runtime validation: [2026-12-13 report](docs/los16-wifi-bringup-20261213.md).
 
 Платформенная очередь сокращена до семи итоговых патчей; выбор HAL и Bluetooth transport перенесены в device. См. [аудит](docs/los16-platform-patch-cleanup-20261213.md).
+
+Вариант после переноса патчей установлен без очистки данных: [проверка на телефоне](docs/los16-platform-cleanup-phone-test-20261213.md). Wi-Fi переподключается, Bluetooth включён; проверка периферии и визуальная оценка ещё не подтверждены.

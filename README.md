@@ -48,3 +48,5 @@ this command-line override. Runtime mode must still be checked after boot.
 Wi-Fi bring-up and runtime validation: [2026-12-13 report](docs/los16-wifi-bringup-20261213.md).
 
 Platform cleanup: seven active compatibility patches; device-local HAL selection and Bluetooth transport. See [audit](docs/los16-platform-patch-cleanup-20261213.md).
+
+The platform cleanup candidate has been installed without a data wipe: [phone test](docs/los16-platform-cleanup-phone-test-20261213.md). Wi-Fi reconnect is verified; Bluetooth is ON, peripheral and visual checks remain pending.
