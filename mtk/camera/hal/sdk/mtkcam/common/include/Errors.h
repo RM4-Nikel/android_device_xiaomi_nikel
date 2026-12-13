@@ -59,7 +59,11 @@ using android::NO_INIT;
 using android::ALREADY_EXISTS;
 using android::DEAD_OBJECT;
 using android::FAILED_TRANSACTION;
+#ifdef NIKEL_PIE_CAMERA_NATIVE
+static const int JPARKS_BROKE_IT = android::DEAD_OBJECT;
+#else
 using android::JPARKS_BROKE_IT;
+#endif
 using android::BAD_INDEX;
 using android::NOT_ENOUGH_DATA;
 using android::WOULD_BLOCK;

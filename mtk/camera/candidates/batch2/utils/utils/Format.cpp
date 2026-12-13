@@ -222,8 +222,8 @@ public:     ////            Instantiation.
                             {
                             }
 public:     ////            Attributes.
-    virtual size_t          getPlaneWidthInPixels(size_t planeIndex, size_t widthInPixels)  const   { return widthInPixels; }
-    virtual size_t          getPlaneHeightInPixels(size_t planeIndex, size_t heightInPixels)const   { return heightInPixels; }
+    virtual size_t          getPlaneWidthInPixels(size_t /*planeIndex*/, size_t widthInPixels)  const   { return widthInPixels; }
+    virtual size_t          getPlaneHeightInPixels(size_t /*planeIndex*/, size_t heightInPixels)const   { return heightInPixels; }
 };
 
 
@@ -382,7 +382,7 @@ public:     ////            Attributes.
                                             ;
                             }
 
-    virtual size_t          getPlaneHeightInPixels(size_t planeIndex, size_t heightInPixels)const
+    virtual size_t          getPlaneHeightInPixels(size_t /*planeIndex*/, size_t heightInPixels)const
                             {
                                 return  (heightInPixels);
                             }
@@ -714,7 +714,7 @@ dumpMapInformation()
         int key;
         sp<IImgFmt> keyValue;
         MY_LOGW("map size is %d", mapSize);
-        for( int i = 0; i<mapSize; i++)
+        for( size_t i = 0; i<mapSize; i++)
         {
             key = getMapper().keyAt(i);
             keyValue = getMapper().valueAt(i);
