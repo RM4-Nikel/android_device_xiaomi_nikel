@@ -3,17 +3,31 @@
 Android 9 / MediaTek MT6797. Active branch: `lineage-16.0-test`.
 The known working Android 6 release remains on `cm-13.0`.
 
-This is a port in progress, not a build-ready or device-tested Pie release.
+This is a port in progress. Full userdebug ZIP compilation is underway; no Pie
+release or device validation is claimed.
 Use the matching Nikel vendor/kernel base; do not inherit SHIFT partition sizes,
 DTBO, recovery-as-boot or system-as-root settings. Keep Nikel Boot geometry,
 Tianma panel, Goodix, BMI160 axes, B6 tuning/metadata/OTP, offline LED and IR fixes.
 
-MediaTek sources are in [mtk/](mtk/). Initial product inheritance and extraction
-helpers now use `vendor/lineage`. Next gates are Binder/hwbinder kernel support,
-sensors API 1.3 batch/flush, HIDL service packaging, graphics and legacy blob
-compatibility. Audio, camera, RIL and SELinux platform patches require explicit
-Pie ports; CM13 patch files in [patches/](patches/) are references, not an
-applicable Pie patch queue.
+MediaTek sources are in [mtk/](mtk/). Binder/hwbinder/vndbinder backport has
+passed ARM32/ARM64 UAPI layout checks and a standalone kernel build. Pie product
+packaging selects source HALs over matching stock copies. Initial graphics,
+audio, light, vibrator, power, IR, GNSS and credential HIDL adapters are selected;
+this does not confirm runtime compatibility with the preserved legacy modules.
+GPS and power compile against Pie headers. SELinux policy, neverallow checks and
+file-context attribute checks pass. No hardware domain was made permissive;
+standard Lineage userdebug policy still contains its upstream debug domains.
+
+Build from the Android root with Java 8 and Python 2.7 available:
+
+```sh
+LINEAGE_BUILD=nikel device/xiaomi/nikel/tools/build-los16-test.sh -j4
+```
+
+Apply the platform patch queue in [patches/los16/](patches/los16/) first.
+Sensors API 1.3 batch/flush, camera/radio bridges and remaining legacy ABI/runtime
+checks are still bring-up gates. CM13 patch files elsewhere in `patches/` are
+references, not an applicable Pie patch queue.
 
 Proprietary file list: [proprietary-blobs.txt](proprietary-blobs.txt).
 Keep ARM32/ARM64 files and stock calibration pairs. Release keys remain outside
