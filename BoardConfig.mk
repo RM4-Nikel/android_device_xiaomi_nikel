@@ -107,3 +107,6 @@ SF_VSYNC_EVENT_PHASE_OFFSET_NS := 10000000
 
 # MTK nl80211 vendor HAL for Pie Wi-Fi HIDL.
 BOARD_WLAN_DEVICE := MediaTek
+
+# Use the existing Lineage linker hook for specific legacy consumers only.
+TARGET_LD_SHIM_LIBS +=     /system/bin/mtk_agpsd|libnikel_icu55_compat.so     /system/lib/hw/audio.primary.mt6797.so|libnikel_audio_compat.so     /system/lib64/hw/audio.primary.mt6797.so|libnikel_audio_compat.so

@@ -29,3 +29,5 @@ PRODUCT_PACKAGES += \
 
 # The source ALPS module supplies Pie API 1.3, including ordered flush metadata.
 PRODUCT_PACKAGES += android.hardware.sensors@1.0-impl android.hardware.sensors@1.0-service
+
+PRODUCT_PACKAGES += libnikel_icu55_compat libnikel_audio_compat
