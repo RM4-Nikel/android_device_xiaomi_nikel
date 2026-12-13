@@ -1,4 +1,4 @@
-# libbluetooth_mtk/libnvram read BT_Addr and FILE_VER through /data/nvram.
-# DAC still limits factory-record access; Bluetooth receives no write permission.
-allow bluetooth mtk_nvram_data_file:dir r_dir_perms;
-allow bluetooth mtk_nvram_data_file:file r_file_perms;
+# Factory Bluetooth record only; do not grant access to all NVRAM files.
+type nikel_bt_nvram_file, file_type, data_file_type;
+allow hal_bluetooth_default mtk_nvram_data_file:dir search;
+allow hal_bluetooth_default nikel_bt_nvram_file:file r_file_perms;

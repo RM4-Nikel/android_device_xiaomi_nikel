@@ -1,9 +1,13 @@
 service vendor.bluetooth-1-0 /system/bin/hw/android.hardware.bluetooth@1.0-service.nikel
+    interface android.hardware.bluetooth@1.0::IBluetoothHci default
     class hal
     user bluetooth
-    group bluetooth net_bt_admin net_bt inet system
+    group bluetooth 3008 net_bt_admin net_bt inet system
 
 # Also repairs the coldplug node when testing with an older bring-up Boot.
 on post-fs-data
     chown bluetooth bluetooth /dev/stpbt
     chmod 0660 /dev/stpbt
+
+on post-fs-data
+    restorecon /nvdata/APCFG/APRDEB/BT_Addr
