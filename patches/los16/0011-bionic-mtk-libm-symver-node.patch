@@ -1,0 +1,45 @@
+From 68862aa365d0f7418bc7ba1e6932cdea0b78ccf7 Mon Sep 17 00:00:00 2001
+From: Ma3a_XaTa <v.radulevich@gmail.com>
+Date: Sun, 13 Dec 2026 10:10:16 +0200
+Subject: [PATCH] libm: let explicit symver aliases select the legacy version
+ node
+
+Change-Id: I66780d27da2870ee5b433ef93d8a623229d26755
+---
+ libm/libm.arm.map | 5 +----
+ libm/libm.map.txt | 5 +----
+ 2 files changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/libm/libm.arm.map b/libm/libm.arm.map
+index c15b018..30197e5 100644
+--- a/libm/libm.arm.map
++++ b/libm/libm.arm.map
+@@ -400,9 +400,6 @@ LIBC_DEPRECATED { # arm mips platform-only
+     restore_core_regs; # arm
+ } LIBC_O; # arm mips
+ 
++# Explicit .symver aliases select this node; keep each name listed only once.
+ LIBC_PRIVATE { # arm platform-only
+-  global: # arm
+-    __aeabi_f2lz; # arm
+-    __aeabi_d2lz; # arm
+-    __aeabi_f2ulz; # arm
+ } LIBC_DEPRECATED; # arm
+diff --git a/libm/libm.map.txt b/libm/libm.map.txt
+index a5dd735..9aa6512 100644
+--- a/libm/libm.map.txt
++++ b/libm/libm.map.txt
+@@ -399,9 +399,6 @@ LIBC_DEPRECATED { # arm mips platform-only
+     restore_core_regs; # arm
+ } LIBC_O; # arm mips
+ 
++# Explicit .symver aliases select this node; keep each name listed only once.
+ LIBC_PRIVATE { # arm platform-only
+-  global: # arm
+-    __aeabi_f2lz; # arm
+-    __aeabi_d2lz; # arm
+-    __aeabi_f2ulz; # arm
+ } LIBC_DEPRECATED; # arm
+-- 
+2.43.0
+

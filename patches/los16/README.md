@@ -41,3 +41,7 @@ These patches are independent of the archived CM13 patch queue.
 - bionic: apply `0010-bionic-mtk-libm-arm-map.patch` after 0009. Pie uses
   checked-in architecture maps; this is the generated ARM linker map for the
   added legacy version node. Other architecture maps remain unchanged.
+
+- bionic: apply `0011-bionic-mtk-libm-symver-node.patch` after 0010. Explicit
+  .symver aliases select LIBC_PRIVATE without duplicate symbol assignments in
+  the linker script; strict linker warning checks remain enabled.
