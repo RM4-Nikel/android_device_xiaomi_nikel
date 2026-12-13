@@ -1,0 +1,2 @@
+add_lunch_combo lineage_nikel-userdebug
+add_lunch_combo lineage_nikel-eng
