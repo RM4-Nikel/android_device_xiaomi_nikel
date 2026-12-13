@@ -140,3 +140,6 @@ $(call inherit-product, $(DEVICE_PATH)/mtk/hidl-services.mk)
 ifneq ($(filter userdebug eng,$(TARGET_BUILD_VARIANT)),)
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += persist.sys.usb.config=adb
 endif
+
+# MTK 3.18 FunctionFS exposes sync read/write only; use adbd's standard fallback.
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += sys.usb.ffs.aio_compat=true
