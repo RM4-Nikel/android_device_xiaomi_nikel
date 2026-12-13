@@ -41,11 +41,11 @@ allow mtk_daemon nikel_adc_device:chr_file rw_file_perms;
 type mtk_modem_ctl_prop, property_type;
 set_prop(mtk_daemon, mtk_modem_ctl_prop)
 
-type mtk_ccci_data_file, file_type, data_file_type;
+type mtk_ccci_data_file, file_type, data_file_type, core_data_file_type;
 allow mtk_daemon mtk_ccci_data_file:dir create_dir_perms;
 allow mtk_daemon mtk_ccci_data_file:file create_file_perms;
 
-type mtk_agps_data_file, file_type, data_file_type;
+type mtk_agps_data_file, file_type, data_file_type, core_data_file_type;
 allow { mtk_daemon hal_gnss_default } mtk_agps_data_file:dir create_dir_perms;
 allow { mtk_daemon hal_gnss_default } mtk_agps_data_file:file create_file_perms;
 allow { mtk_daemon hal_gnss_default } mtk_agps_data_file:sock_file create_file_perms;
