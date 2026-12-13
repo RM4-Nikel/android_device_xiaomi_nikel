@@ -89,7 +89,7 @@ BaseImageBuffer::
  ******************************************************************************/
 void
 BaseImageBuffer::
-onLastStrongRef(const void* id)
+onLastStrongRef(const void* /*id*/)
 {
     MY_LOGD_IF(mspImgBufHeap->getLogCond(), "this:%p %dx%d format:%#x", this, mImgSize.w, mImgSize.h, mImgFormat);
     //
@@ -637,7 +637,7 @@ unlockBufLocked(char const* szCallerName)
     //
     if  ( ! mspImgBufHeap->unlockBuf(szCallerName) )
     {
-        MY_LOGE("%s@ impUnlockBuf() usage:#x", szCallerName, mLockUsage);
+        MY_LOGE("%s@ impUnlockBuf() usage:%#x", szCallerName, mLockUsage);
         return  MFALSE;
     }
     for (size_t i = 0; i < mvBufHeapInfo.size(); i++)

@@ -192,7 +192,7 @@ FenceImp(MINT fenceFd)
 {
     if  ( 0 <= fenceFd  ) {
         struct sync_fence_info_data *info = ::sync_fence_info(mFenceFd);
-        if  ( info && info->name ) {
+        if  ( info && info->name[0] ) {
             mFenceName = info->name;
         }
         ::sync_fence_info_free(info);
