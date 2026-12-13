@@ -30,4 +30,14 @@ LOCAL_C_INCLUDES := $(LOCAL_PATH)/mmutils/include $(LOCAL_PATH)/include
 LOCAL_SHARED_LIBRARIES := liblog libutils libcutils libui libgralloc_extra
 LOCAL_CFLAGS := -Wall -Werror
 include $(BUILD_SHARED_LIBRARY)
+include $(CLEAR_VARS)
+LOCAL_PATH := $(NIKEL_PIE_CAMERA_PATH)
+LOCAL_MODULE := libgralloc_extra
+LOCAL_MULTILIB := both
+LOCAL_SRC_FILES := gralloc-extra/GraphicBufferExtra.cpp gralloc-extra/GraphicBufferExtra_hal.cpp
+LOCAL_C_INCLUDES := $(LOCAL_PATH)/include
+LOCAL_EXPORT_C_INCLUDE_DIRS := $(LOCAL_PATH)/include
+LOCAL_SHARED_LIBRARIES := libhardware libcutils libutils liblog
+LOCAL_CFLAGS := -Wall -Werror
+include $(BUILD_SHARED_LIBRARY)
 endif
