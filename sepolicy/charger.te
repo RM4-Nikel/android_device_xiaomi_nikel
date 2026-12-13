@@ -9,7 +9,7 @@ type nikel_logo_block_device, dev_type;
 r_dir_file(nikel_charger, sysfs)
 allow nikel_charger sysfs:file write;
 allow nikel_charger self:capability { dac_override sys_nice sys_boot };
-allow nikel_charger self:netlink_kobject_uevent_socket create_socket_perms;
+allow nikel_charger self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
 allow nikel_charger graphics_device:dir search;
 allow nikel_charger graphics_device:chr_file rw_file_perms;
 r_dir_file(nikel_charger, input_device)
@@ -29,6 +29,6 @@ type nikel_adc_device, dev_type;
 allow nikel_fuelgauged nikel_adc_device:chr_file rw_file_perms;
 r_dir_file(nikel_fuelgauged, sysfs)
 r_dir_file(nikel_fuelgauged, input_device)
-allow nikel_fuelgauged self:netlink_socket create_socket_perms;
-allow nikel_fuelgauged self:netlink_kobject_uevent_socket create_socket_perms;
+allow nikel_fuelgauged self:netlink_socket create_socket_perms_no_ioctl;
+allow nikel_fuelgauged self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
 allow nikel_fuelgauged kmsg_device:chr_file { open write };

@@ -9,7 +9,7 @@ create_pty(mtk_daemon)
 # Accesses exercised by the stock connectivity, modem and thermal daemons.
 net_domain(mtk_daemon)
 allow mtk_daemon self:capability { chown dac_override fowner setuid };
-allow mtk_daemon self:netlink_socket create_socket_perms;
+allow mtk_daemon self:netlink_socket create_socket_perms_no_ioctl;
 allow mtk_daemon self:udp_socket create_socket_perms;
 allow mtk_daemon mtk_connectivity_device:chr_file rw_file_perms;
 allow mtk_daemon radio_device:chr_file rw_file_perms;

@@ -6,3 +6,6 @@ allow rild mtk_daemon_devpts:chr_file rw_file_perms;
 
 # Shared proxy connects to the GSM/C2K daemons through their Unix sockets.
 unix_socket_connect(rild, rild, rild)
+
+# Match the owner PTY whitelist; never permit terminal injection (TIOCSTI).
+allowxperm rild mtk_daemon_devpts:chr_file ioctl unpriv_tty_ioctls;
