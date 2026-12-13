@@ -73,8 +73,8 @@ getThreadPriority(
 }
 //-----------------------------------------------------------------------------
 int SensorListenerImp_callback(
-    int     fd,
-    int     events,
+    int     /*fd*/,
+    int     /*events*/,
     void*   pData)
 {
     //MY_LOGD("+");
@@ -183,7 +183,7 @@ enableSensor(
                 MY_LOGD("new SensorListenerImpThread");
                 mspThread = new SensorListenerImpThread(mspLooper.get());
                 MY_LOGD("run");
-                mspThread->run();
+                mspThread->run("MtkSensorListener");
             }
             #endif
             //
@@ -352,7 +352,7 @@ init(void)
     MY_LOGD("new SensorListenerImpThread");
     mspThread = new SensorListenerImpThread(mspLooper.get());
     MY_LOGD("run");
-    mspThread->run();
+    mspThread->run("MtkSensorListener");
     #endif
     //
     android_atomic_inc(&mUser);
@@ -370,7 +370,6 @@ uninit(void)
     //
     MBOOL Result = MTRUE;
     MUINT32 i;
-    status_t status;
     //
     Mutex::Autolock lock(mLock);
     //

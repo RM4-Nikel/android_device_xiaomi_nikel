@@ -93,6 +93,6 @@ NIKEL_SOURCE_HAL_COPY_DESTINATIONS += system/lib/libcam.exif.so system/lib64/lib
 endif
 
 ifeq ($(PLATFORM_SDK_VERSION),28)
-PRODUCT_PACKAGES += libcam.utils.sensorlistener libcam_utils libmtk_mmutils libgralloc_extra
-NIKEL_SOURCE_HAL_COPY_DESTINATIONS += $(foreach nikel_libdir,lib lib64,$(foreach nikel_lib,libcam.utils.sensorlistener libcam_utils libmtk_mmutils libgralloc_extra,system/$(nikel_libdir)/$(nikel_lib).so))
+PRODUCT_PACKAGES += libcam.utils.sensorlistener libcam_utils libmtk_mmutils libgralloc_extra libion_mtk
+NIKEL_SOURCE_HAL_COPY_DESTINATIONS += $(foreach nikel_libdir,lib lib64,$(foreach nikel_lib,libcam.utils.sensorlistener libcam_utils libmtk_mmutils libgralloc_extra libion_mtk,system/$(nikel_libdir)/$(nikel_lib).so))
 endif
