@@ -1,0 +1,11 @@
+type nikel_throttle, domain;
+type nikel_throttle_exec, exec_type, file_type;
+type nikel_tc_exec, exec_type, file_type;
+type nikel_throttle_socket, file_type;
+init_daemon_domain(nikel_throttle)
+net_domain(nikel_throttle)
+allow nikel_throttle self:capability net_admin;
+allow nikel_throttle self:netlink_route_socket { create_socket_perms nlmsg_read nlmsg_write };
+allow nikel_throttle nikel_tc_exec:file { rx_file_perms execute_no_trans };
+r_dir_file(nikel_throttle, proc_net)
+unix_socket_connect(mtk_daemon, nikel_throttle, nikel_throttle)

@@ -38,3 +38,5 @@ PRODUCT_PACKAGES += android.hardware.camera.provider@2.4-impl android.hardware.c
 PRODUCT_PACKAGES += android.hardware.biometrics.fingerprint@2.1-service.nikel
 
 PRODUCT_PACKAGES += nikel-rild
+
+PRODUCT_PACKAGES += libnikel_thermal_compat nikel-throttled tc

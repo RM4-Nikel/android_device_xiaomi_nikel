@@ -1,0 +1,6 @@
+service nikel-throttled /system/bin/nikel-throttled
+    class main
+    user system
+    group system
+    capabilities NET_ADMIN
+    socket nikel_throttle stream 0660 system system
