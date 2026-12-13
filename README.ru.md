@@ -1,40 +1,19 @@
-# Xiaomi Redmi Note 4 (Nikel)
+# Xiaomi Redmi Note 4 (Nikel) — перенос LineageOS 16
 
-Дерево устройства для LineageOS 13.0 / Android 6.0.1, MediaTek MT6797.
+Цель: Android 9, MT6797. Рабочая ветка порта — `lineage-16.0-test`.
+Проверенная Android 6 остаётся в `cm-13.0`.
 
-| Репозиторий | Каталог |
-| --- | --- |
-| Device | `device/xiaomi/nikel` |
-| Vendor | `vendor/xiaomi/nikel` |
-| Ядро | `kernel/xiaomi/nikel` |
+Порт пока не готов к сборке и не проверен на телефоне. Сохраняем нашу плату,
+разделы, отдельный recovery, геометрию Boot, Tianma, Goodix, оси BMI160,
+B6 tuning/метаданные/OTP, LED офлайн-зарядки и ИК. Конфигурацию SHIFT целиком
+не наследуем.
 
-Рабочая ветка всех трёх репозиториев — `cm-13.0`; предыдущие ветки разработки
-сохранены как `cm-13.0-test` и `cm13-test`.
-Шаблон manifest: [configs/manifest.xml](configs/manifest.xml).
+Пути продукта и extraction helpers переведены на `vendor/lineage`.
+Следующие задачи: Binder/hwbinder, sensors API 1.3 с batch/flush, службы HIDL,
+графика и совместимость legacy blobs. Аудио, камера, RIL и SELinux требуют
+адаптации под Pie. Патчи CM13 в `patches/` — справочник, не готовая очередь Pie.
 
-## Сборка
-
-Нужны окружение Android 6, Java 8 и AArch64 GCC 4.9. После размещения
-исходников и применения необходимых патчей из [patches/](patches/),
-включая `build-kernel-absolute-output.patch` для `build/`:
-
-```sh
-source build/envsetup.sh
-lunch lineage_nikel-userdebug
-make -j4 bacon
-```
-
-Ядро собирается из исходников с `nikel_defconfig` в `Image.gz-dtb`.
-Исходники MediaTek HAL находятся в [mtk/](mtk/). Для этого ядра sensors HAL
-использует `NIKEL_SENSORS_CUSTOM_KERNEL_BMI_FRAME=true`. Tuning и метаданные
-камеры B6 остаются стоковыми; OTP применяется в ядре.
-
-Список vendor-файлов — [proprietary-blobs.txt](proprietary-blobs.txt).
-Для извлечения и обновления правил используются `extract-files.sh` и
-`setup-makefiles.sh`.
+Исходники HAL — `mtk/`, список blobs — `proprietary-blobs.txt`.
+Ключи подписи в Git не включаются. Синхронизация не подтверждает работу железа.
 
 [English](README.md)
-
-Обычные user-релизы подписываются собственными ключами Nikel; SELinux — Enforcing.
-Базовые HAL из исходников включены в [mtk/hal-config.mk](mtk/hal-config.mk).
-ZIP прошивки: [Releases](https://github.com/RM4-Nikel/android_device_xiaomi_nikel/releases).
