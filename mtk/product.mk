@@ -91,3 +91,8 @@ ifeq ($(NIKEL_BUILD_EXIF_RUNTIME_CANDIDATE),true)
 PRODUCT_PACKAGES += libcam.exif
 NIKEL_SOURCE_HAL_COPY_DESTINATIONS += system/lib/libcam.exif.so system/lib64/libcam.exif.so
 endif
+
+ifeq ($(PLATFORM_SDK_VERSION),28)
+PRODUCT_PACKAGES += libcam.utils.sensorlistener libcam_utils libmtk_mmutils
+NIKEL_SOURCE_HAL_COPY_DESTINATIONS += $(foreach nikel_libdir,lib lib64,$(foreach nikel_lib,libcam.utils.sensorlistener libcam_utils libmtk_mmutils,system/$(nikel_libdir)/$(nikel_lib).so))
+endif
