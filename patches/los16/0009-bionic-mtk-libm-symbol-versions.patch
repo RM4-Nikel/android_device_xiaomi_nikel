@@ -1,0 +1,128 @@
+From e86f0a6fd43377110ed4908541e9ee8a78107df1 Mon Sep 17 00:00:00 2001
+From: Ma3a_XaTa <v.radulevich@gmail.com>
+Date: Sun, 13 Dec 2026 10:06:32 +0200
+Subject: [PATCH] libm: retain MTK ARM32 EABI helpers at legacy symbol versions
+
+Change-Id: I3e310667ddda8ab867c60eaee2d5b02c704cd376
+---
+ libm/Android.bp                 | 15 +++++++++++++
+ libm/arm/mtk_legacy_eabi.c      | 16 ++++++++++++++
+ libm/arm/mtk_legacy_eabi_test.c | 37 +++++++++++++++++++++++++++++++++
+ libm/libm.map.txt               |  7 +++++++
+ 4 files changed, 75 insertions(+)
+ create mode 100644 libm/arm/mtk_legacy_eabi.c
+ create mode 100644 libm/arm/mtk_legacy_eabi_test.c
+
+diff --git a/libm/Android.bp b/libm/Android.bp
+index 76a4699..8dae417 100644
+--- a/libm/Android.bp
++++ b/libm/Android.bp
+@@ -279,6 +279,9 @@ cc_library {
+     // arch-specific settings
+     arch: {
+         arm: {
++            shared: {
++                srcs: ["arm/mtk_legacy_eabi.c"],
++            },
+             srcs: [
+                 "arm/fenv.c",
+             ],
+@@ -545,3 +548,15 @@ llndk_library {
+     name: "libm",
+     symbol_file: "libm.map.txt",
+ }
++
++// Optional on-device regression test; not part of the product package set.
++cc_binary {
++    name: "mtk-libm-compat-test",
++    compile_multilib: "32",
++    enabled: false,
++    arch: { arm: { enabled: true } },
++    srcs: ["arm/mtk_legacy_eabi_test.c"],
++    shared_libs: ["libdl"],
++    stl: "none",
++    cflags: ["-Wall", "-Werror"],
++}
+diff --git a/libm/arm/mtk_legacy_eabi.c b/libm/arm/mtk_legacy_eabi.c
+new file mode 100644
+index 0000000..70494d7
+--- /dev/null
++++ b/libm/arm/mtk_legacy_eabi.c
+@@ -0,0 +1,16 @@
++/* SPDX-License-Identifier: Apache-2.0 */
++#include <stdint.h>
++
++/* Stock MTK ARM32 Mali imports these helpers at LIBC_PRIVATE. Pie keeps
++ * the compiler-rt implementations at LIBC_DEPRECATED. Preserve both ABIs. */
++extern int64_t __aeabi_f2lz(float);
++extern int64_t __aeabi_d2lz(double);
++extern uint64_t __aeabi_f2ulz(float);
++
++int64_t mtk_legacy_f2lz(float value) { return __aeabi_f2lz(value); }
++int64_t mtk_legacy_d2lz(double value) { return __aeabi_d2lz(value); }
++uint64_t mtk_legacy_f2ulz(float value) { return __aeabi_f2ulz(value); }
++
++__asm__(".symver mtk_legacy_f2lz,__aeabi_f2lz@LIBC_PRIVATE");
++__asm__(".symver mtk_legacy_d2lz,__aeabi_d2lz@LIBC_PRIVATE");
++__asm__(".symver mtk_legacy_f2ulz,__aeabi_f2ulz@LIBC_PRIVATE");
+diff --git a/libm/arm/mtk_legacy_eabi_test.c b/libm/arm/mtk_legacy_eabi_test.c
+new file mode 100644
+index 0000000..27fb1f2
+--- /dev/null
++++ b/libm/arm/mtk_legacy_eabi_test.c
+@@ -0,0 +1,37 @@
++/* SPDX-License-Identifier: Apache-2.0 */
++#define _GNU_SOURCE
++#include <dlfcn.h>
++#include <stdint.h>
++#include <stdio.h>
++
++typedef int64_t (*f2i_fn)(float);
++typedef int64_t (*d2i_fn)(double);
++typedef uint64_t (*f2u_fn)(float);
++int main(void) {
++    void* lib = dlopen("libm.so", RTLD_NOW | RTLD_LOCAL);
++    if (!lib) { fprintf(stderr, "%s\n", dlerror()); return 1; }
++    f2i_fn of = (f2i_fn)dlvsym(lib, "__aeabi_f2lz", "LIBC_PRIVATE");
++    f2i_fn nf = (f2i_fn)dlvsym(lib, "__aeabi_f2lz", "LIBC_DEPRECATED");
++    d2i_fn od = (d2i_fn)dlvsym(lib, "__aeabi_d2lz", "LIBC_PRIVATE");
++    d2i_fn nd = (d2i_fn)dlvsym(lib, "__aeabi_d2lz", "LIBC_DEPRECATED");
++    f2u_fn ou = (f2u_fn)dlvsym(lib, "__aeabi_f2ulz", "LIBC_PRIVATE");
++    f2u_fn nu = (f2u_fn)dlvsym(lib, "__aeabi_f2ulz", "LIBC_DEPRECATED");
++    if (!of || !nf || !od || !nd || !ou || !nu) {
++        fprintf(stderr, "missing versioned helper: %s\n", dlerror()); return 2;
++    }
++    const float fs[] = {0.0f, 1234.75f, -1234.75f, 1099511627776.0f};
++    const int64_t fi[] = {0, 1234, -1234, INT64_C(1099511627776)};
++    const double ds[] = {0.0, 12345.75, -12345.75, 4294967297.0, -9223372036854775808.0};
++    const int64_t di[] = {0, 12345, -12345, INT64_C(4294967297), INT64_MIN};
++    const float us[] = {0.0f, 1234.75f, 1099511627776.0f};
++    const uint64_t ui[] = {0, 1234, UINT64_C(1099511627776)};
++    for (unsigned i = 0; i < sizeof(fs)/sizeof(fs[0]); ++i)
++        if (of(fs[i]) != fi[i] || nf(fs[i]) != fi[i]) return 3;
++    for (unsigned i = 0; i < sizeof(ds)/sizeof(ds[0]); ++i)
++        if (od(ds[i]) != di[i] || nd(ds[i]) != di[i]) return 4;
++    for (unsigned i = 0; i < sizeof(us)/sizeof(us[0]); ++i)
++        if (ou(us[i]) != ui[i] || nu(us[i]) != ui[i]) return 5;
++    puts("PASS: 12 conversion cases match expected values in both symbol versions");
++    dlclose(lib);
++    return 0;
++}
+diff --git a/libm/libm.map.txt b/libm/libm.map.txt
+index 1f9a3f9..a5dd735 100644
+--- a/libm/libm.map.txt
++++ b/libm/libm.map.txt
+@@ -398,3 +398,10 @@ LIBC_DEPRECATED { # arm mips platform-only
+     _Unwind_VRS_Set; # arm
+     restore_core_regs; # arm
+ } LIBC_O; # arm mips
++
++LIBC_PRIVATE { # arm platform-only
++  global: # arm
++    __aeabi_f2lz; # arm
++    __aeabi_d2lz; # arm
++    __aeabi_f2ulz; # arm
++} LIBC_DEPRECATED; # arm
+-- 
+2.43.0
+

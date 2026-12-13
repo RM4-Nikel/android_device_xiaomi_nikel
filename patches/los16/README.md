@@ -32,3 +32,8 @@ These patches are independent of the archived CM13 patch queue.
   MTK C++ implementation-query name and forwards to Pie EGL with identical
   display validation and error semantics. Fixes the libgem load failure observed
   in first-boot pmsg; no fake extension/vendor strings are returned.
+
+- bionic: `0009-bionic-mtk-libm-symbol-versions.patch` retains three ARM32
+  Mali EABI conversion imports at LIBC_PRIVATE while preserving their actual
+  compiler-rt implementations and current LIBC_DEPRECATED exports. Includes
+  an optional ARM32 test of both symbol versions and expected numeric results.
