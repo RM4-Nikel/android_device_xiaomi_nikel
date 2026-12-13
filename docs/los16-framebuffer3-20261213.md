@@ -1,0 +1,43 @@
+# Three framebuffer buffers: isolated device test
+
+Status: installed, runtime count confirmed; post-unlock performance and visual
+validation pending after USB disconnected during startup. This is experimental.
+
+Source commit `78b153d` changes only BoardConfig.mk:
+`NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3`. Layer triple buffering remains disabled.
+Both optional fence diagnostics are false by default and are not enabled in Boot.
+No VSYNC phase, EGL renderer, kernel, panel or GPU driver changes are included.
+
+On Pie, hardware/interfaces/configstore/1.1/default/surfaceflinger.mk passes this
+value to the configstore service. SurfaceFlinger reads maxFrameBufferAcquiredBuffers;
+FramebufferSurface uses that value minus one for its consumer. This is separate
+from the layer-queue ro.sf.disable_triple_buffer experiment previously reverted.
+
+Built android.hardware.configstore@1.1-service successfully. Ninja compile flags
+contain -DNUM_FRAMEBUFFER_SURFACE_BUFFERS=3. ELF NEEDED dependencies match the
+previous service. Installed only this service through TWRP; no Data/Cache wipe,
+no Boot replacement. Full installed-file readback matches the candidate.
+Ownership root:shell, permissions 0755, hal_configstore_default_exec SELinux label.
+
+Candidate SHA256:
+53eb9fa55e9fb465961635d29f305a64ca468342f78d273f62ec9dc8a193c317
+Previous service SHA256:
+89de617e14d2e8ec1bc381f270802c37e1bf65202bc66cbec5c5ed7262622143
+
+Runtime dump before USB loss reports NUM_FRAMEBUFFER_SURFACE_BUFFERS=3 and
+DISABLE_TRIPLE_BUFFERING. At that observation boot animation was still running;
+this is not confirmation of completed boot or an artifact fix.
+
+Backups in the external workspace, phone-firstboot/20261213/rollback:
+- configstore-before-fb3: original installed service for this test.
+- boot-before-framebuffer3.raw.img: full 16 MiB Boot partition, preserved unchanged.
+  SHA256 ddd575604f962984b02ab5745a14fad365375b68114b0ad2bf32c80baa59d30c
+
+To revert this experiment, restore the saved configstore at
+/system/vendor/bin/hw/android.hardware.configstore@1.1-service via TWRP,
+root:shell 0755, hal_configstore_default_exec label, then reboot. No Data wipe
+is needed. Revert the separate source commit to make subsequent builds match.
+
+The MT6785 reference uses three framebuffer buffers, but has different Mali and
+native HWC2. It is configuration evidence, not proof of compatibility or a fix:
+https://github.com/LineageOS/android_device_xiaomi_mt6785-common/blob/f93a39c4f4a51982be591e326324d70b2dc847ab/BoardConfigCommon.mk
