@@ -1,0 +1,235 @@
+From 1c7e32a0805c73242ac81495644157b2b02efdad Mon Sep 17 00:00:00 2001
+From: Ma3a_XaTa <v.radulevich@gmail.com>
+Date: Sun, 13 Dec 2026 07:22:19 +0200
+Subject: [PATCH] FMRadio: declare unused JNI arguments and remove inactive
+ signal handler
+
+Change-Id: I50626bca49aac4674117dd1ebc906d929d5afa20
+---
+ jni/fmr/common.cpp    |  6 +++---
+ jni/fmr/fmr_core.cpp  |  7 -------
+ jni/fmr/libfm_jni.cpp | 36 ++++++++++++++++++------------------
+ 3 files changed, 21 insertions(+), 28 deletions(-)
+
+diff --git a/jni/fmr/common.cpp b/jni/fmr/common.cpp
+index 859d3b3..3e9169f 100644
+--- a/jni/fmr/common.cpp
++++ b/jni/fmr/common.cpp
+@@ -101,7 +101,7 @@ void COM_change_string(uint8_t *str, int len)
+     }
+ }
+ 
+-int COM_get_ps(int fd, RDSData_Struct *rds, uint8_t **ps, int *ps_len)
++int COM_get_ps(int /*fd*/, RDSData_Struct *rds, uint8_t **ps, int *ps_len)
+ {
+     int ret = 0;
+     char tmp_ps[9] = {0};
+@@ -128,7 +128,7 @@ int COM_get_ps(int fd, RDSData_Struct *rds, uint8_t **ps, int *ps_len)
+     return ret;
+ }
+ 
+-int COM_get_rt(int fd, RDSData_Struct *rds, uint8_t **rt, int *rt_len)
++int COM_get_rt(int /*fd*/, RDSData_Struct *rds, uint8_t **rt, int *rt_len)
+ {
+     int ret = 0;
+     char tmp_rt[65] = { 0 };
+@@ -154,7 +154,7 @@ int COM_get_rt(int fd, RDSData_Struct *rds, uint8_t **rt, int *rt_len)
+     return ret;
+ }
+ 
+-int COM_get_pi(int fd, RDSData_Struct *rds, uint16_t *pi)
++int COM_get_pi(int /*fd*/, RDSData_Struct *rds, uint16_t *pi)
+ {
+     int ret = 0;
+ 
+diff --git a/jni/fmr/fmr_core.cpp b/jni/fmr/fmr_core.cpp
+index db9510f..75e5838 100644
+--- a/jni/fmr/fmr_core.cpp
++++ b/jni/fmr/fmr_core.cpp
+@@ -86,17 +86,10 @@ int FMR_chk_cfg_data(int /*idx*/)
+     return 0;
+ }
+ 
+-static void sig_alarm(int sig)
+-{
+-    LOGI("+++Receive sig %d\n", sig);
+-    return;
+-}
+-
+ int FMR_init()
+ {
+     int idx;
+     int ret = 0;
+-    //signal(4, sig_alarm);
+ 
+     for (idx=0; idx<FMR_MAX_IDX; idx++) {
+         if (pfmr_data[idx] == NULL) {
+diff --git a/jni/fmr/libfm_jni.cpp b/jni/fmr/libfm_jni.cpp
+index a906887..ca04bd0 100644
+--- a/jni/fmr/libfm_jni.cpp
++++ b/jni/fmr/libfm_jni.cpp
+@@ -25,7 +25,7 @@
+ static int g_idx = -1;
+ extern struct fmr_ds fmr_data;
+ 
+-jboolean openDev(JNIEnv *env, jobject thiz)
++jboolean openDev(JNIEnv */*env*/, jobject /*thiz*/)
+ {
+     int ret = 0;
+ 
+@@ -35,7 +35,7 @@ jboolean openDev(JNIEnv *env, jobject thiz)
+     return ret?JNI_FALSE:JNI_TRUE;
+ }
+ 
+-jboolean closeDev(JNIEnv *env, jobject thiz)
++jboolean closeDev(JNIEnv */*env*/, jobject /*thiz*/)
+ {
+     int ret = 0;
+ 
+@@ -45,7 +45,7 @@ jboolean closeDev(JNIEnv *env, jobject thiz)
+     return ret?JNI_FALSE:JNI_TRUE;
+ }
+ 
+-jboolean powerUp(JNIEnv *env, jobject thiz, jfloat freq)
++jboolean powerUp(JNIEnv */*env*/, jobject /*thiz*/, jfloat freq)
+ {
+     int ret = 0;
+     int tmp_freq;
+@@ -58,7 +58,7 @@ jboolean powerUp(JNIEnv *env, jobject thiz, jfloat freq)
+     return ret?JNI_FALSE:JNI_TRUE;
+ }
+ 
+-jboolean powerDown(JNIEnv *env, jobject thiz, jint type)
++jboolean powerDown(JNIEnv */*env*/, jobject /*thiz*/, jint type)
+ {
+     int ret = 0;
+ 
+@@ -68,7 +68,7 @@ jboolean powerDown(JNIEnv *env, jobject thiz, jint type)
+     return ret?JNI_FALSE:JNI_TRUE;
+ }
+ 
+-jboolean tune(JNIEnv *env, jobject thiz, jfloat freq)
++jboolean tune(JNIEnv */*env*/, jobject /*thiz*/, jfloat freq)
+ {
+     int ret = 0;
+     int tmp_freq;
+@@ -80,7 +80,7 @@ jboolean tune(JNIEnv *env, jobject thiz, jfloat freq)
+     return ret?JNI_FALSE:JNI_TRUE;
+ }
+ 
+-jfloat seek(JNIEnv *env, jobject thiz, jfloat freq, jboolean isUp) //jboolean isUp;
++jfloat seek(JNIEnv */*env*/, jobject /*thiz*/, jfloat freq, jboolean isUp) //jboolean isUp;
+ {
+     int ret = 0;
+     int tmp_freq;
+@@ -106,7 +106,7 @@ jfloat seek(JNIEnv *env, jobject thiz, jfloat freq, jboolean isUp) //jboolean is
+     return val;
+ }
+ 
+-jshortArray autoScan(JNIEnv *env, jobject thiz)
++jshortArray autoScan(JNIEnv *env, jobject /*thiz*/)
+ {
+ #define FM_SCAN_CH_SIZE_MAX 200
+     int ret = 0;
+@@ -143,7 +143,7 @@ out:
+     return scanChlarray;
+ }
+ 
+-jshort readRds(JNIEnv *env, jobject thiz)
++jshort readRds(JNIEnv */*env*/, jobject /*thiz*/)
+ {
+     int ret = 0;
+     uint16_t status = 0;
+@@ -158,7 +158,7 @@ jshort readRds(JNIEnv *env, jobject thiz)
+     return status;
+ }
+ 
+-jbyteArray getPs(JNIEnv *env, jobject thiz)
++jbyteArray getPs(JNIEnv *env, jobject /*thiz*/)
+ {
+     int ret = 0;
+     jbyteArray PSname;
+@@ -176,7 +176,7 @@ jbyteArray getPs(JNIEnv *env, jobject thiz)
+     return PSname;
+ }
+ 
+-jbyteArray getLrText(JNIEnv *env, jobject thiz)
++jbyteArray getLrText(JNIEnv *env, jobject /*thiz*/)
+ {
+     int ret = 0;
+     jbyteArray LastRadioText;
+@@ -194,7 +194,7 @@ jbyteArray getLrText(JNIEnv *env, jobject thiz)
+     return LastRadioText;
+ }
+ 
+-jshort activeAf(JNIEnv *env, jobject thiz)
++jshort activeAf(JNIEnv */*env*/, jobject /*thiz*/)
+ {
+     int ret = 0;
+     jshort ret_freq = 0;
+@@ -208,7 +208,7 @@ jshort activeAf(JNIEnv *env, jobject thiz)
+     return ret_freq;
+ }
+ 
+-jshortArray getAFList(JNIEnv *env, jobject thiz)
++jshortArray getAFList(JNIEnv *env, jobject /*thiz*/)
+ {
+     int ret = 0;
+     jshortArray AFList;
+@@ -226,7 +226,7 @@ jshortArray getAFList(JNIEnv *env, jobject thiz)
+     return AFList;
+ }
+ 
+-jint setRds(JNIEnv *env, jobject thiz, jboolean rdson)
++jint setRds(JNIEnv */*env*/, jobject /*thiz*/, jboolean rdson)
+ {
+     int ret = 0;
+     int onoff = -1;
+@@ -244,7 +244,7 @@ jint setRds(JNIEnv *env, jobject thiz, jboolean rdson)
+     return ret?JNI_FALSE:JNI_TRUE;
+ }
+ 
+-jboolean stopScan(JNIEnv *env, jobject thiz)
++jboolean stopScan(JNIEnv */*env*/, jobject /*thiz*/)
+ {
+     int ret = 0;
+ 
+@@ -256,7 +256,7 @@ jboolean stopScan(JNIEnv *env, jobject thiz)
+     return ret?JNI_FALSE:JNI_TRUE;
+ }
+ 
+-jint setMute(JNIEnv *env, jobject thiz, jboolean mute)
++jint setMute(JNIEnv */*env*/, jobject /*thiz*/, jboolean mute)
+ {
+     int ret = 0;
+ 
+@@ -277,7 +277,7 @@ jint setMute(JNIEnv *env, jobject thiz, jboolean mute)
+  *      0: NOT support
+  *      -1: error
+  ******************************************/
+-jint isRdsSupport(JNIEnv *env, jobject thiz)
++jint isRdsSupport(JNIEnv */*env*/, jobject /*thiz*/)
+ {
+     int ret = 0;
+     int supt = -1;
+@@ -301,7 +301,7 @@ jint isRdsSupport(JNIEnv *env, jobject thiz)
+  *          1: Failed
+  *          2: Not support
+  ******************************************/
+-jint switchAntenna(JNIEnv *env, jobject thiz, jint antenna)
++jint switchAntenna(JNIEnv */*env*/, jobject /*thiz*/, jint antenna)
+ {
+     int ret = 0;
+     jint jret = 0;
+@@ -407,7 +407,7 @@ typedef union {
+     void* venv;
+ } UnionJNIEnvToVoid;
+ 
+-jint JNI_OnLoad(JavaVM* vm, void* reserved)
++jint JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
+ {
+     UnionJNIEnvToVoid uenv;
+     uenv.venv = NULL;
+-- 
+2.43.0
+

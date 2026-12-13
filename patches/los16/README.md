@@ -16,3 +16,6 @@ These patches are independent of the archived CM13 patch queue.
 - packages/apps/FMRadio: `0004-fmradio-clang-unused.patch` removes dead locals
   and marks parameters unused only where the configured implementation ignores them.
   Compiler warning/error policy is unchanged.
+
+- packages/apps/FMRadio: `0005-fmradio-jni-arguments.patch` completes unused
+  JNI argument cleanup and removes the inactive signal handler.
