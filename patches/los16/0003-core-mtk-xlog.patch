@@ -1,0 +1,112 @@
+From 7be19eaf4de78d0e1490c08d1fda2a63330a4537 Mon Sep 17 00:00:00 2001
+From: Ma3a_XaTa <v.radulevich@gmail.com>
+Date: Sun, 13 Dec 2026 06:21:16 +0200
+Subject: [PATCH] liblog: provide bounded legacy MTK xlog entrypoint for Nikel
+ blobs
+
+Change-Id: Ie1dd82b18d9439c1574dcc9e2f8cf285dde54c4a
+---
+ liblog/Android.bp                        |  1 +
+ liblog/liblog.map.txt                    |  1 +
+ liblog/mtk_xlog.c                        | 26 +++++++++++++++++++
+ liblog/tests/mtk_xlog_compat_host_test.c | 32 ++++++++++++++++++++++++
+ 4 files changed, 60 insertions(+)
+ create mode 100644 liblog/mtk_xlog.c
+ create mode 100644 liblog/tests/mtk_xlog_compat_host_test.c
+
+diff --git a/liblog/Android.bp b/liblog/Android.bp
+index 7d9e306..8e8e030 100644
+--- a/liblog/Android.bp
++++ b/liblog/Android.bp
+@@ -33,6 +33,7 @@ liblog_host_sources = [
+     "fake_writer.c",
+ ]
+ liblog_target_sources = [
++    "mtk_xlog.c",
+     "event_tag_map.cpp",
+     "log_time.cpp",
+     "properties.c",
+diff --git a/liblog/liblog.map.txt b/liblog/liblog.map.txt
+index 66670fe..b153388 100644
+--- a/liblog/liblog.map.txt
++++ b/liblog/liblog.map.txt
+@@ -1,5 +1,6 @@
+ LIBLOG {
+   global:
++    __xlog_buf_printf; # vndk
+     android_name_to_log_id; # vndk
+     android_log_id_to_name; # vndk
+     __android_log_assert;
+diff --git a/liblog/mtk_xlog.c b/liblog/mtk_xlog.c
+new file mode 100644
+index 0000000..ab2b23c
+--- /dev/null
++++ b/liblog/mtk_xlog.c
+@@ -0,0 +1,26 @@
++/* SPDX-License-Identifier: Apache-2.0 */
++/* Legacy MTK xlog ABI: tag pointer, format pointer, then 32-bit priority. */
++#include <errno.h>
++#include <stdarg.h>
++#include <stdio.h>
++#include "log_portability.h"
++
++struct mtk_xlog_record {
++    const char* tag_str;
++    const char* fmt_str;
++    int prio;
++};
++
++extern int __android_log_buf_write(int buf_id, int prio, const char* tag,
++                                   const char* text);
++
++LIBLOG_ABI_PUBLIC int __xlog_buf_printf(int buf_id,
++                                       const struct mtk_xlog_record* record, ...) {
++    char text[1024];
++    va_list args;
++    if (record == NULL || record->fmt_str == NULL) return -EINVAL;
++    va_start(args, record);
++    vsnprintf(text, sizeof(text), record->fmt_str, args);
++    va_end(args);
++    return __android_log_buf_write(buf_id, record->prio, record->tag_str, text);
++}
+diff --git a/liblog/tests/mtk_xlog_compat_host_test.c b/liblog/tests/mtk_xlog_compat_host_test.c
+new file mode 100644
+index 0000000..9b080bf
+--- /dev/null
++++ b/liblog/tests/mtk_xlog_compat_host_test.c
+@@ -0,0 +1,32 @@
++/* SPDX-License-Identifier: Apache-2.0 */
++#include <assert.h>
++#include <errno.h>
++#include <stdio.h>
++#include <string.h>
++struct mtk_xlog_record { const char* tag_str; const char* fmt_str; int prio; };
++extern int __xlog_buf_printf(int, const struct mtk_xlog_record*, ...);
++static int calls, captured_id, captured_priority, write_result = 23;
++static char captured_tag[32], captured_text[1024];
++int __android_log_buf_write(int id, int priority, const char* tag, const char* text) {
++    ++calls; captured_id = id; captured_priority = priority;
++    snprintf(captured_tag, sizeof(captured_tag), "%s", tag ? tag : "");
++    snprintf(captured_text, sizeof(captured_text), "%s", text);
++    return write_result;
++}
++int main(void) {
++    const struct mtk_xlog_record record = { "Nikel", "%s %d %lld", 5 };
++    assert(__xlog_buf_printf(3, &record, "frame", 7, 1234567890123LL) == 23);
++    assert(captured_id == 3 && captured_priority == 5);
++    assert(!strcmp(captured_tag, "Nikel"));
++    assert(!strcmp(captured_text, "frame 7 1234567890123"));
++    assert(__xlog_buf_printf(0, NULL) == -EINVAL);
++    const struct mtk_xlog_record invalid = { "Nikel", NULL, 5 };
++    assert(__xlog_buf_printf(0, &invalid) == -EINVAL && calls == 1);
++    char long_text[2048]; memset(long_text, 'x', sizeof(long_text));
++    long_text[sizeof(long_text)-1] = 0;
++    const struct mtk_xlog_record bounded = { "Nikel", "%s", 4 };
++    write_result = -EPERM;
++    assert(__xlog_buf_printf(0, &bounded, long_text) == -EPERM);
++    assert(strlen(captured_text) == 1023);
++    puts("MTK xlog ABI formatting, buffer routing, bounds and errors passed");
++}
+-- 
+2.43.0
+

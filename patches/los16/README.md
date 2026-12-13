@@ -9,3 +9,6 @@ These patches are independent of the archived CM13 patch queue.
 
 - Apply `0002-build-copy-overrides-readonly.patch` after 0001: filters through a
   working list, respecting Pie readonly product variables and logging overrides.
+
+- system/core: `0003-core-mtk-xlog.patch` restores the bounded legacy MTK
+  xlog ABI through the existing liblog writer; includes a host formatting test.
