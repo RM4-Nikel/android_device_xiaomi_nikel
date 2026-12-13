@@ -1,8 +1,9 @@
 # HWC 1.5 latency investigation, 2026-12-13
 
-Status: unresolved. Current candidate changes SF phase from 1 ms to 6 ms;
-post-boot frame measurements pending because USB disconnected. Three framebuffer
-buffers remain enabled. No data wipe or kernel change.
+Status: SF phase 6 ms improves the measured latency with hardware HWC layers.
+User confirms smoother transitions without stripes. Residual jank remains, so
+this is a measured improvement, not complete elimination of graphics latency.
+Three framebuffer buffers remain enabled. No data wipe or kernel change.
 
 ## Baseline and rollback
 
@@ -57,9 +58,26 @@ hal_configstore_default_exec labels verified. Candidate SHA256:
 c1b4057b8f7f5db38028b7e5882e9d7f9a406dcf23038eb85414509516c6a2d7
 
 Runtime dump confirms app phase 1000000 ns, SF phase 6000000 ns, three framebuffer
-buffers. USB disconnected before the post-boot launcher sample. No performance
-or visual success is claimed. Hardware overlays must stay enabled for the next
-test. Both earlier optional fence diagnostics remain disabled by default.
+buffers. After USB reconnection, boot_completed=1 and three Device-composed
+layers were verified. Both earlier optional fence diagnostics and HWC call
+profiling are disabled (unset properties use their false defaults).
+
+Same short launcher swipe sequence:
+
+| Mode | Frames | Janky frames | Median | p90 | Missed Vsync |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| SF 1 ms baseline | 106 | 98 | 34 ms | 48 ms | 34 |
+| SF 6 ms | 127 | 90 | 22 ms | 42 ms | 5 |
+| SF 6 ms repeat | 130 | 102 | 18 ms | 38 ms | 5 |
+
+Both runs improve median latency and missed Vsync count; residual jank and
+long-tail frame times remain. Samples are short, with variable frame counts;
+this is not a controlled benchmark or a claim of perfect 60 fps. User explicitly
+confirms smoother Settings/Home/Recents transitions, no stripes or tearing.
+No SurfaceFlinger crash or fence-wait error found in the collected log fragment.
+No new settings were changed between the two phase-6 runs. Current source
+3b68e54 and installed configstore are retained. Hardware overlays remain enabled.
+Full camera/video validation and a rebuilt ZIP are still pending.
 
 To revert the current candidate in TWRP, restore configstore-before-phase6 at
 /system/vendor/bin/hw/android.hardware.configstore@1.1-service, root:shell 0755,
