@@ -4,8 +4,8 @@ DEVICE_PATH := device/xiaomi/nikel
 # Vendor
 $(call inherit-product-if-exists, vendor/xiaomi/nikel/nikel-vendor.mk)
 
-# Java heap sizing for Nikel with 3 GiB RAM.
-$(call inherit-product, frameworks/native/build/phone-xxhdpi-3072-dalvik-heap.mk)
+# Conservative Pie heap baseline for the 3 GiB Nikel; preserve memory headroom.
+$(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
 
 ifneq ($(wildcard vendor/xiaomi/nikel/nikel-vendor.mk),)
 PRODUCT_PACKAGES += libcurl libtinyxml
