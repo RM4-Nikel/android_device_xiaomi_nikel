@@ -135,3 +135,8 @@ $(call inherit-product, $(DEVICE_PATH)/mtk/product.mk)
 
 # Binderized HAL adapters for Pie.
 $(call inherit-product, $(DEVICE_PATH)/mtk/hidl-services.mk)
+
+# Authenticated early USB access for Pie bring-up; user builds keep their default.
+ifneq ($(filter userdebug eng,$(TARGET_BUILD_VARIANT)),)
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += persist.sys.usb.config=adb
+endif
