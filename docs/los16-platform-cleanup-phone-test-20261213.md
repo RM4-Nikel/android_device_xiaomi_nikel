@@ -12,11 +12,11 @@ Private rollback material is under `lineage16-planning/platform-patch-cleanup/ph
 
 - Android reports boot completed.
 - lshal confirms registration of Bluetooth HCI and Wi-Fi HIDL; passthrough discovery lists the `.nikel` Bluetooth implementation.
-- Bluetooth is ON with zero recorded crashes during the checks. Pairing, A2DP and HFP still require a connected peripheral; no peripheral connection was present in the captured state.
+- Bluetooth is ON with zero recorded crashes. The user confirmed peripheral connection; a follow-up dumpsys reports STATE_CONNECTED (mConnectionState: 2). Media playback and call audio were not confirmed in this test.
 - Wi-Fi reconnected to the saved 5 GHz network after boot. It also reconnected after a disable/enable cycle. Both external IP tests returned three replies with zero loss; the repeat averaged about 17.5 ms.
 - SurfaceFlinger reports three framebuffer buffers, app phase 1 ms and SF phase 10 ms. OpenGL HWUI and disabled partial updates remain selected.
 - Settings, Home and Recents transitions and scrolling were exercised. The rolling frame sample contains 120 valid frames, median 7.36 ms, p90 13.55 ms, maximum 38.19 ms. Aggregate Settings gfxinfo also reports jank/high input latency, so this does not establish that every transition meets the frame deadline or that optimization is complete.
-- Visual confirmation of tearing/flicker/icon correctness remains pending. Timing data alone cannot establish display correctness.
+- The user confirmed smooth transitions with no stripes, flicker or missing icons. This complements the timing measurements; it does not establish that all frames meet their deadline.
 
 Host ADB briefly lost the connection; restarting the host server recovered it without changing phone settings. Other bring-up errors remain in boot logs, including sdcardfs setup and missing thermal/GNSS/fingerprint dependencies. This test does not claim those subsystems are fixed.
 
