@@ -1,0 +1,46 @@
+From 9a0f1ad473ab0bdaa78d689d6da2419a874f29c7 Mon Sep 17 00:00:00 2001
+From: Ma3a_XaTa <v.radulevich@gmail.com>
+Date: Sun, 13 Dec 2026 06:12:13 +0200
+Subject: [PATCH] build: filter copied prebuilts without modifying readonly
+ product variables
+
+Change-Id: I391bbe55aa4d9205c2b96fc8d22441592560ff1c
+---
+ core/Makefile | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/core/Makefile b/core/Makefile
+index 7430900..57800fd 100644
+--- a/core/Makefile
++++ b/core/Makefile
+@@ -20,16 +20,16 @@ $(if $(filter-out $(TARGET_COPY_OUT_SYSTEM_OTHER)/%,$(2)), \
+ endef
+ # Omit copied prebuilts explicitly replaced by source-built product modules.
+ # Match the destination field, preserving the source and optional owner syntax.
+-PRODUCT_COPY_FILES := $(foreach cf,$(PRODUCT_COPY_FILES), \
++effective_product_copy_files := $(foreach cf,$(PRODUCT_COPY_FILES), \
+     $(if $(filter $(PRODUCT_COPY_FILES_OVERRIDES),$(call word-colon,2,$(cf))),,$(cf)))
+ 
+ # filter out the duplicate <source file>:<dest file> pairs.
+ unique_product_copy_files_pairs :=
+-$(foreach cf,$(PRODUCT_COPY_FILES), \
++$(foreach cf,$(effective_product_copy_files), \
+     $(if $(filter $(unique_product_copy_files_pairs),$(cf)),,\
+         $(eval unique_product_copy_files_pairs += $(cf))))
+ unique_product_copy_files_destinations :=
+-product_copy_files_ignored :=
++product_copy_files_ignored := $(filter-out $(effective_product_copy_files),$(PRODUCT_COPY_FILES))
+ $(foreach cf,$(unique_product_copy_files_pairs), \
+     $(eval _src := $(call word-colon,1,$(cf))) \
+     $(eval _dest := $(call word-colon,2,$(cf))) \
+@@ -51,6 +51,7 @@ ifdef dist_goal
+ $(file >$(DIST_DIR)/logs/product_copy_files_ignored.txt,$(subst $(space),$(newline),$(strip $(product_copy_files_ignored))))
+ endif
+ 
++effective_product_copy_files :=
+ product_copy_files_ignored :=
+ unique_product_copy_files_pairs :=
+ unique_product_copy_files_destinations :=
+-- 
+2.43.0
+

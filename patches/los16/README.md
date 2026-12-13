@@ -6,3 +6,6 @@ These patches are independent of the archived CM13 patch queue.
 - build/make: `0001-build-copy-overrides.patch` registers and imports
   PRODUCT_COPY_FILES_OVERRIDES, then filters copied prebuilts by destination.
   This prevents stock copies from replacing selected source HAL modules.
+
+- Apply `0002-build-copy-overrides-readonly.patch` after 0001: filters through a
+  working list, respecting Pie readonly product variables and logging overrides.
