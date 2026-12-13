@@ -153,7 +153,7 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += debug.hwui.renderer=opengl
 
 # Pie HCI bridge for the legacy ARM32 MTK Bluetooth vendor interface.
 PRODUCT_PACKAGES += android.hardware.bluetooth@1.0-service.nikel
-PRODUCT_PACKAGES += android.hardware.bluetooth@1.0-impl
+PRODUCT_PACKAGES += android.hardware.bluetooth@1.0-impl.nikel
 
 # Pie Wi-Fi HAL and HIDL supplicant; driver/firmware remain Nikel-specific.
 PRODUCT_PACKAGES += android.hardware.wifi@1.0-service

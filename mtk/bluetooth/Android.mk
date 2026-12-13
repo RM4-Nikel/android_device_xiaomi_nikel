@@ -9,6 +9,6 @@ LOCAL_SRC_FILES := service.cpp
 LOCAL_INIT_RC := android.hardware.bluetooth@1.0-service.nikel.rc
 LOCAL_SHARED_LIBRARIES := liblog libcutils libdl libbase libutils libhardware \
     libhidlbase libhidltransport android.hardware.bluetooth@1.0
-LOCAL_REQUIRED_MODULES := android.hardware.bluetooth@1.0-impl
+LOCAL_REQUIRED_MODULES := android.hardware.bluetooth@1.0-impl.nikel
 LOCAL_CFLAGS := -Wall -Werror
 include $(BUILD_EXECUTABLE)
