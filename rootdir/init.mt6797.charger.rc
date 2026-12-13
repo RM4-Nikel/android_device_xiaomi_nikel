@@ -8,6 +8,8 @@ on charger
 
 # Explicit start after the mount avoids class_start charger racing /system.
 service kpoc_charger /sbin/kpoc_charger
+    user root
+    group root system graphics input
     seclabel u:r:nikel_charger:s0
     class charger
     disabled
@@ -16,5 +18,5 @@ service fuelgauged /sbin/fuelgauged
     seclabel u:r:nikel_fuelgauged:s0
     class charger
     user root
-    group root
+    group root system input
     disabled

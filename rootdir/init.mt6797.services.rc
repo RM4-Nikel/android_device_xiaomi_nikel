@@ -1,7 +1,7 @@
 service wmtLoader /system/bin/wmt_loader
     class core
     user root
-    group root
+    group root system
     oneshot
 
 # Stock WMT transport setup and firmware-request handler.
