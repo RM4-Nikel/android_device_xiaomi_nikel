@@ -4,7 +4,7 @@ include $(DEVICE_PATH)/mtk/hal-config.mk
 # MediaTek HAL modules
 ifneq ($(filter true,$(NIKEL_BUILD_GRALLOC_EXTRA_FROM_SOURCE) $(NIKEL_BUILD_ALPS_LIBRARIES)),)
 PRODUCT_PACKAGES += libgralloc_extra
-PRODUCT_COPY_FILES_OVERRIDES += \
+NIKEL_SOURCE_HAL_COPY_DESTINATIONS += \
     system/lib/libgralloc_extra.so \
     system/lib64/libgralloc_extra.so
 endif
@@ -15,7 +15,7 @@ NIKEL_BUILD_CONSUMERIR_FROM_SOURCE ?= true
 endif
 ifeq ($(NIKEL_BUILD_CONSUMERIR_FROM_SOURCE),true)
 PRODUCT_PACKAGES += consumerir.mt6797
-PRODUCT_COPY_FILES_OVERRIDES += \
+NIKEL_SOURCE_HAL_COPY_DESTINATIONS += \
     system/lib/hw/consumerir.mt6797.so \
     system/lib64/hw/consumerir.mt6797.so
 endif
@@ -37,10 +37,10 @@ NIKEL_ALPS_LIBRARIES := \
 NIKEL_ALPS_HAL_MODULES := consumerir.mt6797 memtrack.mt6797
 
 PRODUCT_PACKAGES += $(NIKEL_ALPS_LIBRARIES) $(NIKEL_ALPS_HAL_MODULES) libmtksqlite3_custom librrc
-PRODUCT_COPY_FILES_OVERRIDES += $(foreach libdir,lib lib64, \
+NIKEL_SOURCE_HAL_COPY_DESTINATIONS += $(foreach libdir,lib lib64, \
     $(addsuffix .so,$(addprefix system/$(libdir)/,$(NIKEL_ALPS_LIBRARIES))) \
     $(addsuffix .so,$(addprefix system/$(libdir)/hw/,$(NIKEL_ALPS_HAL_MODULES))))
-PRODUCT_COPY_FILES_OVERRIDES += \
+NIKEL_SOURCE_HAL_COPY_DESTINATIONS += \
     system/lib/libmtksqlite3_custom.so \
     system/lib/librrc.so
 endif
@@ -51,20 +51,20 @@ include $(DEVICE_PATH)/mtk/audio-compat.mk
 NIKEL_BUILD_GPS_FROM_SOURCE ?= $(NIKEL_BUILD_ALPS_LIBRARIES)
 ifeq ($(NIKEL_BUILD_GPS_FROM_SOURCE),true)
 PRODUCT_PACKAGES += gps.mt6797
-PRODUCT_COPY_FILES_OVERRIDES += system/lib/hw/gps.mt6797.so system/lib64/hw/gps.mt6797.so
+NIKEL_SOURCE_HAL_COPY_DESTINATIONS += system/lib/hw/gps.mt6797.so system/lib64/hw/gps.mt6797.so
 endif
 
 # Camera sensor controller
 NIKEL_BUILD_HALSENSOR_RUNTIME_CANDIDATE ?= $(NIKEL_BUILD_ALPS_LIBRARIES)
 ifeq ($(NIKEL_BUILD_HALSENSOR_RUNTIME_CANDIDATE),true)
 PRODUCT_PACKAGES += libcam.halsensor nikel_cam_b6meta32_candidate nikel_cam_b6meta64_candidate
-PRODUCT_COPY_FILES_OVERRIDES += system/lib/libcam.halsensor.so system/lib64/libcam.halsensor.so
+NIKEL_SOURCE_HAL_COPY_DESTINATIONS += system/lib/libcam.halsensor.so system/lib64/libcam.halsensor.so
 endif
 
 # Lights
 ifneq ($(filter true,$(NIKEL_BUILD_LIGHTS_FROM_SOURCE) $(NIKEL_BUILD_ALPS_LIBRARIES)),)
 PRODUCT_PACKAGES += lights.mt6797
-PRODUCT_COPY_FILES_OVERRIDES += \
+NIKEL_SOURCE_HAL_COPY_DESTINATIONS += \
     system/lib/hw/lights.mt6797.so \
     system/lib64/hw/lights.mt6797.so
 endif
@@ -76,7 +76,7 @@ PRODUCT_PACKAGES += vibrator.mt6797
 # Sensors
 ifeq ($(NIKEL_BUILD_SENSORS_FROM_SOURCE),true)
 PRODUCT_PACKAGES += sensors.mt6797
-PRODUCT_COPY_FILES_OVERRIDES += system/lib64/hw/sensors.mt6797.so
+NIKEL_SOURCE_HAL_COPY_DESTINATIONS += system/lib64/hw/sensors.mt6797.so
 endif
 
 # Power
@@ -89,5 +89,5 @@ endif
 # EXIF
 ifeq ($(NIKEL_BUILD_EXIF_RUNTIME_CANDIDATE),true)
 PRODUCT_PACKAGES += libcam.exif
-PRODUCT_COPY_FILES_OVERRIDES += system/lib/libcam.exif.so system/lib64/libcam.exif.so
+NIKEL_SOURCE_HAL_COPY_DESTINATIONS += system/lib/libcam.exif.so system/lib64/libcam.exif.so
 endif

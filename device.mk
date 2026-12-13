@@ -2,7 +2,8 @@
 DEVICE_PATH := device/xiaomi/nikel
 
 # Vendor
-$(call inherit-product-if-exists, vendor/xiaomi/nikel/nikel-vendor.mk)
+# Vendor copies are included after the local HAL selection below. Their
+# replacement destinations are consumed here, without a platform build extension.
 
 # Conservative Pie heap baseline for the 3 GiB Nikel; preserve memory headroom.
 $(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
@@ -162,3 +163,9 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf \
     $(DEVICE_PATH)/wifi/p2p_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/p2p_supplicant_overlay.conf \
     $(DEVICE_PATH)/mtk/wifi/init.wifi.nikel.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.wifi.nikel.rc
+
+# Include directly so stock copy rules and HAL selection belong to this product
+# node. Filtering inherited product markers would not remove child copy rules.
+-include vendor/xiaomi/nikel/nikel-vendor.mk
+PRODUCT_COPY_FILES := $(foreach cf,$(PRODUCT_COPY_FILES),$(if $(filter $(NIKEL_SOURCE_HAL_COPY_DESTINATIONS),$(word 2,$(subst :, ,$(cf)))),,$(cf)))
+NIKEL_SOURCE_HAL_COPY_DESTINATIONS :=
