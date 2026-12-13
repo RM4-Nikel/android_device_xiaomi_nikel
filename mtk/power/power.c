@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-/* Nikel CM13 adapter of ALPS Legacy PowerHAL. See validation audit. */
+/* Nikel Pie adapter of ALPS Legacy PowerHAL. */
 #include <errno.h>
 #include <fcntl.h>
 #include <pthread.h>
@@ -108,11 +108,9 @@ static void power_hint(struct power_module* module,power_hint_t hint,void* data)
  pthread_mutex_lock(&lock);next_profile=profile;next_saver=saver;
  switch((int)hint){
  case POWER_HINT_LOW_POWER:
-  if(!data || (*(int*)data!=0 && *(int*)data!=1))goto done;
-  next_saver=*(int*)data;break;
- case POWER_HINT_SET_PROFILE:
-  if(!data || *(int*)data<0 || *(int*)data>2)goto done;
-  next_profile=*(int*)data;break;
+  if(data && *(int*)data!=0 && *(int*)data!=1)goto done;
+  /* The HIDL adapter passes NULL for a zero-valued hint. */
+  next_saver=data?*(int*)data:0;break;
  case ALPS_POWER_SAVING:next_profile=0;break;
  case ALPS_PERFORMANCE:next_profile=2;break;
  case ALPS_BALANCED:next_profile=1;break;
@@ -122,16 +120,11 @@ static void power_hint(struct power_module* module,power_hint_t hint,void* data)
  if(!err){profile=next_profile;saver=next_saver;}else report_error("apply policy",err);
  done:pthread_mutex_unlock(&lock);
 }
-static int power_feature(struct power_module* module,feature_t feature) {
- int result=0;(void)module;
- if(feature!=POWER_FEATURE_SUPPORTED_PROFILES)return 0;
- pthread_mutex_lock(&lock);if(!ensure_ready())result=3;pthread_mutex_unlock(&lock);return result;
-}
 static struct hw_module_methods_t methods={.open=NULL};
 struct power_module HAL_MODULE_INFO_SYM={
  .common={.tag=HARDWARE_MODULE_TAG,.module_api_version=POWER_MODULE_API_VERSION_0_2,
  .hal_api_version=HARDWARE_HAL_API_VERSION,.id=POWER_HARDWARE_MODULE_ID,
  .name="Nikel ALPS MT6797 Power HAL",.author="The Android Open Source Project / Nikel",
  .methods=&methods},
- .init=power_init,.setInteractive=power_interactive,.powerHint=power_hint,.getFeature=power_feature,
+ .init=power_init,.setInteractive=power_interactive,.powerHint=power_hint,
 };
