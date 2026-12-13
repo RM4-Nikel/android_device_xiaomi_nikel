@@ -1349,6 +1349,28 @@ static int sensors__get_sensors_list(struct sensors_module_t* module,
         }
     }
 #endif
+#ifdef NIKEL_PIE_SENSOR_API
+    size_t descriptor;
+    for (descriptor = 0; descriptor < ARRAY_SIZE(sSensorList); ++descriptor) {
+        struct sensor_t *sensor = &sSensorList[descriptor];
+        sensor->fifoReservedEventCount = 0;
+        sensor->fifoMaxEventCount = 0;
+        switch (sensor->type) {
+        case SENSOR_TYPE_ACCELEROMETER: sensor->stringType = SENSOR_STRING_TYPE_ACCELEROMETER; break;
+        case SENSOR_TYPE_GYROSCOPE: sensor->stringType = SENSOR_STRING_TYPE_GYROSCOPE; break;
+        case SENSOR_TYPE_MAGNETIC_FIELD: sensor->stringType = SENSOR_STRING_TYPE_MAGNETIC_FIELD; break;
+        case SENSOR_TYPE_ORIENTATION: sensor->stringType = SENSOR_STRING_TYPE_ORIENTATION; break;
+        case SENSOR_TYPE_LIGHT:
+            sensor->stringType = SENSOR_STRING_TYPE_LIGHT;
+            sensor->flags = SENSOR_FLAG_ON_CHANGE_MODE;
+            break;
+        case SENSOR_TYPE_PROXIMITY:
+            sensor->stringType = SENSOR_STRING_TYPE_PROXIMITY;
+            sensor->flags = SENSOR_FLAG_ON_CHANGE_MODE;
+            break;
+        }
+    }
+#endif
     *list = sSensorList;
     return ARRAY_SIZE(sSensorList);
 

@@ -91,6 +91,12 @@
 #endif
 /*****************************************************************************/
 
+#ifdef NIKEL_PIE_SENSOR_API
+#include <deque>
+#include <mutex>
+#include <set>
+#endif
+
 struct sensors_poll_context_t {
     struct sensors_poll_device_1 device;// must be first
 
@@ -217,6 +223,11 @@ private:
     struct pollfd mPollFds[numFds];
     int mWritePipeFd;
     SensorBase* mSensors[numSensorDrivers];
+#ifdef NIKEL_PIE_SENSOR_API
+    std::mutex mStateMutex;
+    std::set<int> mEnabledHandles;
+    std::deque<int> mFlushHandles;
+#endif
 };
 static sensors_poll_context_t *dev;
 
@@ -429,16 +440,18 @@ int sensors_poll_context_t::activate(int handle, int enabled)
     if( (index >= numSensorDrivers) || (index < 0) )
     {
         ALOGD("activate error index=%d\n", index);
-        return 0;
+        return -EINVAL;
     }
     if(NULL != mSensors[index])
     {
        ALOGD( "use new sensor index=%d, mSensors[index](%x)", index, mSensors[index]);
+#ifndef NIKEL_PIE_SENSOR_API
        if(this->device.common.version  >= SENSORS_DEVICE_API_VERSION_1_1)
        {
                ALOGD("support batch active \n" );
                mSensors[batchsensor]->enable(handle, enabled);
        }
+#endif
        err =  mSensors[index]->enable(handle, enabled);
     }
 
@@ -449,6 +462,13 @@ int sensors_poll_context_t::activate(int handle, int enabled)
         err =  mSensors[hwmsen]->enable(handle, enabled);
     }
 
+#ifdef NIKEL_PIE_SENSOR_API
+    if (!err) {
+        std::lock_guard<std::mutex> lock(mStateMutex);
+        if (enabled) mEnabledHandles.insert(handle);
+        else mEnabledHandles.erase(handle);
+    }
+#endif
     if (enabled && !err) {
         const char wakeMessage(WAKE_MESSAGE);
         int result = write(mWritePipeFd, &wakeMessage, 1);
@@ -466,7 +486,7 @@ int sensors_poll_context_t::setDelay(int handle, int64_t ns)
     if( (index >= numSensorDrivers) || (index < 0) )
     {
         ALOGE("new setDelay handle error(%d)\n",index);
-        return 0;
+        return -EINVAL;
     }
     if(NULL != mSensors[index])
     {
@@ -484,6 +504,13 @@ int sensors_poll_context_t::setDelay(int handle, int64_t ns)
 
 int sensors_poll_context_t::batch(int handle, int flags, int64_t samplingPeriodNs, int64_t maxBatchReportLatencyNs)
 {
+#ifdef NIKEL_PIE_SENSOR_API
+    // No hardware batching is advertised: every sample is delivered promptly.
+    if (flags != 0 || samplingPeriodNs <= 0 || maxBatchReportLatencyNs < 0)
+        return -EINVAL;
+    return setDelay(handle, samplingPeriodNs);
+#else
+
     ALOGD( "batch handle =%d, flag=%d, sampling=%lld, batchtimeout=%lld",handle, flags, samplingPeriodNs, maxBatchReportLatencyNs);
     int err=0;
 
@@ -492,7 +519,7 @@ int sensors_poll_context_t::batch(int handle, int flags, int64_t samplingPeriodN
     if( (index >= numSensorDrivers) || (index < 0) )
     {
         ALOGE("new setDelay handle error(%d)\n",index);
-        return 0;
+        return -EINVAL;
     }
     if(maxBatchReportLatencyNs == 0)
     {
@@ -521,9 +548,22 @@ int sensors_poll_context_t::batch(int handle, int flags, int64_t samplingPeriodN
 
         return err;
     }
+#endif
 }
 int sensors_poll_context_t::flush(int handle)
 {
+#ifdef NIKEL_PIE_SENSOR_API
+    {
+        std::lock_guard<std::mutex> lock(mStateMutex);
+        if (mEnabledHandles.count(handle) == 0) return -EINVAL;
+        mFlushHandles.push_back(handle);
+    }
+    const char wakeMessage(WAKE_MESSAGE);
+    if (write(mWritePipeFd, &wakeMessage, 1) != 1)
+        ALOGE("Unable to wake poll for flush: %s", strerror(errno));
+    return 0;
+#else
+
     ALOGD( "flush handle =%d",handle);
     int err=0;
 
@@ -531,7 +571,7 @@ int sensors_poll_context_t::flush(int handle)
     if( (index >= numSensorDrivers) || (index < 0) )
     {
         ALOGE("new setDelay handle error(%d)\n",index);
-        return 0;
+        return -EINVAL;
     }
      err = mSensors[index]->flush(handle);
     ALOGE("go to batchsensor(%d)\n", handle);
@@ -543,6 +583,7 @@ int sensors_poll_context_t::flush(int handle)
     ALOGE_IF(result<0, "error sending wake message (%s)", strerror(errno));
 
     return err;
+#endif
 }
 
 int sensors_poll_context_t::pollEvents(sensors_event_t* data, int count)
@@ -597,6 +638,36 @@ int sensors_poll_context_t::pollEvents(sensors_event_t* data, int count)
         }
 
 
+#ifdef NIKEL_PIE_SENSOR_API
+        bool flushPending;
+        {
+            std::lock_guard<std::mutex> lock(mStateMutex);
+            flushPending = !mFlushHandles.empty();
+        }
+        if (count && flushPending) {
+            // Drain already queued driver samples before reporting completion.
+            // Never place a completion ahead of an unread sample or discard data.
+            int ready = poll(mPollFds, numFds, 0);
+            if (ready < 0 && errno != EINTR) return -errno;
+            bool samplesPending = false;
+            for (int i = 0; i < numSensorDrivers; ++i)
+                samplesPending |= (mPollFds[i].revents & POLLIN) ||
+                                  mSensors[i]->hasPendingEvents();
+            if (samplesPending || (ready < 0 && errno == EINTR)) continue;
+            std::lock_guard<std::mutex> lock(mStateMutex);
+            while (count && !mFlushHandles.empty()) {
+                memset(data, 0, sizeof(*data));
+                data->version = META_DATA_VERSION;
+                data->type = SENSOR_TYPE_META_DATA;
+                data->meta_data.what = META_DATA_FLUSH_COMPLETE;
+                data->meta_data.sensor = mFlushHandles.front() + ID_OFFSET;
+                mFlushHandles.pop_front();
+                ++data;
+                --count;
+                ++nbEvents;
+            }
+        }
+#endif
         if (count) {
             // we still have some room, so try to see if we can get
             // some events immediately or just wait if we don't have
@@ -677,7 +748,9 @@ int init_nusensors(hw_module_t const* module, hw_device_t** device)
     memset(&dev->device, 0, sizeof(sensors_poll_device_1));
 
     dev->device.common.tag = HARDWARE_DEVICE_TAG;
-#if defined(SENSOR_BATCH_SUPPORT) || defined(CUSTOM_KERNEL_SENSORHUB)
+#ifdef NIKEL_PIE_SENSOR_API
+    dev->device.common.version = SENSORS_DEVICE_API_VERSION_1_3;
+#elif defined(SENSOR_BATCH_SUPPORT) || defined(CUSTOM_KERNEL_SENSORHUB)
     dev->device.common.version  = SENSORS_DEVICE_API_VERSION_1_1;
 #else
     dev->device.common.version  = SENSORS_DEVICE_API_VERSION_1_0;
