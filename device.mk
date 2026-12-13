@@ -154,3 +154,11 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += debug.hwui.renderer=opengl
 # Pie HCI bridge for the legacy ARM32 MTK Bluetooth vendor interface.
 PRODUCT_PACKAGES += android.hardware.bluetooth@1.0-service.nikel
 PRODUCT_PACKAGES += android.hardware.bluetooth@1.0-impl
+
+# Pie Wi-Fi HAL and HIDL supplicant; driver/firmware remain Nikel-specific.
+PRODUCT_PACKAGES += android.hardware.wifi@1.0-service
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/wifi/wpa_supplicant.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant.conf \
+    $(DEVICE_PATH)/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf \
+    $(DEVICE_PATH)/wifi/p2p_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/p2p_supplicant_overlay.conf \
+    $(DEVICE_PATH)/mtk/wifi/init.wifi.nikel.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.wifi.nikel.rc
