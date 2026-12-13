@@ -1,0 +1,77 @@
+From 5ecb2a45d92183abca88bff4e2add0e5ae728662 Mon Sep 17 00:00:00 2001
+From: Ma3a_XaTa <v.radulevich@gmail.com>
+Date: Sun, 13 Dec 2026 10:15:27 +0200
+Subject: [PATCH] libc: preserve MTK codec pthread TID binding at legacy LIBC
+ version
+
+Change-Id: I5e2f9af3e5f88e2f5d9b10e0b8d068e8043c1507
+---
+ libc/bionic/ndk_cruft.cpp       |  6 ++++++
+ libm/arm/mtk_legacy_eabi_test.c | 23 ++++++++++++++++++++++-
+ 2 files changed, 28 insertions(+), 1 deletion(-)
+
+diff --git a/libc/bionic/ndk_cruft.cpp b/libc/bionic/ndk_cruft.cpp
+index dbacf18..4c1b412 100644
+--- a/libc/bionic/ndk_cruft.cpp
++++ b/libc/bionic/ndk_cruft.cpp
+@@ -349,6 +349,12 @@ pid_t __pthread_gettid(pthread_t t) {
+   return pthread_gettid_np(t);
+ }
+ 
++// Stock MTK codec/GLES dependencies bind the pre-Pie LIBC symbol version.
++pid_t mtk_legacy_pthread_gettid(pthread_t t) {
++  return pthread_gettid_np(t);
++}
++__asm__(".symver mtk_legacy_pthread_gettid,__pthread_gettid@LIBC");
++
+ // Older versions of apportable used dlmalloc directly instead of malloc,
+ // so export this compatibility shim that simply calls malloc.
+ void* dlmalloc(size_t size) {
+diff --git a/libm/arm/mtk_legacy_eabi_test.c b/libm/arm/mtk_legacy_eabi_test.c
+index 27fb1f2..375d5da 100644
+--- a/libm/arm/mtk_legacy_eabi_test.c
++++ b/libm/arm/mtk_legacy_eabi_test.c
+@@ -3,10 +3,25 @@
+ #include <dlfcn.h>
+ #include <stdint.h>
+ #include <stdio.h>
++#include <pthread.h>
++#include <unistd.h>
+ 
+ typedef int64_t (*f2i_fn)(float);
+ typedef int64_t (*d2i_fn)(double);
+ typedef uint64_t (*f2u_fn)(float);
++typedef pid_t (*tid_fn)(pthread_t);
++static tid_fn old_tid, new_tid;
++static int thread_ok;
++static int check_tid(void) {
++    pid_t expected = gettid();
++    return old_tid(pthread_self()) == expected && new_tid(pthread_self()) == expected &&
++           pthread_gettid_np(pthread_self()) == expected;
++}
++static void* check_worker(void* unused) {
++    (void)unused;
++    thread_ok = check_tid();
++    return NULL;
++}
+ int main(void) {
+     void* lib = dlopen("libm.so", RTLD_NOW | RTLD_LOCAL);
+     if (!lib) { fprintf(stderr, "%s\n", dlerror()); return 1; }
+@@ -31,7 +46,13 @@ int main(void) {
+         if (od(ds[i]) != di[i] || nd(ds[i]) != di[i]) return 4;
+     for (unsigned i = 0; i < sizeof(us)/sizeof(us[0]); ++i)
+         if (ou(us[i]) != ui[i] || nu(us[i]) != ui[i]) return 5;
+-    puts("PASS: 12 conversion cases match expected values in both symbol versions");
++    old_tid = (tid_fn)dlvsym(RTLD_DEFAULT, "__pthread_gettid", "LIBC");
++    new_tid = (tid_fn)dlvsym(RTLD_DEFAULT, "__pthread_gettid", "LIBC_PRIVATE");
++    if (!old_tid || !new_tid || !check_tid()) return 6;
++    pthread_t worker;
++    if (pthread_create(&worker, NULL, check_worker, NULL) != 0) return 7;
++    if (pthread_join(worker, NULL) != 0 || !thread_ok) return 8;
++    puts("PASS: 12 numeric cases in both versions; both TID versions on main/worker threads");
+     dlclose(lib);
+     return 0;
+ }
+-- 
+2.43.0
+

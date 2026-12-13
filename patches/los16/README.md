@@ -45,3 +45,7 @@ These patches are independent of the archived CM13 patch queue.
 - bionic: apply `0011-bionic-mtk-libm-symver-node.patch` after 0010. Explicit
   .symver aliases select LIBC_PRIVATE without duplicate symbol assignments in
   the linker script; strict linker warning checks remain enabled.
+
+- bionic: `0012-bionic-mtk-pthread-tid-version.patch` preserves the codec
+  __pthread_gettid@LIBC binding through pthread_gettid_np and retains the current
+  LIBC_PRIVATE version. Extends the ARM32 test to main and worker thread IDs.
