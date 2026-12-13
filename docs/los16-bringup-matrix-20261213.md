@@ -16,7 +16,7 @@ replace Nikel HWC1.5/Mali-T880 and Marshmallow-era blobs. Declare only HAL versi
 implemented by our built bridge. Do not advertise full/raw camera or Passpoint
 merely because the reference tree has those feature XMLs.
 
-## Current phone audit
+## Initial phone audit before this stage
 
 Read-only audit saved outside Git in phone-firstboot/20261213/los16-subsystems-audit.txt.
 Android reaches desktop, boot_completed=1, Permissive. Service running does not
@@ -54,4 +54,16 @@ source is device commit 863242f: an ARM32 system-namespace HCI bridge because th
 stock libbt-vendor is ARM32-only in system/lib. It declares HIDL1.0 and runs as
 bluetooth, not root. It does not request unsupported ambient capabilities in the
 init service; future privileged operations must be checked, not silently bypassed.
-Build/runtime validation pending; no claim of working Bluetooth yet.
+Subsequent runtime work is documented in
+[los16-bluetooth-bringup-20261213.md](los16-bluetooth-bringup-20261213.md): Bluetooth
+now reaches ON without the former crash loop. Pairing/audio/BLE tests pending.
+
+## Prepared network ABI candidate
+
+system/core 0e5022b (device 9b868ef, patch0019) implements real CCMNI TX queue
+and modem-map ioctls matching the kernel. Both ABI builds passed; previous exports
+retained. Optional ARM32 probe passed on phone using only /data/local/tmp:
+invalid requests rejected and genuine nonexistent-interface ioctl error propagated.
+The system libnetutils has NOT been replaced and RIL has not been enabled by this
+step. Active calls/data, thermal throttle ABI and radio HIDL remain separate gates.
+No real modem/network interface was changed by the negative-path probe.

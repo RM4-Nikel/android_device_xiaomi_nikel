@@ -3,8 +3,11 @@
 Android 9 / MediaTek MT6797. Active branch: `lineage-16.0-test`.
 The known working Android 6 release remains on `cm-13.0`.
 
-This is a port in progress. The initial full userdebug ZIP compiles and passes offline artifact checks;
-no device validation is claimed.
+This port boots to the desktop on Nikel. Native HWC graphics and Bluetooth ON
+have device checks; full hardware validation remains in progress. SELinux is
+currently permissive for bring-up. See the [hardware matrix](docs/los16-bringup-matrix-20261213.md).
+The original userdebug ZIP predates the later on-device fixes; a new complete ZIP
+has not yet been rebuilt.
 Use the matching Nikel vendor/kernel base; do not inherit SHIFT partition sizes,
 DTBO, recovery-as-boot or system-as-root settings. Keep Nikel Boot geometry,
 Tianma panel, Goodix, BMI160 axes, B6 tuning/metadata/OTP, offline LED and IR fixes.
