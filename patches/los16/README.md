@@ -37,3 +37,7 @@ These patches are independent of the archived CM13 patch queue.
   Mali EABI conversion imports at LIBC_PRIVATE while preserving their actual
   compiler-rt implementations and current LIBC_DEPRECATED exports. Includes
   an optional ARM32 test of both symbol versions and expected numeric results.
+
+- bionic: apply `0010-bionic-mtk-libm-arm-map.patch` after 0009. Pie uses
+  checked-in architecture maps; this is the generated ARM linker map for the
+  added legacy version node. Other architecture maps remain unchanged.

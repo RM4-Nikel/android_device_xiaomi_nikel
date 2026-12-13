@@ -1,0 +1,29 @@
+From 2bcb5fdd64da330511c6aab8ca4ecfecd8e04bfd Mon Sep 17 00:00:00 2001
+From: Ma3a_XaTa <v.radulevich@gmail.com>
+Date: Sun, 13 Dec 2026 10:08:28 +0200
+Subject: [PATCH] libm: regenerate ARM linker version map for MTK legacy
+ aliases
+
+Change-Id: I2addd5ceac5730291ea1315eb3927d601721290d
+---
+ libm/libm.arm.map | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/libm/libm.arm.map b/libm/libm.arm.map
+index bee08d4..c15b018 100644
+--- a/libm/libm.arm.map
++++ b/libm/libm.arm.map
+@@ -399,3 +399,10 @@ LIBC_DEPRECATED { # arm mips platform-only
+     _Unwind_VRS_Set; # arm
+     restore_core_regs; # arm
+ } LIBC_O; # arm mips
++
++LIBC_PRIVATE { # arm platform-only
++  global: # arm
++    __aeabi_f2lz; # arm
++    __aeabi_d2lz; # arm
++    __aeabi_f2ulz; # arm
++} LIBC_DEPRECATED; # arm
+-- 
+2.43.0
+
