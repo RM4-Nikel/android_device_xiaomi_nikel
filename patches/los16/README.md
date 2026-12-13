@@ -27,3 +27,8 @@ These patches are independent of the archived CM13 patch queue.
   per-ABI UAPI instead of exporting the whole ARM64 kernel header root into ARM32.
   For Nikel, eight compressed-audio struct sizes and sixteen ioctl numbers
   match the exported kernel sound headers in ARM32 and ARM64 compile probes.
+
+- frameworks/native: `0008-native-mtk-egl-query-abi.patch` exports the legacy
+  MTK C++ implementation-query name and forwards to Pie EGL with identical
+  display validation and error semantics. Fixes the libgem load failure observed
+  in first-boot pmsg; no fake extension/vendor strings are returned.

@@ -1,0 +1,47 @@
+From 92e641ca508e9924a093b4ec68949dc680d16810 Mon Sep 17 00:00:00 2001
+From: Ma3a_XaTa <v.radulevich@gmail.com>
+Date: Sun, 13 Dec 2026 09:53:56 +0200
+Subject: [PATCH] EGL: retain MTK legacy implementation-query C++ ABI on Pie
+
+Change-Id: Ie2d2a90ad9f1474649ec91517f1249f6112e41f4
+---
+ opengl/libs/EGL/eglApi.cpp | 10 ++++++++++
+ opengl/libs/libEGL.map.txt |  1 +
+ 2 files changed, 11 insertions(+)
+
+diff --git a/opengl/libs/EGL/eglApi.cpp b/opengl/libs/EGL/eglApi.cpp
+index 3312b03..96d5043 100644
+--- a/opengl/libs/EGL/eglApi.cpp
++++ b/opengl/libs/EGL/eglApi.cpp
+@@ -1471,6 +1471,16 @@ extern "C" EGLAPI const char* eglQueryStringImplementationANDROID(EGLDisplay dpy
+     return setError(EGL_BAD_PARAMETER, (const char *)0);
+ }
+ 
++// Stock MTK libgem uses the pre-N C++ ABI for this implementation query.
++// Keep Pie's C entrypoint and delegate with identical display/error handling.
++extern "C" EGLAPI const char* eglQueryStringImplementationANDROIDLegacy(
++        EGLDisplay dpy, EGLint name)
++        __asm__("_Z35eglQueryStringImplementationANDROIDPvi");
++extern "C" EGLAPI const char* eglQueryStringImplementationANDROIDLegacy(
++        EGLDisplay dpy, EGLint name) {
++    return eglQueryStringImplementationANDROID(dpy, name);
++}
++
+ // ----------------------------------------------------------------------------
+ // EGL 1.1
+ // ----------------------------------------------------------------------------
+diff --git a/opengl/libs/libEGL.map.txt b/opengl/libs/libEGL.map.txt
+index fa26e33..69da8ab 100644
+--- a/opengl/libs/libEGL.map.txt
++++ b/opengl/libs/libEGL.map.txt
+@@ -46,6 +46,7 @@ LIBEGL {
+     eglQueryStreamu64KHR; # introduced=23
+     eglQueryString;
+     eglQueryStringImplementationANDROID; # vndk
++    _Z35eglQueryStringImplementationANDROIDPvi; # vndk
+     eglQuerySurface;
+     eglReleaseTexImage;
+     eglReleaseThread;
+-- 
+2.43.0
+
