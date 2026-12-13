@@ -150,3 +150,6 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += debug.hwui.use_partial_updates=false
 
 # Legacy Mali renders launcher bitmap icons correctly with the HWUI GL pipeline.
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += debug.hwui.renderer=opengl
+
+# Allow an extra queued layer buffer while testing legacy HWC frame pacing.
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += ro.sf.disable_triple_buffer=0
