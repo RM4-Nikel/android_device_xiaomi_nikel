@@ -49,3 +49,11 @@ These patches are independent of the archived CM13 patch queue.
 - bionic: `0012-bionic-mtk-pthread-tid-version.patch` preserves the codec
   __pthread_gettid@LIBC binding through pthread_gettid_np and retains the current
   LIBC_PRIVATE version. Extends the ARM32 test to main and worker thread IDs.
+
+### 0013: acquire-fence diagnostic (experimental)
+
+`0013-native-acquire-fence-diagnostic.patch` adds an opt-in runtime switch
+`debug.sf.cpu_acquire_fence=true` to BufferLayerConsumer. It uses the existing
+kernel fence wait instead of EGL server-side wait. Default behavior is unchanged;
+no fence is skipped and no timeout is shortened. This tests legacy Mali window
+transition tearing while client composition is active. Runtime validation pending.
