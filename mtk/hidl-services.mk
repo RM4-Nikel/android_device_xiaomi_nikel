@@ -19,3 +19,10 @@ PRODUCT_PACKAGES += \
     android.hardware.ir@1.0-service \
     android.hardware.gnss@1.0-impl \
     android.hardware.gnss@1.0-service
+
+# Standard legacy-module/software fallback services for credential storage.
+PRODUCT_PACKAGES += \
+    android.hardware.keymaster@3.0-impl \
+    android.hardware.keymaster@3.0-service \
+    android.hardware.gatekeeper@1.0-impl \
+    android.hardware.gatekeeper@1.0-service
