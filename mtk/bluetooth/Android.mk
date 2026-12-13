@@ -12,3 +12,5 @@ LOCAL_SHARED_LIBRARIES := liblog libcutils libdl libbase libutils libhardware \
 LOCAL_REQUIRED_MODULES := android.hardware.bluetooth@1.0-impl.nikel
 LOCAL_CFLAGS := -Wall -Werror
 include $(BUILD_EXECUTABLE)
+
+include $(call all-makefiles-under,$(LOCAL_PATH))
