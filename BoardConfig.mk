@@ -27,6 +27,10 @@ TARGET_USES_64_BIT_BINDER := true
 
 # Boot image geometry from the Nikel stock image and scatter file.
 BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2 androidboot.hardware=mt6797
+# Temporary Pie bring-up: collect AVC denials before enforcing on hardware.
+ifneq ($(filter userdebug eng,$(TARGET_BUILD_VARIANT)),)
+BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
+endif
 BOARD_KERNEL_BASE := 0x40078000
 BOARD_KERNEL_PAGESIZE := 2048
 BOARD_MKBOOTIMG_ARGS := --kernel_offset 0x00008000 \

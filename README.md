@@ -15,8 +15,8 @@ packaging selects source HALs over matching stock copies. Initial graphics,
 audio, light, vibrator, power, IR, GNSS and credential HIDL adapters are selected;
 this does not confirm runtime compatibility with the preserved legacy modules.
 GPS and power compile against Pie headers. SELinux policy, neverallow checks and
-file-context attribute checks pass. No hardware domain was made permissive;
-standard Lineage userdebug policy still contains its upstream debug domains.
+file-context attribute checks pass. Domain-specific permissive policy was not added; standard Lineage userdebug
+policy still contains its upstream debug domains.
 
 Build from the Android root with Java 8 and Python 2.7 available:
 
@@ -34,3 +34,8 @@ Keep ARM32/ARM64 files and stock calibration pairs. Release keys remain outside
 source control. No hardware compatibility is claimed from source sync alone.
 
 [Русский](README.ru.md)
+
+Test `userdebug`/`eng` Boot images temporarily request global SELinux permissive
+through `androidboot.selinux=permissive` for hardware AVC collection. Policy
+compilation and neverallow checks remain enabled. `user` builds do not receive
+this command-line override. Runtime mode must still be checked after boot.

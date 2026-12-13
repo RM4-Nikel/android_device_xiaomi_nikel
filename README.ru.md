@@ -13,8 +13,8 @@ Binder/hwbinder/vndbinder собраны в тестовом ядре; пров�
 блобов. Подключены начальные HIDL-адаптеры графики, аудио, lights, vibrator,
 power, ИК, GNSS и хранения учётных данных. Это не подтверждает их работу
 со стоковыми модулями на телефоне. GPS и power компилируются с заголовками Pie.
-Policy, neverallow и проверки атрибутов file contexts проходят. Домены железа
-не переводились в permissive; штатные отладочные домены Lineage userdebug сохранены.
+Policy, neverallow и проверки атрибутов file contexts проходят. Отдельные домены железа в policy не помечались permissive; штатные отладочные
+домены Lineage userdebug сохранены.
 
 Сборка из корня Android с Java 8 и Python 2.7:
 
@@ -31,3 +31,8 @@ Sensors API 1.3 с batch/flush, мосты камеры/RIL и остальны�
 Ключи подписи в Git не включаются. Синхронизация не подтверждает работу железа.
 
 [English](README.md)
+
+В тестовых `userdebug`/`eng` Boot временно задан глобальный permissive через
+`androidboot.selinux=permissive` для сбора AVC на железе. Компиляция policy и
+neverallow остаются включены. Для `user` этот параметр не добавляется.
+Фактический режим ещё нужно проверить после загрузки.
