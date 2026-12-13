@@ -1,5 +1,5 @@
 # Pie adapters around the preserved Nikel legacy HALs.
-# Sensors API 1.3, camera and radio bridges remain separate bring-up tasks.
+# Camera and radio bridges remain separate bring-up tasks.
 PRODUCT_PACKAGES += \
     android.hardware.graphics.composer@2.1-impl \
     android.hardware.graphics.composer@2.1-service \
@@ -26,3 +26,6 @@ PRODUCT_PACKAGES += \
     android.hardware.keymaster@3.0-service \
     android.hardware.gatekeeper@1.0-impl \
     android.hardware.gatekeeper@1.0-service
+
+# The source ALPS module supplies Pie API 1.3, including ordered flush metadata.
+PRODUCT_PACKAGES += android.hardware.sensors@1.0-impl android.hardware.sensors@1.0-service

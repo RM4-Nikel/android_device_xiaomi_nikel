@@ -553,14 +553,20 @@ int sensors_poll_context_t::batch(int handle, int flags, int64_t samplingPeriodN
 int sensors_poll_context_t::flush(int handle)
 {
 #ifdef NIKEL_PIE_SENSOR_API
-    {
-        std::lock_guard<std::mutex> lock(mStateMutex);
-        if (mEnabledHandles.count(handle) == 0) return -EINVAL;
-        mFlushHandles.push_back(handle);
-    }
+    std::lock_guard<std::mutex> lock(mStateMutex);
+    if (mEnabledHandles.count(handle) == 0) return -EINVAL;
+    mFlushHandles.push_back(handle);
     const char wakeMessage(WAKE_MESSAGE);
-    if (write(mWritePipeFd, &wakeMessage, 1) != 1)
-        ALOGE("Unable to wake poll for flush: %s", strerror(errno));
+    ssize_t written;
+    do {
+        written = write(mWritePipeFd, &wakeMessage, 1);
+    } while (written < 0 && errno == EINTR);
+    // A full nonblocking pipe already guarantees that poll will wake.
+    if (written != 1 && errno != EAGAIN) {
+        const int error = errno;
+        mFlushHandles.pop_back();
+        return -error;
+    }
     return 0;
 #else
 
@@ -653,7 +659,10 @@ int sensors_poll_context_t::pollEvents(sensors_event_t* data, int count)
             for (int i = 0; i < numSensorDrivers; ++i)
                 samplesPending |= (mPollFds[i].revents & POLLIN) ||
                                   mSensors[i]->hasPendingEvents();
-            if (samplesPending || (ready < 0 && errno == EINTR)) continue;
+            if (samplesPending || (ready < 0 && errno == EINTR)) {
+                n = 1;
+                continue;
+            }
             std::lock_guard<std::mutex> lock(mStateMutex);
             while (count && !mFlushHandles.empty()) {
                 memset(data, 0, sizeof(*data));
