@@ -8,8 +8,8 @@
 | Vendor | `vendor/xiaomi/nikel` |
 | Ядро | `kernel/xiaomi/nikel` |
 
-Рабочая ветка всех трёх репозиториев — `cm-13.0`; история разработки и
-экспериментальные варианты находятся в `cm13-test`.
+Рабочая ветка всех трёх репозиториев — `cm-13.0`; предыдущие ветки разработки
+сохранены как `cm-13.0-test` и `cm13-test`.
 Шаблон manifest: [configs/manifest.xml](configs/manifest.xml).
 
 ## Сборка
@@ -34,3 +34,7 @@ make -j4 bacon
 `setup-makefiles.sh`.
 
 [English](README.md)
+
+Обычные user-релизы подписываются собственными ключами Nikel; SELinux — Enforcing.
+Базовые HAL из исходников включены в [mtk/hal-config.mk](mtk/hal-config.mk).
+ZIP прошивки: [Releases](https://github.com/RM4-Nikel/android_device_xiaomi_nikel/releases).

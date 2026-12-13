@@ -19,8 +19,7 @@ Device configuration for LineageOS 13.0 / Android 6.0.1.
 | [Kernel](https://github.com/RM4-Nikel/android_kernel_xiaomi_nikel/tree/cm-13.0) | `kernel/xiaomi/nikel` |
 
 All three use `cm-13.0`. A local-manifest template is in
-[configs/manifest.xml](configs/manifest.xml). Development notes and experimental
-versions are maintained in `cm13-test`.
+[configs/manifest.xml](configs/manifest.xml). Previous development branches remain available as `cm-13.0-test` and `cm13-test`.
 
 ## Build
 
@@ -50,3 +49,7 @@ device/xiaomi/nikel/setup-makefiles.sh
 The file list is [proprietary-blobs.txt](proprietary-blobs.txt).
 
 [Русский](README.ru.md)
+
+Regular user releases use own Nikel release keys and SELinux Enforcing.
+Source basic HALs are selected by default in [mtk/hal-config.mk](mtk/hal-config.mk).
+Firmware downloads: [Releases](https://github.com/RM4-Nikel/android_device_xiaomi_nikel/releases).
