@@ -98,3 +98,6 @@ endif
 
 # Device HAL declaration for the initial Pie bring-up.
 DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/configs/manifest-hidl.xml
+
+# Test the framebuffer-target queue independently of layer triple buffering.
+NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
