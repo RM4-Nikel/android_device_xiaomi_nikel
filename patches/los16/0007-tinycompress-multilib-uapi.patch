@@ -1,0 +1,30 @@
+From cbfee7ae65d22d61608cd71c97c559de7466505b Mon Sep 17 00:00:00 2001
+From: Ma3a_XaTa <v.radulevich@gmail.com>
+Date: Sun, 13 Dec 2026 07:56:35 +0200
+Subject: [PATCH] tinycompress: use sanitized per-ABI Bionic UAPI for multilib
+ builds
+
+Change-Id: I170cc9da9b92b4c108c291a33abdd9cc5c1b0e7f
+---
+ Android.bp | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/Android.bp b/Android.bp
+index e79b204..259425c 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -17,9 +17,8 @@ cc_library_shared {
+         "libcutils",
+         "libutils",
+     ],
+-    header_libs: [
+-        "generated_kernel_headers",
+-    ],
++    // Use Bionic's sanitized per-ABI UAPI. Exporting the complete arm64
++    // kernel header root here shadows ARM32 libc asm headers in multilib builds.
+ }
+ 
+ cc_binary {
+-- 
+2.43.0
+

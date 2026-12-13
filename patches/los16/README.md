@@ -22,3 +22,8 @@ These patches are independent of the archived CM13 patch queue.
 
 - packages/apps/FMRadio: `0006-fmradio-dead-scan-flag.patch` removes an
   unreferenced static flag diagnosed after JNI arguments were fixed.
+
+- external/tinycompress: `0007-tinycompress-multilib-uapi.patch` uses Bionic
+  per-ABI UAPI instead of exporting the whole ARM64 kernel header root into ARM32.
+  For Nikel, eight compressed-audio struct sizes and sixteen ioctl numbers
+  match the exported kernel sound headers in ARM32 and ARM64 compile probes.
