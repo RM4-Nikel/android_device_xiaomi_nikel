@@ -1,0 +1,56 @@
+From 6ce59f87311310eb51aef48e625b548900dac98b Mon Sep 17 00:00:00 2001
+From: Ma3a_XaTa <v.radulevich@gmail.com>
+Date: Sun, 13 Dec 2026 12:28:54 +0200
+Subject: [PATCH] bluetooth: support packet-atomic H4 writes for legacy MTK STP
+
+Change-Id: I052fb00d06e6f1b8061a1ec3a9e98cdffcaeffea
+---
+ bluetooth/1.0/default/h4_protocol.cc | 25 ++++++++++++++++++++++---
+ 1 file changed, 22 insertions(+), 3 deletions(-)
+
+diff --git a/bluetooth/1.0/default/h4_protocol.cc b/bluetooth/1.0/default/h4_protocol.cc
+index df40507..7cc0da2 100644
+--- a/bluetooth/1.0/default/h4_protocol.cc
++++ b/bluetooth/1.0/default/h4_protocol.cc
+@@ -18,6 +18,9 @@
+ 
+ #define LOG_TAG "android.hardware.bluetooth-hci-h4"
+ 
++#include <cutils/properties.h>
++#include <cstring>
++#include <vector>
+ #include <errno.h>
+ #include <fcntl.h>
+ #include <log/log.h>
+@@ -33,9 +36,25 @@ size_t H4Protocol::Send(uint8_t type, const uint8_t* data, size_t length) {
+   struct iovec iov[] = {{&type, sizeof(type)},
+                         {const_cast<uint8_t*>(data), length}};
+   ssize_t ret = 0;
+-  do {
+-    ret = TEMP_FAILURE_RETRY(writev(uart_fd_, iov, sizeof(iov) / sizeof(iov[0])));
+-  } while (-1 == ret && EAGAIN == errno);
++  if (property_get_bool("bluetooth.h4.single_write", false)) {
++    // Legacy MTK STP treats each write as a transport frame. Kernel writev()
++    // fallback splits the type and payload into separate driver writes.
++    // Maximum H4 payload is the ACL preamble plus its 16-bit payload length.
++    if (length > 65539) {
++      ALOGE("%s: H4 packet too large", __func__);
++      return 0;
++    }
++    std::vector<uint8_t> packet(length + 1);
++    packet[0] = type;
++    if (length) memcpy(packet.data() + 1, data, length);
++    do {
++      ret = TEMP_FAILURE_RETRY(write(uart_fd_, packet.data(), packet.size()));
++    } while (-1 == ret && EAGAIN == errno);
++  } else {
++    do {
++      ret = TEMP_FAILURE_RETRY(writev(uart_fd_, iov, sizeof(iov) / sizeof(iov[0])));
++    } while (-1 == ret && EAGAIN == errno);
++  }
+ 
+   if (ret == -1) {
+     ALOGE("%s error writing to UART (%s)", __func__, strerror(errno));
+-- 
+2.43.0
+

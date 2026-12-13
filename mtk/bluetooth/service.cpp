@@ -44,6 +44,10 @@ static bool publishFactoryAddress() {
 
 int main() {
     if (!publishFactoryAddress()) return EXIT_FAILURE;
+    if (property_set("bluetooth.h4.single_write", "true") != 0) {
+        ALOGE("Cannot select legacy STP packet transport");
+        return EXIT_FAILURE;
+    }
     using android::hardware::bluetooth::V1_0::IBluetoothHci;
     return android::hardware::defaultPassthroughServiceImplementation<IBluetoothHci>(5);
 }

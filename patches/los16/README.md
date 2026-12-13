@@ -73,3 +73,10 @@ Apply `0015-hwc1-call-timing-diagnostic.patch` to hardware/interfaces.
 `debug.hwc.profile_calls=true` logs monotonic prepare/set durations in microseconds.
 Default logging is off. Fence ownership, ordering and queue depth are unchanged.
 This measures potential HAL blocking; it is not a latency fix.
+
+### 0016: packet-atomic H4 writes for MTK STP
+
+Apply to hardware/interfaces. Nikel HCI bridge selects bluetooth.h4.single_write
+before loading the HAL. It sends type+payload in one driver write, matching ALPS
+H4 and the STP character driver. Default writev path remains for other devices.
+Oversized packets fail; short writes remain errors, never forged completions.
