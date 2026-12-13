@@ -19,3 +19,6 @@ These patches are independent of the archived CM13 patch queue.
 
 - packages/apps/FMRadio: `0005-fmradio-jni-arguments.patch` completes unused
   JNI argument cleanup and removes the inactive signal handler.
+
+- packages/apps/FMRadio: `0006-fmradio-dead-scan-flag.patch` removes an
+  unreferenced static flag diagnosed after JNI arguments were fixed.
