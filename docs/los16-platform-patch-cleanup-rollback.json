@@ -1,0 +1,46 @@
+{
+  "device/xiaomi/nikel": {
+    "head": "38cdf1f2bb33ff3eb47b6230a68e7c112bf180f4",
+    "branch": "lineage-16.0-test"
+  },
+  "vendor/xiaomi/nikel": {
+    "head": "4d28185324d858843f8a90cf51711f63c33271b8",
+    "branch": "lineage-16.0-test"
+  },
+  "kernel/xiaomi/nikel": {
+    "head": "80e28d91d6a3cf8d1da3d046ba6ded12ec5c6c11",
+    "branch": "lineage-16.0-test"
+  },
+  "build/make": {
+    "head": "9a0f1ad473ab0bdaa78d689d6da2419a874f29c7",
+    "branch": "lineage-16.0-test"
+  },
+  "system/core": {
+    "head": "0e5022b9bd826a1421c659bb85af21314e42bb45",
+    "branch": "lineage-16.0-test"
+  },
+  "packages/apps/FMRadio": {
+    "head": "9c54fff709e33ea9107c533c302ef889b056328c",
+    "branch": "lineage-16.0-test"
+  },
+  "external/tinycompress": {
+    "head": "cbfee7ae65d22d61608cd71c97c559de7466505b",
+    "branch": "lineage-16.0-test"
+  },
+  "frameworks/native": {
+    "head": "fcbc562b4829e1732bedec155227352b98cfff8f",
+    "branch": "lineage-16.0-test"
+  },
+  "bionic": {
+    "head": "5ecb2a45d92183abca88bff4e2add0e5ae728662",
+    "branch": "lineage-16.0-test"
+  },
+  "hardware/interfaces": {
+    "head": "7eafd414f34733e1a0058081b4cc1826beaa0153",
+    "branch": "lineage-16.0-test"
+  },
+  "system/bt": {
+    "head": "54d754ac052baa9b57a4081af0f48d4445dc607d",
+    "branch": "lineage-16.0-test"
+  }
+}

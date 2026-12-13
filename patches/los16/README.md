@@ -1,103 +1,19 @@
 # LineageOS 16 platform patches
 
-Apply with git am from the indicated platform checkout before building Nikel.
-These patches are independent of the archived CM13 patch queue.
+Apply only the seven top-level patches with `git am` in the indicated checkout. Already patched local test repositories need no reapplication. The archived CM13 queue outside this directory is not the LOS16 queue.
 
-- build/make: `0001-build-copy-overrides.patch` registers and imports
-  PRODUCT_COPY_FILES_OVERRIDES, then filters copied prebuilts by destination.
-  This prevents stock copies from replacing selected source HAL modules.
+| Patch | Checkout | Why retained |
+| --- | --- | --- |
+| 0001 core xlog | system/core | Closed MTK consumers import the liblog entrypoint. A separate unused shim does not satisfy those bindings. |
+| 0002 FMRadio cleanup | packages/apps/FMRadio | Real compiler fixes to the app's own JNI sources; no warning suppression. Consolidates three fixes. |
+| 0003 tinycompress UAPI | external/tinycompress | Per-ABI sanitized headers prevent ARM64 headers shadowing ARM32 headers. This is a library build correction. |
+| 0004 EGL query ABI | frameworks/native | libgem imports the legacy C++ name from EGL; forwards to the real implementation. |
+| 0005 versioned Bionic ABI | bionic | Mali/codec imports require particular libc/libm symbol versions. Consolidates four commits into the final diff, retaining modern exports and tests. |
+| 0006 Bluetooth DLE | system/bt | Controller capability negotiation resides in the host stack. The opt-in firmware quirk avoids an unsupported command without invented replies. |
+| 0007 CCMNI ABI | system/core | Legacy modem consumers need real libnetutils ioctl exports; preserves kernel errors. Radio remains unvalidated. |
 
-- Apply `0002-build-copy-overrides-readonly.patch` after 0001: filters through a
-  working list, respecting Pie readonly product variables and logging overrides.
+Removed from the active platform delta: build copy override extension (2 patches), SurfaceFlinger/HWC diagnostics (3), shared Bluetooth H4 edits (2). Source HAL selection is now device-local; Bluetooth transport is built under `mtk/bluetooth/impl`. Platform hardware/interfaces and build/make are restored to their pre-Nikel content. SF10 ms, app default 1 ms, three framebuffer buffers and HWUI settings are retained.
 
-- system/core: `0003-core-mtk-xlog.patch` restores the bounded legacy MTK
-  xlog ABI through the existing liblog writer; includes a host formatting test.
+All 19 original patch files remain in Git history at device revision `38cdf1f` and in the private workspace backup `lineage16-planning/platform-patch-cleanup/original-patches`. This reduces platform changes as well as consolidating follow-up fixes; consolidation alone is not presented as removing compatibility requirements.
 
-- packages/apps/FMRadio: `0004-fmradio-clang-unused.patch` removes dead locals
-  and marks parameters unused only where the configured implementation ignores them.
-  Compiler warning/error policy is unchanged.
-
-- packages/apps/FMRadio: `0005-fmradio-jni-arguments.patch` completes unused
-  JNI argument cleanup and removes the inactive signal handler.
-
-- packages/apps/FMRadio: `0006-fmradio-dead-scan-flag.patch` removes an
-  unreferenced static flag diagnosed after JNI arguments were fixed.
-
-- external/tinycompress: `0007-tinycompress-multilib-uapi.patch` uses Bionic
-  per-ABI UAPI instead of exporting the whole ARM64 kernel header root into ARM32.
-  For Nikel, eight compressed-audio struct sizes and sixteen ioctl numbers
-  match the exported kernel sound headers in ARM32 and ARM64 compile probes.
-
-- frameworks/native: `0008-native-mtk-egl-query-abi.patch` exports the legacy
-  MTK C++ implementation-query name and forwards to Pie EGL with identical
-  display validation and error semantics. Fixes the libgem load failure observed
-  in first-boot pmsg; no fake extension/vendor strings are returned.
-
-- bionic: `0009-bionic-mtk-libm-symbol-versions.patch` retains three ARM32
-  Mali EABI conversion imports at LIBC_PRIVATE while preserving their actual
-  compiler-rt implementations and current LIBC_DEPRECATED exports. Includes
-  an optional ARM32 test of both symbol versions and expected numeric results.
-
-- bionic: apply `0010-bionic-mtk-libm-arm-map.patch` after 0009. Pie uses
-  checked-in architecture maps; this is the generated ARM linker map for the
-  added legacy version node. Other architecture maps remain unchanged.
-
-- bionic: apply `0011-bionic-mtk-libm-symver-node.patch` after 0010. Explicit
-  .symver aliases select LIBC_PRIVATE without duplicate symbol assignments in
-  the linker script; strict linker warning checks remain enabled.
-
-- bionic: `0012-bionic-mtk-pthread-tid-version.patch` preserves the codec
-  __pthread_gettid@LIBC binding through pthread_gettid_np and retains the current
-  LIBC_PRIVATE version. Extends the ARM32 test to main and worker thread IDs.
-
-### 0013: acquire-fence diagnostic (experimental)
-
-`0013-native-acquire-fence-diagnostic.patch` adds an opt-in runtime switch
-`debug.sf.cpu_acquire_fence=true` to BufferLayerConsumer. It uses the existing
-kernel fence wait instead of EGL server-side wait. Default behavior is unchanged;
-no fence is skipped and no timeout is shortened. This tests legacy Mali window
-transition tearing while client composition is active. Runtime validation pending.
-
-### 0014: client-frame completion diagnostic (experimental)
-
-`0014-native-client-frame-completion-diagnostic.patch` adds opt-in runtime
-`debug.sf.finish_client_frame=true`. After client composition, RenderEngine
-finishes its GPU work before target handoff. The ordinary synchronization stays
-in place. Default is false; this can cost latency and is not a production fix.
-Patch 0013 did not eliminate visually confirmed transition tearing; leave its
-`debug.sf.cpu_acquire_fence` false when testing 0014 independently.
-
-### 0015: HWC1 call timing diagnostic
-
-Apply `0015-hwc1-call-timing-diagnostic.patch` to hardware/interfaces.
-`debug.hwc.profile_calls=true` logs monotonic prepare/set durations in microseconds.
-Default logging is off. Fence ownership, ordering and queue depth are unchanged.
-This measures potential HAL blocking; it is not a latency fix.
-
-### 0016: packet-atomic H4 writes for MTK STP
-
-Apply to hardware/interfaces. Nikel HCI bridge selects bluetooth.h4.single_write
-before loading the HAL. It sends type+payload in one driver write, matching ALPS
-H4 and the STP character driver. Default writev path remains for other devices.
-Oversized packets fail; short writes remain errors, never forged completions.
-
-### 0017: explicit H4 property dependency
-
-Apply to hardware/interfaces after 0016. Declares libcutils on the static HCI
-module that now directly uses property_get_bool, including its other consumers.
-
-### 0018: optional BLE DLE compatibility
-
-Apply to system/bt. Nikel bridge selects bluetooth.legacy_no_dle_max for firmware
-that stalls at LE Read Maximum Data Length (ANR resolved against controller.cc).
-Clear only the optional DLE feature before capability-dependent requests; never
-fabricate a command completion or buffer limit. Other devices default unchanged.
-Runtime validation pending; this does not disable basic BLE.
-
-### 0019: real legacy CCMNI control ABI
-
-Apply to system/core. Adds ifc_set_txq_state and ifc_ccmni_md_cfg using the
-existing Nikel CCMNI kernel ioctls, with local CLOEXEC sockets and real errors.
-Modem indices constrained to kernel MAX_MD_NUM=5. Optional ARM32 negative-path
-probe never operates on a real modem interface. This is not a working-radio claim
-and does not implement the obsolete netd setthrottle protocol.
+See [audit and validation](../../docs/los16-platform-patch-cleanup-20261213.md). No phone files or Data are changed by this cleanup.

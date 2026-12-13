@@ -44,3 +44,5 @@ neverallow остаются включены. Для `user` этот парам�
 [Initial full build and open gates](docs/los16-build-20261213.md).
 
 Wi-Fi bring-up and runtime validation: [2026-12-13 report](docs/los16-wifi-bringup-20261213.md).
+
+Платформенная очередь сокращена до семи итоговых патчей; выбор HAL и Bluetooth transport перенесены в device. См. [аудит](docs/los16-platform-patch-cleanup-20261213.md).

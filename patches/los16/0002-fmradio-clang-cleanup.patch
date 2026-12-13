@@ -1,21 +1,23 @@
-From 1c7e32a0805c73242ac81495644157b2b02efdad Mon Sep 17 00:00:00 2001
-From: Ma3a_XaTa <v.radulevich@gmail.com>
-Date: Sun, 13 Dec 2026 07:22:19 +0200
-Subject: [PATCH] FMRadio: declare unused JNI arguments and remove inactive
- signal handler
+From: Nikel maintainers <nikel@localhost>
+Date: Sun, 13 Dec 2026 13:00:00 +0200
+Subject: [PATCH] FMRadio: remove inactive code and unused JNI arguments
 
-Change-Id: I50626bca49aac4674117dd1ebc906d929d5afa20
+Consolidated final diff; original commits remain in the local history and archive.
+
 ---
- jni/fmr/common.cpp    |  6 +++---
- jni/fmr/fmr_core.cpp  |  7 -------
- jni/fmr/libfm_jni.cpp | 36 ++++++++++++++++++------------------
- 3 files changed, 21 insertions(+), 28 deletions(-)
-
 diff --git a/jni/fmr/common.cpp b/jni/fmr/common.cpp
-index 859d3b3..3e9169f 100644
+index 859d3b3..69a9328 100644
 --- a/jni/fmr/common.cpp
 +++ b/jni/fmr/common.cpp
-@@ -101,7 +101,7 @@ void COM_change_string(uint8_t *str, int len)
+@@ -21,7 +21,6 @@
+ #endif
+ #define LOG_TAG "FMLIB_COM"
+ 
+-static int g_stopscan = 0;
+ 
+ int COM_open_dev(const char *pname, int *fd)
+ {
+@@ -101,7 +100,7 @@ void COM_change_string(uint8_t *str, int len)
      }
  }
  
@@ -24,7 +26,7 @@ index 859d3b3..3e9169f 100644
  {
      int ret = 0;
      char tmp_ps[9] = {0};
-@@ -128,7 +128,7 @@ int COM_get_ps(int fd, RDSData_Struct *rds, uint8_t **ps, int *ps_len)
+@@ -128,7 +127,7 @@ int COM_get_ps(int fd, RDSData_Struct *rds, uint8_t **ps, int *ps_len)
      return ret;
  }
  
@@ -33,7 +35,7 @@ index 859d3b3..3e9169f 100644
  {
      int ret = 0;
      char tmp_rt[65] = { 0 };
-@@ -154,7 +154,7 @@ int COM_get_rt(int fd, RDSData_Struct *rds, uint8_t **rt, int *rt_len)
+@@ -154,7 +153,7 @@ int COM_get_rt(int fd, RDSData_Struct *rds, uint8_t **rt, int *rt_len)
      return ret;
  }
  
@@ -43,10 +45,17 @@ index 859d3b3..3e9169f 100644
      int ret = 0;
  
 diff --git a/jni/fmr/fmr_core.cpp b/jni/fmr/fmr_core.cpp
-index db9510f..75e5838 100644
+index 10c2511..75e5838 100644
 --- a/jni/fmr/fmr_core.cpp
 +++ b/jni/fmr/fmr_core.cpp
-@@ -86,17 +86,10 @@ int FMR_chk_cfg_data(int /*idx*/)
+@@ -80,23 +80,16 @@ int FMR_get_cfgs(int idx)
+     return ret;
+ }
+ 
+-int FMR_chk_cfg_data(int idx)
++int FMR_chk_cfg_data(int /*idx*/)
+ {
+     //TODO Need check? how to check?
      return 0;
  }
  
@@ -64,6 +73,44 @@ index db9510f..75e5838 100644
  
      for (idx=0; idx<FMR_MAX_IDX; idx++) {
          if (pfmr_data[idx] == NULL) {
+@@ -279,7 +272,7 @@ fm_bool FMR_DensenseDetect(fm_s32 idx, fm_u16 ChannelNo, fm_s32 RSSI)
+ 
+ fm_bool FMR_SevereDensense(fm_u16 ChannelNo, fm_s32 RSSI)
+ {
+-    fm_s32 i = 0, j = 0;
++    fm_s32 i = 0;
+     struct fm_fake_channel_t *chan_info = fmr_data.cfg_data.fake_chan;
+ 
+     ChannelNo /= 10;
+@@ -486,8 +479,7 @@ int FMR_seek_Channel(int idx, int start_freq, int min_freq, int max_freq, int ba
+ 
+ int FMR_seek(int idx, int start_freq, int dir, int *ret_freq)
+ {
+-    fm_s32 ret = 0, i, j;
+-    fm_softmute_tune_t cur_freq;
++    fm_s32 ret = 0;
+     fm_s32 band_channel_no = 0;
+     fm_u8 seek_space = 10;
+     fm_u16 min_freq, max_freq;
+@@ -580,6 +572,9 @@ int FMR_Restore_Search(int idx)
+ 
+ int FMR_scan_Channels(int idx, uint16_t *scan_tbl, int *max_cnt, fm_s32 band_channel_no, fm_u16 Start_Freq, fm_u8 seek_space, fm_u8 NF_Space)
+ {
++#if (FMR_NOISE_FLOORT_DETECT != 1)
++    (void)NF_Space; // Only used by the optional noise-floor detector.
++#endif
+     fm_s32 ret = 0, Num = 0, i, j;
+     fm_u32 ChannelNo = 0;
+     fm_softmute_tune_t cur_freq;
+@@ -768,7 +763,7 @@ int FMR_scan(int idx, uint16_t *scan_tbl, int *max_cnt)
+     return ret;
+ }
+ 
+-int FMR_stop_scan(int idx)
++int FMR_stop_scan(int /*idx*/)
+ {
+     fmr_data.scan_stop = fm_true;
+     return 0;
 diff --git a/jni/fmr/libfm_jni.cpp b/jni/fmr/libfm_jni.cpp
 index a906887..ca04bd0 100644
 --- a/jni/fmr/libfm_jni.cpp
@@ -230,6 +277,3 @@ index a906887..ca04bd0 100644
  {
      UnionJNIEnvToVoid uenv;
      uenv.venv = NULL;
--- 
-2.43.0
-
