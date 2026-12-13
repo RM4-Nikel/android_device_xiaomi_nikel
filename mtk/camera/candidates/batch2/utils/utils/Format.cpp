@@ -40,6 +40,9 @@
 #include "MyUtils.h"
 #include <camera/MtkCameraParameters.h>
 //
+namespace {
+
+}
 using namespace android;
 
 

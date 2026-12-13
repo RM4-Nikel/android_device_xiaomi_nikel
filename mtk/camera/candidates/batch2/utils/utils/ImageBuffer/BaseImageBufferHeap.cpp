@@ -1,3 +1,4 @@
+#include <inttypes.h>
 /* Copyright Statement:
  *
  * This software/firmware and related documentation ("MediaTek Software") are
@@ -810,7 +811,7 @@ helpMapPhyAddr(char const* szCallerName, HelperParamMapPA& rParam)
                 MY_LOGE("ion_free fail");
             }
         }
-        MY_LOGD_IF(getLogCond(), "[%s] mID(0x%x),size(0x%x),VA(0x%x),PA(0x%x),S/C(%d/%d)", szCallerName,
+        MY_LOGD_IF(getLogCond(), "[%s] mID(0x%x),size(0x%zx),VA(0x%" PRIxPTR "),PA(0x%" PRIxPTR "),S/C(%d/%d)", szCallerName,
             rParam.ionFd, rParam.size, rParam.virAddr, rParam.phyAddr, rParam.security, rParam.coherence);
     }
     else
@@ -832,7 +833,7 @@ helpUnmapPhyAddr(char const* szCallerName, HelperParamMapPA const& rParam)
     if ( 0 <= mBufMap.indexOfKey(rParam.ionFd) )
     {
         mBufMap.removeItem(rParam.ionFd);
-        MY_LOGD_IF(getLogCond(), "[%s] mID(0x%x),size(0x%x),VA(x%x),PA(0x%x),S/C(%d/%d)", szCallerName,
+        MY_LOGD_IF(getLogCond(), "[%s] mID(0x%x),size(0x%zx),VA(x%" PRIxPTR "),PA(0x%" PRIxPTR "),S/C(%d/%d)", szCallerName,
             rParam.ionFd, rParam.size, rParam.virAddr, rParam.phyAddr, rParam.security, rParam.coherence);
     }
     //
@@ -869,7 +870,7 @@ helpFlushCache(
     //
     for (size_t i = 0; i < num; i++)
     {
-        MY_LOGD_IF(getLogCond(), "ctrl(%d), num[%d]: mID(0x%x),size(0x%x),VA(x%x),PA(0x%x)", ctrl, i,
+        MY_LOGD_IF(getLogCond(), "ctrl(%d), num[%zu]: mID(0x%x),size(0x%zx),VA(x%" PRIxPTR "),PA(0x%" PRIxPTR ")", ctrl, i,
             paParam[i].ionFd, paParam[i].size, paParam[i].virAddr, paParam[i].phyAddr);
         MINT32 const memID  = paParam[i].ionFd;
         //

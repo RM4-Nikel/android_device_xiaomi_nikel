@@ -1,3 +1,4 @@
+#include <inttypes.h>
 /* Copyright Statement:
  *
  * This software/firmware and related documentation ("MediaTek Software") are
@@ -353,8 +354,8 @@ queryStaticInfo(buffer_handle_t const bh, MyStaticInfo& info)
                 plane.sizeInBytes = info.allocSize;
                 //
                 checkPlaneSize(info, 0, (extra.rowNum));
-                MY_LOGW_IF(plane.rowStrideInBytes%32!=0, "[YCbCr_422_I] rowStrideInBytes:%d%%32!=0", plane.rowStrideInBytes);
-                MY_LOGW_IF(plane.sizeInBytes<plane.rowStrideInBytes*16, "[YCbCr_422_I] sizeInBytes:%d<rowStrideInBytes:%d*16", plane.sizeInBytes, plane.rowStrideInBytes);
+                MY_LOGW_IF(plane.rowStrideInBytes%32!=0, "[YCbCr_422_I] rowStrideInBytes:%zu%%32!=0", plane.rowStrideInBytes);
+                MY_LOGW_IF(plane.sizeInBytes<plane.rowStrideInBytes*16, "[YCbCr_422_I] sizeInBytes:%zu<rowStrideInBytes:%zu*16", plane.sizeInBytes, plane.rowStrideInBytes);
             }
         }break;
     //
@@ -892,7 +893,7 @@ dump(
 ) const
 {
     MY_LOGD("*****************************************************************************");
-    MY_LOGD("gralloc time: %lld us", ::nanoseconds_to_microseconds(v.grallocTime));
+    MY_LOGD("gralloc time: %" PRIdPTR " us", ::nanoseconds_to_microseconds(v.grallocTime));
     MY_LOGD(
         "%dx%d usage:0x%08x(%s) format:0x%08x(%s) -->",
         k.widthInPixels, k.heightInPixels,

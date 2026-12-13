@@ -1,3 +1,4 @@
+#include <inttypes.h>
 /* Copyright Statement:
  *
  * This software/firmware and related documentation ("MediaTek Software") are
@@ -511,7 +512,7 @@ impLockBuf(
             if  ( 0 == pBufInfo->va || -1 == pBufInfo->va )
             {
                 MY_LOGE(
-                    "ion_mmap returns %d - DevFD:%d BufFD:%d BufSize:%#x",
+                    "ion_mmap returns %" PRIdPTR " - DevFD:%d BufFD:%d BufSize:%#zx",
                     pBufInfo->va, mIonDevFD, pHeapInfo->heapID, pBufInfo->sizeInBytes
                 );
                 goto lbExit;

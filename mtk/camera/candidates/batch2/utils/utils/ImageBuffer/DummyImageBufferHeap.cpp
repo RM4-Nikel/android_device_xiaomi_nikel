@@ -1,3 +1,4 @@
+#include <inttypes.h>
 /* Copyright Statement:
  *
  * This software/firmware and related documentation ("MediaTek Software") are
@@ -224,7 +225,7 @@ impInit(BufInfoVect_t const& rvBufInfo)
     MBOOL ret = MFALSE;
     MUINT32 planesSizeInBytes = 0;    // for calculating n-plane va
     //
-    MY_LOGD_IF(getLogCond(), "plane(%d), memID(0x%x), va(0x%x/0x%x/0x%x)",
+    MY_LOGD_IF(getLogCond(), "plane(%zu), memID(0x%x), va(0x%" PRIxPTR "/0x%" PRIxPTR "/0x%" PRIxPTR ")",
             getPlaneCount(), mPortBufInfo.memID,
             GET_BUF_VA(getPlaneCount(), mPortBufInfo.virtAddr[0], 0),
             GET_BUF_VA(getPlaneCount(), mPortBufInfo.virtAddr[1], 1),

@@ -161,7 +161,7 @@ onCreate()
         //
         if  ( mvImgBufInfo[i]->stridesInBytes <= 0 || mvImgBufInfo[i]->stridesInBytes < imgWidthInBytes )
         {
-            MY_LOGE("%s@ Bad result at %zu-th plane: bpp(%zu), width(%d pixels/%zu bytes), strides(%zu bytes)",
+            MY_LOGE("%s@ Bad result at %zu-th plane: bpp(%zu), width(%zu pixels/%zu bytes), strides(%zu bytes)",
                 getMagicName(), i, planeBitsPerPixel, imgWidthInPixels, imgWidthInBytes, mvImgBufInfo[i]->stridesInBytes);
             return  MFALSE;
         }
@@ -201,7 +201,7 @@ onCreate()
                || (size_t)roi.leftTop().y + (size_t)roi.height() > planeHeightInPixels )
             {
                 MY_LOGE(
-                    "%s@ Bad image buffer at %zu-th plane: strides:%dx%d(pixels), roi:(%d,%d,%d,%d)",
+                    "%s@ Bad image buffer at %zu-th plane: strides:%zux%zu(pixels), roi:(%d,%d,%d,%d)",
                     getMagicName(), i, planeStridesInPixels, planeHeightInPixels,
                     roi.leftTop().x, roi.leftTop().y, roi.width(), roi.height()
                     );
@@ -446,7 +446,7 @@ setExtParam(MSize const& imgSize, size_t offsetInBytes)
 
     if ( (size_t)imgSize.w > strideInPixels || imgSize.h > mBufHeight )
     {
-        MY_LOGE("invalid image size(%dx%d)>(%dx%d), strideInBytes(%zu)",
+        MY_LOGE("invalid image size(%dx%d)>(%zux%d), strideInBytes(%zu)",
                 imgSize.w, imgSize.h, strideInPixels, mBufHeight, strideInBytes);
         goto lbExit;
     }
@@ -479,7 +479,7 @@ setExtParam(MSize const& imgSize, size_t offsetInBytes)
                     mvImgBufInfo[i]->extOffsetInBytes = mvImgBufInfo[i]->extOffsetInBytes*2;
                 }
 
-                MY_LOGD("final mvImgBufInfo[%d]->extOffsetInBytes=%d", i, mvImgBufInfo[i]->extOffsetInBytes);
+                MY_LOGD("final mvImgBufInfo[%zu]->extOffsetInBytes=%zu", i, mvImgBufInfo[i]->extOffsetInBytes);
             }
         }
     }
@@ -605,13 +605,13 @@ lockBufLocked(char const* szCallerName, MINT usage)
         //
         if  ( 0 != (usage & eBUFFER_USAGE_SW_MASK) && 0 == mvBufHeapInfo[i]->va )
         {
-            MY_LOGE("%s@ Bad result at %d-th plane: va=0 with SW usage:%#x", szCallerName, i, usage);
+            MY_LOGE("%s@ Bad result at %zu-th plane: va=0 with SW usage:%#x", szCallerName, i, usage);
             return  MFALSE;
         }
         //
         if  ( 0 != (usage & eBUFFER_USAGE_HW_MASK) && 0 == mvBufHeapInfo[i]->pa )
         {
-            MY_LOGE("%s@ Bad result at %d-th plane: pa=0 with HW usage:%#x", szCallerName, i, usage);
+            MY_LOGE("%s@ Bad result at %zu-th plane: pa=0 with HW usage:%#x", szCallerName, i, usage);
             return  MFALSE;
         }
     }
@@ -688,7 +688,7 @@ saveToFile(char const* filepath)
             if  (nw < 0)
             {
                 MY_LOGE(
-                    "fail to write %s, %d-th plane, write-count:%d, written-bytes:%d : %s",
+                    "fail to write %s, %zu-th plane, write-count:%d, written-bytes:%zu : %s",
                     filepath, i, cnt, written, ::strerror(errno)
                 );
                 goto lbExit;
@@ -696,7 +696,7 @@ saveToFile(char const* filepath)
             written += nw;
             cnt ++;
         }
-        MY_LOGD("[%d-th plane] write %d bytes to %s", i, size, filepath);
+        MY_LOGD("[%zu-th plane] write %zu bytes to %s", i, size, filepath);
     }
     //
     syncCache(eCACHECTRL_INVALID);
