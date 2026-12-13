@@ -1,6 +1,6 @@
 /dev/stpwmt  0660  system  system
 /dev/wmtdetect  0660  system  system
-/dev/wmtWifi  0660  system  system
+/dev/wmtWifi  0660  system  wifi
 /dev/irtx  0660  system  system
 /dev/mali  0666  system  graphics
 /dev/mali0  0666  system  graphics
