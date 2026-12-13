@@ -3,8 +3,8 @@
 Android 9 / MediaTek MT6797. Active branch: `lineage-16.0-test`.
 The known working Android 6 release remains on `cm-13.0`.
 
-This is a port in progress. Full userdebug ZIP compilation is underway; no Pie
-release or device validation is claimed.
+This is a port in progress. The initial full userdebug ZIP compiles and passes offline artifact checks;
+no device validation is claimed.
 Use the matching Nikel vendor/kernel base; do not inherit SHIFT partition sizes,
 DTBO, recovery-as-boot or system-as-root settings. Keep Nikel Boot geometry,
 Tianma panel, Goodix, BMI160 axes, B6 tuning/metadata/OTP, offline LED and IR fixes.
@@ -39,3 +39,5 @@ Test `userdebug`/`eng` Boot images temporarily request global SELinux permissive
 through `androidboot.selinux=permissive` for hardware AVC collection. Policy
 compilation and neverallow checks remain enabled. `user` builds do not receive
 this command-line override. Runtime mode must still be checked after boot.
+
+[Initial full build and open gates](docs/los16-build-20261213.md).

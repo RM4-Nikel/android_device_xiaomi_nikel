@@ -3,7 +3,7 @@
 Цель: Android 9, MT6797. Рабочая ветка порта — `lineage-16.0-test`.
 Проверенная Android 6 остаётся в `cm-13.0`.
 
-Полная userdebug-сборка ZIP в работе; Pie на телефоне ещё не проверена. Сохраняем нашу плату,
+Полный userdebug ZIP собран и проверен офлайн; Pie на телефоне ещё не проверена. Сохраняем нашу плату,
 разделы, отдельный recovery, геометрию Boot, Tianma, Goodix, оси BMI160,
 B6 tuning/метаданные/OTP, LED офлайн-зарядки и ИК. Конфигурацию SHIFT целиком
 не наследуем.
@@ -36,3 +36,5 @@ Sensors API 1.3 с batch/flush, мосты камеры/RIL и остальны�
 `androidboot.selinux=permissive` для сбора AVC на железе. Компиляция policy и
 neverallow остаются включены. Для `user` этот параметр не добавляется.
 Фактический режим ещё нужно проверить после загрузки.
+
+[Initial full build and open gates](docs/los16-build-20261213.md).
