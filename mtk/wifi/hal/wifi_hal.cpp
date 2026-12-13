@@ -100,52 +100,20 @@ static int exit_sockets[2] = {-1, -1};
 /* Initialize vendor function pointer table with MTK HAL API */
 wifi_error init_wifi_vendor_hal_func_table(wifi_hal_fn *fn)
 {
-    if (fn == NULL) {
-        return WIFI_ERROR_UNKNOWN;
-    }
+    if (fn == NULL) return WIFI_ERROR_INVALID_ARGS;
+    // Pie preinitializes unsupported operations. Publish only implemented core APIs.
     fn->wifi_initialize = wifi_initialize;
     fn->wifi_cleanup = wifi_cleanup;
     fn->wifi_event_loop = wifi_event_loop;
     fn->wifi_get_supported_feature_set = wifi_get_supported_feature_set;
-    fn->wifi_get_concurrency_matrix = wifi_get_concurrency_matrix;
-    fn->wifi_set_scanning_mac_oui =  wifi_set_scanning_mac_oui;
+    fn->wifi_set_scanning_mac_oui = wifi_set_scanning_mac_oui;
     fn->wifi_get_ifaces = wifi_get_ifaces;
     fn->wifi_get_iface_name = wifi_get_iface_name;
-    fn->wifi_start_gscan = wifi_start_gscan;
-    fn->wifi_stop_gscan = wifi_stop_gscan;
-    fn->wifi_get_cached_gscan_results = wifi_get_cached_gscan_results;
-    fn->wifi_set_bssid_hotlist = wifi_set_bssid_hotlist;
-    fn->wifi_reset_bssid_hotlist = wifi_reset_bssid_hotlist;
-    fn->wifi_set_significant_change_handler = wifi_set_significant_change_handler;
-    fn->wifi_reset_significant_change_handler = wifi_reset_significant_change_handler;
-    fn->wifi_get_gscan_capabilities = wifi_get_gscan_capabilities;
-    fn->wifi_get_link_stats = wifi_get_link_stats;
     fn->wifi_get_valid_channels = wifi_get_valid_channels;
-    fn->wifi_rtt_range_request = wifi_rtt_range_request;
-    fn->wifi_rtt_range_cancel = wifi_rtt_range_cancel;
-    fn->wifi_get_rtt_capabilities = wifi_get_rtt_capabilities;
     fn->wifi_set_nodfs_flag = wifi_set_nodfs_flag;
-    //fn->wifi_start_logging = wifi_start_logging;
-    fn->wifi_set_epno_list = wifi_set_epno_list;
     fn->wifi_set_country_code = wifi_set_country_code;
-    /*fn->wifi_get_firmware_memory_dump = wifi_get_firmware_memory_dump;
-    fn->wifi_set_log_handler = wifi_set_log_handler;
-    fn->wifi_reset_log_handler = wifi_reset_log_handler;
-    fn->wifi_set_alert_handler = wifi_set_alert_handler;
-    fn->wifi_get_firmware_version = wifi_get_firmware_version;
-    fn->wifi_get_ring_buffers_status = wifi_get_ring_buffers_status;
-    fn->wifi_get_logger_supported_feature_set = wifi_get_logger_supported_feature_set;
-    fn->wifi_get_ring_data = wifi_get_ring_data;
-    fn->wifi_get_driver_version = wifi_get_driver_version;*/
-    fn->wifi_set_ssid_white_list = wifi_set_ssid_white_list;
-    fn->wifi_set_gscan_roam_params = wifi_set_gscan_roam_params;
-    fn->wifi_set_bssid_preference = wifi_set_bssid_preference;
-    fn->wifi_set_bssid_blacklist = wifi_set_bssid_blacklist;
-    fn->wifi_enable_lazy_roam = wifi_enable_lazy_roam;
     fn->wifi_start_rssi_monitoring = wifi_start_rssi_monitoring;
     fn->wifi_stop_rssi_monitoring = wifi_stop_rssi_monitoring;
-    fn->wifi_start_sending_offloaded_packet = wifi_start_sending_offloaded_packet;
-    fn->wifi_stop_sending_offloaded_packet = wifi_stop_sending_offloaded_packet;
     return WIFI_SUCCESS;
 }
 
@@ -457,7 +425,6 @@ void wifi_event_loop(wifi_handle handle)
 
     struct pollfd fds[2];
     /* TODO: Add support for timeout */
-    int timeout = -1; /* Infinite timeout */
 
     do {
         fds[0].fd = exit_sockets[1];
@@ -526,7 +493,6 @@ static int internal_valid_message_handler(nl_msg *msg, void *arg)
         ALOGD("event received %s", event.get_cmdString());
     }
 
-    bool dispatched = false;
 
     pthread_mutex_lock(&info->cb_lock);
 
@@ -601,7 +567,6 @@ public:
         // ALOGD("handling reponse in %s", __func__);
 
         struct nlattr **tb = reply.attributes();
-        struct genlmsghdr *gnlh = reply.header();
         struct nlattr *mcgrp = NULL;
         int i;
 
@@ -834,31 +799,55 @@ protected:
     }
 };
 
+class WiphyFeaturesCommand : public WifiCommand {
+    feature_set *mFeatures;
+public:
+    WiphyFeaturesCommand(wifi_interface_handle iface, feature_set *features)
+        : WifiCommand(iface, 0), mFeatures(features) {}
+    int create() override {
+        int ret = mMsg.create(NL80211_CMD_GET_WIPHY);
+        return ret < 0 ? ret : mMsg.set_iface_id(ifaceId());
+    }
+    int handleResponse(WifiEvent& reply) override {
+        if (reply.get_cmd() != NL80211_CMD_NEW_WIPHY) return NL_SKIP;
+        nlattr *types = reply.get_attribute(NL80211_ATTR_SUPPORTED_IFTYPES);
+        bool p2pClient = false, p2pGo = false;
+        if (types) {
+            for (nl_iterator it(types); it.has_next(); it.next()) {
+                int type = nla_type(it.get());
+                if (type == NL80211_IFTYPE_STATION) *mFeatures |= WIFI_FEATURE_INFRA;
+                if (type == NL80211_IFTYPE_P2P_CLIENT) p2pClient = true;
+                if (type == NL80211_IFTYPE_P2P_GO) p2pGo = true;
+            }
+        }
+        if (p2pClient && p2pGo) *mFeatures |= WIFI_FEATURE_P2P;
+        nlattr *bands = reply.get_attribute(NL80211_ATTR_WIPHY_BANDS);
+        if (bands) {
+            for (nl_iterator band(bands); band.has_next(); band.next()) {
+                if (nla_type(band.get()) != NL80211_BAND_5GHZ) continue;
+                for (nl_iterator attr(band.get()); attr.has_next(); attr.next()) {
+                    if (nla_type(attr.get()) != NL80211_BAND_ATTR_FREQS) continue;
+                    for (nl_iterator freq(attr.get()); freq.has_next(); freq.next()) {
+                        bool disabled = false, haveFrequency = false;
+                        for (nl_iterator value(freq.get()); value.has_next(); value.next()) {
+                            if (nla_type(value.get()) == NL80211_FREQUENCY_ATTR_DISABLED) disabled = true;
+                            if (nla_type(value.get()) == NL80211_FREQUENCY_ATTR_FREQ) haveFrequency = true;
+                        }
+                        if (haveFrequency && !disabled) *mFeatures |= WIFI_FEATURE_INFRA_5G;
+                    }
+                }
+            }
+        }
+        return NL_OK;
+    }
+};
+
 wifi_error wifi_get_supported_feature_set(wifi_interface_handle handle, feature_set *pset)
 {
-#if 0
-    GetFeatureSetCommand command(handle, FEATURE_SET, set, NULL, NULL, 1);
-    return (wifi_error)command.requestResponse();
-#else
-    feature_set set = 0;
-    char prop_buf[PROPERTY_VALUE_MAX];
-
-    property_get("ro.wlan.mtk.wifi.5g", prop_buf, NULL);
-    if (!strcmp(prop_buf, "1"))
-        set |= WIFI_FEATURE_INFRA_5G;
-
-    set |= WIFI_FEATURE_P2P;
-    set |= WIFI_FEATURE_TDLS;
-
-#ifdef CONFIG_PNO_SUPPORT
-    set |= WIFI_FEATURE_PNO;
-#endif
-
-    memcpy(pset, &set, sizeof(feature_set));
-
-    ALOGI("[WIFI HAL]wifi_get_supported_feature_set: handle=%p, feature_set=0x%x", handle, *pset);
-    return WIFI_SUCCESS;
-#endif
+    if (!pset) return WIFI_ERROR_INVALID_ARGS;
+    *pset = 0;
+    WiphyFeaturesCommand command(handle, pset);
+    return static_cast<wifi_error>(command.requestResponse());
 }
 
 wifi_error wifi_get_concurrency_matrix(wifi_interface_handle handle, int set_size_max,
@@ -872,10 +861,6 @@ class SetPnoMacAddrOuiCommand : public WifiCommand
 {
 private:
     byte *mOui;
-    feature_set *fset;
-    feature_set *feature_matrix;
-    int *fm_size;
-    int set_size_max;
 
 public:
     SetPnoMacAddrOuiCommand(wifi_interface_handle handle, oui scan_oui)
@@ -1150,7 +1135,6 @@ static wifi_error wifi_stop_rssi_monitoring(wifi_request_id id, wifi_interface_h
     if (id == -1) {
         wifi_rssi_event_handler handler;
         s8 max_rssi = 0, min_rssi = 0;
-        wifi_handle handle = getWifiHandle(iface);
         memset(&handler, 0, sizeof(handler));
         SetRSSIMonitorCommand *cmd = new SetRSSIMonitorCommand(id, iface, max_rssi, min_rssi, handler);
         cmd->cancel();
