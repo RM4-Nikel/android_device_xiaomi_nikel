@@ -150,3 +150,7 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += debug.hwui.use_partial_updates=false
 
 # Legacy Mali renders launcher bitmap icons correctly with the HWUI GL pipeline.
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += debug.hwui.renderer=opengl
+
+# Pie HCI bridge for the legacy ARM32 MTK Bluetooth vendor interface.
+PRODUCT_PACKAGES += android.hardware.bluetooth@1.0-service.nikel
+PRODUCT_PACKAGES += android.hardware.bluetooth@1.0-impl

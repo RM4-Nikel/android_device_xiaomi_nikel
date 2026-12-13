@@ -1,0 +1,4 @@
+service vendor.bluetooth-1-0 /system/bin/hw/android.hardware.bluetooth@1.0-service.nikel
+    class hal
+    user bluetooth
+    group bluetooth net_bt_stack net_bt_admin net_bt inet system
