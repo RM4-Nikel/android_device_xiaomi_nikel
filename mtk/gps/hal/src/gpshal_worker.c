@@ -223,9 +223,14 @@ static void request_data_conn(__unused struct sockaddr_storage* addr) {
 static void release_data_conn() {
     gpshal_callback_snapshot_t c; gpshal_get_callbacks(&c);
     AGpsStatus as = {0};
-    as.size   = sizeof(AGpsStatus_v1);  // use v1 size to omit optional fields
+    as.size   = sizeof(as);
     as.type   = AGPS_TYPE_SUPL;
     as.status = GPS_RELEASE_AGPS_DATA_CONN;
+    /* Pie's HIDL adapter requires an address family even for release. */
+    as.ipaddr = INADDR_NONE;
+    struct sockaddr_in *in = (struct sockaddr_in *)&as.addr;
+    in->sin_family = AF_INET;
+    in->sin_addr.s_addr = INADDR_NONE;
     if (c.agps.status_cb) c.agps.status_cb(&as);
 }
 static void request_ni_notify(int session_id, agps_notify_type type, const char* requestor_id,
