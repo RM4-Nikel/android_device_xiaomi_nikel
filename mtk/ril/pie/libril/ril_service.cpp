@@ -3859,26 +3859,28 @@ int radio::getOperatorResponse(int slotId,
 	hidl_string longName;
 	hidl_string shortName;
 	hidl_string numeric;
-	int numStrings = responseLen / sizeof(char *);
-	if (response == NULL || numStrings == 0) {
-	    if (e == RIL_E_SUCCESS) responseInfo.error = RadioError::INVALID_RESPONSE;
-
-	} else {
-	    char **resp = (char **) response;
-    RLOGD("getOperatorResponse: numStrings=%d", numStrings);
-	    char *p = (char*)getname(atoi(resp[0]));
-	    if (p == NULL) {
-			longName = numeric;
-			shortName = numeric;
-	    } else {
-			longName = convertCharPtrToHidlString(p);
-		    if (strlen(p) > 24)
-			    shortName = numeric;
-			else
-			    shortName = longName;
-	    }
-	}
-	Return<void> retStatus = radioService[slotId]->mRadioResponse->getOperatorResponse(
+	if (response && responseLen == 3 * sizeof(char *)) {
+            const auto resp = static_cast<char **>(response);
+            longName = convertCharPtrToHidlString(resp[0]);
+            shortName = convertCharPtrToHidlString(resp[1]);
+            numeric = convertCharPtrToHidlString(resp[2]);
+        } else if (response && responseLen == sizeof(char *)) {
+            // MTK EOPS can return one PLMN, one display name, or null.
+            const char *value = *static_cast<char **>(response);
+            if (value) {
+                size_t len = strlen(value);
+                if ((len == 5 || len == 6) && strspn(value, "0123456789") == len) {
+                    numeric = convertCharPtrToHidlString(value);
+                    const char *name = getname(atoi(value));
+                    if (name) value = name;
+                }
+                longName = convertCharPtrToHidlString(value);
+                shortName = longName;
+            }
+        } else if (e == RIL_E_SUCCESS) {
+            responseInfo.error = RadioError::INVALID_RESPONSE;
+        }
+        Return<void> retStatus = radioService[slotId]->mRadioResponse->getOperatorResponse(
 		responseInfo, longName, shortName, numeric);
 	radioService[slotId]->checkReturnStatus(retStatus);
     } else {
