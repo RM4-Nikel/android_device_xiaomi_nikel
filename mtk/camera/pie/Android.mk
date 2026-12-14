@@ -3,6 +3,17 @@ NIKEL_PIE_CAMERA_PATH := $(LOCAL_PATH)
 NIKEL_PIE_CAMERA_CANDIDATES := $(LOCAL_PATH)/../candidates
 ifeq ($(PLATFORM_SDK_VERSION),28)
 include $(CLEAR_VARS)
+LOCAL_MODULE := camera.nikel
+LOCAL_MODULE_RELATIVE_PATH := hw
+LOCAL_MULTILIB := both
+LOCAL_SRC_FILES := CameraModule.cpp
+LOCAL_C_INCLUDES := $(NIKEL_PIE_CAMERA_CANDIDATES)/sdk/alps-mtkcam/common/include
+LOCAL_HEADER_LIBRARIES := libhardware_headers
+LOCAL_SHARED_LIBRARIES := liblog libdl libcamera_metadata
+LOCAL_CPPFLAGS := -std=gnu++14 -Wall -Werror
+include $(BUILD_SHARED_LIBRARY)
+
+include $(CLEAR_VARS)
 LOCAL_MODULE := libcam.utils.sensorlistener
 LOCAL_MULTILIB := both
 LOCAL_SRC_FILES := SensorListener.cpp
