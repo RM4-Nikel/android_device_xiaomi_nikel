@@ -40,8 +40,8 @@
 # Stock OpenDSP speech transport; requires the stock SPM firmware loader.
 /dev/audio_ipi 0640 media media
 
-# Stock hardware video codec and memory-bandwidth controller ownership.
-/dev/Vcodec 0660 media system
+# Pie runs OMX as mediacodec, separately from mediaserver.
+/dev/Vcodec 0660 mediacodec media
 /dev/MTK_SMI 0660 cameraserver media
 
 # MTK/Bosch sensor HAL runs inside system_server.
