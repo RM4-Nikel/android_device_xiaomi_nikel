@@ -164,7 +164,16 @@ Return<RequestStatus> BiometricsFingerprint::enroll(const hidl_array<uint8_t, 69
         uint32_t gid, uint32_t timeoutSec) {
     const hw_auth_token_t* authToken =
         reinterpret_cast<const hw_auth_token_t*>(hat.data());
-    return ErrorFilter(mDevice->enroll(mDevice, authToken, gid, timeoutSec));
+    if (mGoodix) {
+        std::lock_guard<std::mutex> lock(mClientCallbackMutex);
+        mEnrolling = true;
+    }
+    int rc = mDevice->enroll(mDevice, authToken, gid, timeoutSec);
+    if (mGoodix && rc != 0) {
+        std::lock_guard<std::mutex> lock(mClientCallbackMutex);
+        mEnrolling = false;
+    }
+    return ErrorFilter(rc);
 }
 
 Return<RequestStatus> BiometricsFingerprint::postEnroll() {
@@ -176,7 +185,23 @@ Return<uint64_t> BiometricsFingerprint::getAuthenticatorId() {
 }
 
 Return<RequestStatus> BiometricsFingerprint::cancel() {
-    return ErrorFilter(mDevice->cancel(mDevice));
+    // The stock Goodix enrollment stop is synchronous and omits the
+    // terminal event. Never hold the callback lock across a vendor call.
+    int rc = mDevice->cancel(mDevice);
+    if (!mGoodix || rc != 0) return ErrorFilter(rc);
+    sp<IBiometricsFingerprintClientCallback> cb;
+    {
+        std::lock_guard<std::mutex> lock(mClientCallbackMutex);
+        if (!mEnrolling) return RequestStatus::SYS_OK;
+        mEnrolling = false;
+        cb = mClientCallback;
+    }
+    if (!cb) return RequestStatus::SYS_EINVAL;
+    if (!cb->onError(reinterpret_cast<uint64_t>(mDevice),
+                     FingerprintError::ERROR_CANCELED, 0).isOk())
+        return RequestStatus::SYS_EIO;
+    ALOGI("Goodix enrollment cancellation completed");
+    return RequestStatus::SYS_OK;
 }
 
 int BiometricsFingerprint::readLegacyTemplates(std::vector<fingerprint_finger_id_t>& entries) {
@@ -336,6 +361,7 @@ void BiometricsFingerprint::notify(const fingerprint_msg_t *msg) {
     const uint64_t devId = reinterpret_cast<uint64_t>(thisPtr->mDevice);
     switch (msg->type) {
         case FINGERPRINT_ERROR: {
+                thisPtr->mEnrolling = false;
                 int32_t vendorCode = 0;
                 FingerprintError result = VendorErrorFilter(msg->data.error, &vendorCode);
                 ALOGD("onError(%d)", result);
@@ -355,6 +381,8 @@ void BiometricsFingerprint::notify(const fingerprint_msg_t *msg) {
             }
             break;
         case FINGERPRINT_TEMPLATE_ENROLLING:
+            if (thisPtr->mGoodix && !thisPtr->mEnrolling) break;
+            if (msg->data.enroll.samples_remaining == 0) thisPtr->mEnrolling = false;
             ALOGD("onEnrollResult(fid=%d, gid=%d, rem=%d)",
                 msg->data.enroll.finger.fid,
                 msg->data.enroll.finger.gid,

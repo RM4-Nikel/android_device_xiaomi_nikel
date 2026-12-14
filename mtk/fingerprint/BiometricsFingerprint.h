@@ -73,6 +73,7 @@ private:
     static BiometricsFingerprint* sInstance;
 
     std::mutex mClientCallbackMutex;
+    bool mEnrolling = false;  // guarded by mClientCallbackMutex
     sp<IBiometricsFingerprintClientCallback> mClientCallback;
     fingerprint_device_t *mDevice;
     uint32_t mActiveGroup = 0;
