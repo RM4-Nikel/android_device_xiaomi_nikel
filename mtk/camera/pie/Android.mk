@@ -3,6 +3,13 @@ NIKEL_PIE_CAMERA_PATH := $(LOCAL_PATH)
 NIKEL_PIE_CAMERA_CANDIDATES := $(LOCAL_PATH)/../candidates
 ifeq ($(PLATFORM_SDK_VERSION),28)
 include $(CLEAR_VARS)
+LOCAL_MODULE := libnikel_hdr
+LOCAL_SRC_FILES := NikelHdr.cpp
+LOCAL_MULTILIB := both
+LOCAL_CPPFLAGS := -std=gnu++14 -Wall -Werror -Wno-invalid-source-encoding
+include $(BUILD_SHARED_LIBRARY)
+
+include $(CLEAR_VARS)
 LOCAL_MODULE := android.hardware.camera.provider@2.4-service.nikel
 LOCAL_VENDOR_MODULE := true
 LOCAL_MODULE_RELATIVE_PATH := hw
