@@ -1,2 +1,5 @@
 # MTK OMX FLAC command thread uses the ARM pselect wrapper.
 pselect6: 1
+# Bionic pthread_getschedparam reads both fields for the OMX worker.
+sched_getparam: 1
+sched_getscheduler: 1
