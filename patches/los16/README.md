@@ -1,6 +1,6 @@
 # LineageOS 16 platform patches
 
-Apply only the seven top-level patches with `git am` in the indicated checkout. Already patched local test repositories need no reapplication. The archived CM13 queue outside this directory is not the LOS16 queue.
+Apply only the eight top-level patches with `git am` in the indicated checkout. Already patched local test repositories need no reapplication. The archived CM13 queue outside this directory is not the LOS16 queue.
 
 | Patch | Checkout | Why retained |
 | --- | --- | --- |
@@ -11,6 +11,7 @@ Apply only the seven top-level patches with `git am` in the indicated checkout. 
 | 0005 versioned Bionic ABI | bionic | Mali/codec imports require particular libc/libm symbol versions. Consolidates four commits into the final diff, retaining modern exports and tests. |
 | 0006 Bluetooth DLE | system/bt | Controller capability negotiation resides in the host stack. The opt-in firmware quirk avoids an unsupported command without invented replies. |
 | 0007 CCMNI ABI | system/core | Legacy modem consumers need real libnetutils ioctl exports; preserves kernel errors. Radio remains unvalidated. |
+| 0008 Nikel AVC | frameworks/av | Use an 8-byte gralloc descriptor for 32-bit MTK AVC camera input on Nikel. BufferMeta retains ownership. |
 
 Removed from the active platform delta: build copy override extension (2 patches), SurfaceFlinger/HWC diagnostics (3), shared Bluetooth H4 edits (2). Source HAL selection is now device-local; Bluetooth transport is built under `mtk/bluetooth/impl`. Platform hardware/interfaces and build/make are restored to their pre-Nikel content. SF10 ms, app default 1 ms, three framebuffer buffers and HWUI settings are retained.
 
