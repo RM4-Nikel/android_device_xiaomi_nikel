@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- For products selecting Snap instead of Camera2. -->
+    <bool name="support_camera_api_v2">false</bool>
+    <bool name="back_camera_open_legacy">true</bool>
+    <bool name="front_camera_open_legacy">true</bool>
+    <bool name="back_camera_restart_preview_onPictureTaken">true</bool>
+    <bool name="front_camera_restart_preview_onPictureTaken">true</bool>
+</resources>
