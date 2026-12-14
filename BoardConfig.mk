@@ -62,7 +62,9 @@ BOARD_RIL_CLASS := ../../../$(DEVICE_PATH)/mtk/ril
 WITH_DEXPREOPT := true
 MALLOC_SVELTE := true
 
-# Lineage charger brightness control, separate from MTK KPOC.
+# Static off-mode charger with the Nikel PMIC indicator.
+BOARD_HAL_STATIC_LIBRARIES += libhealthd.nikel
+BOARD_CHARGER_ENABLE_SUSPEND := true
 BACKLIGHT_PATH := /sys/class/leds/lcd-backlight/brightness
 
 TARGET_SYSTEM_PROP := $(DEVICE_PATH)/system.prop
