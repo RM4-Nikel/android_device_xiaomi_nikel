@@ -4,6 +4,7 @@ include $(DEVICE_PATH)/mtk/hal-config.mk
 
 # Platform
 TARGET_BOARD_PLATFORM := mt6797
+TARGET_BOARD_PLATFORM_GPU := mali-t880mp4
 # Stock MTK HALs require the xlog entry point in platform liblog.
 TARGET_USES_MTK_XLOG := true
 TARGET_USES_MTK_AUDIO_COMPAT := true
@@ -57,9 +58,17 @@ TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/recovery.fstab
 BOARD_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy
 BOARD_RIL_CLASS := ../../../$(DEVICE_PATH)/mtk/ril
 
+# Keep build-time preoptimization and the compact jemalloc configuration.
+WITH_DEXPREOPT := true
+MALLOC_SVELTE := true
+
+# Lineage charger brightness control, separate from MTK KPOC.
+BACKLIGHT_PATH := /sys/class/leds/lcd-backlight/brightness
+
 TARGET_SYSTEM_PROP := $(DEVICE_PATH)/system.prop
 
 # Bluedroid defaults for Nikel.
+BOARD_HAVE_BLUETOOTH := true
 BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := $(DEVICE_PATH)/bluetooth
 
 # MT6797 connectivity uses the WMT character device for power and mode.
@@ -99,10 +108,11 @@ endif
 # Device HAL declaration for the initial Pie bring-up.
 DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/configs/manifest-hidl.xml
 
-# Test the framebuffer-target queue independently of layer triple buffering.
+# Legacy HWC 1.5 with the tested three-buffer framebuffer queue.
 NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
 
-# Test a later compositor wakeup; retain the default application phase.
+# Keep the measured compositor phase and unshifted presentation timestamp.
+PRESENT_TIME_OFFSET_FROM_VSYNC_NS := 0
 SF_VSYNC_EVENT_PHASE_OFFSET_NS := 10000000
 
 # MTK nl80211 vendor HAL for Pie Wi-Fi HIDL.
