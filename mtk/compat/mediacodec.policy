@@ -1,0 +1,2 @@
+# MTK OMX FLAC command thread uses the ARM pselect wrapper.
+pselect6: 1

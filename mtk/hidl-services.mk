@@ -42,3 +42,5 @@ PRODUCT_PACKAGES += android.hardware.biometrics.fingerprint@2.1-service.nikel
 PRODUCT_PACKAGES += nikel-rild
 
 PRODUCT_PACKAGES += libnikel_thermal_compat nikel-throttled tc
+
+PRODUCT_COPY_FILES += device/xiaomi/nikel/mtk/compat/mediacodec.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediacodec.policy
