@@ -96,3 +96,9 @@ ifeq ($(PLATFORM_SDK_VERSION),28)
 PRODUCT_PACKAGES += libnikel_hdr libeffecthal.base libcam.client libcam.utils.sensorlistener libcam_utils libmtk_mmutils libgralloc_extra libion_mtk
 NIKEL_SOURCE_HAL_COPY_DESTINATIONS += $(foreach nikel_libdir,lib lib64,$(foreach nikel_lib,libeffecthal.base libcam.client libcam.utils.sensorlistener libcam_utils libmtk_mmutils libgralloc_extra libion_mtk,system/$(nikel_libdir)/$(nikel_lib).so))
 endif
+
+ifeq ($(PLATFORM_SDK_VERSION),28)
+PRODUCT_PACKAGES += libstagefrighthw
+NIKEL_SOURCE_HAL_COPY_DESTINATIONS += system/lib/libstagefrighthw.so
+PRODUCT_COPY_FILES += vendor/xiaomi/nikel/proprietary/lib/libstagefrighthw.so:system/lib/libnikel_stagefrighthw.so
+endif
