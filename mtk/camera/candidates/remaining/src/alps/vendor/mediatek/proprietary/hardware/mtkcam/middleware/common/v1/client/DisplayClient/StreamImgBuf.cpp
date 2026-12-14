@@ -122,6 +122,7 @@ StreamImgBuf(
     , mBufSize(0)
     , mbNeedRotation(false)
 {
+#ifndef NIKEL_PIE_CAMERA_NATIVE
 #ifndef container_of
 #define container_of(ptr, type, member) \
     (type *)((char*)(ptr) - offsetof(type, member))
@@ -136,6 +137,12 @@ StreamImgBuf(
             "mismatch width: %d %d", mpANWBuffer->width, mpImgInfo->mu4ImgWidth);
     MY_LOGE_IF(mpANWBuffer->height != (int)mpImgInfo->mu4ImgHeight,
             "mismatch height: %d %d", mpANWBuffer->height, mpImgInfo->mu4ImgHeight);
+
+#else
+    // Pie HIDL owns the imported handle in a map. It is not a member of
+    // ANativeWindowBuffer. Keep the exact pointer for enqueue/cancel.
+    MY_LOGE_IF(i4Stride <= 0, "invalid preview stride: %d", i4Stride);
+#endif
 
 #if 1
     if(rpImgInfo->mi4Orientation & HAL_TRANSFORM_ROT_90)    //It also included rot 270 case, because rot 270 = rot90|flipH|flipV )
