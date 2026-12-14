@@ -1,3 +1,14 @@
+# Nikel mounts unencrypted userdata during fs. Prepare the registry before
+# late-fs starts Keymaster (early_hal). Match Pie init's /data/misc mode.
+on post-fs && property:ro.crypto.state=unencrypted
+    mkdir /data/misc 01771 system misc
+    mkdir /data/misc/tee_nikel 0700 system system
+    mkdir /data/misc/tee_nikel/TbStorage 0700 system system
+    restorecon_recursive /data/misc/tee_nikel
+    start mobicore
+
+# Reapply the labels after vold prepares /data and on subsequent unlocks.
+# Keep class core as the fallback when userdata was unavailable at post-fs.
 on post-fs-data
     mkdir /data/misc/tee_nikel 0700 system system
     mkdir /data/misc/tee_nikel/TbStorage 0700 system system
