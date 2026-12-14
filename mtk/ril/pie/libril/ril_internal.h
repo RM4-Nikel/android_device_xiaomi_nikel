@@ -74,15 +74,15 @@ typedef struct CommandInfo CommandInfo;
 extern "C" const char * requestToString(int request);
 
 typedef struct RequestInfo {
-//    RIL_Client_Type *client;	// MTK, why must be in beginning? ***seem for external SIM,volte ???
+    void *client;  // Null for framework requests. MTK reads this field first.
     int32_t token;	//this is not RIL_Token
     CommandInfo *pCI;
     struct RequestInfo *p_next;
     char cancelled;
     char local;		// responses to local commands do not go back to command process
     RIL_SOCKET_ID socket_id;
-    int wasAckSent;	// Indicates whether an ack was sent earlier
     RILChannelId cid;	// MTK, for command dispatch after onRequest()
+    int wasAckSent;	// Indicates whether an ack was sent earlier
 } RequestInfo;
 
 typedef struct CommandInfo {
