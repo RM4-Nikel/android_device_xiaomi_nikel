@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- Nikel cmhw applies color temperature through post-composition CCORR,
-         preserving HWC for MTK tiled NV12 video. -->
-    <integer name="config_defaultLiveDisplayMode">2</integer>
-</resources>

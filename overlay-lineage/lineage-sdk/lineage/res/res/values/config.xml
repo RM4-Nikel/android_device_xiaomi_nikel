@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home, Back, Menu and Volume. Only Volume is wake configurable. -->
+    <integer name="config_deviceHardwareKeys">71</integer>
+    <integer name="config_deviceHardwareWakeKeys">64</integer>
+    <!-- RGB notification and battery, pulse, battery light (1 + 2 + 8 + 64). -->
+    <integer name="config_deviceLightCapabilities">75</integer>
+    <integer name="config_defaultLiveDisplayMode">2</integer>
+</resources>
