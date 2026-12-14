@@ -3,6 +3,19 @@
 Android 9 / MediaTek MT6797. Active branch: `lineage-16.0-test`.
 The known working Android 6 release remains on `cm-13.0`.
 
+## Screen lock on Nikel
+
+On the Goodix test device, a newly enrolled PIN was accepted in Settings
+and after reboot. The saved finger unlocked the phone after the first PIN
+unlock. An unregistered finger was rejected. Canceling a second enrollment
+left the original print intact. These checks used updated services on a
+userdebug phone with permissive SELinux.
+
+[Gatekeeper and Trustonic test](docs/los16-gatekeeper-20261214.md) ·
+[Goodix test and limitations](docs/los16-goodix-20261214.md)
+
+## Bring-up status
+
 This port boots to the desktop on Nikel. Native HWC graphics and Bluetooth ON
 have device checks; full hardware validation remains in progress. SELinux is
 currently permissive for bring-up. See the [hardware matrix](docs/los16-bringup-matrix-20261213.md).

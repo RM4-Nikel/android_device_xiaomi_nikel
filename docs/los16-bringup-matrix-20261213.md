@@ -33,7 +33,8 @@ mean its underlying hardware works.
 | Sensors | sensorservice says No Sensors, devInitCheck -19 | Legacy ALPS HAL to Pie sensors1.0 bridge, events/timestamps/axis tests |
 | GNSS | mnld + HIDL service running; agpsd restarting, ICU55 callback import absent | Separate core fix from A-GPS ABI; satellites/fix outdoors/window |
 | Camera/media | cameraserver running, zero camera devices | Camera provider/legacy ABI plus storage, both cameras/photo/video/EXIF/codecs |
-| Fingerprint | goodixfpd/fingerprintd restarting, softkeymaster and old keystore ABI absent | Genuine keymaster/gatekeeper + HIDL biometric bridge; PIN and negative finger tests |
+| Gatekeeper | [New PIN verified in Settings and after reboot](los16-gatekeeper-20261214.md) | Existing credential migration and enforcing policy remain unverified |
+| Fingerprint | [Goodix enrollment, rejection, unlock, cancellation and reboot persistence verified](los16-goodix-20261214.md) | Goodix lacks hardware list enumeration. FPC is untested. |
 | Thermal/power | power service present, thermal binary cannot import ifc_set_throttle | Port real control, do not stub success; deep sleep/thermals/offline charging |
 | Lights/vibrator/IR | HIDL services registered, prior CM13 drivers available | Verify actual outputs and regressions on LOS16 |
 

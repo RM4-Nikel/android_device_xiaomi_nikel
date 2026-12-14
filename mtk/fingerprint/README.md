@@ -1,5 +1,20 @@
-# Nikel legacy fingerprint HIDL bridge
+# Nikel fingerprint HIDL bridge
 
-Based on stock Pie hardware/interfaces/biometrics/fingerprint/2.1/default, Apache-2.0. Device-local changes select the actual Goodix node/module, preserve both modern 2.1 and legacy 2.0 device ABIs, and translate real synchronous legacy enumeration into HIDL callbacks. Legacy removal callback counts are tracked from real enumeration, not read from the old shorter message field. Hardware authentication tokens, enrollment challenges and authenticator IDs pass through unchanged. No success token or fingerprint is fabricated.
+Based on the Android Pie fingerprint 2.1 default implementation (Apache-2.0).
+The bridge selects the Goodix module when the Goodix node is present.
+It runs a Binder pool for callbacks from goodixfingerprintd alongside the
+HwBinder service. The stock Android fingerprintd stays disabled.
 
-Goodix gf_fingerprint HMI id was checked in the stock ELF relocation data. Older stock Android Binder fingerprintd is disabled for Pie; its Goodix companion daemon remains. Compilation and real HAL startup are separate gates from enrollment, wrong-finger rejection and secure unlock validation.
+## Legacy operations
+
+- A HAL that provides synchronous 2.0 enumeration supplies the IDs used
+  for HIDL callbacks. Goodix on Nikel lacks that operation. The bridge
+  terminates the request with an error and preserves existing records.
+- For Goodix, a successful synchronous stop of an active enrollment or
+  authentication sends the cancellation callback expected by Pie. A
+  rejected finger leaves authentication active. Vendor errors propagate.
+- The bridge passes through enrollment challenges, authenticator IDs and
+  hardware authentication tokens. It does not generate a match.
+
+See the [Goodix device test](../../docs/los16-goodix-20261214.md) and
+[Gatekeeper setup](../../docs/los16-gatekeeper-20261214.md).
