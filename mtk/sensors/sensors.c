@@ -1366,7 +1366,7 @@ static int sensors__get_sensors_list(struct sensors_module_t* module,
             break;
         case SENSOR_TYPE_PROXIMITY:
             sensor->stringType = SENSOR_STRING_TYPE_PROXIMITY;
-            sensor->flags = SENSOR_FLAG_ON_CHANGE_MODE;
+            sensor->flags = SENSOR_FLAG_ON_CHANGE_MODE | SENSOR_FLAG_WAKE_UP;
             break;
         }
     }

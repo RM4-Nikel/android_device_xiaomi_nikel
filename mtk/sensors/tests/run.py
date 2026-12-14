@@ -13,17 +13,18 @@ with tempfile.TemporaryDirectory(prefix="nikel-sensors-list-") as tmp:
         "#define ALOG" + level + "(...) ((void)0)\n" for level in "DEIV"))
     (tmp / "utils").mkdir()
     (tmp / "utils/SystemClock.h").write_text("#pragma once\n#include <stdint.h>\nnamespace android { inline int64_t elapsedRealtimeNano() { static int64_t t=1000000000; return t+=30000000; } }\n")
-    result = subprocess.run([
-        "gcc", "-std=gnu99", "-I" + str(tmp), "-I" + str(sensors),
-        "-I" + str(sensors / "include"),
-        "-I" + str(root / "hardware/libhardware/include"),
-        "-I" + str(root / "system/core/include"),
-        "-include", str(sensors / "hwmsen_custom.h"),
-        str(sensors / "tests/test-list.c"), "-o", str(tmp / "test"),
-    ], capture_output=True, text=True)
-    if result.returncode:
-        raise RuntimeError(result.stderr)
-    subprocess.run([str(tmp / "test")], check=True)
+    for defines in ([], ["-DNIKEL_PIE_SENSOR_API"]):
+        result = subprocess.run([
+            "gcc", *defines, "-std=gnu99", "-I" + str(tmp), "-I" + str(sensors),
+            "-I" + str(sensors / "include"),
+            "-I" + str(root / "hardware/libhardware/include"),
+            "-I" + str(root / "system/core/include"),
+            "-include", str(sensors / "hwmsen_custom.h"),
+            str(sensors / "tests/test-list.c"), "-o", str(tmp / "test"),
+        ], capture_output=True, text=True)
+        if result.returncode:
+            raise RuntimeError(result.stderr)
+        subprocess.run([str(tmp / "test")], check=True)
     subprocess.run([
         "g++", "-I" + str(sensors), str(sensors / "tests/test-bmi.cpp"),
         "-o", str(tmp / "test-bmi"),

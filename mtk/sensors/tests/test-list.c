@@ -49,6 +49,12 @@ int main(void) {
   assert(found==1);
  }
  for(int i=0;i<n;i++) {
+#ifdef NIKEL_PIE_SENSOR_API
+  if(list[i].type==SENSOR_TYPE_PROXIMITY)
+   assert(list[i].flags==(SENSOR_FLAG_ON_CHANGE_MODE|SENSOR_FLAG_WAKE_UP));
+  if(list[i].type==SENSOR_TYPE_LIGHT)
+   assert(list[i].flags==SENSOR_FLAG_ON_CHANGE_MODE);
+#endif
   assert(list[i].name && list[i].vendor); assert(list[i].maxRange>0);assert(list[i].resolution>0);
   assert(list[i].type>0 && list[i].type<32);types|=1U<<list[i].type;
   for(int j=0;j<i;j++)assert(list[i].handle!=list[j].handle);
