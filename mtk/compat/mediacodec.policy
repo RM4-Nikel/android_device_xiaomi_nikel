@@ -5,3 +5,5 @@ sched_getparam: 1
 sched_getscheduler: 1
 # libvcodecdrv checks physical memory in eVEncDrvQueryCapability.
 sysinfo: 1
+# MT6797 libbwc synchronizes the bandwidth profile during video encoder init.
+fsync: 1
