@@ -47,7 +47,8 @@ int prepare(hwc_composer_device_1_t* dev, size_t count, hwc_display_contents_1_t
             if (!mirroredCamera(layer)) continue;
             layer.flags |= HWC_SKIP_LAYER;
             layer.compositionType = HWC_FRAMEBUFFER;
-            if (primary->flags & HWC_GEOMETRY_CHANGED)
+            static std::atomic_flag logged = ATOMIC_FLAG_INIT;
+            if (!logged.test_and_set(std::memory_order_relaxed))
                 ALOGI("mirrored YV12 camera goes to GLES, transform=%d", layer.transform);
         }
     }
