@@ -1328,7 +1328,11 @@ getOutputBuffer(int surfaceIdx, int bufferCount, sp<ANativeWindow> anw, sp<Effec
         }
 
         //MY_LOGD_IF(mLogLevel, "anb should != NULL, result=%d", int(anb != NULL));
-        sp<GraphicBuffer> buf(new GraphicBuffer(anb, false));
+        #ifdef NIKEL_PIE_CAMERA_NATIVE
+    sp<GraphicBuffer> buf = GraphicBuffer::from(anb);
+#else
+    sp<GraphicBuffer> buf(new GraphicBuffer(anb, false));
+#endif
 
         //convert to IImageBuffer
         convertGraphicBufferToIImageBuffer(buf, imageBuffer);
@@ -1568,7 +1572,11 @@ EffectHalClient::produceOneFrame(const sp<ANativeWindow>& anw,
 
     MY_LOGD_IF(mLogLevel, "anb should != NULL, result=%d", int(anb != NULL));
 
+    #ifdef NIKEL_PIE_CAMERA_NATIVE
+    sp<GraphicBuffer> buf = GraphicBuffer::from(anb);
+#else
     sp<GraphicBuffer> buf(new GraphicBuffer(anb, false));
+#endif
 
     *stride = buf->getStride();
     uint8_t* img = NULL;
