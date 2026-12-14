@@ -2,11 +2,8 @@
 allow tee tee_data_file:dir create_dir_perms;
 allow fingerprintd tee:unix_stream_socket connectto;
 
-# PackageManager stats entries under /data/app while scanning APKs.
-allow system_server tee_data_file:dir getattr;
-
 # Stock Gatekeeper enroll/verify uses the abstract mcdaemon TEE socket.
 allow gatekeeperd tee:unix_stream_socket connectto;
 
-# This legacy board keeps the Trustonic registry under /data/app/mcRegistry.
+# The Nikel daemon keeps its mutable registry under /data/misc/tee_nikel.
 typeattribute tee_data_file core_data_file_type;

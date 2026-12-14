@@ -100,3 +100,9 @@ ifeq ($(PLATFORM_SDK_VERSION),28)
 PRODUCT_PACKAGES += libnikel_hdr libeffecthal.base libcam.client libcam.utils.sensorlistener libcam_utils libmtk_mmutils libgralloc_extra libion_mtk
 NIKEL_SOURCE_HAL_COPY_DESTINATIONS += $(foreach nikel_libdir,lib lib64,$(foreach nikel_lib,libeffecthal.base libcam.client libcam.utils.sensorlistener libcam_utils libmtk_mmutils libgralloc_extra libion_mtk,system/$(nikel_libdir)/$(nikel_lib).so))
 endif
+
+# The Pie package scanner removes non-APK directories under /data/app.
+ifeq ($(PLATFORM_SDK_VERSION),28)
+PRODUCT_PACKAGES += nikel_trustonic_pie
+NIKEL_SOURCE_HAL_COPY_DESTINATIONS += system/bin/mcDriverDaemon
+endif
