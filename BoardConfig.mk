@@ -114,3 +114,5 @@ TARGET_LD_SHIM_LIBS +=     /system/bin/mtk_agpsd|libnikel_icu55_compat.so     /s
 TARGET_LD_SHIM_LIBS += /system/lib/libaudio_param_parser.so|libnikel_icu55_compat.so /system/lib64/libaudio_param_parser.so|libnikel_icu55_compat.so
 
 TARGET_LD_SHIM_LIBS += /system/bin/thermal|libnikel_thermal_compat.so
+
+TARGET_LD_SHIM_LIBS += /system/lib64/mtk-rilproxy.so|libutilscallstack.so
