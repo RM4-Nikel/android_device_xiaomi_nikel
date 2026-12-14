@@ -166,12 +166,12 @@ Return<RequestStatus> BiometricsFingerprint::enroll(const hidl_array<uint8_t, 69
         reinterpret_cast<const hw_auth_token_t*>(hat.data());
     if (mGoodix) {
         std::lock_guard<std::mutex> lock(mClientCallbackMutex);
-        mEnrolling = true;
+        mOperation = Operation::Enroll;
     }
     int rc = mDevice->enroll(mDevice, authToken, gid, timeoutSec);
     if (mGoodix && rc != 0) {
         std::lock_guard<std::mutex> lock(mClientCallbackMutex);
-        mEnrolling = false;
+        mOperation = Operation::Idle;
     }
     return ErrorFilter(rc);
 }
@@ -185,22 +185,22 @@ Return<uint64_t> BiometricsFingerprint::getAuthenticatorId() {
 }
 
 Return<RequestStatus> BiometricsFingerprint::cancel() {
-    // The stock Goodix enrollment stop is synchronous and omits the
+    // The stock Goodix stop is synchronous and omits the
     // terminal event. Never hold the callback lock across a vendor call.
     int rc = mDevice->cancel(mDevice);
     if (!mGoodix || rc != 0) return ErrorFilter(rc);
     sp<IBiometricsFingerprintClientCallback> cb;
     {
         std::lock_guard<std::mutex> lock(mClientCallbackMutex);
-        if (!mEnrolling) return RequestStatus::SYS_OK;
-        mEnrolling = false;
+        if (mOperation == Operation::Idle) return RequestStatus::SYS_OK;
+        mOperation = Operation::Idle;
         cb = mClientCallback;
     }
     if (!cb) return RequestStatus::SYS_EINVAL;
     if (!cb->onError(reinterpret_cast<uint64_t>(mDevice),
                      FingerprintError::ERROR_CANCELED, 0).isOk())
         return RequestStatus::SYS_EIO;
-    ALOGI("Goodix enrollment cancellation completed");
+    ALOGI("Goodix cancellation completed");
     return RequestStatus::SYS_OK;
 }
 
@@ -292,7 +292,16 @@ Return<RequestStatus> BiometricsFingerprint::setActiveGroup(uint32_t gid,
 
 Return<RequestStatus> BiometricsFingerprint::authenticate(uint64_t operationId,
         uint32_t gid) {
-    return ErrorFilter(mDevice->authenticate(mDevice, operationId, gid));
+    if (mGoodix) {
+        std::lock_guard<std::mutex> lock(mClientCallbackMutex);
+        mOperation = Operation::Authenticate;
+    }
+    int rc = mDevice->authenticate(mDevice, operationId, gid);
+    if (mGoodix && rc != 0) {
+        std::lock_guard<std::mutex> lock(mClientCallbackMutex);
+        mOperation = Operation::Idle;
+    }
+    return ErrorFilter(rc);
 }
 
 IBiometricsFingerprint* BiometricsFingerprint::getInstance() {
@@ -361,7 +370,7 @@ void BiometricsFingerprint::notify(const fingerprint_msg_t *msg) {
     const uint64_t devId = reinterpret_cast<uint64_t>(thisPtr->mDevice);
     switch (msg->type) {
         case FINGERPRINT_ERROR: {
-                thisPtr->mEnrolling = false;
+                thisPtr->mOperation = Operation::Idle;
                 int32_t vendorCode = 0;
                 FingerprintError result = VendorErrorFilter(msg->data.error, &vendorCode);
                 ALOGD("onError(%d)", result);
@@ -381,8 +390,8 @@ void BiometricsFingerprint::notify(const fingerprint_msg_t *msg) {
             }
             break;
         case FINGERPRINT_TEMPLATE_ENROLLING:
-            if (thisPtr->mGoodix && !thisPtr->mEnrolling) break;
-            if (msg->data.enroll.samples_remaining == 0) thisPtr->mEnrolling = false;
+            if (thisPtr->mGoodix && thisPtr->mOperation != Operation::Enroll) break;
+            if (msg->data.enroll.samples_remaining == 0) thisPtr->mOperation = Operation::Idle;
             ALOGD("onEnrollResult(fid=%d, gid=%d, rem=%d)",
                 msg->data.enroll.finger.fid,
                 msg->data.enroll.finger.gid,
@@ -414,7 +423,10 @@ void BiometricsFingerprint::notify(const fingerprint_msg_t *msg) {
             break;
         }
         case FINGERPRINT_AUTHENTICATED:
+            if (thisPtr->mGoodix && thisPtr->mOperation != Operation::Authenticate) break;
+            // A rejected finger leaves the same authentication request active.
             if (msg->data.authenticated.finger.fid != 0) {
+                thisPtr->mOperation = Operation::Idle;
                 ALOGD("onAuthenticated(fid=%d, gid=%d)",
                     msg->data.authenticated.finger.fid,
                     msg->data.authenticated.finger.gid);
