@@ -48,6 +48,10 @@ endif
 include $(DEVICE_PATH)/mtk/audio-compat.mk
 
 # GPS
+ifeq ($(PLATFORM_SDK_VERSION),28)
+PRODUCT_PACKAGES += nikel_mnl_pie
+NIKEL_SOURCE_HAL_COPY_DESTINATIONS += system/lib/libmnl.so
+endif
 NIKEL_BUILD_GPS_FROM_SOURCE ?= $(NIKEL_BUILD_ALPS_LIBRARIES)
 ifeq ($(NIKEL_BUILD_GPS_FROM_SOURCE),true)
 PRODUCT_PACKAGES += gps.mt6797
