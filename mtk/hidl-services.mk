@@ -52,3 +52,6 @@ PRODUCT_PACKAGES += libnikel_venc
 # Keep mirrored YV12 camera previews out of legacy overlays.
 PRODUCT_PACKAGES += hwcomposer.nikel
 PRODUCT_PROPERTY_OVERRIDES += ro.hardware.hwcomposer=nikel
+
+# Micro-USB without a dual_role_usb class needs a fixed device role in Pie.
+PRODUCT_PACKAGES += android.hardware.usb@1.0-service.basic
