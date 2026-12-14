@@ -19,3 +19,8 @@ service mobicore /system/bin/mcDriverDaemon -r /system/app/mcRegistry/020f000000
     group system
     class core
     oneshot
+
+# Pie starts the binderized Gatekeeper HAL after post-fs-data.
+on post-fs-data
+    mkdir /data/vendor/nikel_gatekeeper 0700 system system
+    restorecon_recursive /data/vendor/nikel_gatekeeper

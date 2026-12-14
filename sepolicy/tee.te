@@ -10,3 +10,9 @@ allow hal_keymaster_default tee:unix_stream_socket connectto;
 
 # The Nikel daemon keeps its mutable registry under /data/misc/tee_nikel.
 typeattribute tee_data_file core_data_file_type;
+
+# Trustonic's legacy Gatekeeper stores its attempt records relative to cwd.
+# Keep them separate from gatekeeperd's SID files and the TEE registry.
+type nikel_gatekeeper_record_file, file_type, data_file_type;
+allow hal_gatekeeper_default nikel_gatekeeper_record_file:dir { getattr open read search write add_name remove_name };
+allow hal_gatekeeper_default nikel_gatekeeper_record_file:file { create getattr open read write unlink };
