@@ -32,3 +32,12 @@ LOCAL_MULTILIB := both
 LOCAL_SHARED_LIBRARIES := libcamera_client libutils
 LOCAL_CFLAGS := -Wall -Wextra -Werror
 include $(BUILD_SHARED_LIBRARY)
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := libnikel_venc
+LOCAL_SRC_FILES := venc.cpp
+LOCAL_MULTILIB := 32
+LOCAL_SHARED_LIBRARIES := libui libutils
+# Legacy inline decStrong calls the now-private Pie Fence destructor.
+LOCAL_CPPFLAGS := -fno-access-control -Wall -Wextra -Werror
+include $(BUILD_SHARED_LIBRARY)
