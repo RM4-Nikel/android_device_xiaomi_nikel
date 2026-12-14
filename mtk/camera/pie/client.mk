@@ -132,6 +132,7 @@ LOCAL_WHOLE_STATIC_LIBRARIES :=
 LOCAL_STATIC_LIBRARIES :=
 LOCAL_MODULE_TAGS := optional
 LOCAL_SHARED_LIBRARIES := liblog libutils libcutils libbinder libui libion libhardware libcamera_client libgui libnativewindow libion_mtk libcam_utils libgralloc_extra
+LOCAL_CFLAGS += -DMTK_ION_SUPPORT
 LOCAL_CFLAGS += -DNIKEL_PIE_CAMERA_NATIVE
 include $(BUILD_STATIC_LIBRARY)
 
