@@ -24,6 +24,69 @@ struct Forward<R (*Device::*)(D*, Args...), member> {
     }
 };
 
+// The Marshmallow input stream ends at get_input_frames_lost. Its private
+// state occupies the Pie get_capture_position slot. Do not read or overwrite it.
+struct Input {
+    audio_stream_in_t pie;
+    audio_stream_in_t* legacy;
+};
+template<class T, T method> struct InputForward;
+template<class R, class C, class D, class... Args, R (*C::*method)(D*, Args...)>
+struct InputForward<R (*C::*)(D*, Args...), method> {
+    static R call(D* stream, Args... args) {
+        auto* in = reinterpret_cast<const Input*>(stream);
+        auto* original = reinterpret_cast<C*>(in->legacy);
+        return (original->*method)(original, args...);
+    }
+};
+
+int openInput(Device* dev, audio_io_handle_t handle, audio_devices_t devices,
+              audio_config* config, audio_stream_in_t** out, audio_input_flags_t flags,
+              const char* address, audio_source_t source) {
+    if (!out) return -EINVAL;
+    *out = nullptr;
+    auto* b = reinterpret_cast<Bridge*>(dev);
+    auto* in = new (std::nothrow) Input{};
+    if (!in) return -ENOMEM;
+    int rc = b->callbacks.open_input_stream(b->legacy, handle, devices, config,
+                                           &in->legacy, flags, address, source);
+    if (rc || !in->legacy) {
+        delete in;
+        return rc ? rc : -ENODEV;
+    }
+#define COMMON(f) if (in->legacy->common.f) in->pie.common.f = InputForward<decltype(&audio_stream::f), &audio_stream::f>::call
+    COMMON(get_sample_rate);
+    COMMON(set_sample_rate);
+    COMMON(get_buffer_size);
+    COMMON(get_channels);
+    COMMON(get_format);
+    COMMON(set_format);
+    COMMON(standby);
+    COMMON(dump);
+    COMMON(get_device);
+    COMMON(set_device);
+    COMMON(set_parameters);
+    COMMON(get_parameters);
+    COMMON(add_audio_effect);
+    COMMON(remove_audio_effect);
+#undef COMMON
+#define INPUT(f) if (in->legacy->f) in->pie.f = InputForward<decltype(&audio_stream_in_t::f), &audio_stream_in_t::f>::call
+    INPUT(set_gain);
+    INPUT(read);
+    INPUT(get_input_frames_lost);
+#undef INPUT
+    *out = &in->pie;
+    return 0;
+}
+
+void closeInput(Device* dev, audio_stream_in_t* stream) {
+    if (!stream) return;
+    auto* b = reinterpret_cast<Bridge*>(dev);
+    auto* in = reinterpret_cast<Input*>(stream);
+    b->callbacks.close_input_stream(b->legacy, in->legacy);
+    delete in;
+}
+
 int closeDevice(hw_device_t* dev) {
     auto* b = reinterpret_cast<Bridge*>(dev);
     int rc = b->legacy->common.close(&b->legacy->common);
@@ -71,8 +134,10 @@ int openDevice(const hw_module_t*, const char* name, hw_device_t** out) {
     BIND(get_input_buffer_size);
     BIND(open_output_stream);
     BIND(close_output_stream);
-    BIND(open_input_stream);
-    BIND(close_input_stream);
+    if (b->callbacks.open_input_stream && b->callbacks.close_input_stream) {
+        b->pie.open_input_stream = openInput;
+        b->pie.close_input_stream = closeInput;
+    }
     BIND(dump);
     BIND(set_master_mute);
     BIND(get_master_mute);
