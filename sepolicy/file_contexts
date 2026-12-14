@@ -91,3 +91,4 @@
 /system/bin/nikel-throttled u:object_r:nikel_throttle_exec:s0
 /system/bin/tc u:object_r:nikel_tc_exec:s0
 /dev/socket/nikel_throttle u:object_r:nikel_throttle_socket:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.camera\.provider@2\.4-service\.nikel u:object_r:hal_camera_default_exec:s0

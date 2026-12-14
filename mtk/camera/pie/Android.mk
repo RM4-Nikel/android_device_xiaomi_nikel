@@ -3,6 +3,18 @@ NIKEL_PIE_CAMERA_PATH := $(LOCAL_PATH)
 NIKEL_PIE_CAMERA_CANDIDATES := $(LOCAL_PATH)/../candidates
 ifeq ($(PLATFORM_SDK_VERSION),28)
 include $(CLEAR_VARS)
+LOCAL_MODULE := android.hardware.camera.provider@2.4-service.nikel
+LOCAL_VENDOR_MODULE := true
+LOCAL_MODULE_RELATIVE_PATH := hw
+LOCAL_MULTILIB := 32
+LOCAL_INIT_RC := android.hardware.camera.provider@2.4-service.nikel.rc
+LOCAL_SRC_FILES := Provider.cpp
+LOCAL_SHARED_LIBRARIES := libbinder libhidlbase libhidltransport liblog libutils \
+    android.hardware.camera.provider@2.4
+LOCAL_CFLAGS := -Wall -Werror
+include $(BUILD_EXECUTABLE)
+
+include $(CLEAR_VARS)
 LOCAL_MODULE := camera.nikel
 LOCAL_MODULE_RELATIVE_PATH := hw
 LOCAL_MULTILIB := both

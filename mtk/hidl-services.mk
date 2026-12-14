@@ -37,7 +37,7 @@ PRODUCT_PROPERTY_OVERRIDES += ro.hardware.audio.primary=nikel
 # Legacy camera HAL through the standard Pie camera1 provider.
 PRODUCT_PACKAGES += camera.nikel
 PRODUCT_PROPERTY_OVERRIDES += ro.hardware.camera=nikel
-PRODUCT_PACKAGES += android.hardware.camera.provider@2.4-impl android.hardware.camera.provider@2.4-service
+PRODUCT_PACKAGES += android.hardware.camera.provider@2.4-impl android.hardware.camera.provider@2.4-service.nikel
 
 PRODUCT_PACKAGES += android.hardware.biometrics.fingerprint@2.1-service.nikel
 
