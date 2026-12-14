@@ -25,7 +25,7 @@ PRODUCT_PACKAGES += \
     android.hardware.keymaster@3.0-impl \
     android.hardware.keymaster@3.0-service \
     android.hardware.gatekeeper@1.0-impl \
-    android.hardware.gatekeeper@1.0-service
+    android.hardware.gatekeeper@1.0-service.nikel
 
 # The source ALPS module supplies Pie API 1.3, including ordered flush metadata.
 PRODUCT_PACKAGES += android.hardware.sensors@1.0-impl android.hardware.sensors@1.0-service
