@@ -1,0 +1,2 @@
+# MT6797 battery and charger supplies read by healthd.
+genfscon sysfs /devices/platform/battery/power_supply u:object_r:sysfs_batteryinfo:s0
