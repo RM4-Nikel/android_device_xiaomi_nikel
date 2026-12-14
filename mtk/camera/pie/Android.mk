@@ -64,3 +64,7 @@ LOCAL_C_INCLUDES += frameworks/native/libs/nativewindow/include frameworks/nativ
 LOCAL_CFLAGS += -fdiagnostics-parseable-fixits -ferror-limit=0
 include $(BUILD_SHARED_LIBRARY)
 endif
+
+ifeq ($(PLATFORM_SDK_VERSION),28)
+include $(NIKEL_PIE_CAMERA_PATH)/client.mk
+endif

@@ -308,7 +308,7 @@ onStateChanged()
     //
     if  ( isEnabledState() )
     {
-        status_t status = run();
+        status_t status = run("OTClient");
         if ( INVALID_OPERATION == status)
         {
             MY_LOGW("run(): OT is running");

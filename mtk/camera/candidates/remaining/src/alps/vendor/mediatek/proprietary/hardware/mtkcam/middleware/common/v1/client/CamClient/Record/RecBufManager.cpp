@@ -109,6 +109,9 @@ alloc(
         spGraphicBuffer = new GraphicBuffer(rpImgInfo->mu4ImgWidth,
                                             rpImgInfo->mu4ImgHeight,
                                             rpImgInfo->mu4ImgFormat,
+#ifdef NIKEL_PIE_CAMERA_NATIVE
+                                            1, // one layer per recorded frame
+#endif
                                             rpImgInfo->mu4BufUsage);
 
 

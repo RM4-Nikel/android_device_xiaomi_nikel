@@ -243,7 +243,7 @@ createDisplayThread()
     mpDisplayThread = IDisplayThread::createInstance(this);
     if  (
             mpDisplayThread == 0
-        ||  OK != (status = mpDisplayThread->run())
+        ||  OK != (status = mpDisplayThread->run("DisplayClient"))
         )
     {
         MY_LOGE(

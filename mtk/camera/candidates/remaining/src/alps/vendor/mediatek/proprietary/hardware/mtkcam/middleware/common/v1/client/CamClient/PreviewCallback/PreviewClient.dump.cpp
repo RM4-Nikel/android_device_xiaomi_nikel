@@ -371,7 +371,7 @@ dump(int fd, Vector<String8>& args)
         sp<Thread> pTestThread = new TestThread(mpImgBufQueue, dumpArgument.miLoopCount, dumpArgument.miSleepInUs);
         if  ( pTestThread != 0 )
         {
-            pTestThread->run();
+            pTestThread->run("PreviewClient");
             pTestThread = 0;
         }
         return  OK;

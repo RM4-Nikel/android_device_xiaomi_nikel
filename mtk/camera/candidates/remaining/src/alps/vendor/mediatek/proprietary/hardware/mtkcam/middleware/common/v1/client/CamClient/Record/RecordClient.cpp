@@ -152,7 +152,7 @@ init()
     }
     //
     //
-    status = run();
+    status = run("RecordClient");
     if  ( OK != status )
     {
         MY_LOGE("Fail to run thread, status[%s(%d)]", ::strerror(-status), -status);

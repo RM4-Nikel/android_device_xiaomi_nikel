@@ -152,7 +152,7 @@ dump(int fd, Vector<String8>& args)
         sp<Thread> pTestThread = new TestThread(mpImgBufQueue, iLoopCount, iSleepInUs);
         if  ( pTestThread != 0 )
         {
-            pTestThread->run();
+            pTestThread->run("RecordClient");
             pTestThread = 0;
         }
         return  OK;

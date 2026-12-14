@@ -584,7 +584,7 @@ performRecordCallback(int32_t bufIdx, sp<RecImgBuf>const& pCameraImgBuf, int32_t
            //* |  buffer type  |          payload                           |
            //* --------------------------------------------------------------
            *((uint32_t*)pCameraImgBuf->get_camera_memory()->data) = kMetadataBufferTypeGrallocSource;
-           *((buffer_handle_t*)(pCameraImgBuf->get_camera_memory()->data + sizeof(uint32_t))) = pCameraImgBuf->getGrallocBufferHandle();
+           *((buffer_handle_t*)((unsigned char*)pCameraImgBuf->get_camera_memory()->data + sizeof(uint32_t))) = pCameraImgBuf->getGrallocBufferHandle();
         }
         //
         MY_LOGD("CB:FC(%02d),Idx(%d),VA(0x%08X),CbVA(0x%08X),GrallocHandle(0x%08X),TS(%d.%06d)",
@@ -638,7 +638,7 @@ releaseRecordingFrame(const void *opaque)
                             mvRecBufInfo[i].BufIonFd,
                             (MUINTPTR)opaque,
                             *(MUINTPTR*)opaque,
-                            *(MUINTPTR*)(opaque + sizeof(uint32_t)));
+                            *(MUINTPTR*)((const unsigned char*)opaque + sizeof(uint32_t)));
                 }
                 else
                 {

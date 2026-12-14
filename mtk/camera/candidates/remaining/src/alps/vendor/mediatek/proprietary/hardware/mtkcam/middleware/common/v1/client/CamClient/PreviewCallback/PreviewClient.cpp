@@ -163,7 +163,7 @@ init()
     }
     //
     //
-    status = run();
+    status = run("PreviewClient");
     if  ( OK != status )
     {
         MY_LOGE("Fail to run thread, status[%s(%d)]", ::strerror(-status), -status);

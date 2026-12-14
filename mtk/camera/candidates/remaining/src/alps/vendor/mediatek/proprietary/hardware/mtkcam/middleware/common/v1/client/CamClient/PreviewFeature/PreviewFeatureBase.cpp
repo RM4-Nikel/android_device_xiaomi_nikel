@@ -203,7 +203,7 @@ init()
         goto lbExit;
     }
 
-    status = run();
+    status = run("PreviewFeatureBase");
     if ( OK != status )
     {
         MY_LOGE("Fail to run thread, status[%s(%d)]", ::strerror(-status), -status);

@@ -176,7 +176,7 @@ init()
         goto lbExit;
     }
 
-    mpCBClient->run();
+    mpCBClient->run("FDClient");
 
     {
         // Get user log level
@@ -382,7 +382,7 @@ onStateChanged()
     if  ( isEnabledState() )
     {
         mFDRunning = true;
-        status_t status = run();
+        status_t status = run("FDClient");
         if ( INVALID_OPERATION == status)
         {
             MY_LOGW("run(): FD is running");

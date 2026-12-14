@@ -201,7 +201,7 @@ prepareOneTodoBuffer(sp<IImgBufQueue>const& rpBufQueue)
             memset((void*)virtAddr, iFirstFrameColor, pStreamImgBuf->getBufSize());
             for(int i=0; i<pStreamImgBuf->getBufSize()/2; i++)
             {
-               memset((void*)(virtAddr+i*2),value,1);
+               memset((void*)((unsigned char*)virtAddr+i*2),value,1);
             }
         }
         else
@@ -212,7 +212,7 @@ prepareOneTodoBuffer(sp<IImgBufQueue>const& rpBufQueue)
             int YSize = pStreamImgBuf->getImgHeight() * GET_IIMGBUF_IMG_STRIDE_IN_BYTE(pStreamImgBuf,0);
             int UVSize = pStreamImgBuf->getBufSize()-YSize;
             memset((void*)virtAddr, value, YSize);
-            memset((void*)virtAddr+YSize, iFirstFrameColor, UVSize);
+            memset((unsigned char*)virtAddr+YSize, iFirstFrameColor, UVSize);
         }
         //
         enquePrvOps(pStreamImgBuf);
