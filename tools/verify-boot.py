@@ -23,7 +23,9 @@ offset = page + align(kernel_size)
 ramdisk = data[offset:offset + ramdisk_size]
 assert len(data) == offset + align(ramdisk_size)
 digest = hashlib.sha1()
-for section in (kernel, ramdisk, b""):
+# Pie mkbootimg hashes the empty second stage and separate DT fields.
+# The Nikel DTB is appended to the kernel; both fields have zero size.
+for section in (kernel, ramdisk, b"", b""):
     digest.update(section)
     digest.update(struct.pack("<I", len(section)))
 assert data[576:596] == digest.digest(), "Boot header SHA1"
@@ -52,7 +54,7 @@ while cursor < len(archive):
 required = ("init", "init.rc", "init.mt6797.rc", "init.mt6797.services.rc",
             "init.mt6797.modem.rc", "fstab.mt6797", "ueventd.mt6797.rc",
             "init.mt6797.fingerprint.rc",
-            "sepolicy", "file_contexts", "init.zygote64_32.rc")
+            "sepolicy", "plat_file_contexts", "vendor_file_contexts", "init.zygote64_32.rc")
 assert all(files.get(name) for name in required), "Missing initramfs files"
 for name in ("init.mt6797.rc", "init.mt6797.services.rc", "init.mt6797.modem.rc",
              "init.mt6797.fingerprint.rc",
