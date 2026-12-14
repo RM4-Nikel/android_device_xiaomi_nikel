@@ -97,6 +97,9 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/mtk/gps/agps_profiles_conf2.xml:system/etc/agps_profiles_conf2.xml
 
+# Snap overrides Camera2 and uses HAL1 for both Nikel sensors.
+PRODUCT_PACKAGES += Snap
+
 # Recording profiles for the camera HAL IDs 0 and 1.
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/media_profiles.xml:system/etc/media_profiles.xml
