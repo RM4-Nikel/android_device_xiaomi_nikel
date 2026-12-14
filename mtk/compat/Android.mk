@@ -14,3 +14,13 @@ LOCAL_MULTILIB := both
 LOCAL_SHARED_LIBRARIES := liblog
 LOCAL_CFLAGS := -Wall -Wextra -Werror
 include $(BUILD_SHARED_LIBRARY)
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := audio.primary.nikel
+LOCAL_MODULE_RELATIVE_PATH := hw
+LOCAL_SRC_FILES := audio_device.cpp
+LOCAL_MULTILIB := both
+LOCAL_SHARED_LIBRARIES := libdl
+LOCAL_HEADER_LIBRARIES := libhardware_headers
+LOCAL_CFLAGS := -Wall -Wextra -Werror
+include $(BUILD_SHARED_LIBRARY)
