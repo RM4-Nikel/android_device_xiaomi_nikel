@@ -36,6 +36,9 @@
  */
 
 #define LOG_TAG "MtkCam/RecordClient"
+#ifdef NIKEL_PIE_CAMERA_NATIVE
+#include <media/hardware/HardwareAPI.h>
+#endif
 //
 #include <linux/ioctl.h>
 #include <fcntl.h>
@@ -119,7 +122,11 @@ alloc(
         //* --------------------------------------------------------------
         //* |  kMetadataBufferTypeGrallocSource | sizeof(buffer_handle_t) |
         //* --------------------------------------------------------------
+#ifdef NIKEL_PIE_CAMERA_NATIVE
+        ImgBufSize = sizeof(android::VideoNativeHandleMetadata);
+#else
         ImgBufSize = sizeof(int)+sizeof(buffer_handle_t);
+#endif
     }
     else
     {

@@ -36,6 +36,9 @@
  */
 
 #define LOG_TAG "MtkCam/RecordClient"
+#ifdef NIKEL_PIE_CAMERA_NATIVE
+#include <media/hardware/HardwareAPI.h>
+#endif
 //
 #include "RecordClient.h"
 #include "RecBufManager.h"
@@ -583,8 +586,16 @@ performRecordCallback(int32_t bufIdx, sp<RecImgBuf>const& pCameraImgBuf, int32_t
            //* --------------------------------------------------------------
            //* |  buffer type  |          payload                           |
            //* --------------------------------------------------------------
+#ifdef NIKEL_PIE_CAMERA_NATIVE
+           // HIDL must transport the handle, not a provider-local pointer.
+           auto* md = static_cast<android::VideoNativeHandleMetadata*>(
+                   pCameraImgBuf->get_camera_memory()->data);
+           md->eType = android::kMetadataBufferTypeNativeHandleSource;
+           md->pHandle = const_cast<native_handle_t*>(pCameraImgBuf->getGrallocBufferHandle());
+#else
            *((uint32_t*)pCameraImgBuf->get_camera_memory()->data) = kMetadataBufferTypeGrallocSource;
            *((buffer_handle_t*)((unsigned char*)pCameraImgBuf->get_camera_memory()->data + sizeof(uint32_t))) = pCameraImgBuf->getGrallocBufferHandle();
+#endif
         }
         //
         MY_LOGD("CB:FC(%02d),Idx(%d),VA(0x%08X),CbVA(0x%08X),GrallocHandle(0x%08X),TS(%d.%06d)",
@@ -633,12 +644,23 @@ releaseRecordingFrame(const void *opaque)
             {
                 if(mbMetaMode)
                 {
+#ifdef NIKEL_PIE_CAMERA_NATIVE
+                    // CameraDevice::releaseRecordingFrameLocked clones the returned handle.
+                    auto* md = static_cast<android::VideoNativeHandleMetadata*>(const_cast<void*>(opaque));
+                    if (md->eType == android::kMetadataBufferTypeNativeHandleSource &&
+                        md->pHandle && md->pHandle != mpImgBufMgr->getBuf(i)->getGrallocBufferHandle()) {
+                        native_handle_close(md->pHandle);
+                        native_handle_delete(md->pHandle);
+                        md->pHandle = nullptr;
+                    }
+#else
                     MY_LOGD("Idx(%d),FD(%d),VA(%p),32byte(%d/0x%08X)",
                             i,
                             mvRecBufInfo[i].BufIonFd,
                             (MUINTPTR)opaque,
                             *(MUINTPTR*)opaque,
                             *(MUINTPTR*)((const unsigned char*)opaque + sizeof(uint32_t)));
+#endif
                 }
                 else
                 {
