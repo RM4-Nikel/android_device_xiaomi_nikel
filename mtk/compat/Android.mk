@@ -24,3 +24,11 @@ LOCAL_SHARED_LIBRARIES := libdl
 LOCAL_HEADER_LIBRARIES := libhardware_headers
 LOCAL_CFLAGS := -Wall -Wextra -Werror
 include $(BUILD_SHARED_LIBRARY)
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := libnikel_camera_flip
+LOCAL_SRC_FILES := camera_flip.cpp
+LOCAL_MULTILIB := both
+LOCAL_SHARED_LIBRARIES := libcamera_client libutils
+LOCAL_CFLAGS := -Wall -Wextra -Werror
+include $(BUILD_SHARED_LIBRARY)
