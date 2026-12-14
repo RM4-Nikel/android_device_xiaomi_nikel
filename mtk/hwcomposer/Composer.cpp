@@ -18,13 +18,20 @@ hw_module_methods_t methods;
 using Prepare = decltype(hwc_composer_device_1_t::prepare);
 std::atomic<Prepare> stockPrepare{nullptr};
 
-bool mirroredCamera(const hwc_layer_1_t& layer) {
+bool needsClientPreview(const hwc_layer_1_t& layer) {
     if (!layer.handle || (layer.flags & HWC_SKIP_LAYER) ||
         (layer.compositionType != HWC_FRAMEBUFFER && layer.compositionType != HWC_OVERLAY))
         return false;
     // A single flip is a reflection. Both flips together are a rotation.
     const int flips = layer.transform & (HWC_TRANSFORM_FLIP_H | HWC_TRANSFORM_FLIP_V);
-    if (flips != HWC_TRANSFORM_FLIP_H && flips != HWC_TRANSFORM_FLIP_V) return false;
+    const bool mirrored = flips == HWC_TRANSFORM_FLIP_H || flips == HWC_TRANSFORM_FLIP_V;
+    if (!mirrored) {
+        // The back sensor uses an unreflected 16:9 stream in Snap video.
+        const auto& crop = layer.sourceCropf;
+        const float w = crop.right - crop.left;
+        const float h = crop.bottom - crop.top;
+        if (w <= 0 || h <= 0 || w * 9 != h * 16) return false;
+    }
     int format = 0;
     int usage = 0;
     gralloc_extra_ion_sf_info_t info{};
@@ -38,18 +45,18 @@ bool mirroredCamera(const hwc_layer_1_t& layer) {
 }
 
 int prepare(hwc_composer_device_1_t* dev, size_t count, hwc_display_contents_1_t** displays) {
-    // MT6797 tears reflected YV12 on the built-in panel. Request GLES for
+    // MT6797 tears reflected or wide camera YV12 on the built-in panel. Request GLES for
     // this layer alone. HWC2On1 rebuilds composition flags on each validate.
     if (count && displays && displays[HWC_DISPLAY_PRIMARY]) {
         auto* primary = displays[HWC_DISPLAY_PRIMARY];
         for (size_t i = 0; i < primary->numHwLayers; ++i) {
             auto& layer = primary->hwLayers[i];
-            if (!mirroredCamera(layer)) continue;
+            if (!needsClientPreview(layer)) continue;
             layer.flags |= HWC_SKIP_LAYER;
             layer.compositionType = HWC_FRAMEBUFFER;
             static std::atomic_flag logged = ATOMIC_FLAG_INIT;
             if (!logged.test_and_set(std::memory_order_relaxed))
-                ALOGI("mirrored YV12 camera goes to GLES, transform=%d", layer.transform);
+                ALOGI("YV12 camera preview goes to GLES, transform=%d", layer.transform);
         }
     }
     return stockPrepare.load()(dev, count, displays);
