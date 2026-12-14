@@ -48,3 +48,7 @@ PRODUCT_PACKAGES += libnikel_thermal_compat nikel-throttled tc
 PRODUCT_COPY_FILES += device/xiaomi/nikel/mtk/compat/mediacodec.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediacodec.policy
 PRODUCT_PACKAGES += libnikel_camera_flip
 PRODUCT_PACKAGES += libnikel_venc
+
+# Keep mirrored YV12 camera previews out of legacy overlays.
+PRODUCT_PACKAGES += hwcomposer.nikel
+PRODUCT_PROPERTY_OVERRIDES += ro.hardware.hwcomposer=nikel
