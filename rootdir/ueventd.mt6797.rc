@@ -42,7 +42,8 @@
 
 # Pie runs OMX as mediacodec, separately from mediaserver.
 /dev/Vcodec 0660 mediacodec media
-/dev/MTK_SMI 0660 cameraserver media
+# Camera provider, mediaserver and OMX share the camera group.
+/dev/MTK_SMI 0660 cameraserver camera
 
 # MTK/Bosch sensor HAL runs inside system_server.
 /dev/hwmsensor 0660 system system
