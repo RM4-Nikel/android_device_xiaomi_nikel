@@ -4,6 +4,7 @@ import /init.mt6797.sensors.rc
 import /init.mt6797.usb.rc
 import /init.mt6797.services.rc
 import /init.mt6797.modem.rc
+import /init.mt6797.trustonic.rc
 import /init.mt6797.fingerprint.rc
 
 on init

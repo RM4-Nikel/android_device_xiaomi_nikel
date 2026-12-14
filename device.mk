@@ -115,6 +115,7 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/rootdir/init.mt6797.usb.rc:root/init.mt6797.usb.rc \
     $(DEVICE_PATH)/rootdir/init.mt6797.services.rc:root/init.mt6797.services.rc \
     $(DEVICE_PATH)/rootdir/init.mt6797.modem.rc:root/init.mt6797.modem.rc \
+    $(DEVICE_PATH)/rootdir/init.mt6797.trustonic.rc:root/init.mt6797.trustonic.rc \
     $(DEVICE_PATH)/rootdir/init.mt6797.fingerprint.rc:root/init.mt6797.fingerprint.rc \
     $(DEVICE_PATH)/rootdir/ueventd.mt6797.rc:root/ueventd.mt6797.rc
 
