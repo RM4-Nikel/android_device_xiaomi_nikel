@@ -2,8 +2,8 @@
 allow tee tee_data_file:dir create_dir_perms;
 allow fingerprintd tee:unix_stream_socket connectto;
 
-# Stock Gatekeeper enroll/verify uses the abstract mcdaemon TEE socket.
-allow gatekeeperd tee:unix_stream_socket connectto;
+# Pie loads libMcGatekeeper in the binderized HAL, not in gatekeeperd.
+allow hal_gatekeeper_default tee:unix_stream_socket connectto;
 
 # The Nikel daemon keeps its mutable registry under /data/misc/tee_nikel.
 typeattribute tee_data_file core_data_file_type;
