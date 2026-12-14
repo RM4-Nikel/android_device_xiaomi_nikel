@@ -41,12 +41,3 @@ LOCAL_SHARED_LIBRARIES := libui libutils
 # Legacy inline decStrong calls the now-private Pie Fence destructor.
 LOCAL_CPPFLAGS := -fno-access-control -Wall -Wextra -Werror
 include $(BUILD_SHARED_LIBRARY)
-
-include $(CLEAR_VARS)
-LOCAL_MODULE := libstagefrighthw
-LOCAL_MULTILIB := 32
-LOCAL_SRC_FILES := omx_plugin.cpp
-LOCAL_C_INCLUDES := frameworks/native/headers/media_plugin frameworks/native/headers/media_plugin/media/openmax
-LOCAL_SHARED_LIBRARIES := libdl liblog libutils
-LOCAL_CPPFLAGS := -std=gnu++14 -Wall -Werror
-include $(BUILD_SHARED_LIBRARY)
