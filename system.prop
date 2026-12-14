@@ -1,6 +1,35 @@
+# Display and Mali GLES (Nikel advertises GLES 3.0)
 ro.sf.lcd_density=480
 ro.opengles.version=196608
+ro.hardware.egl=mali
+ro.sf.hwrotation=0
+
+# MT6797 connectivity and WMT interface names
+ro.mediatek.platform=MT6797
+ro.mediatek.chip_ver=S01
+ro.mediatek.version.sdk=4
+mediatek.wlan.chip=CONSYS_MT6797
+mediatek.wlan.module.postfix=_consys_mt6797
 wifi.interface=wlan0
+wifi.direct.interface=p2p0
+wifi.tethering.interface=ap0
+ro.mediatek.wlan.p2p=1
+ro.mtk_wlan_support=1
+ro.mtk_bt_support=1
+ro.mtk_gps_support=1
+fmradio.driver.enable=1
+
+# Emulated storage and the installed camera recording profiles
+ro.sys.sdcardfs=1
+media.settings.xml=/system/etc/media_profiles.xml
+
+# MTK audio and video
+ro.mtk_afw_support=1
+ro.mtk_dual_mic_support=1
+ro.have_aacencode_feature=1
+ro.mtk_deinterlace_support=1
+
+# Dual SIM and native RIL
 rild.libpath=mtk-ril.so
 rild.libargs=-d /dev/ttyC0
 ro.telephony.ril_class=MediaTekRIL
