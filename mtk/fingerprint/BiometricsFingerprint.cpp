@@ -206,6 +206,21 @@ Return<RequestStatus> BiometricsFingerprint::enumerate() {
         return ErrorFilter(mDevice->enumerate(mDevice));
     std::vector<fingerprint_finger_id_t> entries;
     int error = readLegacyTemplates(entries);
+    // Goodix 2.0 has no list operation. An empty list would cause Pie
+    // to delete valid framework records. End the request with a HAL error.
+    if (mGoodix && error == -ENOSYS) {
+        sp<IBiometricsFingerprintClientCallback> cb;
+        {
+            std::lock_guard<std::mutex> lock(mClientCallbackMutex);
+            cb = mClientCallback;
+        }
+        if (!cb) return RequestStatus::SYS_EINVAL;
+        ALOGI("Goodix enumeration unsupported; preserving enrolled records");
+        if (!cb->onError(reinterpret_cast<uint64_t>(mDevice),
+                         FingerprintError::ERROR_UNABLE_TO_PROCESS, 0).isOk())
+            return RequestStatus::SYS_EIO;
+        return RequestStatus::SYS_OK;
+    }
     if (error) return ErrorFilter(error);
     sp<IBiometricsFingerprintClientCallback> callback;
     { std::lock_guard<std::mutex> lock(mClientCallbackMutex); callback = mClientCallback; }
@@ -266,7 +281,8 @@ fingerprint_device_t* BiometricsFingerprint::openHal() {
     int err;
     const hw_module_t *hw_mdl = nullptr;
     ALOGD("Opening fingerprint hal library...");
-    if (0 != (err = hw_get_module(access("/dev/goodix_fp", F_OK) == 0 ? "gf_fingerprint" : FINGERPRINT_HARDWARE_MODULE_ID, &hw_mdl))) {
+    mGoodix = access("/dev/goodix_fp", F_OK) == 0;
+    if (0 != (err = hw_get_module(mGoodix ? "gf_fingerprint" : FINGERPRINT_HARDWARE_MODULE_ID, &hw_mdl))) {
         ALOGE("Can't open fingerprint HW Module, error: %d", err);
         return nullptr;
     }
