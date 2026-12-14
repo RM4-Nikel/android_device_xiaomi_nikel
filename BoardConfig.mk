@@ -117,3 +117,4 @@ TARGET_LD_SHIM_LIBS += /system/bin/thermal|libnikel_thermal_compat.so
 
 TARGET_LD_SHIM_LIBS += /system/lib64/mtk-rilproxy.so|libutilscallstack.so
 TARGET_LD_SHIM_LIBS += /system/lib/libcam.paramsmgr.so|libnikel_camera_flip.so /system/lib64/libcam.paramsmgr.so|libnikel_camera_flip.so
+TARGET_LD_SHIM_LIBS += /system/lib/libcam.camadapter.so|libnikel_camera_flip.so /system/lib64/libcam.camadapter.so|libnikel_camera_flip.so
