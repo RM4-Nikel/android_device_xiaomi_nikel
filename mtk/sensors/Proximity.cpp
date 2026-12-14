@@ -178,6 +178,7 @@ int ProximitySensor::enable(int32_t handle, int en)
      {
               buf[0] = '0';
     }
+    mLastReported.store(-1);
     mEnabled = flags; //assign enable after reset p sensor value.
         write(fd, buf, sizeof(buf));
       close(fd);
@@ -274,25 +275,21 @@ int ProximitySensor::readEvents(sensors_event_t* data, int count)
             processEvent(event->code, event->value);
             //ALOGE("fwq2....\r\n");
         }
-        else if (type == EV_SYN)
+        else if (type == EV_SYN && event->code == SYN_REPORT)
         {
-            //ALOGE("fwq3....\r\n");
-            int64_t time = android::elapsedRealtimeNano();//systemTime(SYSTEM_TIME_MONOTONIC);//timevalToNano(event->time);
-            mPendingEvent.timestamp = time;
-            if (mEnabled && mPendingEvent.distance >= 0)
-            {
-                 //ALOGE("fwq4....\r\n");
-                 if (mPendingEvent.timestamp >= mEnabledTime)
-                 {
-                    //ALOGE("fwq5....\r\n");
-                     *data++ = mPendingEvent;
-                    numEventReceived++;
-                 }
-                 count--;
-                mPendingEvent.distance = -1;
+            // LTR579 shares a single input node for light and proximity.
+            // Publish only this channel's first sample and actual changes.
+            const int value = static_cast<int>(mPendingEvent.distance);
+            mPendingEvent.timestamp = android::elapsedRealtimeNano();
+            if (mEnabled && value >= 0 && mPendingEvent.timestamp >= mEnabledTime &&
+                    mLastReported.exchange(value) != value) {
+                *data++ = mPendingEvent;
+                ++numEventReceived;
+                --count;
             }
+            mPendingEvent.distance = -1;
         }
-            else if (type != EV_REL)
+        else if (type != EV_ABS && type != EV_SYN)
         {
             ALOGE("ProximitySensor: unknown event (type=%d, code=%d)",
                     type, event->code);
@@ -305,7 +302,7 @@ int ProximitySensor::readEvents(sensors_event_t* data, int count)
 
 void ProximitySensor::processEvent(int code, int value)
 {
-    ALOGD("processEvent code=%d,value=%d\r\n",code, value);
+
     switch (code) {
     case EVENT_TYPE_PS_VALUE:
         mPendingEvent.distance= value-1;

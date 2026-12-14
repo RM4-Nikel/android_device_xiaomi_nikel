@@ -165,6 +165,8 @@ int AmbiLightSensor::enable(int32_t handle, int en)
           return -1;
     }
 
+    mLastReported.store(-1);
+    mPendingEvent.light = -1;
     mEnabled = flags;
     char buf[2]={0};
     buf[1] = 0;
@@ -273,27 +275,23 @@ int AmbiLightSensor::readEvents(sensors_event_t* data, int count)
         if (type == EV_ABS)
         {
             processEvent(event->code, event->value);
-            ALOGD("[ALS]>>en:%d,cnt:%d,EV_ABS event:code,%d;value,%d\r\n", mEnabled, count, event->code, event->value);
-        }
-        else if (type == EV_SYN)
-        {
-            //ALOGE("fwq3....\r\n");
-            int64_t time = android::elapsedRealtimeNano();//systemTime(SYSTEM_TIME_MONOTONIC);//timevalToNano(event->time);
-            mPendingEvent.timestamp = time;
-            if (mEnabled)
-            {
-                 //ALOGE("fwq4....\r\n");
-                 if (mPendingEvent.timestamp >= mEnabledTime)
-                 {
-                    //ALOGE("fwq5....\r\n");
-                     *data++ = mPendingEvent;
-                    numEventReceived++;
-                 }
-                 count--;
 
-            }
         }
-        else if (type != EV_ABS)
+        else if (type == EV_SYN && event->code == SYN_REPORT)
+        {
+            // LTR579 shares a single input node for light and proximity.
+            // Publish only this channel's first sample and actual changes.
+            const int value = static_cast<int>(mPendingEvent.light);
+            mPendingEvent.timestamp = android::elapsedRealtimeNano();
+            if (mEnabled && value >= 0 && mPendingEvent.timestamp >= mEnabledTime &&
+                    mLastReported.exchange(value) != value) {
+                *data++ = mPendingEvent;
+                ++numEventReceived;
+                --count;
+            }
+            mPendingEvent.light = -1;
+        }
+        else if (type != EV_REL && type != EV_SYN)
         {
             ALOGE("ALS Sensor: unknown event (type=%d, code=%d)",
                     type, event->code);

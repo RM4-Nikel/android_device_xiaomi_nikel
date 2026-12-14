@@ -37,6 +37,7 @@
 #define ANDROID_PROXIMITY_SENSOR_H
 
 #include <stdint.h>
+#include <atomic>
 #include <errno.h>
 #include <sys/cdefs.h>
 #include <sys/types.h>
@@ -53,6 +54,7 @@ struct input_event;
 
 class ProximitySensor : public SensorBase {
     int mEnabled;
+    std::atomic<int> mLastReported{-1};
     InputEventCircularReader mInputReader;
     int64_t mEnabledTime;
     char input_sysfs_path[PATH_MAX];
