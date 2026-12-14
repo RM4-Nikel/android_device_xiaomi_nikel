@@ -1,3 +1,6 @@
+# Give Nikel resources priority over common Lineage overlays.
+DEVICE_PACKAGE_OVERLAYS += device/xiaomi/nikel/overlay device/xiaomi/nikel/overlay-lineage
+
 # Inherit platform configuration.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
