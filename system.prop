@@ -38,6 +38,7 @@ persist.radio.multisim.config=dsds
 ro.telephony.default_network=9,9
 
 # Stock MTK Gemini: both SIM slots share the primary modem.
+ro.mediatek.gemini_support=true
 ro.mtk_gemini_support=1
 persist.radio.gemini_support=1
 ril.current.share_modem=2
@@ -50,3 +51,22 @@ ro.c2k.irat.support=1
 ro.mtk.c2k.slot2.support=1
 mtk.eccci.c2k=enabled
 ro.mtk.c2k.om.mode=cllwtg
+
+# MT6797 modem topology and shared tray (MIUI V10.2.1.0.MBFMIXM)
+ril.external.md=0
+ril.first.md=1
+ril.telephony.mode=0
+ro.mtk_enable_md1=1
+ro.mtk_enable_md3=1
+ro.mtk_md_world_mode_support=1
+ro.mtk_world_phone=1
+ro.mtk_world_phone_policy=0
+ro.mtk_sim_hot_swap=1
+ro.mtk_sim_hot_swap_common_slot=1
+persist.radio.mtk_ps2_rat=W/G
+
+# Native RIL fast dormancy timers in Nikel units
+persist.radio.fd.counter=15
+persist.radio.fd.off.counter=5
+persist.radio.fd.r8.counter=15
+persist.radio.fd.off.r8.counter=5
