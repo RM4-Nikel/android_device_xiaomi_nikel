@@ -66,7 +66,7 @@
 /dev/block/platform/mtk-msdc\.0/11230000\.msdc0/by-name/logo u:object_r:nikel_logo_block_device:s0
 /dev/mtk-adc-cali u:object_r:nikel_adc_device:s0
 
-/sbin/(kpoc_charger|fuelgauged) u:object_r:rootfs:s0
+/sbin/fuelgauged u:object_r:rootfs:s0
 
 # Consumer IR transmitter used only through ConsumerIrService.
 /dev/irtx u:object_r:nikel_ir_device:s0

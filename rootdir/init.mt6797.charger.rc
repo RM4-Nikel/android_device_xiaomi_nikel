@@ -1,18 +1,17 @@
-# KPOC skips the normal fs/late-init path; mount only System, as on MIUI.
+# Pie's init starts class charger before normal filesystem setup.
+# The UI is static and can run even if a legacy MTK helper fails.
+service charger /sbin/charger
+    class charger
+    user root
+    group root system graphics input
+    seclabel u:r:charger:s0
+
+# Only the legacy power and gauge helpers require /system.
 on charger
     mount ext4 /dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/system /system ro wait
     start spm_script
     start servicemanager
     start fuelgauged
-    start kpoc_charger
-
-# Explicit start after the mount avoids class_start charger racing /system.
-service kpoc_charger /sbin/kpoc_charger
-    user root
-    group root system graphics input
-    seclabel u:r:nikel_charger:s0
-    class charger
-    disabled
 
 service fuelgauged /sbin/fuelgauged
     seclabel u:r:nikel_fuelgauged:s0

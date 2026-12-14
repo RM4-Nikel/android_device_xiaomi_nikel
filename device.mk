@@ -127,9 +127,9 @@ PRODUCT_PACKAGES += audio.a2dp.default
 
 PRODUCT_COPY_FILES += $(DEVICE_PATH)/rootdir/init.mt6797.charger.rc:root/init.mt6797.charger.rc
 
-# Ramdisk entrypoints use explicit enforcing init domains (the healthd model).
+# Static Pie charging UI and the MTK battery gauge.
+PRODUCT_PACKAGES += charger charger_res_images
 PRODUCT_COPY_FILES += \
-    vendor/xiaomi/nikel/proprietary/bin/kpoc_charger:root/sbin/kpoc_charger \
     vendor/xiaomi/nikel/proprietary/bin/fuelgauged:root/sbin/fuelgauged
 
 
