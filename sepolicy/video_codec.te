@@ -1,3 +1,4 @@
 type nikel_smi_device, dev_type;
 # Encoder bandwidth control; the stock library opens the node read/write.
 allow mediaserver nikel_smi_device:chr_file rw_file_perms;
+allow hal_camera_default nikel_smi_device:chr_file rw_file_perms;

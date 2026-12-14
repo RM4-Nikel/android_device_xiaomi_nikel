@@ -42,7 +42,7 @@
 
 # Stock hardware video codec and memory-bandwidth controller ownership.
 /dev/Vcodec 0660 media system
-/dev/MTK_SMI 0660 media media
+/dev/MTK_SMI 0660 cameraserver media
 
 # MTK/Bosch sensor HAL runs inside system_server.
 /dev/hwmsensor 0660 system system
