@@ -55,3 +55,6 @@ PRODUCT_PROPERTY_OVERRIDES += ro.hardware.hwcomposer=nikel
 
 # Micro-USB without a dual_role_usb class needs a fixed device role in Pie.
 PRODUCT_PACKAGES += android.hardware.usb@1.0-service.basic
+
+# Legacy ALPS reads the sensor event nodes via the input group.
+PRODUCT_COPY_FILES += $(DEVICE_PATH)/mtk/sensors/init.nikel.sensors.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.nikel.sensors.rc
