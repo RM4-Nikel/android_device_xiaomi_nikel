@@ -1,0 +1,117 @@
+From d9c80d3d54bdb634ca9c105a3ff9866c81331425 Mon Sep 17 00:00:00 2001
+From: Ma3a_XaTa <v.radulevich@gmail.com>
+Date: Mon, 14 Dec 2026 08:40:01 +0200
+Subject: [PATCH] stagefright: pin Nikel AVC camera handles by ION allocation
+ for each session
+
+Change-Id: Icaa7e1c33fdf8fda41b85424a09f8209a56d7b88
+---
+ media/libstagefright/omx/OMXNodeInstance.cpp  | 47 ++++++++++++++++++-
+ .../media/stagefright/omx/OMXNodeInstance.h   |  5 ++
+ 2 files changed, 51 insertions(+), 1 deletion(-)
+
+diff --git a/media/libstagefright/omx/OMXNodeInstance.cpp b/media/libstagefright/omx/OMXNodeInstance.cpp
+index 9242c55..9e9b722 100644
+--- a/media/libstagefright/omx/OMXNodeInstance.cpp
++++ b/media/libstagefright/omx/OMXNodeInstance.cpp
+@@ -19,6 +19,12 @@
+ #include <utils/Log.h>
+ 
+ #include <inttypes.h>
++#ifndef __LP64__
++#include <android-base/unique_fd.h>
++#include <fcntl.h>
++#include <linux/ion.h>
++#include <sys/ioctl.h>
++#endif
+ 
+ #include <media/stagefright/omx/OMXNodeInstance.h>
+ #include <media/stagefright/omx/OMXMaster.h>
+@@ -343,6 +349,35 @@ bool OMXNodeInstance::CallbackDispatcherThread::threadLoop() {
+ 
+ ////////////////////////////////////////////////////////////////////////////////
+ 
++#ifndef __LP64__
++// MT6797 caches input mappings by native_handle_t address. HIDL sends a
++// fresh copy per frame and may reuse an address for a different DMA buffer.
++// A private legacy ION client returns the same ID for repeated imports of
++// a live allocation. Hold one reference and one cloned handle per slot.
++struct OMXNodeInstance::CameraPool {
++    base::unique_fd ion{open("/dev/ion", O_RDWR | O_CLOEXEC)};
++    KeyedVector<ion_user_handle_t, sp<NativeHandle>> slots;
++
++    const native_handle_t* lookup(const native_handle_t* h) {
++        if (!h || h->numFds < 1 || h->numFds > 8 || ion.get() < 0) return nullptr;
++        ion_fd_data data{};
++        data.fd = h->data[0];
++        if (ioctl(ion.get(), ION_IOC_IMPORT, &data) < 0) return nullptr;
++        const ssize_t idx = slots.indexOfKey(data.handle);
++        if (idx < 0 && slots.size() < 16) {
++            auto copy = NativeHandle::create(native_handle_clone(h), true);
++            if (copy && slots.add(data.handle, copy) >= 0) {
++                return copy->handle();
++            }
++        }
++        ion_handle_data release{};
++        release.handle = data.handle;
++        if (ioctl(ion.get(), ION_IOC_FREE, &release) < 0) return nullptr;
++        return idx < 0 ? nullptr : slots.valueAt(idx)->handle();
++    }
++};
++#endif
++
+ OMXNodeInstance::OMXNodeInstance(
+         Omx *owner, const sp<IOMXObserver> &observer, const char *name)
+     : mOwner(owner),
+@@ -505,6 +540,9 @@ status_t OMXNodeInstance::freeNode() {
+     }
+     status_t err = mOwner->freeNode(this);
+ 
++#ifndef __LP64__
++    mCameraPool.reset(); // closing the ION client drops retained imports
++#endif
+     mDispatcher.clear();
+     mOMXBufferSource.clear();
+ 
+@@ -1972,7 +2010,14 @@ status_t OMXNodeInstance::emptyNativeHandleBuffer_l(
+         if (!strcmp(device, "nikel")) {
+             static_assert(sizeof(VideoGrallocMetadata) == sizeof(VideoNativeHandleMetadata),
+                           "gralloc metadata size");
+-            VideoGrallocMetadata slot{kMetadataBufferTypeGrallocSource, nativeHandle->handle()};
++            if (!mCameraPool) mCameraPool.reset(new CameraPool);
++            const auto* stable = mCameraPool->lookup(nativeHandle->handle());
++            if (!stable) {
++                ALOGE("Nikel AVC: cannot pin camera buffer");
++                if (fenceFd >= 0) close(fenceFd);
++                return BAD_VALUE;
++            }
++            VideoGrallocMetadata slot{kMetadataBufferTypeGrallocSource, stable};
+             memcpy(header->pBuffer, &slot, sizeof(slot));
+             header->nFilledLen = sizeof(slot);
+         }
+diff --git a/media/libstagefright/omx/include/media/stagefright/omx/OMXNodeInstance.h b/media/libstagefright/omx/include/media/stagefright/omx/OMXNodeInstance.h
+index a761ef6..4046438 100644
+--- a/media/libstagefright/omx/include/media/stagefright/omx/OMXNodeInstance.h
++++ b/media/libstagefright/omx/include/media/stagefright/omx/OMXNodeInstance.h
+@@ -19,6 +19,7 @@
+ #define OMX_NODE_INSTANCE_H_
+ 
+ #include <atomic>
++#include <memory>
+ 
+ #include <media/IOMX.h>
+ #include <utils/RefBase.h>
+@@ -133,6 +134,10 @@ private:
+     SortedVector<OMX_INDEXTYPE> mProhibitedExtensions;
+     bool mIsSecure;
+     uint32_t mQuirks;
++#ifndef __LP64__
++    struct CameraPool;
++    std::unique_ptr<CameraPool> mCameraPool;
++#endif
+ 
+     // Lock only covers mOMXBufferSource and mOMXOutputListener.  We can't always
+     // use mLock because of rare instances where we'd end up locking it recursively.
+-- 
+2.43.0
+
