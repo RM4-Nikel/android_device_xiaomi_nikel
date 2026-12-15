@@ -1,1 +1,1 @@
-_ --disable-gpu-rasterization --disable-accelerated-2d-canvas
+_ --disable-gpu-rasterization --disable-accelerated-2d-canvas --default-tile-width=1088 --default-tile-height=256 --num-raster-threads=2 --disable-android-native-fence-sync-for-testing
