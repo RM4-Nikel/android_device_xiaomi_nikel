@@ -51,7 +51,7 @@ public:
         hidl_vec<int32_t> rgb;
         {
             std::lock_guard<std::mutex> guard(lock_);
-            rgb = {applied_[0], applied_[1], applied_[2]};
+            rgb = hidl_vec<int32_t>(applied_.begin(), applied_.end());
         }
         cb(rgb);
         return android::hardware::Void();
