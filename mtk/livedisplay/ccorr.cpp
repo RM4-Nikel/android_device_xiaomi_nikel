@@ -80,6 +80,11 @@ public:
 int main() {
     android::hardware::configureRpcThreadpool(1, true);
     android::sp<Calibration> service = new Calibration();
+    // Do not advertise calibration if the kernel cannot accept CCORR.
+    if (!service->setCalibration(hidl_vec<int32_t>{kMax, kMax, kMax}).withDefault(false)) {
+        ALOGE("Cannot initialize the CCORR matrix");
+        return 1;
+    }
     if (service->registerAsService() != android::OK) {
         ALOGE("Cannot register LiveDisplay calibration");
         return 1;
