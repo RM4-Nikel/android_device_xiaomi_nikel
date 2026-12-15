@@ -37,8 +37,8 @@
 
 /dev/ttySDIO* 0660 radio sdcard_rw
 
-# Stock OpenDSP speech transport; requires the stock SPM firmware loader.
-/dev/audio_ipi 0640 media media
+# Pie runs the OpenDSP HAL as audioserver. AudioMessengerIPI opens O_RDWR.
+/dev/audio_ipi 0640 audioserver media
 
 # Pie runs OMX as mediacodec, separately from mediaserver.
 /dev/Vcodec 0660 mediacodec media
