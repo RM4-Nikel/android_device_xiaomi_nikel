@@ -97,9 +97,6 @@ TARGET_MTK_NV12_HWC_ONLY := true
 # Stock decoder thumbnail mode prevents video-cover shutdown stalls.
 TARGET_MTK_THUMBNAIL_MODE := true
 
-# Hardware color calibration after overlay composition.
-BOARD_HARDWARE_CLASS += $(DEVICE_PATH)/cmhw
-
 # Route VibratorService through the ALPS timed-output HAL.
 TARGET_USES_VIBRATOR_HAL := true
 

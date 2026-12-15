@@ -1,0 +1,4 @@
+service vendor.livedisplay-nikel /vendor/bin/hw/vendor.lineage.livedisplay@2.0-service.nikel
+    class hal
+    user system
+    group graphics
