@@ -1,0 +1,8 @@
+type hal_livedisplay_nikel, domain;
+type hal_livedisplay_nikel_exec, exec_type, vendor_file_type, file_type;
+hal_server_domain(hal_livedisplay_nikel, hal_lineage_livedisplay)
+init_daemon_domain(hal_livedisplay_nikel)
+
+# DISP_IOCTL_SET_CCORR = _IOW('x', 24, DISP_CCORR_COEF_T)
+allow hal_livedisplay_nikel graphics_device:chr_file { open read write ioctl };
+allowxperm hal_livedisplay_nikel graphics_device:chr_file ioctl { 0x7818 };
