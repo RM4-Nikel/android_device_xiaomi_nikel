@@ -1,0 +1,4 @@
+# WebView reads its command line on debuggable builds. Point at a read-only
+# config and leave any existing developer override untouched (EEXIST).
+on post-fs-data && property:ro.debuggable=1
+    symlink /system/etc/nikel-webview-command-line /data/local/tmp/webview-command-line

@@ -149,6 +149,13 @@ ifneq ($(filter userdebug eng,$(TARGET_BUILD_VARIANT)),)
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += persist.sys.usb.config=adb
 endif
 
+# Avoid Mali-T880 GPU page faults in WebView without disabling HWUI.
+ifneq ($(filter userdebug eng,$(TARGET_BUILD_VARIANT)),)
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/configs/nikel-webview-command-line:system/etc/nikel-webview-command-line \
+    $(DEVICE_PATH)/rootdir/nikel-webview.rc:system/etc/init/nikel-webview.rc
+endif
+
 # MTK 3.18 FunctionFS exposes sync read/write only; use adbd's standard fallback.
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += sys.usb.ffs.aio_compat=true
 
