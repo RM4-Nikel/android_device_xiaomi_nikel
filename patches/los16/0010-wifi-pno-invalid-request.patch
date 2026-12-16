@@ -1,0 +1,33 @@
+From ae0c9dace1385e8d885c2080a17316e470b9ebc1 Mon Sep 17 00:00:00 2001
+From: Ma3a_XaTa <v.radulevich@gmail.com>
+Date: Wed, 16 Dec 2026 05:12:21 +0200
+Subject: [PATCH] wifi: stop scheduling wakeup retries for invalid PNO requests
+
+Change-Id: Ia5b30e36396816c145778dcb1f8fbdfc6ccb0028
+---
+ .../com/android/server/wifi/WifiConnectivityManager.java | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/service/java/com/android/server/wifi/WifiConnectivityManager.java b/service/java/com/android/server/wifi/WifiConnectivityManager.java
+index 2421561..4dc2819 100644
+--- a/service/java/com/android/server/wifi/WifiConnectivityManager.java
++++ b/service/java/com/android/server/wifi/WifiConnectivityManager.java
+@@ -468,6 +468,15 @@ public class WifiConnectivityManager {
+             localLog("PnoScanListener onFailure:"
+                     + " reason: " + reason + " description: " + description);
+ 
++            // Pie also reports unsupported hardware PNO as INVALID_REQUEST.
++            // Retrying identical settings wakes the AP every five seconds:
++            // stopConnectivityScan() clears the retry count on each restart.
++            if (reason == WifiScanner.REASON_INVALID_REQUEST) {
++                mPnoScanStarted = false;
++                mAlarmManager.cancel(mRestartScanListener);
++                return;
++            }
++
+             // reschedule the scan
+             if (mScanRestartCount++ < MAX_SCAN_RESTART_ALLOWED) {
+                 scheduleDelayedConnectivityScan(RESTART_SCAN_DELAY_MS);
+-- 
+2.43.0
+
