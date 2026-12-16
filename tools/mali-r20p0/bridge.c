@@ -27,13 +27,14 @@ int nkctl(int fd,unsigned cmd,void *arg) {
     unsigned i;
     switch(cmd) {
     case 0x40544fd0: {
-        // SHIFT OTA appends a word to the 80-byte Nikel session info.
+        // SHIFT reads refresh at byte 52 and connection at 56.
         disp_session_info info={0};
         info.session_id=*(unsigned *)arg;
         int r=ioctl(fd,IO(208,disp_session_info),&info);
         if (r<0) return r;
-        memcpy(arg,&info,sizeof(info));
-        ((unsigned *)arg)[20]=0;
+        memcpy(arg,&info,52);
+        ((unsigned *)arg)[13]=info.vsyncFPS;
+        memcpy((unsigned *)arg+14,&info.isConnected,28);
         return r;
     }
     case IO(219,disp_caps_info): {
