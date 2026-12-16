@@ -1,6 +1,6 @@
 # LineageOS 16 platform patches
 
-Apply only the thirteen top-level patches with `git am` in the indicated checkout. Already patched local test repositories need no reapplication. The archived CM13 queue outside this directory is not the LOS16 queue.
+Apply only the fourteen top-level patches with `git am` in the indicated checkout. Already patched local test repositories need no reapplication. The archived CM13 queue outside this directory is not the LOS16 queue.
 
 | Patch | Checkout | Why retained |
 | --- | --- | --- |
@@ -17,6 +17,7 @@ Apply only the thirteen top-level patches with `git am` in the indicated checkou
 | 0011 Nikel deep idle | frameworks/base | Sample the accelerometer when Nikel lacks a wake-up motion trigger. |
 | 0012 Snap low-light video | packages/apps/Snap | Allow 5–30 fps on both Nikel cameras in standard 30 fps video mode. |
 | 0013 Snap preview | frameworks/native | Route mirrored and 16:9 Snap YV12 previews on Nikel through GLES. Protected layers and Gallery overlays remain eligible for hardware composition. |
+| 0014 Nikel AVC on SHIFT | frameworks/av | Select fd index 1 for the tested three-fd, 48-int gralloc handle. Keep legacy handles unchanged. |
 
 See [idle drain measurements and test plan](../../docs/los16-idle-20261216.md).
 

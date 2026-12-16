@@ -1,0 +1,30 @@
+From c27adbbe2992819ca507efc43ef029887d1c81ea Mon Sep 17 00:00:00 2001
+From: Ma3a_XaTa <v.radulevich@gmail.com>
+Date: Wed, 16 Dec 2026 12:45:16 +0200
+Subject: [PATCH] stagefright: import the SHIFT gralloc dma-buf for Nikel AVC
+
+Change-Id: I4eadf4e4ea6f26a51b31531ec7cad9b3f3d7c33b
+---
+ media/libstagefright/omx/OMXNodeInstance.cpp | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/media/libstagefright/omx/OMXNodeInstance.cpp b/media/libstagefright/omx/OMXNodeInstance.cpp
+index 9e9b722..ec91386 100644
+--- a/media/libstagefright/omx/OMXNodeInstance.cpp
++++ b/media/libstagefright/omx/OMXNodeInstance.cpp
+@@ -361,7 +361,11 @@ struct OMXNodeInstance::CameraPool {
+     const native_handle_t* lookup(const native_handle_t* h) {
+         if (!h || h->numFds < 1 || h->numFds > 8 || ion.get() < 0) return nullptr;
+         ion_fd_data data{};
+-        data.fd = h->data[0];
++        // SHIFT6m gralloc1 carries GED before the ION dma-buf. Only use
++        // the second fd for the measured r20p0 layout. Preserve the complete
++        // handle in its original order for gralloc_extra and the encoder.
++        const bool shift = h->numFds == 3 && h->numInts == 48;
++        data.fd = h->data[shift ? 1 : 0];
+         if (ioctl(ion.get(), ION_IOC_IMPORT, &data) < 0) return nullptr;
+         const ssize_t idx = slots.indexOfKey(data.handle);
+         if (idx < 0 && slots.size() < 16) {
+-- 
+2.43.0
+
