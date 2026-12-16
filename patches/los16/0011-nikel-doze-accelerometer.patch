@@ -1,0 +1,87 @@
+From 946934a5633f49e4157c81cf57a64fb50d4b4db9 Mon Sep 17 00:00:00 2001
+From: Ma3a_XaTa <v.radulevich@gmail.com>
+Date: Wed, 16 Dec 2026 05:14:54 +0200
+Subject: [PATCH] DeviceIdle: sample Nikel accelerometer when significant
+ motion is unavailable
+
+Keep Pie motion checks and timeouts. Re-sample on maintenance exit without a persistent wake lock. Leave other devices and actual motion triggers unchanged.
+
+Change-Id: I1c64621f39b8268f5abb8d73d7713f7df734c78f
+---
+ .../android/server/DeviceIdleController.java  | 25 ++++++++++++++++---
+ 1 file changed, 22 insertions(+), 3 deletions(-)
+
+diff --git a/services/core/java/com/android/server/DeviceIdleController.java b/services/core/java/com/android/server/DeviceIdleController.java
+index b8f395b7..4ac31541 100644
+--- a/services/core/java/com/android/server/DeviceIdleController.java
++++ b/services/core/java/com/android/server/DeviceIdleController.java
+@@ -124,6 +124,7 @@ public class DeviceIdleController extends SystemService
+     private INetworkPolicyManager mNetworkPolicyManager;
+     private SensorManager mSensorManager;
+     private Sensor mMotionSensor;
++    private boolean mUseSampledMotion;
+     private LocationManager mLocationManager;
+     private LocationRequest mLocationRequest;
+     private Intent mIdleIntent;
+@@ -379,8 +380,12 @@ public class DeviceIdleController extends SystemService
+             = new AlarmManager.OnAlarmListener() {
+         @Override
+         public void onAlarm() {
+-            if (mState == STATE_SENSING) {
+-                synchronized (DeviceIdleController.this) {
++            synchronized (DeviceIdleController.this) {
++                if (mState != STATE_SENSING) return;
++                if (mUseSampledMotion) {
++                    // Missing samples must never be interpreted as stationary.
++                    handleMotionDetectedLocked(mConstants.INACTIVE_TIMEOUT, "sensing_timeout");
++                } else {
+                     becomeInactiveIfAppropriateLocked();
+                 }
+             }
+@@ -1502,6 +1507,12 @@ public class DeviceIdleController extends SystemService
+                         .setNumUpdates(1);
+                 }
+ 
++                // Nikel exposes a non-wakeup BMI160 accelerometer, but no SMD.
++                // Use Pie's bounded AnyMotionDetector samples while the AP is awake.
++                mUseSampledMotion = "nikel".equals(android.os.Build.DEVICE)
++                        && mMotionSensor == null
++                        && mSensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER) != null;
++
+                 float angleThreshold = getContext().getResources().getInteger(
+                         com.android.internal.R.integer.config_autoPowerModeThresholdAngle) / 100f;
+                 mAnyMotionDetector = new AnyMotionDetector(
+@@ -2212,6 +2223,13 @@ public class DeviceIdleController extends SystemService
+             return;
+         }
+ 
++        // No continuous trigger is armed during idle. Require a fresh stationary
++        // result before going back to sleep after each maintenance window.
++        if (mUseSampledMotion && mState == STATE_IDLE_MAINTENANCE && !mForceIdle) {
++            cancelAlarmLocked();
++            mState = STATE_IDLE_PENDING;
++        }
++
+         switch (mState) {
+             case STATE_INACTIVE:
+                 // We have now been inactive long enough, it is time to start looking
+@@ -2517,7 +2535,7 @@ public class DeviceIdleController extends SystemService
+ 
+     void scheduleAlarmLocked(long delay, boolean idleUntil) {
+         if (DEBUG) Slog.d(TAG, "scheduleAlarmLocked(" + delay + ", " + idleUntil + ")");
+-        if (mMotionSensor == null) {
++        if (mMotionSensor == null && !mUseSampledMotion) {
+             // If there is no motion sensor on this device, then we won't schedule
+             // alarms, because we can't determine if the device is not moving.  This effectively
+             // turns off normal execution of device idling, although it is still possible to
+@@ -3385,6 +3403,7 @@ public class DeviceIdleController extends SystemService
+             pw.print("  mDeepEnabled="); pw.println(mDeepEnabled);
+             pw.print("  mForceIdle="); pw.println(mForceIdle);
+             pw.print("  mMotionSensor="); pw.println(mMotionSensor);
++            pw.print("  mUseSampledMotion="); pw.println(mUseSampledMotion);
+             pw.print("  mScreenOn="); pw.println(mScreenOn);
+             pw.print("  mScreenLocked="); pw.println(mScreenLocked);
+             pw.print("  mNetworkConnected="); pw.println(mNetworkConnected);
+-- 
+2.43.0
+
