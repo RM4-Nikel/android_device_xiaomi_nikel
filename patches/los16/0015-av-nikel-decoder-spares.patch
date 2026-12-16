@@ -1,0 +1,46 @@
+From 31d3e39296443d7394a2ab66c7fe9d8848c19e9b Mon Sep 17 00:00:00 2001
+From: Ma3a_XaTa <v.radulevich@gmail.com>
+Date: Wed, 16 Dec 2026 12:57:03 +0200
+Subject: [PATCH] ACodec: start Nikel MTK video negotiation with two spare
+ buffers
+
+Change-Id: I737548083b2e17898b379925dfb04cd58f61d0f9
+---
+ media/libstagefright/ACodec.cpp | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/media/libstagefright/ACodec.cpp b/media/libstagefright/ACodec.cpp
+index 014dfa9..8a8dd8e 100644
+--- a/media/libstagefright/ACodec.cpp
++++ b/media/libstagefright/ACodec.cpp
+@@ -22,6 +22,7 @@
+ #endif
+ 
+ #include <inttypes.h>
++#include <cutils/properties.h>
+ #include <utils/Trace.h>
+ 
+ #include <gui/Surface.h>
+@@ -1176,7 +1177,18 @@ status_t ACodec::configureOutputBuffersFromNativeWindow(
+     // 2. try to allocate two (2) additional buffers to reduce starvation from
+     //    the consumer
+     //    plus an extra buffer to account for incorrect minUndequeuedBufs
+-    for (OMX_U32 extraBuffers = 2 + 1; /* condition inside loop */; extraBuffers--) {
++    // Nikel MTK video decoders reject the third spare at startup and
++    // port reconfiguration. Preserve both negotiated minima and retries.
++    OMX_U32 spareBuffers = 3;
++    const char *component = mComponentName.c_str();
++    if (!mIsEncoder && (!strcmp(component, "OMX.MTK.VIDEO.DECODER.AVC") ||
++                      !strcmp(component, "OMX.MTK.VIDEO.DECODER.HEVC") ||
++                      !strcmp(component, "OMX.MTK.VIDEO.DECODER.VP9"))) {
++        char device[PROPERTY_VALUE_MAX];
++        property_get("ro.product.device", device, "");
++        if (!strcmp(device, "nikel")) spareBuffers = 2;
++    }
++    for (OMX_U32 extraBuffers = spareBuffers; /* condition inside loop */; extraBuffers--) {
+         OMX_U32 newBufferCount =
+             def.nBufferCountMin + *minUndequeuedBuffers + extraBuffers;
+         def.nBufferCountActual = newBufferCount;
+-- 
+2.43.0
+
