@@ -7,5 +7,7 @@ trap '$a shell "rm -rf $t"' EXIT
 for l in lib lib64; do
   $a push stage/$l/. "$t/" >/dev/null
   $a push test/$l/probe test/$l/libhardware.so "$t/" >/dev/null
-  $a shell "cd $t && chmod 700 probe && export LD_LIBRARY_PATH=$t:$t/egl; timeout 10 ./probe gem; echo gem=\$?; timeout 18 ./probe ./egl/libGLES_mali.so; echo pbuffer=\$?; timeout 18 ./probe ./egl/libGLES_mali.so gralloc; echo gralloc=\$?" |tee test/$l/results
+  $a shell "cd $t && chmod 700 probe && export LD_LIBRARY_PATH=$t:$t/egl; timeout 18 ./probe ./egl/libGLES_mali.so; echo pbuffer=\$?; timeout 18 ./probe ./egl/libGLES_mali.so gralloc; echo gralloc=\$?" |tee test/$l/results
+  grep -qx "pbuffer=0" test/$l/results
+  grep -qx "gralloc=0" test/$l/results
 done
