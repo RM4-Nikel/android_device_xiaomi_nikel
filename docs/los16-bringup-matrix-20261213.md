@@ -1,5 +1,7 @@
 # LOS16 Nikel: hardware bring-up before optimization
 
+For the 16 December results, see [A-GPS](los16-agps-20261216.md) and [FM and wired audio](los16-fm-wired-20261216.md). The earlier observations below describe the original build.
+
 Scope: lineage-16.0-test. Preserve the working graphics baseline: SF10/app1,
 three framebuffer buffers, native HWC, OpenGL HWUI, partial updates disabled.
 No storage erase, CM13/ALPS removal or changes to stable branches. Real hardware

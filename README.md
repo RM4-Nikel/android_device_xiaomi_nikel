@@ -3,6 +3,16 @@
 Android 9 / MediaTek MT6797. Active branch: `lineage-16.0-test`.
 The known working Android 6 release remains on `cm-13.0`.
 
+## GPS, FM radio and wired audio
+
+On 16 December 2026 the Nikel test phone completed verified SUPL 2.0 sessions.
+A GPS provider request obtained a fix in 146 seconds and the next GPS Test launch
+in 6 seconds. The MT6631 radio played audio and wired video playback worked at
+48 kHz. These checks used individual component updates. A full ZIP retest is pending.
+
+[GPS and A-GPS tests](docs/los16-agps-20261216.md) ·
+[FM and wired audio tests](docs/los16-fm-wired-20261216.md)
+
 ## Screen lock on Nikel
 
 On the Goodix test device, a newly enrolled PIN was accepted in Settings
