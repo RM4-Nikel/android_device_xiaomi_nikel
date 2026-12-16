@@ -460,14 +460,13 @@ doNotifyCallback(
 
 void
 CamAdapter::
-doNotifyCb(MINT32 _msgType, MINTPTR _ext1, MINTPTR, MINTPTR)
+doNotifyCb(MINT32, MINTPTR, MINTPTR, MINTPTR)
 {
-    // Stock handles only message 5. Do not infer new 3A enum values from it.
-    if (_msgType == 5)
-    {
-        int32_t packet[] = {1, 4, static_cast<int32_t>(_ext1)};
-        doDataCallback(MTK_CAMERA_MSG_EXT_DATA_OT, packet, sizeof(packet));
-    }
+    // The only handled notification is the private HHT scene packet (5).
+    // 3A dispatches it under its callback lock. Sending it synchronously
+    // as PREVIEW_METADATA over HIDL waits on CameraClient, which holds
+    // its lock across startPreview while registering a new 3A listener.
+    // Keep the registration lifecycle but do not forward this OEM packet.
 }
 
 void
