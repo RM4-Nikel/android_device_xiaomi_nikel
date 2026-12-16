@@ -50,7 +50,7 @@ Pie Composer 2.1 detects version 2 at runtime. The installed system still has
 ro.hardware.hwcomposer=nikel. Its loader passes v2 straight through. The build
 profile sets TARGET_USES_HWC2=true and selects mt6797 directly. Three framebuffer
 buffers and the 10 ms SurfaceFlinger phase are unchanged. The 1.5 preview hook
-does not apply to v2. Retest mirrored camera preview and hardware video overlays.
+does not apply to v2. See the [Snap and hardware playback tests](../../docs/los16-hwc2-media-20261216.md).
 
 ## Device results
 

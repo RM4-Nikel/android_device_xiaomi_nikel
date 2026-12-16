@@ -3,6 +3,19 @@
 Android 9 / MediaTek MT6797. Active branch: `lineage-16.0-test`.
 The known working Android 6 release remains on `cm-13.0`.
 
+## Graphics and camera on 16 December 2026
+
+Nikel runs SHIFT6m HWC2 and Mali r20p0 userspace on the r18p0 kernel driver.
+Both Snap cameras saved photos and videos with audio. Hardware AVC, HEVC and
+VP9 playback passed at 1080p. LiveDisplay retained its tint after wake.
+The short playback tests showed no rejected buffer counts or GED hint errors.
+
+Follow the [SHIFT build instructions](tools/mali-r20p0/README.md) for both ABIs.
+The generated files stay local. Without them the default build uses the older
+graphics stack. See the [platform patches](patches/los16/README.md) and
+[phone test report](docs/los16-hwc2-media-20261216.md). The phone used the
+passthrough loader. A fresh ZIP with direct composer selection still needs testing.
+
 ## GPS, FM radio and wired audio
 
 On 16 December 2026 the Nikel test phone completed verified SUPL 2.0 sessions.
@@ -70,6 +83,6 @@ this command-line override. Runtime mode must still be checked after boot.
 
 Wi-Fi bring-up and runtime validation: [2026-12-13 report](docs/los16-wifi-bringup-20261213.md).
 
-Platform cleanup: seven active compatibility patches; device-local HAL selection and Bluetooth transport. See [audit](docs/los16-platform-patch-cleanup-20261213.md).
+The 13 December audit covered seven patches and device-local HAL selection and Bluetooth transport. See [audit](docs/los16-platform-patch-cleanup-20261213.md).
 
 The platform cleanup candidate has been installed without a data wipe: [phone test](docs/los16-platform-cleanup-phone-test-20261213.md). Wi-Fi reconnect and Bluetooth peripheral connection are verified; the user confirmed smooth graphics without artifacts. Bluetooth media and call audio remain untested in this installation.
