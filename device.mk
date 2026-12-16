@@ -5,8 +5,8 @@ DEVICE_PATH := device/xiaomi/nikel
 # Vendor copies are included after the local HAL selection below. Their
 # replacement destinations are consumed here, without a platform build extension.
 
-# Conservative Pie heap baseline for the 3 GiB Nikel; preserve memory headroom.
-$(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
+# Hermes xxhdpi profile with the same 192 MiB app growth limit.
+$(call inherit-product, $(DEVICE_PATH)/phone-xxhdpi-2048-dalvik-heap.mk)
 
 ifneq ($(wildcard vendor/xiaomi/nikel/nikel-vendor.mk),)
 PRODUCT_PACKAGES += libcurl libtinyxml
