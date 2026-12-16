@@ -6,4 +6,6 @@
     <bool name="front_camera_open_legacy">true</bool>
     <bool name="back_camera_restart_preview_onPictureTaken">true</bool>
     <bool name="front_camera_restart_preview_onPictureTaken">true</bool>
+    <!-- The MTK HAL1 path does not implement Snap's vendor DIS control. -->
+    <bool name="support_dis">false</bool>
 </resources>
