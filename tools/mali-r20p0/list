@@ -1,0 +1,6 @@
+egl/libGLES_mali.so
+hw/gralloc.mt6797.so
+hw/hwcomposer.mt6797.so
+libged.so
+libgpu_aux.so
+libgralloc_extra.so
