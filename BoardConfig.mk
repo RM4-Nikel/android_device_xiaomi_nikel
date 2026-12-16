@@ -60,6 +60,7 @@ BOARD_RIL_CLASS := ../../../$(DEVICE_PATH)/mtk/ril
 
 # Keep build-time preoptimization and the compact jemalloc configuration.
 WITH_DEXPREOPT := true
+WITH_DEXPREOPT_BOOT_IMG_AND_SYSTEM_SERVER_ONLY := false
 MALLOC_SVELTE := true
 
 # Static off-mode charger with the Nikel PMIC indicator.
