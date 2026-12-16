@@ -1,6 +1,6 @@
 # LineageOS 16 platform patches
 
-Apply only the nine top-level patches with `git am` in the indicated checkout. Already patched local test repositories need no reapplication. The archived CM13 queue outside this directory is not the LOS16 queue.
+Apply only the eleven top-level patches with `git am` in the indicated checkout. Already patched local test repositories need no reapplication. The archived CM13 queue outside this directory is not the LOS16 queue.
 
 | Patch | Checkout | Why retained |
 | --- | --- | --- |
@@ -13,6 +13,10 @@ Apply only the nine top-level patches with `git am` in the indicated checkout. A
 | 0007 CCMNI ABI | system/core | Legacy modem consumers need real libnetutils ioctl exports; preserves kernel errors. Radio remains unvalidated. |
 | 0008 Nikel AVC | frameworks/av | Use an 8-byte gralloc descriptor for 32-bit MTK AVC camera input on Nikel. BufferMeta retains ownership of the received handle. |
 | 0009 Nikel AVC ION | frameworks/av | Apply after 0008. Keep a stable handle per camera allocation until the encoder is released. |
+| 0010 Unsupported PNO | frameworks/opt/net/wifi | Stop wakeup retries on invalid PNO requests. |
+| 0011 Nikel deep idle | frameworks/base | Sample the accelerometer when Nikel lacks a wake-up motion trigger. |
+
+See [idle drain measurements and test plan](../../docs/los16-idle-20261216.md).
 
 Removed from the active platform delta: build copy override extension (2 patches), SurfaceFlinger/HWC diagnostics (3), shared Bluetooth H4 edits (2). Source HAL selection is now device-local; Bluetooth transport is built under `mtk/bluetooth/impl`. Platform hardware/interfaces and build/make are restored to their pre-Nikel content. SF10 ms, app default 1 ms, three framebuffer buffers and HWUI settings are retained.
 
