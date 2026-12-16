@@ -16,4 +16,6 @@
     <integer name="config_nightColorTemperature">4800</integer>
     <integer name="config_outdoorAmbientLux">20000</integer>
     <integer name="config_outdoorAmbientLuxHysteresis">1500</integer>
+    <!-- Legacy encryptable /data. Only the Trust icon changes when unencrypted. -->
+    <bool name="config_trustLegacyEncryption">true</bool>
 </resources>
