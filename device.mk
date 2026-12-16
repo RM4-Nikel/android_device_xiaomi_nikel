@@ -183,3 +183,7 @@ PRODUCT_COPY_FILES += \
 -include vendor/xiaomi/nikel/nikel-vendor.mk
 PRODUCT_COPY_FILES := $(foreach cf,$(PRODUCT_COPY_FILES),$(if $(filter $(NIKEL_SOURCE_HAL_COPY_DESTINATIONS),$(word 2,$(subst :, ,$(cf)))),,$(cf)))
 NIKEL_SOURCE_HAL_COPY_DESTINATIONS :=
+
+ifeq ($(NIKEL_SHIFT_HWC2),true)
+include $(DEVICE_PATH)/mtk/mali-r20p0/product.mk
+endif

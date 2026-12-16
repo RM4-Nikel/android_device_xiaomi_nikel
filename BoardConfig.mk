@@ -107,7 +107,10 @@ endif
 # Device HAL declaration for the initial Pie bring-up.
 DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/configs/manifest-hidl.xml
 
-# Legacy HWC 1.5 with the tested three-buffer framebuffer queue.
+# Pie loads the native v2 device when the complete SHIFT stack is selected.
+ifeq ($(NIKEL_SHIFT_HWC2),true)
+TARGET_USES_HWC2 := true
+endif
 NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
 
 # Keep the measured compositor phase and unshifted presentation timestamp.

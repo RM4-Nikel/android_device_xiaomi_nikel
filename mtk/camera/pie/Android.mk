@@ -72,6 +72,15 @@ include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_PIE_CAMERA_PATH)
 LOCAL_MODULE := libgralloc_extra
 LOCAL_MULTILIB := both
+ifeq ($(NIKEL_SHIFT_HWC2),true)
+LOCAL_MODULE_CLASS := SHARED_LIBRARIES
+LOCAL_MODULE_SUFFIX := .so
+LOCAL_SRC_FILES_32 := ../../mali-r20p0/stage/lib/libgralloc_extra.so
+LOCAL_SRC_FILES_64 := ../../mali-r20p0/stage/lib64/libgralloc_extra.so
+LOCAL_EXPORT_C_INCLUDE_DIRS := $(LOCAL_PATH)/include
+LOCAL_STRIP_MODULE := false
+include $(BUILD_PREBUILT)
+else
 LOCAL_SRC_FILES := gralloc-extra/GraphicBufferExtra.cpp gralloc-extra/GraphicBufferExtra_hal.cpp
 LOCAL_C_INCLUDES := $(LOCAL_PATH)/include frameworks/native/libs/nativewindow/include
 LOCAL_EXPORT_C_INCLUDE_DIRS := $(LOCAL_PATH)/include
@@ -81,6 +90,7 @@ LOCAL_CFLAGS := -Wall -Werror
 LOCAL_C_INCLUDES += frameworks/native/libs/nativewindow/include frameworks/native/libs/nativebase/include frameworks/native/libs/arect/include
 LOCAL_CFLAGS += -fdiagnostics-parseable-fixits -ferror-limit=0
 include $(BUILD_SHARED_LIBRARY)
+endif
 include $(CLEAR_VARS)
 LOCAL_PATH := $(NIKEL_PIE_CAMERA_PATH)
 LOCAL_MODULE := libion_mtk

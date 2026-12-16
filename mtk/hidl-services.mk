@@ -49,9 +49,13 @@ PRODUCT_COPY_FILES += device/xiaomi/nikel/mtk/compat/mediacodec.policy:$(TARGET_
 PRODUCT_PACKAGES += libnikel_camera_flip
 PRODUCT_PACKAGES += libnikel_venc
 
+ifeq ($(NIKEL_SHIFT_HWC2),true)
+PRODUCT_PROPERTY_OVERRIDES += ro.hardware.hwcomposer=mt6797
+else
 # Keep mirrored YV12 camera previews out of legacy overlays.
 PRODUCT_PACKAGES += hwcomposer.nikel
 PRODUCT_PROPERTY_OVERRIDES += ro.hardware.hwcomposer=nikel
+endif
 
 # Micro-USB without a dual_role_usb class needs a fixed device role in Pie.
 PRODUCT_PACKAGES += android.hardware.usb@1.0-service.basic
