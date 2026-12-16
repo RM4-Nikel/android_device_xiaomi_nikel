@@ -93,6 +93,10 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/wifi/wpa_supplicant_overlay.conf:system/etc/wifi/wpa_supplicant_overlay.conf \
     $(DEVICE_PATH)/wifi/p2p_supplicant_overlay.conf:system/etc/wifi/p2p_supplicant_overlay.conf
 
+# GlobalSign Root CA for the SUPL chain used by the legacy MTK client.
+PRODUCT_COPY_FILES += \
+    system/ca-certificates/files/b0f3e76e.0:system/etc/security/cacerts_supl/b0f3e76e.0
+
 # SUPL profiles consumed by the MediaTek A-GPS stack.
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/mtk/gps/agps_profiles_conf2.xml:system/etc/agps_profiles_conf2.xml
