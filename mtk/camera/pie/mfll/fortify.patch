@@ -1,0 +1,11 @@
+--- MfllCore.cpp
++++ MfllCore.cpp
+@@ -587,7 +587,7 @@
+         /* construct dump file path and prefix */
+         static unsigned int serialNumber = 0;
+         static char szSerialNumber[32];
+-        std::sprintf(szSerialNumber, "%04d", serialNumber++);
++        snprintf(szSerialNumber, sizeof(szSerialNumber), "%04u", serialNumber++);
+ 
+         m_spDump->setFilePath(
+                 std::string(MFLL_DUMP_DEFAUL_PATH)

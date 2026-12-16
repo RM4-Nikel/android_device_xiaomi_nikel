@@ -1,0 +1,49 @@
+--- MfllImageBuffer.cpp
++++ MfllImageBuffer.cpp
+@@ -645,20 +645,15 @@
+         goto lbExit;
+     }
+ 
+-    /* release heap first */
+-    if (*ppHeap) {
+-        (*ppHeap)->decStrong((void*)*ppHeap);
+-        *ppHeap = NULL;
+-    }
+-    *ppHeap = pHeap;
+-
+-    /* create image buffer */
++    // The factory hands back raw pointers. Publish the heap only after
++    // createImageBuffer succeeds. Do not decrement an unowned reference.
+     pBuf = pHeap->createImageBuffer();
+     if (pBuf == NULL) {
+-        pHeap->decStrong((void*)pHeap);
++        sp<IImageBufferHeap> failedHeap = pHeap;
+         mfllLogE("%s: create image buffer from blob heap fail", __FUNCTION__);
+         goto lbExit;
+     }
++    *ppHeap = pHeap;
+     /* Great! You got an image buffer */
+ 
+ lbExit:
+@@ -826,14 +821,13 @@
+             goto lbExit;
+         }
+ 
+-        m_imgBuffer->unlockBuf(MFLL_LOG_KEYWORD); // unlock old one.
+-        m_imgBuffer->decStrong((void*)m_imgBuffer); // release old one
+-        m_imgBuffer = pBuf; // hold the buffer
+-
+-        /* Great! You get a new image buffer */
+-        if (m_imgHeap) { // release heap to avoid fd leak
+-            m_imgHeap->decStrong((void*)m_imgHeap);
+-        }
++        // As in releaseBufferNoLock, the owned view and heap are raw.
++        // Acquire both before retiring the view. Reverse destruction keeps
++        // the old heap alive until the old image buffer has been released.
++        sp<IImageBufferHeap> oldHeap = m_imgHeap;
++        sp<IImageBuffer> oldView = m_imgBuffer;
++        oldView->unlockBuf(MFLL_LOG_KEYWORD);
++        m_imgBuffer = pBuf;
+         m_imgHeap = pHeap;
+     }
+ 
