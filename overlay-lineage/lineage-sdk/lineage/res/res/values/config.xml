@@ -6,4 +6,14 @@
     <!-- RGB notification and battery, pulse, battery light (1 + 2 + 8 + 64). -->
     <integer name="config_deviceLightCapabilities">75</integer>
     <integer name="config_defaultLiveDisplayMode">2</integer>
+
+    <!-- Offer pocket detection without changing the existing wake behaviour. -->
+    <bool name="config_proximityCheckOnWake">true</bool>
+    <integer name="config_proximityCheckTimeout">200</integer>
+    <bool name="config_proximityCheckOnWakeEnabledByDefault">false</bool>
+
+    <integer name="config_dayColorTemperature">6500</integer>
+    <integer name="config_nightColorTemperature">4800</integer>
+    <integer name="config_outdoorAmbientLux">20000</integer>
+    <integer name="config_outdoorAmbientLuxHysteresis">1500</integer>
 </resources>

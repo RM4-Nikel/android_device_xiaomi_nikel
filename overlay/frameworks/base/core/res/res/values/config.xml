@@ -67,4 +67,7 @@
         <item>255</item>
         <item>255</item>
     </integer-array>
+
+    <!-- Two physical slots, including the hybrid SIM/microSD tray. -->
+    <integer name="config_num_physical_slots">2</integer>
 </resources>
