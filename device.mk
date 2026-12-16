@@ -159,12 +159,7 @@ endif
 # MTK 3.18 FunctionFS exposes sync read/write only; use adbd's standard fallback.
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += sys.usb.ffs.aio_compat=true
 
-# Legacy Mali damage/preservation handling leaves stale UI pixels on Pie.
-# Render full HWUI frames while retaining GLES acceleration and HWC.
-PRODUCT_SYSTEM_DEFAULT_PROPERTIES += debug.hwui.use_partial_updates=false
-
-# Legacy Mali renders launcher bitmap icons correctly with the HWUI GL pipeline.
-PRODUCT_SYSTEM_DEFAULT_PROPERTIES += debug.hwui.renderer=opengl
+include $(DEVICE_PATH)/props.mk
 
 # Pie HCI bridge for the legacy ARM32 MTK Bluetooth vendor interface.
 PRODUCT_PACKAGES += android.hardware.bluetooth@1.0-service.nikel

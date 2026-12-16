@@ -1,6 +1,5 @@
-# Display and Mali GLES (Nikel advertises GLES 3.0)
+# Display and Mali GLES
 ro.sf.lcd_density=480
-ro.opengles.version=196608
 ro.hardware.egl=mali
 ro.sf.hwrotation=0
 
