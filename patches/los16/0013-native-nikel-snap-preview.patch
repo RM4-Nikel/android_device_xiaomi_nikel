@@ -1,0 +1,45 @@
+From 74fbff1a4238b7f84988aa42bbab294b2c7ceb7c Mon Sep 17 00:00:00 2001
+From: Ma3a_XaTa <v.radulevich@gmail.com>
+Date: Wed, 16 Dec 2026 12:41:07 +0200
+Subject: [PATCH] SurfaceFlinger: compose reflected and wide Nikel Snap
+ previews with GLES
+
+Change-Id: I2a14fbcb33f1598e3e2ae13e2c6b1cbe3d0cf3a2
+---
+ services/surfaceflinger/Layer.cpp | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+
+diff --git a/services/surfaceflinger/Layer.cpp b/services/surfaceflinger/Layer.cpp
+index 4a06c05..3d6fb14 100644
+--- a/services/surfaceflinger/Layer.cpp
++++ b/services/surfaceflinger/Layer.cpp
+@@ -633,6 +633,26 @@ void Layer::setGeometry(const sp<const DisplayDevice>& displayDevice, uint32_t z
+ 
+     // this gives us only the "orientation" component of the transform
+     const uint32_t orientation = transform.getOrientation();
++    // MT6797 overlays tear on reflected Snap previews and 16:9 video.
++    // Limit the fallback to sampleable, unprotected YV12 on Nikel.
++    if (mActiveBuffer && mActiveBuffer->getPixelFormat() == HAL_PIXEL_FORMAT_YV12 &&
++            (mActiveBuffer->getUsage() & (GRALLOC_USAGE_PROTECTED | GRALLOC_USAGE_HW_TEXTURE)) ==
++                    GRALLOC_USAGE_HW_TEXTURE &&
++            strstr(mName.string(), "SurfaceView - org.lineageos.snap/") != nullptr) {
++        static const bool nikel = [] {
++            char device[PROPERTY_VALUE_MAX];
++            property_get("ro.product.device", device, "");
++            return strcmp(device, "nikel") == 0;
++        }();
++        const uint32_t flips = orientation &
++                (NATIVE_WINDOW_TRANSFORM_FLIP_H | NATIVE_WINDOW_TRANSFORM_FLIP_V);
++        const bool mirror = flips == NATIVE_WINDOW_TRANSFORM_FLIP_H ||
++                flips == NATIVE_WINDOW_TRANSFORM_FLIP_V;
++        const uint64_t w = mActiveBuffer->getWidth(), h = mActiveBuffer->getHeight();
++        if (nikel && (mirror || w * 9 == h * 16 || w * 16 == h * 9)) {
++            hwcInfo.forceClientComposition = true;
++        }
++    }
+     if (orientation & Transform::ROT_INVALID) {
+         // we can only handle simple transformation
+         hwcInfo.forceClientComposition = true;
+-- 
+2.43.0
+
