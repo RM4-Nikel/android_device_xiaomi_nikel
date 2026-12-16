@@ -1,0 +1,36 @@
+From b96f07b18ddcb9e368c68f7312c0e762108a41b5 Mon Sep 17 00:00:00 2001
+From: Ma3a_XaTa <v.radulevich@gmail.com>
+Date: Wed, 16 Dec 2026 11:01:40 +0200
+Subject: [PATCH] Snap: allow variable preview FPS for standard 30 fps video on
+ Nikel
+
+Change-Id: I0da6ac51dc1f63913e471054b53714395a6fb4cb
+---
+ src/com/android/camera/VideoModule.java | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/src/com/android/camera/VideoModule.java b/src/com/android/camera/VideoModule.java
+index 190cc24..c24e88d 100644
+--- a/src/com/android/camera/VideoModule.java
++++ b/src/com/android/camera/VideoModule.java
+@@ -2906,6 +2906,17 @@ public class VideoModule implements CameraModule,
+         mParameters.setPreviewSize(mDesiredPreviewWidth, mDesiredPreviewHeight);
+         mParameters.set("video-size", mProfile.videoFrameWidth+"x"+mProfile.videoFrameHeight);
+         int[] fpsRange = CameraUtil.getMaxPreviewFpsRange(mParameters);
++        // Nikel advertises fixed 30 last. Let AE extend exposure in low light
++        // while keeping the encoder profile and the same frame rate ceiling.
++        if ("nikel".equals(Build.DEVICE) && !mCaptureTimeLapse
++                && mProfile.videoFrameRate == 30 && fpsRange.length == 2
++                && fpsRange[Parameters.PREVIEW_FPS_MAX_INDEX] == 30000
++                && !isHFREnabled(mProfile.videoFrameWidth, mProfile.videoFrameHeight)) {
++            int[] variable = CameraUtil.getPhotoPreviewFpsRange(mParameters);
++            if (variable != null && variable[Parameters.PREVIEW_FPS_MAX_INDEX] == 30000) {
++                fpsRange = variable;
++            }
++        }
+         if (fpsRange.length > 0) {
+             mParameters.setPreviewFpsRange(
+                     fpsRange[Parameters.PREVIEW_FPS_MIN_INDEX],
+-- 
+2.43.0
+

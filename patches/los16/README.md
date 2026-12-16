@@ -1,6 +1,6 @@
 # LineageOS 16 platform patches
 
-Apply only the eleven top-level patches with `git am` in the indicated checkout. Already patched local test repositories need no reapplication. The archived CM13 queue outside this directory is not the LOS16 queue.
+Apply only the twelve top-level patches with `git am` in the indicated checkout. Already patched local test repositories need no reapplication. The archived CM13 queue outside this directory is not the LOS16 queue.
 
 | Patch | Checkout | Why retained |
 | --- | --- | --- |
@@ -15,6 +15,7 @@ Apply only the eleven top-level patches with `git am` in the indicated checkout.
 | 0009 Nikel AVC ION | frameworks/av | Apply after 0008. Keep a stable handle per camera allocation until the encoder is released. |
 | 0010 Unsupported PNO | frameworks/opt/net/wifi | Stop wakeup retries on invalid PNO requests. |
 | 0011 Nikel deep idle | frameworks/base | Sample the accelerometer when Nikel lacks a wake-up motion trigger. |
+| 0012 Snap low-light video | packages/apps/Snap | Allow 5–30 fps on both Nikel cameras in standard 30 fps video mode. |
 
 See [idle drain measurements and test plan](../../docs/los16-idle-20261216.md).
 
