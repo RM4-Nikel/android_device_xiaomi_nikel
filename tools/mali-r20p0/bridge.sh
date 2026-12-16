@@ -10,5 +10,6 @@ for l in lib lib64;do
   cp raw/$l/hw/hwcomposer.mt6797.so "$f"
   patchelf --add-needed libutilscallstack.so --add-needed libdisp_nkl.so "$f"
   python3 redirect.py "$f"
+  python3 ged_hint.py "$f"
   readelf -Ws "$f"|grep ' UND nkctl'
 done
