@@ -64,6 +64,7 @@
       addr="supl.google.com"
       port="7275"
       tls="true"
+      tls_version="2"
   />
 
   <!-- GOOGLE-->
@@ -71,6 +72,7 @@
       addr="supl.google.com"
       port="7275"
       tls="true"
+      tls_version="2"
   />
 
   <!-- GOOGLE-->
@@ -452,13 +454,13 @@
         available value: true (default), false
   -->
   <up_setting
-    ca_enable="false"
+    ca_enable="true"
     ni_request="true"
     roaming="true"
     cdma_preferred="0"
     pref_method="1"
     supl_version="1"
-    tls_version="0"
+    tls_version="2"
     sha_version="0"
     supl_log="false"
     msa_enable="true"
@@ -475,7 +477,8 @@
     dedicated_apn_enable="false"
     preferred_2g3g_cell_age="300"
     lpp_enable="true"
-    cert_from_sdcard="true"
+    cert_from_sdcard="false"
+    no_sensitive_log="true"
     auto_profile_enable="true"
     ut2="11"
     ut3="10"
