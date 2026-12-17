@@ -9,3 +9,9 @@ unix_socket_connect(rild, rild, rild)
 
 # Match the owner PTY whitelist; never permit terminal injection (TIOCSTI).
 allowxperm rild mtk_daemon_devpts:chr_file ioctl unpriv_tty_ioctls;
+
+# The thermal service queries modem status over the OEM socket only.
+type nikel_rild_oem_socket, file_type;
+allow mtk_daemon nikel_rild_oem_socket:sock_file write;
+allow rild nikel_rild_oem_socket:sock_file write;
+get_prop(rild, mtk_init_prop)

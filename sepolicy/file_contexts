@@ -15,7 +15,7 @@
 /dev/(goodix_fp|fpsensor) u:object_r:fingerprint_device:s0
 /dev/wmtWifi u:object_r:wmt_wifi_device:s0
 /dev/socket/rild[2-4] u:object_r:rild_socket:s0
-/dev/socket/rild-(ims|oem|mtk-ut|mtk-ut-2|mtk-modem|atci|mal|mal-at|vsim|mbim) u:object_r:rild_socket:s0
+/dev/socket/rild-(ims|mtk-ut|mtk-ut-2|mtk-modem|atci|mal|mal-at|vsim|mbim) u:object_r:rild_socket:s0
 /dev/ccci[^/]* u:object_r:radio_device:s0
 /dev/ttyC[^/]* u:object_r:radio_device:s0
 
@@ -95,3 +95,4 @@
 /data/vendor/nikel_gatekeeper(/.*)? u:object_r:nikel_gatekeeper_record_file:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.gatekeeper@1\.0-service\.nikel u:object_r:hal_gatekeeper_default_exec:s0
 /(vendor|system/vendor)/bin/hw/vendor\.lineage\.livedisplay@2\.0-service\.nikel u:object_r:hal_livedisplay_nikel_exec:s0
+/dev/socket/rild-oem u:object_r:nikel_rild_oem_socket:s0
