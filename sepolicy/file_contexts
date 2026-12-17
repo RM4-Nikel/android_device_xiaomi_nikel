@@ -100,3 +100,6 @@
 /data/misc/gps/mtkgps\.dat u:object_r:nikel_gps_state_file:s0
 /dev/socket/sap_uim_socket[1-4] u:object_r:rild_socket:s0
 /data/nvram -l u:object_r:nikel_nvram_link:s0
+/nvdata/media/Voice_Recognize_Param u:object_r:nikel_voice_param_file:s0
+/nvdata/fstab\.mt6797 u:object_r:nikel_nvram_fstab_file:s0
+/nvcfg/camera/nv_version_main u:object_r:nikel_camera_version_file:s0

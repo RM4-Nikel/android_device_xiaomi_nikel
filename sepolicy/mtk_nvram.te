@@ -18,3 +18,16 @@ type nikel_nvram_link, file_type, data_file_type, core_data_file_type;
 allow { init kernel mtk_daemon hal_audio_default hal_bluetooth_default mediaserver rild } nikel_nvram_link:lnk_file read;
 allow hal_audio_default mtk_nvram_data_file:dir search;
 allow hal_audio_default sysfs_switch:dir search;
+
+# Separate the three legacy reads instead of exposing the entire partition.
+type nikel_voice_param_file, file_type;
+type nikel_nvram_fstab_file, file_type;
+type nikel_camera_version_file, file_type;
+allow hal_audio_default nikel_voice_param_file:file { getattr open read };
+allow hal_bluetooth_default nikel_nvram_fstab_file:file { getattr open read };
+allow hal_camera_default mtk_nvram_data_file:dir search;
+allow hal_camera_default nikel_camera_version_file:file { getattr open read };
+
+# Preserve existing NVRAM owner access when the files are relabelled.
+allow mtk_daemon { nikel_voice_param_file nikel_nvram_fstab_file nikel_camera_version_file }:file { r_file_perms write setattr };
+allow mediaserver nikel_voice_param_file:file create_file_perms;
