@@ -27,3 +27,7 @@ allow init sysfs_nikel_gps_suspend:file setattr;
 type sysfs_nikel_gps_save, fs_type, sysfs_type;
 allow init sysfs_nikel_gps_save:file setattr;
 allow mtk_daemon sysfs_nikel_gps_suspend:file { getattr open read write };
+allow mtk_daemon sysfs_nikel_gps_save:file { getattr open read write };
+type sysfs_nikel_gps_status, fs_type, sysfs_type;
+allow init sysfs_nikel_gps_status:file setattr;
+allow mtk_daemon sysfs_nikel_gps_status:file { getattr open read };

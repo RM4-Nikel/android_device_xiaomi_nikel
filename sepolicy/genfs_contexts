@@ -57,8 +57,10 @@ genfscon sysfs /devices/virtual/misc/m_mag_misc/magodelay u:object_r:sysfs_nikel
 
 genfscon sysfs /devices/soc/11007000.i2c/i2c-0/0-0063/debug/mode u:object_r:sysfs_nikel_camera_mode:s0
 
-genfscon proc /driver/thermal/clmutt_tm_pid u:object_r:proc_nikel_thermal_status:s0
-genfscon proc /driver/thermal/clsd_pid u:object_r:proc_nikel_thermal_status:s0
-genfscon sysfs /kernel/ccci/boot u:object_r:sysfs_nikel_ccci_status:s0
+genfscon proc /driver/thermal/clmutt_tm_pid u:object_r:proc_nikel_thermal_pid:s0
+genfscon proc /driver/thermal/clsd_pid u:object_r:proc_nikel_thermal_pid:s0
+genfscon sysfs /kernel/ccci/boot u:object_r:sysfs_nikel_ccci_boot:s0
 genfscon sysfs /kernel/ccci/ft_info u:object_r:sysfs_nikel_ccci_status:s0
 genfscon sysfs /devices/virtual/net/ccmni0/mtu u:object_r:sysfs_net:s0
+genfscon proc /driver/thermal/clmutt_tmd_pid u:object_r:proc_nikel_thermal_status:s0
+genfscon sysfs /devices/virtual/gpsdrv/gps/status u:object_r:sysfs_nikel_gps_status:s0

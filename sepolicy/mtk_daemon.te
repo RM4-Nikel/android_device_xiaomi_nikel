@@ -74,9 +74,14 @@ allow {
 type sysfs_nikel_ccci_version, fs_type, sysfs_type;
 allow mtk_daemon sysfs_nikel_ccci_version:file { getattr open read };
 
-# Only the WMT PID endpoint received a write during cold start.
+# Only PID registration endpoints with observed writes share this type.
 type proc_nikel_thermal_pid, fs_type, proc_type;
 allow mtk_daemon proc_nikel_thermal_pid:file { getattr open read write };
 type sysfs_nikel_ccci_status, fs_type, sysfs_type;
 allow mtk_daemon sysfs_nikel_ccci_status:file { getattr open read };
 allow hal_audio_default sysfs_nikel_ccci_version:file { getattr open read };
+
+# ccci_mdinit starts the modem. Keep ft_info read-only.
+type sysfs_nikel_ccci_boot, fs_type, sysfs_type;
+allow init sysfs_nikel_ccci_boot:file setattr;
+allow mtk_daemon sysfs_nikel_ccci_boot:file { getattr open read write };
