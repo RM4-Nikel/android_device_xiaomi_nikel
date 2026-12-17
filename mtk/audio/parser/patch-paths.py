@@ -8,8 +8,8 @@ STOCK = {
     'arm': '68c5f8fec72c02cb0218ea20aaf058d6526ba7d032660bdf3676710eb59f3d9f',
     'arm64': 'ab7582cb4cb7f1e861ab169b7ce3ce7469c1cb0d40de45614d5c96dcd2dc2d75',
 }
-PATHS = [(b'/sdcard/.audio_param_b6a', b'/data/misc/audio/b6a'),
-         (b'/sdcard/.audio_param/', b'/data/misc/audio/base')]
+PATHS = [(b'/sdcard/.audio_param_b6a', b'/data/misc/nap/b6a'),
+         (b'/sdcard/.audio_param/', b'/data/misc/nap/base/')]
 
 def relocate(data, arch):
     if hashlib.sha256(data).hexdigest() != STOCK[arch]:

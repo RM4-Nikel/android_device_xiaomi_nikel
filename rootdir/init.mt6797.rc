@@ -22,10 +22,10 @@ on fs
 
 on post-fs-data
     # Private stock audio tuning paths; no emulated-storage group is required.
-    mkdir /data/misc/audio 0700 media audio
-    mkdir /data/misc/audio/b6a 0700 media audio
-    mkdir /data/misc/audio/base 0700 media audio
-    restorecon_recursive /data/misc/audio
+    mkdir /data/misc/nap 0700 audioserver audio
+    mkdir /data/misc/nap/b6a 0700 audioserver audio
+    mkdir /data/misc/nap/base 0700 audioserver audio
+    restorecon_recursive /data/misc/nap
     restorecon_recursive /protect_f
     restorecon_recursive /protect_s
     restorecon_recursive /nvcfg

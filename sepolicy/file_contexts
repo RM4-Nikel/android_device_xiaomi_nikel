@@ -109,3 +109,4 @@
 # Audio records in nb6797_6c_m/cgen/inc/CFG_file_info_custom.h.
 /nvdata/media/(Audio_VOIP_Param|VibSpk_CompFlt|Sph_Dual_Mic|Audio_ver1_Vol_custom|AUDIO_FUNC_SWITCH_Param) u:object_r:nikel_audio_record_file:s0
 /dev/input/nikel_(hwmdata|bmi160_acc|m_alsps_input|m_mag_input|m_gyro_input) u:object_r:nikel_sensor_input:s0
+/data/misc/nap(/.*)? u:object_r:nikel_audio_tuning:s0

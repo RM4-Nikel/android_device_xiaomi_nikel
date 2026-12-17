@@ -19,3 +19,8 @@ allow hal_camera_default hal_graphics_mapper_hwservice:hwservice_manager find;
 type sysfs_nikel_camera_mode, fs_type, sysfs_type;
 allow hal_camera_default sysfs_nikel_camera_mode:file { getattr open read };
 allow { hal_camera_default mtk_daemon } sysfs_nikel_dev_info:file { getattr open read };
+
+# The stock XML parser watches its private override folders with inotify.
+type nikel_audio_tuning, file_type, data_file_type, core_data_file_type;
+allow hal_audio_default nikel_audio_tuning:dir { getattr open read search };
+allow hal_audio_default nikel_audio_tuning:file { getattr open read map };

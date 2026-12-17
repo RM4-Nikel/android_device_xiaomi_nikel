@@ -11,3 +11,8 @@ NIKEL_BUILD_CONSUMERIR_FROM_SOURCE ?= true
 
 # Local SHIFT binaries are optional. Set false to build the original stack.
 NIKEL_SHIFT_HWC2 ?= $(if $(wildcard device/xiaomi/nikel/mtk/mali-r20p0/stage/lib64/libdisp_nkl.so),true,false)
+
+# Pie uses the stock primary HAL but still needs the private parser paths.
+ifeq ($(PLATFORM_SDK_VERSION),28)
+NIKEL_AUDIO_PRIVATE_TUNING ?= true
+endif
