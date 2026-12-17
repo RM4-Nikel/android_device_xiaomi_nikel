@@ -61,6 +61,7 @@ allow mtk_daemon proc_nikel_thermal_status:file { getattr open read };
 # Pie linker parse_LD_SHIM_LIBS resolves /system/bin/mtk_agpsd at startup.
 # Only metadata is required for realpath on the existing system image.
 allow {
+    hal_gatekeeper_default hal_gnss_default hal_graphics_composer_default keystore wificond
     audioserver hal_audio_default hal_camera_default
     hal_cas_default hal_wifi_supplicant_default
     bootanim bootstat cameraserver dex2oat fsck hal_bluetooth_default
@@ -69,3 +70,6 @@ allow {
     servicemanager sgdisk shell tzdatacheck vdc vndservicemanager
     vold vold_prepare_subdirs zygote
 } mtk_daemon_exec:file getattr;
+
+type sysfs_nikel_ccci_version, fs_type, sysfs_type;
+allow mtk_daemon sysfs_nikel_ccci_version:file { getattr open read };

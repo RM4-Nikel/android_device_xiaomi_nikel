@@ -42,3 +42,6 @@ genfscon proc /m4u u:object_r:proc_nikel_m4u:s0
 genfscon sysfs /devices/virtual/misc/hwmsensor/hwmsensordevnum u:object_r:sysfs_nikel_imu_data:s0
 genfscon sysfs /devices/soc/11270000.usb3/musb-hdrc/gadget/lun0/file u:object_r:sysfs_android_usb:s0
 genfscon proc /mtk_cmdq u:object_r:proc_nikel_cmdq:s0
+genfscon sysfs /devices/virtual/gpsdrv/gps/suspend u:object_r:sysfs_nikel_gps_suspend:s0
+genfscon sysfs /kernel/ccci/version u:object_r:sysfs_nikel_ccci_version:s0
+genfscon sysfs /bus/platform/drivers/ddr_type/ddr_type u:object_r:sysfs_nikel_ddr_type:s0

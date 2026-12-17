@@ -18,7 +18,9 @@ allow mtk_daemon nikel_epo_file:file { getattr open read lock };
 
 type sysfs_nikel_gps_state, fs_type, sysfs_type;
 allow init sysfs_nikel_gps_state:file setattr;
-allow mtk_daemon sysfs_nikel_gps_state:file { getattr open read };
+allow mtk_daemon sysfs_nikel_gps_state:file { getattr open read write };
 type nikel_gps_state_file, file_type, data_file_type, core_data_file_type;
 allow mtk_daemon nikel_gps_state_file:file { getattr open read write };
 vndbinder_use(hal_gnss_default)
+type sysfs_nikel_gps_suspend, fs_type, sysfs_type;
+allow init sysfs_nikel_gps_suspend:file setattr;
