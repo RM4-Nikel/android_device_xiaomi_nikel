@@ -20,3 +20,6 @@ allow hal_gatekeeper_default nikel_gatekeeper_record_file:file { create getattr 
 # mcDriverDaemon talks to init's property socket. Property writes still
 # require a separate property_service permission on the target property.
 unix_socket_connect(tee, property, init)
+
+# mcDriverDaemon reads CPU accounting at startup.
+allow tee proc_stat:file { getattr open read };
