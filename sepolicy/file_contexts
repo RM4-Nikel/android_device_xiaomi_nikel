@@ -103,3 +103,5 @@
 /nvdata/media/Voice_Recognize_Param u:object_r:nikel_voice_param_file:s0
 /nvdata/fstab\.mt6797 u:object_r:nikel_nvram_fstab_file:s0
 /nvcfg/camera/nv_version_main u:object_r:nikel_camera_version_file:s0
+/nvdata/APCFG/APRDCL/FILE_VER u:object_r:nikel_nvram_version_file:s0
+/nvdata/media/Audio_(Buffer_DC_Calibration|Hd_Record)_Param u:object_r:nikel_audio_record_file:s0

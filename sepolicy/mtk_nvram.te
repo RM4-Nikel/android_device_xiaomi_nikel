@@ -31,3 +31,12 @@ allow hal_camera_default nikel_camera_version_file:file { getattr open read };
 # Preserve existing NVRAM owner access when the files are relabelled.
 allow mtk_daemon { nikel_voice_param_file nikel_nvram_fstab_file nikel_camera_version_file }:file { r_file_perms write setattr };
 allow mediaserver nikel_voice_param_file:file create_file_perms;
+
+# Shared version information and private audio calibration read at boot.
+type nikel_nvram_version_file, file_type;
+type nikel_audio_record_file, file_type;
+allow { hal_audio_default hal_bluetooth_default } nikel_nvram_version_file:file { getattr open read };
+allow hal_audio_default { nikel_audio_record_file nikel_nvram_fstab_file }:file { getattr open read };
+allow mtk_daemon { nikel_audio_record_file nikel_nvram_version_file }:file { r_file_perms write setattr };
+allow mediaserver nikel_audio_record_file:file create_file_perms;
+get_prop(hal_audio_default, mtk_init_prop)

@@ -3,3 +3,5 @@ type nikel_bt_nvram_file, file_type, data_file_type;
 allow hal_bluetooth_default mtk_nvram_data_file:dir search;
 allow hal_bluetooth_default nikel_bt_nvram_file:file r_file_perms;
 get_prop(hal_bluetooth_default, mtk_init_prop)
+# nvram_daemon maintains the controller address at startup.
+allow mtk_daemon nikel_bt_nvram_file:file { getattr open read write };
