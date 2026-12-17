@@ -1,0 +1,3 @@
+# init adjusts the scheduler node owner, not the scheduler selection.
+type sysfs_nikel_scheduler, fs_type, sysfs_type;
+allow init sysfs_nikel_scheduler:file setattr;
