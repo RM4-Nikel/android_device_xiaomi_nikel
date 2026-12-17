@@ -1,2 +1,3 @@
 genfscon proc /ppm/mode u:object_r:nikel_power_proc:s0
 genfscon proc /cpufreq/cpufreq_power_mode u:object_r:nikel_power_proc:s0
+genfscon sysfs /devices/system/cpu/cpufreq/interactive/boostpulse u:object_r:sysfs_nikel_boostpulse:s0

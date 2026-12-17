@@ -3,3 +3,8 @@ type nikel_power_proc, fs_type, proc_type;
 allow init nikel_power_proc:file { getattr setattr open read write };
 allow hal_power_default nikel_power_proc:file rw_file_perms;
 allow shell nikel_power_proc:file r_file_perms;
+
+# The interactive governor owns expiry. Only allow the pulse trigger.
+type sysfs_nikel_boostpulse, fs_type, sysfs_type;
+allow init sysfs_nikel_boostpulse:file setattr;
+allow hal_power_default sysfs_nikel_boostpulse:file { open write };
