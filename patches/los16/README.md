@@ -1,6 +1,6 @@
 # LineageOS 16 platform patches
 
-Apply only the sixteen top-level patches with `git am` in the indicated checkout. Already patched local test repositories need no reapplication. The archived CM13 queue outside this directory is not the LOS16 queue.
+Apply only the seventeen top-level patches with `git am` in the indicated checkout. Already patched local test repositories need no reapplication. The archived CM13 queue outside this directory is not the LOS16 queue.
 
 | Patch | Checkout | Why retained |
 | --- | --- | --- |
@@ -20,6 +20,7 @@ Apply only the sixteen top-level patches with `git am` in the indicated checkout
 | 0014 Nikel AVC on SHIFT | frameworks/av | Select fd index 1 for the tested three-fd, 48-int gralloc handle. Keep legacy handles unchanged. |
 | 0015 MTK decoder spares | frameworks/av | Start AVC, HEVC and VP9 with two spare buffers on Nikel. Preserve both minima and the remaining retries. |
 | 0016 WMT SoftAP | hardware/interfaces | Use the registered ap0 interface for Nikel tethering. Keep station mode on wlan0. |
+| 0017 Settings status bar | frameworks/native | Use client composition for the non-secure status bar during Settings scaling over Launcher on the Nikel primary display. |
 
 See [idle drain measurements and test plan](../../docs/los16-idle-20261216.md).
 

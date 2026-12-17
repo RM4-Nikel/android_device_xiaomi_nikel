@@ -1,0 +1,48 @@
+From 4a4884ffe12367e9df722ed0629844aa244fe668 Mon Sep 17 00:00:00 2001
+From: Ma3a_XaTa <v.radulevich@gmail.com>
+Date: Thu, 17 Dec 2026 07:32:44 +0200
+Subject: [PATCH] SurfaceFlinger: test client composition for Nikel status bar
+ during Settings zoom
+
+Change-Id: I72da000104ae68da4c4de51e6bec03ab09cae892
+---
+ services/surfaceflinger/SurfaceFlinger.cpp | 23 +++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
+
+diff --git a/services/surfaceflinger/SurfaceFlinger.cpp b/services/surfaceflinger/SurfaceFlinger.cpp
+index f513b9f..254c21e 100644
+--- a/services/surfaceflinger/SurfaceFlinger.cpp
++++ b/services/surfaceflinger/SurfaceFlinger.cpp
+@@ -2094,4 +2094,23 @@ void SurfaceFlinger::setUpHWComposer() {
+                 const Vector<sp<Layer>>& currentLayers(
+                         displayDevice->getVisibleLayersSortedByZ());
++                // SHIFT HWC2 can flash a black tile behind the status icons
++                // while Launcher scales the Settings window on Nikel.
++                static const bool nikel = [] {
++                    char device[PROPERTY_VALUE_MAX];
++                    property_get("ro.product.device", device, "");
++                    return strcmp(device, "nikel") == 0;
++                }();
++                bool launcherVisible = false;
++                bool scalingSettings = false;
++                if (nikel && displayDevice->isPrimary()) {
++                    for (const auto& candidate : currentLayers) {
++                        const auto& name = candidate->getName();
++                        if (name.find("com.android.launcher3/") == 0) launcherVisible = true;
++                        if (name.find("com.android.settings/") == 0 &&
++                            (candidate->getTransform().getType() & Transform::SCALE)) {
++                            scalingSettings = true;
++                        }
++                    }
++                }
+                 for (size_t i = 0; i < currentLayers.size(); i++) {
+                     const auto& layer = currentLayers[i];
+@@ -2104,5 +2123,7 @@ void SurfaceFlinger::setUpHWComposer() {
+ 
+                     layer->setGeometry(displayDevice, i);
+-                    if (mDebugDisableHWC || mDebugRegion) {
++                    const bool statusBarFallback = launcherVisible && scalingSettings &&
++                            layer->getName().find("StatusBar#") == 0 && !layer->isSecure();
++                    if (mDebugDisableHWC || mDebugRegion || statusBarFallback) {
+                         layer->forceClientComposition(hwcId);
+                     }
