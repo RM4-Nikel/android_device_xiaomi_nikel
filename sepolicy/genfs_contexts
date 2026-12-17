@@ -1,2 +1,6 @@
 # MT6797 battery and charger supplies read by healthd.
 genfscon sysfs /devices/platform/battery/power_supply u:object_r:sysfs_batteryinfo:s0
+
+# Physical MTK LED endpoints and the internal eMMC counter used by storaged.
+genfscon sysfs /devices/platform/leds-mt65xx/leds u:object_r:sysfs_leds:s0
+genfscon sysfs /devices/mtk-msdc.0/11230000.msdc0/mmc_host/mmc0/mmc0:0001/block/mmcblk0/stat u:object_r:sysfs_disk_stat:s0
