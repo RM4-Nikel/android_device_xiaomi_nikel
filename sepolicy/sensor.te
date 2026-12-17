@@ -14,9 +14,10 @@ allow init { sysfs_nikel_imu_data sysfs_nikel_imu_control }:file setattr;
 allow hal_sensors_default sysfs_nikel_imu_data:file { getattr open read };
 allow hal_sensors_default sysfs_nikel_imu_control:file { getattr open read write };
 
-# MTK HWM sensor query during SensorService startup.
-allow hal_sensors_default sensors_device:chr_file { open read ioctl };
-allowxperm hal_sensors_default sensors_device:chr_file ioctl { 0x9106 };
+# Hwmsen.cpp uses delay, enable, disable, no-data toggles and sample reads.
+type nikel_hwm_device, dev_type;
+allow hal_sensors_default nikel_hwm_device:chr_file { open read ioctl };
+allowxperm hal_sensors_default nikel_hwm_device:chr_file ioctl { 0x9101 0x9103-0x9107 };
 
 # Only the five built-in drivers opt in to a dedicated evdev node.
 type nikel_sensor_input, dev_type;
