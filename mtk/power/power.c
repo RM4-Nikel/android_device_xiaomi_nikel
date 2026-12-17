@@ -18,6 +18,8 @@
 #include <fcntl.h>
 #include <pthread.h>
 #include <stdio.h>
+#include <time.h>
+#include <stdint.h>
 #include <string.h>
 #include <unistd.h>
 #define LOG_TAG "NikelPowerHAL"
@@ -26,12 +28,15 @@
 #include <hardware/power.h>
 
 #define PPM_PATH "/proc/ppm/mode"
+#define PULSE_PATH "/sys/devices/system/cpu/cpufreq/interactive/boostpulse"
 #define CPU_PATH "/proc/cpufreq/cpufreq_power_mode"
 #define ALPS_POWER_SAVING 0x101
 #define ALPS_PERFORMANCE 0x102
 #define ALPS_BALANCED 0x103
 static pthread_mutex_t lock=PTHREAD_MUTEX_INITIALIZER;
 static int ready,profile=1,saver;
+static int interactive = 1;
+static int64_t next_pulse_ms;
 static unsigned failures;
 struct modes { int ppm,cpu; };
 static const char* const ppm_names[]={"low_power","just_make","performance"};
@@ -101,12 +106,41 @@ static void power_init(struct power_module* module) {
  (void)module;pthread_mutex_lock(&lock);ensure_ready();pthread_mutex_unlock(&lock);
 }
 static void power_interactive(struct power_module* module,int on) {
- (void)module;(void)on; /* Framework autosuspend and existing governors retain ownership. */
+ (void)module;
+ pthread_mutex_lock(&lock);
+ interactive = !!on;
+ pthread_mutex_unlock(&lock);
+}
+
+/* Called under lock. The interactive governor owns the 80 ms timeout.
+ * Pie commonly sends a NULL duration. Never latch boost or change a floor. */
+static void interaction_pulse(void) {
+ struct timespec ts;
+ int64_t now;
+ int err;
+ static int logged, warned;
+ if (!interactive || saver || profile == 0) return;
+ if (clock_gettime(CLOCK_MONOTONIC, &ts)) return;
+ now = (int64_t)ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
+ if (now < next_pulse_ms) return;
+ err = write_node(PULSE_PATH, "1\n");
+ if (err) {
+  next_pulse_ms = now + 1000;
+  if (!warned) ALOGW("interaction pulse unavailable: %d", err);
+  warned = 1;
+  return;
+ }
+ next_pulse_ms = now + 80;
+ if (!logged) ALOGI("interaction pulse accepted by interactive governor");
+ logged = 1;
 }
 static void power_hint(struct power_module* module,power_hint_t hint,void* data) {
  int next_profile,next_saver,err;(void)module;
  pthread_mutex_lock(&lock);next_profile=profile;next_saver=saver;
  switch((int)hint){
+ case POWER_HINT_INTERACTION:
+  interaction_pulse();
+  goto done;
  case POWER_HINT_LOW_POWER:
   if(data && *(int*)data!=0 && *(int*)data!=1)goto done;
   /* The HIDL adapter passes NULL for a zero-valued hint. */
