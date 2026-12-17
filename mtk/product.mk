@@ -47,6 +47,12 @@ endif
 
 include $(DEVICE_PATH)/mtk/audio-compat.mk
 
+# The Pie nvram daemon no longer invokes cp and chmod through a shell.
+ifeq ($(PLATFORM_SDK_VERSION),28)
+PRODUCT_PACKAGES += nikel_nvram_pie
+NIKEL_SOURCE_HAL_COPY_DESTINATIONS += system/bin/nvram_daemon
+endif
+
 # GPS
 ifeq ($(PLATFORM_SDK_VERSION),28)
 PRODUCT_PACKAGES += nikel_mnl_pie nikel_agps_pie

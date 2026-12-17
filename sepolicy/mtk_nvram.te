@@ -40,3 +40,8 @@ allow hal_audio_default { nikel_audio_record_file nikel_nvram_fstab_file }:file 
 allow mtk_daemon { nikel_audio_record_file nikel_nvram_version_file }:file { r_file_perms write setattr };
 allow mediaserver nikel_audio_record_file:file create_file_perms;
 get_prop(hal_audio_default, mtk_init_prop)
+
+# Prepare the runtime fstab even when no previous copy exists.
+type_transition init mtk_nvram_data_file:file nikel_nvram_fstab_file "fstab.mt6797";
+allow init mtk_nvram_data_file:dir { search write add_name };
+allow init nikel_nvram_fstab_file:file { create open write setattr getattr };

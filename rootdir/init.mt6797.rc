@@ -30,6 +30,11 @@ on post-fs-data
     restorecon_recursive /protect_s
     restorecon_recursive /nvcfg
     restorecon_recursive /nvdata
+    # libnvram reads this exact fstab through /data/nvram.
+    copy /fstab.mt6797 /nvdata/fstab.mt6797
+    chown root system /nvdata/fstab.mt6797
+    chmod 0644 /nvdata/fstab.mt6797
+    restorecon /nvdata/fstab.mt6797
     symlink /nvdata /data/nvram
     restorecon /data/nvram
     mkdir /data/agps_supl 0771 gps system
