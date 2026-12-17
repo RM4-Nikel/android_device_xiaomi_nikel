@@ -106,3 +106,5 @@
 /nvdata/APCFG/APRDCL/FILE_VER u:object_r:nikel_nvram_version_file:s0
 /nvdata/media/Audio_(Buffer_DC_Calibration|Hd_Record)_Param u:object_r:nikel_audio_record_file:s0
 /nvdata/media/Audio_Hd_Record_Scene_Table u:object_r:nikel_audio_record_file:s0
+# Audio records in nb6797_6c_m/cgen/inc/CFG_file_info_custom.h.
+/nvdata/media/(Audio_VOIP_Param|VibSpk_CompFlt|Sph_Dual_Mic|Audio_ver1_Vol_custom|AUDIO_FUNC_SWITCH_Param) u:object_r:nikel_audio_record_file:s0
