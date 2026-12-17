@@ -8,3 +8,10 @@ allow mtk_daemon nikel_gps_socket:sock_file create_file_perms;
 # MTK GPS transport nodes are no longer a platform-defined device type.
 type nikel_gps_device, dev_type;
 allow { mtk_daemon hal_gnss_default } nikel_gps_device:chr_file rw_file_perms;
+
+# Stock mnld checks the receiver state and locks the EPO assistance file.
+type sysfs_nikel_gps_power, fs_type, sysfs_type;
+allow init sysfs_nikel_gps_power:file setattr;
+allow mtk_daemon sysfs_nikel_gps_power:file { getattr open read write };
+type nikel_epo_file, file_type, data_file_type, core_data_file_type;
+allow mtk_daemon nikel_epo_file:file { getattr open read lock };

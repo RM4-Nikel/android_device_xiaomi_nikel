@@ -96,3 +96,4 @@
 /(vendor|system/vendor)/bin/hw/android\.hardware\.gatekeeper@1\.0-service\.nikel u:object_r:hal_gatekeeper_default_exec:s0
 /(vendor|system/vendor)/bin/hw/vendor\.lineage\.livedisplay@2\.0-service\.nikel u:object_r:hal_livedisplay_nikel_exec:s0
 /dev/socket/rild-oem u:object_r:nikel_rild_oem_socket:s0
+/data/misc/gps/EPO\.DAT u:object_r:nikel_epo_file:s0

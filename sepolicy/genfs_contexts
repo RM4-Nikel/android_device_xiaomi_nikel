@@ -19,3 +19,4 @@ genfscon sysfs /devices/virtual/misc/m_acc_misc/accactive u:object_r:sysfs_nikel
 genfscon sysfs /devices/virtual/misc/m_gyro_misc/gyroactive u:object_r:sysfs_nikel_imu_control:s0
 
 genfscon proc /ged u:object_r:proc_nikel_ged:s0
+genfscon sysfs /devices/virtual/gpsdrv/gps/pwrctl u:object_r:sysfs_nikel_gps_power:s0
