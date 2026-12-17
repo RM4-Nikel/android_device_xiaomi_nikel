@@ -2,3 +2,14 @@
 type nikel_sensor_data_file, file_type, data_file_type, core_data_file_type;
 allow system_server nikel_sensor_data_file:dir create_dir_perms;
 allow system_server nikel_sensor_data_file:file create_file_perms;
+
+# The binderized sensors HAL reads the magnetometer calibration.
+allow hal_sensors_default nikel_sensor_data_file:dir search;
+allow hal_sensors_default nikel_sensor_data_file:file { getattr open read };
+
+# BMI160 FIFO and controls used by NikelBmiFifo.cpp.
+type sysfs_nikel_imu_data, fs_type, sysfs_type;
+type sysfs_nikel_imu_control, fs_type, sysfs_type;
+allow init { sysfs_nikel_imu_data sysfs_nikel_imu_control }:file setattr;
+allow hal_sensors_default sysfs_nikel_imu_data:file { getattr open read };
+allow hal_sensors_default sysfs_nikel_imu_control:file { getattr open read write };

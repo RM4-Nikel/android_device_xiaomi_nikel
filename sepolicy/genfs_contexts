@@ -4,3 +4,16 @@ genfscon sysfs /devices/platform/battery/power_supply u:object_r:sysfs_batteryin
 # Physical MTK LED endpoints and the internal eMMC counter used by storaged.
 genfscon sysfs /devices/platform/leds-mt65xx/leds u:object_r:sysfs_leds:s0
 genfscon sysfs /devices/mtk-msdc.0/11230000.msdc0/mmc_host/mmc0/mmc0:0001/block/mmcblk0/stat u:object_r:sysfs_disk_stat:s0
+
+genfscon sysfs /bus/platform/drivers/gsensor/bmi_ring_buf u:object_r:sysfs_nikel_imu_data:s0
+genfscon sysfs /bus/platform/drivers/gsensor/enable_timer u:object_r:sysfs_nikel_imu_data:s0
+genfscon sysfs /bus/platform/drivers/gsensor/acc_range u:object_r:sysfs_nikel_imu_data:s0
+genfscon sysfs /bus/platform/drivers/gsensor/acc_op_mode u:object_r:sysfs_nikel_imu_control:s0
+genfscon sysfs /bus/platform/drivers/gsensor/acc_odr u:object_r:sysfs_nikel_imu_control:s0
+genfscon sysfs /bus/platform/drivers/gsensor/fifo_data_sel u:object_r:sysfs_nikel_imu_control:s0
+genfscon sysfs /bus/platform/drivers/gsensor/fifo_watermark u:object_r:sysfs_nikel_imu_control:s0
+genfscon sysfs /bus/platform/drivers/gyroscope/gyro_range u:object_r:sysfs_nikel_imu_control:s0
+genfscon sysfs /bus/platform/drivers/gyroscope/gyro_op_mode u:object_r:sysfs_nikel_imu_control:s0
+genfscon sysfs /bus/platform/drivers/gyroscope/gyro_odr u:object_r:sysfs_nikel_imu_control:s0
+genfscon sysfs /devices/virtual/misc/m_acc_misc/accactive u:object_r:sysfs_nikel_imu_control:s0
+genfscon sysfs /devices/virtual/misc/m_gyro_misc/gyroactive u:object_r:sysfs_nikel_imu_control:s0
