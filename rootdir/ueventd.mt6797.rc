@@ -77,4 +77,8 @@
 /sys/devices/leds@0/leds/yellow delay_off 0644 system system
 
 # Read-only event streams for the system UID running the sensors service.
-/dev/input/nikel_* 0400 system system
+/dev/nikel_hwmdata 0400 system system
+/dev/nikel_bmi160_acc 0400 system system
+/dev/nikel_m_alsps_input 0400 system system
+/dev/nikel_m_mag_input 0400 system system
+/dev/nikel_m_gyro_input 0400 system system
