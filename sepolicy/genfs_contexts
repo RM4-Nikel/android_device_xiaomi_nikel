@@ -35,3 +35,7 @@ genfscon sysfs /devices/virtual/misc/m_alsps_misc/psdevnum u:object_r:sysfs_nike
 genfscon sysfs /devices/virtual/gpsdrv/gps/state u:object_r:sysfs_nikel_gps_state:s0
 genfscon proc /driver/thermal/clwmt_pid u:object_r:proc_nikel_thermal_status:s0
 genfscon proc /driver/thermal/mdm_mdinfoex_thre u:object_r:proc_nikel_thermal_status:s0
+
+genfscon sysfs /devices/virtual/BOOT/BOOT/boot/boot_mode u:object_r:sysfs_nikel_boot_mode:s0
+genfscon sysfs /bus/platform/drivers/dev_info/dev_info u:object_r:sysfs_nikel_dev_info:s0
+genfscon proc /m4u u:object_r:proc_nikel_m4u:s0

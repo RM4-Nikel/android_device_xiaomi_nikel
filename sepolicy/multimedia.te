@@ -1,0 +1,7 @@
+# Read-only board queries made by the MT6797 multimedia stack.
+type sysfs_nikel_boot_mode, fs_type, sysfs_type;
+type sysfs_nikel_dev_info, fs_type, sysfs_type;
+type proc_nikel_m4u, fs_type, proc_type;
+allow { hal_camera_default hal_graphics_composer_default } sysfs_nikel_boot_mode:file { getattr open read };
+allow { hal_audio_default mediacodec } sysfs_nikel_dev_info:file { getattr open read };
+allow mediacodec proc_nikel_m4u:file { getattr open read };
