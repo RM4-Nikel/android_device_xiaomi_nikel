@@ -35,6 +35,7 @@ on post-fs-data
     restorecon_recursive /data/agps_supl
     mkdir /data/misc/gps 0770 gps system
     restorecon /data/misc/gps/EPO.DAT
+    restorecon /data/misc/gps/mtkgps.dat
     mkdir /data/gps_mnl 0771 gps system
     mkdir /data/mpe_mnl 0771 gps system
     mkdir /data/mpe_flp 0771 gps system

@@ -21,3 +21,6 @@ ril.getccci.response u:object_r:mtk_modem_prop:s0
 
 ctl.ccci_fsd u:object_r:mtk_modem_ctl_prop:s0
 ctl.ccci3_fsd u:object_r:mtk_modem_ctl_prop:s0
+
+ro.wlan.mtk.wifi.5g u:object_r:mtk_init_prop:s0
+ril.mux.ee.md1 u:object_r:mtk_modem_prop:s0

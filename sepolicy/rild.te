@@ -15,3 +15,4 @@ type nikel_rild_oem_socket, file_type;
 allow mtk_daemon nikel_rild_oem_socket:sock_file write;
 allow rild nikel_rild_oem_socket:sock_file write;
 get_prop(rild, mtk_init_prop)
+allow rild proc_cmdline:file { getattr open read };

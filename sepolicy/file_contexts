@@ -97,3 +97,5 @@
 /(vendor|system/vendor)/bin/hw/vendor\.lineage\.livedisplay@2\.0-service\.nikel u:object_r:hal_livedisplay_nikel_exec:s0
 /dev/socket/rild-oem u:object_r:nikel_rild_oem_socket:s0
 /data/misc/gps/EPO\.DAT u:object_r:nikel_epo_file:s0
+/data/misc/gps/mtkgps\.dat u:object_r:nikel_gps_state_file:s0
+/dev/socket/sap_uim_socket[1-4] u:object_r:rild_socket:s0

@@ -31,3 +31,7 @@ genfscon sysfs /devices/virtual/misc/m_alsps_misc/alsdelay u:object_r:sysfs_nike
 genfscon sysfs /devices/virtual/misc/m_alsps_misc/psdelay u:object_r:sysfs_nikel_imu_control:s0
 genfscon sysfs /devices/virtual/misc/m_alsps_misc/alsdevnum u:object_r:sysfs_nikel_imu_data:s0
 genfscon sysfs /devices/virtual/misc/m_alsps_misc/psdevnum u:object_r:sysfs_nikel_imu_data:s0
+
+genfscon sysfs /devices/virtual/gpsdrv/gps/state u:object_r:sysfs_nikel_gps_state:s0
+genfscon proc /driver/thermal/clwmt_pid u:object_r:proc_nikel_thermal_status:s0
+genfscon proc /driver/thermal/mdm_mdinfoex_thre u:object_r:proc_nikel_thermal_status:s0

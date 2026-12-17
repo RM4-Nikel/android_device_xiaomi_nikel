@@ -54,3 +54,6 @@ allow { mtk_daemon hal_gnss_default } mtk_agps_data_file:sock_file create_file_p
 type mtk_modem_prop, property_type;
 set_prop(mtk_daemon, mtk_modem_prop)
 set_prop(rild, mtk_modem_prop)
+
+type proc_nikel_thermal_status, fs_type, proc_type;
+allow mtk_daemon proc_nikel_thermal_status:file { getattr open read };
