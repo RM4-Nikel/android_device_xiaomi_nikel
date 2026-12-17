@@ -165,6 +165,9 @@ int AccelerationSensor::FindDataFd() {
         close(native);
     }
 
+#ifdef NIKEL_PIE_SENSOR_API
+    return -1;
+#else
     int fd = -1;
     int num = -1;
     char buf[64]={0};
@@ -196,6 +199,7 @@ int AccelerationSensor::FindDataFd() {
     fd = open(buf_s, O_RDONLY);
     ALOGE_IF(fd<0, "couldn't find input device");
     return fd;
+#endif
 }
 int AccelerationSensor::enableNoHALDataAcc(int en)
 {

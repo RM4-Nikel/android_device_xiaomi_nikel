@@ -131,6 +131,9 @@ int GyroscopeSensor::FindDataFd() {
         if (fifo->getFd()>=0) { mFifo=fifo; return fifo->getFd(); }
         delete fifo;
     }
+#ifdef NIKEL_PIE_SENSOR_API
+    return openInput("m_gyro_input");
+#else
     int fd = -1;
     int num = -1;
     char buf[64]={0};
@@ -162,6 +165,7 @@ int GyroscopeSensor::FindDataFd() {
     fd = open(buf_s, O_RDONLY);
     ALOGE_IF(fd<0, "couldn't find input device");
     return fd;
+#endif
 }
 
 int GyroscopeSensor::enableNoHALData(int en) {

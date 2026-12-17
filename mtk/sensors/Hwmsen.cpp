@@ -166,6 +166,9 @@ Hwmsen::~Hwmsen() {
 }
 
 int Hwmsen::FindDataFd() {
+#ifdef NIKEL_PIE_SENSOR_API
+    return openInput("hwmdata");
+#else
     int fd = -1;
     int num = -1;
     char buf[64]={0};
@@ -193,6 +196,7 @@ int Hwmsen::FindDataFd() {
     fd = open(buf_s, O_RDONLY);
     ALOGE_IF(fd<0, "couldn't find input device");
     return fd;
+#endif
 }
 
 int Hwmsen::enableNoHALDataAcc(int en)

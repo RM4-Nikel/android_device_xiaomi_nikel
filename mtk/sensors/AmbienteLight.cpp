@@ -116,6 +116,9 @@ AmbiLightSensor::~AmbiLightSensor() {if (mdata_fd >= 0)
 }
 
 int AmbiLightSensor::FindDataFd() {
+#ifdef NIKEL_PIE_SENSOR_API
+    return openInput("m_alsps_input");
+#else
     int fd = -1;
     int num = -1;
     char buf[64]={0};
@@ -148,6 +151,7 @@ int AmbiLightSensor::FindDataFd() {
     fd = open(buf_s, O_RDONLY);
     ALOGE_IF(fd<0, "couldn't find input device");
     return fd;
+#endif
 }
 
 int AmbiLightSensor::enable(int32_t handle, int en)

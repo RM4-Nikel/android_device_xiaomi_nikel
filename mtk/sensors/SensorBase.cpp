@@ -107,6 +107,14 @@ int64_t SensorBase::getTimestamp() {
     return android::elapsedRealtimeNano();
 }
 int SensorBase::openInput(const char* inputName) {
+#ifdef NIKEL_PIE_SENSOR_API
+    // Only kernel-tagged MTK sensors have this prefix. Never scan key devices.
+    if (!inputName || strchr(inputName, '/')) return -1;
+    char path[PATH_MAX];
+    int n = snprintf(path, sizeof(path), "/dev/input/nikel_%s", inputName);
+    if (n <= 0 || static_cast<size_t>(n) >= sizeof(path)) return -1;
+    return open(path, O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
+#else
     DIR* dir = opendir("/dev/input");
     if (!dir) return -errno;
     int result = -ENODEV;
@@ -128,4 +136,5 @@ int SensorBase::openInput(const char* inputName) {
     }
     closedir(dir);
     return result;
+#endif
 }

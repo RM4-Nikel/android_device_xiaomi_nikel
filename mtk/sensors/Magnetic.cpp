@@ -169,6 +169,9 @@ MagneticSensor::~MagneticSensor() {
 }
 
 int MagneticSensor::FindDataFd() {
+#ifdef NIKEL_PIE_SENSOR_API
+    int fd = openInput("m_mag_input");
+#else
     int native=openInput("yas537_raw");
     if(native>=0){
         NikelYas537* yas=new NikelYas537(native);
@@ -204,6 +207,7 @@ int MagneticSensor::FindDataFd() {
     }
     sprintf(buf_s, "/dev/input/event%d", num);
     fd = open(buf_s, O_RDONLY);
+#endif
     ALOGE_IF(fd<0, "couldn't find input device");
     if (fd >= 0) {
         char daemon[32] = {0};
