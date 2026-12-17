@@ -31,6 +31,7 @@ on post-fs-data
     restorecon_recursive /nvcfg
     restorecon_recursive /nvdata
     symlink /nvdata /data/nvram
+    restorecon /data/nvram
     mkdir /data/agps_supl 0771 gps system
     restorecon_recursive /data/agps_supl
     mkdir /data/misc/gps 0770 gps system

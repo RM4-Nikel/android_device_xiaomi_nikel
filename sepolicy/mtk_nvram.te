@@ -12,3 +12,9 @@ allow fsck mtk_nvram_block_device:blk_file rw_file_perms;
 # Stock CCCI opens OTP to query its size and read factory records.
 type mtk_otp_device, dev_type;
 allow mtk_daemon mtk_otp_device:chr_file rw_file_perms;
+
+# The data symlink and the actual calibration files have independent labels.
+type nikel_nvram_link, file_type, data_file_type, core_data_file_type;
+allow { kernel mtk_daemon hal_audio_default hal_bluetooth_default mediaserver rild } nikel_nvram_link:lnk_file read;
+allow hal_audio_default mtk_nvram_data_file:dir search;
+allow hal_audio_default sysfs_switch:dir search;
