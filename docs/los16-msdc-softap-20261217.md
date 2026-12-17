@@ -61,6 +61,13 @@ The final Boot readback matched SHA-256
 over the image length. On 2.4 GHz, hostapd accepted a client and Android
 reported ap0 in TetheredState with lastError 0 and upstream ccmni0. RX and TX
 counters advanced without interface errors. The Wi-Fi service PID stayed the
-same. No forwarding-rule failure was observed in this run. 5 GHz tethering
-remains untested.
+same. No forwarding-rule failure was observed in this run.
 The tester confirmed Internet access on the connected client.
+
+## 5 GHz retest
+
+The tester confirmed operation after selecting 5 GHz. Android reported
+apBand 1 (AP_BAND_5GHZ), one associated station and TetheredState with
+lastError 0 on ap0, using ccmni0. RX and TX increased with zero interface
+errors. The driver did not report a channel through iw and the framework
+reported frequency -1, so the exact RF channel was not independently verified.
