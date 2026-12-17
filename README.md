@@ -83,6 +83,8 @@ this command-line override. Runtime mode must still be checked after boot.
 
 Wi-Fi bring-up and runtime validation: [2026-12-13 report](docs/los16-wifi-bringup-20261213.md).
 
+[Removable storage and SoftAP checks](docs/los16-msdc-softap-20261217.md)
+
 The 13 December audit covered seven patches and device-local HAL selection and Bluetooth transport. See [audit](docs/los16-platform-patch-cleanup-20261213.md).
 
 The platform cleanup candidate has been installed without a data wipe: [phone test](docs/los16-platform-cleanup-phone-test-20261213.md). Wi-Fi reconnect and Bluetooth peripheral connection are verified; the user confirmed smooth graphics without artifacts. Bluetooth media and call audio remain untested in this installation.
