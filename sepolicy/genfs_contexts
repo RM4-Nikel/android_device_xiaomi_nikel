@@ -26,3 +26,8 @@ genfscon sysfs /devices/virtual/misc/m_mag_misc/magactive u:object_r:sysfs_nikel
 genfscon sysfs /devices/virtual/misc/m_mag_misc/magdelay u:object_r:sysfs_nikel_imu_control:s0
 genfscon sysfs /devices/virtual/misc/m_mag_misc/magdevnum u:object_r:sysfs_nikel_imu_data:s0
 genfscon sysfs /devices/virtual/misc/m_alsps_misc/psactive u:object_r:sysfs_nikel_imu_control:s0
+genfscon sysfs /devices/virtual/misc/m_alsps_misc/alsactive u:object_r:sysfs_nikel_imu_control:s0
+genfscon sysfs /devices/virtual/misc/m_alsps_misc/alsdelay u:object_r:sysfs_nikel_imu_control:s0
+genfscon sysfs /devices/virtual/misc/m_alsps_misc/psdelay u:object_r:sysfs_nikel_imu_control:s0
+genfscon sysfs /devices/virtual/misc/m_alsps_misc/alsdevnum u:object_r:sysfs_nikel_imu_data:s0
+genfscon sysfs /devices/virtual/misc/m_alsps_misc/psdevnum u:object_r:sysfs_nikel_imu_data:s0

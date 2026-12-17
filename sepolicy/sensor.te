@@ -13,3 +13,7 @@ type sysfs_nikel_imu_control, fs_type, sysfs_type;
 allow init { sysfs_nikel_imu_data sysfs_nikel_imu_control }:file setattr;
 allow hal_sensors_default sysfs_nikel_imu_data:file { getattr open read };
 allow hal_sensors_default sysfs_nikel_imu_control:file { getattr open read write };
+
+# MTK HWM sensor query during SensorService startup.
+allow hal_sensors_default sensors_device:chr_file ioctl;
+allowxperm hal_sensors_default sensors_device:chr_file ioctl { 0x9106 };
