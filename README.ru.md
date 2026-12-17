@@ -79,7 +79,12 @@ neverallow остаются включены. Для `user` этот парам�
 
 [Initial full build and open gates](docs/los16-build-20261213.md).
 
-Wi-Fi bring-up and runtime validation: [2026-12-13 report](docs/los16-wifi-bringup-20261213.md).
+[Проверка Wi-Fi от 13 декабря](docs/los16-wifi-bringup-20261213.md).
+
+[Проверка точки доступа и microSD](docs/los16-msdc-softap-20261217.md) подтвердила
+раздачу интернета в режимах 2,4 и 5 ГГц. После перезагрузки Android подключил
+карту FAT на 16 ГБ. Проверка файловой системы и выборочное чтение прошли успешно.
+Для сборки нужны исправления ядра и [патч Wi-Fi 0016](patches/los16/0016-nikel-wmt-softap.patch).
 
 На момент аудита 13 декабря в очереди было семь патчей, выбор HAL и Bluetooth transport перенесены в device. См. [аудит](docs/los16-platform-patch-cleanup-20261213.md).
 

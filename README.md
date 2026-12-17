@@ -83,7 +83,10 @@ this command-line override. Runtime mode must still be checked after boot.
 
 Wi-Fi bring-up and runtime validation: [2026-12-13 report](docs/los16-wifi-bringup-20261213.md).
 
-[Removable storage and SoftAP checks](docs/los16-msdc-softap-20261217.md)
+[Hotspot and microSD tests](docs/los16-msdc-softap-20261217.md) confirmed tethering
+with a connected client in both 2.4 GHz and 5 GHz modes. Android mounted a
+16 GB FAT card after reboot and passed the filesystem and sample read checks.
+Use the matching kernel with [Wi-Fi patch 0016](patches/los16/0016-nikel-wmt-softap.patch).
 
 The 13 December audit covered seven patches and device-local HAL selection and Bluetooth transport. See [audit](docs/los16-platform-patch-cleanup-20261213.md).
 

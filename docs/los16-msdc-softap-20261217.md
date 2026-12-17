@@ -11,6 +11,11 @@ restarting Android, sm listed disk 179,128 and public volume 179,129 as mounted.
 The vfat mount was read-write, with an sdcardfs view under /storage. No
 formatting or file write test was performed. Other filesystems remain untested.
 
+On the 16 GB card, vold reported a successful filesystem check at boot.
+A directory listing and a 1 MiB read from an existing file succeeded.
+The kernel log showed no card I/O errors during the check. This was a
+sample read. Write access and full card integrity were not tested.
+
 ## Tethering
 
 The previous hostapd attempted nl80211 setup on wlan0. The gen3 WMT driver
