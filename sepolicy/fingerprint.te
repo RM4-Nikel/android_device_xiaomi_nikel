@@ -17,3 +17,5 @@ binder_call(hal_fingerprint_default, fingerprintd)
 
 # Goodix returns asynchronous events to the binderized Pie HAL.
 allow fingerprintd hal_fingerprint_default:binder call;
+# The HIDL bridge checks directory writability before using the companion.
+allow hal_fingerprint_default fingerprintd_data_file:dir write;
