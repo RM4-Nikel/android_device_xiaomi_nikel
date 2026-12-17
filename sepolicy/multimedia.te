@@ -16,3 +16,6 @@ binder_use(hal_camera_default)
 allow hal_camera_default sensorservice_service:service_manager find;
 allow hal_camera_default system_server:binder call;
 allow hal_camera_default hal_graphics_mapper_hwservice:hwservice_manager find;
+type sysfs_nikel_camera_mode, fs_type, sysfs_type;
+allow hal_camera_default sysfs_nikel_camera_mode:file { getattr open read };
+allow { hal_camera_default mtk_daemon } sysfs_nikel_dev_info:file { getattr open read };

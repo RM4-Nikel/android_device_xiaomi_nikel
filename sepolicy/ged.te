@@ -1,7 +1,7 @@
 # The stock graphics stack opens /proc/ged read-only and issues vendor ioctls.
 type proc_nikel_ged, fs_type, proc_type;
 allow { hal_graphics_composer_default hal_graphics_allocator_default } proc_nikel_ged:file { getattr open read ioctl };
-allowxperm hal_graphics_composer_default proc_nikel_ged:file ioctl { 0x6701 0x6764 0x6765 0x6766 0x6769 };
+allowxperm hal_graphics_composer_default proc_nikel_ged:file ioctl { 0x6700 0x6701 0x6764 0x6765 0x6766 0x6769 };
 allowxperm hal_graphics_allocator_default proc_nikel_ged:file ioctl { 0x6764 0x6765 };
 
 # GED metadata queries seen in the Nikel Pie graphics and media clients.
@@ -18,4 +18,6 @@ allowxperm surfaceflinger proc_nikel_ged:file ioctl { 0x6700 };
 type proc_nikel_cmdq, fs_type, proc_type;
 allow { mediacodec hal_graphics_composer_default } proc_nikel_cmdq:file { getattr open read };
 allow hal_graphics_composer_default proc_nikel_cmdq:file ioctl;
-allowxperm hal_graphics_composer_default proc_nikel_cmdq:file ioctl { 0x7805 };
+allowxperm hal_graphics_composer_default proc_nikel_cmdq:file ioctl { 0x7805 0x780b };
+allow mediacodec proc_nikel_cmdq:file ioctl;
+allowxperm mediacodec proc_nikel_cmdq:file ioctl { 0x780b };
