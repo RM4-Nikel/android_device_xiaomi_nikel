@@ -1,6 +1,6 @@
 # LineageOS 16 platform patches
 
-Apply only the fifteen top-level patches with `git am` in the indicated checkout. Already patched local test repositories need no reapplication. The archived CM13 queue outside this directory is not the LOS16 queue.
+Apply only the sixteen top-level patches with `git am` in the indicated checkout. Already patched local test repositories need no reapplication. The archived CM13 queue outside this directory is not the LOS16 queue.
 
 | Patch | Checkout | Why retained |
 | --- | --- | --- |
@@ -19,10 +19,11 @@ Apply only the fifteen top-level patches with `git am` in the indicated checkout
 | 0013 Snap preview | frameworks/native | Route mirrored and 16:9 Snap YV12 previews on Nikel through GLES. Protected layers and Gallery overlays remain eligible for hardware composition. |
 | 0014 Nikel AVC on SHIFT | frameworks/av | Select fd index 1 for the tested three-fd, 48-int gralloc handle. Keep legacy handles unchanged. |
 | 0015 MTK decoder spares | frameworks/av | Start AVC, HEVC and VP9 with two spare buffers on Nikel. Preserve both minima and the remaining retries. |
+| 0016 WMT SoftAP | hardware/interfaces | Use the registered ap0 interface for Nikel tethering. Keep station mode on wlan0. |
 
 See [idle drain measurements and test plan](../../docs/los16-idle-20261216.md).
 
-Removed from the active platform delta: build copy override extension (2 patches), SurfaceFlinger/HWC diagnostics (3), shared Bluetooth H4 edits (2). Source HAL selection is now device-local; Bluetooth transport is built under `mtk/bluetooth/impl`. Platform hardware/interfaces and build/make are restored to their pre-Nikel content. SF10 ms, app default 1 ms, three framebuffer buffers and HWUI settings are retained.
+Removed from the active platform delta: build copy override extension (2 patches), SurfaceFlinger/HWC diagnostics (3), shared Bluetooth H4 edits (2). Source HAL selection is now device-local; Bluetooth transport is built under `mtk/bluetooth/impl`. Only the Nikel SoftAP patch remains in hardware/interfaces. The build/make checkout has no Nikel changes. SF10 ms, app default 1 ms, three framebuffer buffers and HWUI settings are retained.
 
 All 19 original patch files remain in Git history at device revision `38cdf1f` and in the private workspace backup `lineage16-planning/platform-patch-cleanup/original-patches`. This reduces platform changes as well as consolidating follow-up fixes; consolidation alone is not presented as removing compatibility requirements.
 
