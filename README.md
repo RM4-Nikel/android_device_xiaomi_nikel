@@ -18,6 +18,9 @@ passthrough loader. A fresh ZIP with direct composer selection still needs testi
 
 [Settings launch test](docs/los16-statusbar-20261217.md) confirmed that the status bar returns to hardware composition after the animation.
 
+[GED and DVFS measurements](docs/los16-ged-dvfs-20261217.md) show the corrected GPU frequency limits.
+The [Power HAL test](docs/los16-power-interaction-20261217.md) measured fewer late frames while scrolling Settings. Window transitions showed no consistent improvement.
+
 ## GPS, FM radio and wired audio
 
 On 16 December 2026 the Nikel test phone completed verified SUPL 2.0 sessions.
