@@ -95,3 +95,5 @@ genfscon sysfs /devices/virtual/misc/m_step_c_misc/step_cactive u:object_r:sysfs
 genfscon sysfs /devices/virtual/misc/m_step_c_misc/step_cbatch u:object_r:sysfs_nikel_sensor_setup:s0
 genfscon sysfs /devices/virtual/misc/m_step_c_misc/step_cdelay u:object_r:sysfs_nikel_sensor_setup:s0
 genfscon sysfs /devices/virtual/misc/m_step_c_misc/step_cflush u:object_r:sysfs_nikel_sensor_setup:s0
+genfscon sysfs /bus/platform/drivers/msensor/op_mode u:object_r:sysfs_nikel_sensor_setup:s0
+genfscon sysfs /bus/platform/drivers/msensor/rawdata u:object_r:sysfs_nikel_sensor_setup:s0
