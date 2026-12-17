@@ -20,6 +20,9 @@ allowxperm hal_sensors_default sensors_device:chr_file ioctl { 0x9106 };
 
 # Only the five built-in drivers opt in to a dedicated evdev node.
 type nikel_sensor_input, dev_type;
-allow hal_sensors_default input_device:dir search;
 allow hal_sensors_default nikel_sensor_input:chr_file { getattr open read ioctl };
 allowxperm hal_sensors_default nikel_sensor_input:chr_file ioctl { 0x4540-0x4542 };
+
+# Init only adjusts ownership and mode for these optional driver attributes.
+type sysfs_nikel_sensor_setup, fs_type, sysfs_type;
+allow init sysfs_nikel_sensor_setup:file setattr;

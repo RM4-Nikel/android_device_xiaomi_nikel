@@ -67,3 +67,31 @@ genfscon sysfs /devices/virtual/gpsdrv/gps/status u:object_r:sysfs_nikel_gps_sta
 genfscon sysfs /kernel/ccci/lk_md u:object_r:sysfs_nikel_ccci_status:s0
 genfscon sysfs /kernel/ccci/kcfg_setting u:object_r:sysfs_nikel_ccci_status:s0
 genfscon sysfs /bus/platform/drivers/gsensor/acc_event_mode u:object_r:sysfs_nikel_imu_control:s0
+
+# Remaining exact chown/chmod targets from init.mt6797.sensors.rc.
+genfscon sysfs /bus/platform/drivers/gsensor/bmi_value u:object_r:sysfs_nikel_sensor_setup:s0
+genfscon sysfs /bus/platform/drivers/gsensor/delay u:object_r:sysfs_nikel_sensor_setup:s0
+genfscon sysfs /bus/platform/drivers/gsensor/fifo_bytecount u:object_r:sysfs_nikel_sensor_setup:s0
+genfscon sysfs /bus/platform/drivers/gsensor/fifo_data_frame u:object_r:sysfs_nikel_sensor_setup:s0
+genfscon sysfs /bus/platform/drivers/gsensor/fifo_flush u:object_r:sysfs_nikel_sensor_setup:s0
+genfscon sysfs /bus/platform/drivers/gsensor/sensordata u:object_r:sysfs_nikel_sensor_setup:s0
+genfscon sysfs /bus/platform/drivers/gyroscope/rawdata u:object_r:sysfs_nikel_sensor_setup:s0
+genfscon sysfs /bus/platform/drivers/gyroscope/sensordata u:object_r:sysfs_nikel_sensor_setup:s0
+genfscon sysfs /devices/virtual/misc/m_acc_misc/accbatch u:object_r:sysfs_nikel_sensor_setup:s0
+genfscon sysfs /devices/virtual/misc/m_acc_misc/accdelay u:object_r:sysfs_nikel_sensor_setup:s0
+genfscon sysfs /devices/virtual/misc/m_acc_misc/accflush u:object_r:sysfs_nikel_sensor_setup:s0
+genfscon sysfs /devices/virtual/misc/m_alsps_misc/alsbatch u:object_r:sysfs_nikel_sensor_setup:s0
+genfscon sysfs /devices/virtual/misc/m_alsps_misc/alsflush u:object_r:sysfs_nikel_sensor_setup:s0
+genfscon sysfs /devices/virtual/misc/m_alsps_misc/psbatch u:object_r:sysfs_nikel_sensor_setup:s0
+genfscon sysfs /devices/virtual/misc/m_alsps_misc/psflush u:object_r:sysfs_nikel_sensor_setup:s0
+genfscon sysfs /devices/virtual/misc/m_gyro_misc/gyrobatch u:object_r:sysfs_nikel_sensor_setup:s0
+genfscon sysfs /devices/virtual/misc/m_gyro_misc/gyrodelay u:object_r:sysfs_nikel_sensor_setup:s0
+genfscon sysfs /devices/virtual/misc/m_gyro_misc/gyroflush u:object_r:sysfs_nikel_sensor_setup:s0
+genfscon sysfs /devices/virtual/misc/m_mag_misc/magbatch u:object_r:sysfs_nikel_sensor_setup:s0
+genfscon sysfs /devices/virtual/misc/m_mag_misc/magflush u:object_r:sysfs_nikel_sensor_setup:s0
+genfscon sysfs /devices/virtual/misc/m_mag_misc/magobatch u:object_r:sysfs_nikel_sensor_setup:s0
+genfscon sysfs /devices/virtual/misc/m_mag_misc/magoflush u:object_r:sysfs_nikel_sensor_setup:s0
+genfscon sysfs /devices/virtual/misc/m_step_c_misc/step_cactive u:object_r:sysfs_nikel_sensor_setup:s0
+genfscon sysfs /devices/virtual/misc/m_step_c_misc/step_cbatch u:object_r:sysfs_nikel_sensor_setup:s0
+genfscon sysfs /devices/virtual/misc/m_step_c_misc/step_cdelay u:object_r:sysfs_nikel_sensor_setup:s0
+genfscon sysfs /devices/virtual/misc/m_step_c_misc/step_cflush u:object_r:sysfs_nikel_sensor_setup:s0
