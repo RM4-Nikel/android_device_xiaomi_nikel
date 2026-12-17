@@ -13,3 +13,9 @@ allowxperm nikel_ged_readers proc_nikel_ged:file ioctl { 0x6765 };
 # Listen for display events from the kernel.
 allow hal_graphics_composer_default self:netlink_kobject_uevent_socket { create bind setopt read };
 vndbinder_use(hal_graphics_composer_default)
+
+allowxperm surfaceflinger proc_nikel_ged:file ioctl { 0x6700 };
+type proc_nikel_cmdq, fs_type, proc_type;
+allow { mediacodec hal_graphics_composer_default } proc_nikel_cmdq:file { getattr open read };
+allow hal_graphics_composer_default proc_nikel_cmdq:file ioctl;
+allowxperm hal_graphics_composer_default proc_nikel_cmdq:file ioctl { 0x7805 };

@@ -39,3 +39,6 @@ genfscon proc /driver/thermal/mdm_mdinfoex_thre u:object_r:proc_nikel_thermal_st
 genfscon sysfs /devices/virtual/BOOT/BOOT/boot/boot_mode u:object_r:sysfs_nikel_boot_mode:s0
 genfscon sysfs /bus/platform/drivers/dev_info/dev_info u:object_r:sysfs_nikel_dev_info:s0
 genfscon proc /m4u u:object_r:proc_nikel_m4u:s0
+genfscon sysfs /devices/virtual/misc/hwmsensor/hwmsensordevnum u:object_r:sysfs_nikel_imu_data:s0
+genfscon sysfs /devices/soc/11270000.usb3/musb-hdrc/gadget/lun0/file u:object_r:sysfs_android_usb:s0
+genfscon proc /mtk_cmdq u:object_r:proc_nikel_cmdq:s0
