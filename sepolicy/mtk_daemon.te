@@ -91,3 +91,9 @@ allow hal_audio_default sysfs_nikel_ccci_version:file { getattr open read };
 type sysfs_nikel_ccci_boot, fs_type, sysfs_type;
 allow init sysfs_nikel_ccci_boot:file setattr;
 allow mtk_daemon sysfs_nikel_ccci_boot:file { getattr open read write };
+
+# WMT enumerates firmware names. Retain system directory traversal and
+# leave the individual firmware files under their existing labels.
+type nikel_firmware_dir, file_type;
+allow domain nikel_firmware_dir:dir { search getattr };
+allow mtk_daemon nikel_firmware_dir:dir { read open };
