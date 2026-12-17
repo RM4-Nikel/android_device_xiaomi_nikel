@@ -16,6 +16,8 @@ graphics stack. See the [platform patches](patches/los16/README.md) and
 [phone test report](docs/los16-hwc2-media-20261216.md). The phone used the
 passthrough loader. A fresh ZIP with direct composer selection still needs testing.
 
+[Settings launch test](docs/los16-statusbar-20261217.md) confirmed that the status bar returns to hardware composition after the animation.
+
 ## GPS, FM radio and wired audio
 
 On 16 December 2026 the Nikel test phone completed verified SUPL 2.0 sessions.
