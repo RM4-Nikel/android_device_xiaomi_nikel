@@ -1,0 +1,14 @@
+# The stock graphics stack opens /proc/ged read-only and issues vendor ioctls.
+type proc_nikel_ged, fs_type, proc_type;
+allow { hal_graphics_composer_default hal_graphics_allocator_default } proc_nikel_ged:file { getattr open read ioctl };
+allowxperm hal_graphics_composer_default proc_nikel_ged:file ioctl { 0x6701 0x6769 };
+allowxperm hal_graphics_allocator_default proc_nikel_ged:file ioctl { 0x6764 };
+
+# GED metadata queries seen in the Nikel Pie graphics and media clients.
+define(`nikel_ged_readers', `{ bootanim surfaceflinger system_server cameraserver
+    hal_camera_default mediacodec mediaserver platform_app priv_app system_app }')
+allow nikel_ged_readers proc_nikel_ged:file { getattr open read ioctl };
+allowxperm nikel_ged_readers proc_nikel_ged:file ioctl { 0x6765 };
+
+# Listen for display events from the kernel.
+allow hal_graphics_composer_default self:netlink_kobject_uevent_socket { create bind setopt read };

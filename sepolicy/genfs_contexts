@@ -17,3 +17,5 @@ genfscon sysfs /bus/platform/drivers/gyroscope/gyro_op_mode u:object_r:sysfs_nik
 genfscon sysfs /bus/platform/drivers/gyroscope/gyro_odr u:object_r:sysfs_nikel_imu_control:s0
 genfscon sysfs /devices/virtual/misc/m_acc_misc/accactive u:object_r:sysfs_nikel_imu_control:s0
 genfscon sysfs /devices/virtual/misc/m_gyro_misc/gyroactive u:object_r:sysfs_nikel_imu_control:s0
+
+genfscon proc /ged u:object_r:proc_nikel_ged:s0
