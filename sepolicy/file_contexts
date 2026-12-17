@@ -105,3 +105,4 @@
 /nvcfg/camera/nv_version_main u:object_r:nikel_camera_version_file:s0
 /nvdata/APCFG/APRDCL/FILE_VER u:object_r:nikel_nvram_version_file:s0
 /nvdata/media/Audio_(Buffer_DC_Calibration|Hd_Record)_Param u:object_r:nikel_audio_record_file:s0
+/nvdata/media/Audio_Hd_Record_Scene_Table u:object_r:nikel_audio_record_file:s0
