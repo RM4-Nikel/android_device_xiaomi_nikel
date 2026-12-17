@@ -249,6 +249,8 @@ wifi_error wifi_initialize(wifi_handle *handle)
 
 static bool is_wifi_interface(const char *name)
 {
+    // WMT creates this netdev when switching from STA/P2P to SoftAP.
+    if (strcmp(name, "ap0") == 0) return true;
     if (strncmp(name, "wlan", 4) != 0 && strncmp(name, "p2p", 3) != 0) {
         /* Not a wifi interface; ignore it */
         return false;
