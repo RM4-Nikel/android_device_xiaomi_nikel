@@ -57,3 +57,13 @@ set_prop(rild, mtk_modem_prop)
 
 type proc_nikel_thermal_status, fs_type, proc_type;
 allow mtk_daemon proc_nikel_thermal_status:file { getattr open read };
+
+# Pie linker parse_LD_SHIM_LIBS resolves /system/bin/mtk_agpsd at startup.
+# Only metadata is required for realpath on the existing system image.
+allow {
+    bootanim bootstat cameraserver dex2oat fsck hal_bluetooth_default
+    hal_keymaster_default hwservicemanager idmap lmkd logd mediadrmserver
+    mediaextractor mediametrics mediaserver netd profman rild sdcardd
+    servicemanager sgdisk shell tzdatacheck vdc vndservicemanager
+    vold vold_prepare_subdirs zygote
+} mtk_daemon_exec:file getattr;
