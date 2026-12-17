@@ -9,3 +9,6 @@
 
 # Raw logo metadata for libshowlogo; fs_mgr skips emmc entries when mounting.
 /dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/logo /logo emmc defaults defaults
+
+# Removable microSD on MSDC1. Match the disk uevent, never the eMMC on MSDC0.
+/devices/mtk-msdc.0/11240000.msdc1/mmc_host/mmc1/*/block/mmcblk1 auto auto defaults voldmanaged=sdcard1:auto
