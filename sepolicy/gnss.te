@@ -21,3 +21,4 @@ allow init sysfs_nikel_gps_state:file setattr;
 allow mtk_daemon sysfs_nikel_gps_state:file { getattr open read };
 type nikel_gps_state_file, file_type, data_file_type, core_data_file_type;
 allow mtk_daemon nikel_gps_state_file:file { getattr open read write };
+vndbinder_use(hal_gnss_default)
