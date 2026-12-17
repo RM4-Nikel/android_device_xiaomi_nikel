@@ -16,3 +16,7 @@ typeattribute tee_data_file core_data_file_type;
 type nikel_gatekeeper_record_file, file_type, data_file_type;
 allow hal_gatekeeper_default nikel_gatekeeper_record_file:dir { getattr open read search write add_name remove_name };
 allow hal_gatekeeper_default nikel_gatekeeper_record_file:file { create getattr open read write unlink };
+
+# mcDriverDaemon talks to init's property socket. Property writes still
+# require a separate property_service permission on the target property.
+unix_socket_connect(tee, property, init)
