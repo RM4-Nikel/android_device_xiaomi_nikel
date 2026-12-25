@@ -3,6 +3,14 @@
 Android 9 / MediaTek MT6797. Active branch: `lineage-16.0-test`.
 The known working Android 6 release remains on `cm-13.0`.
 
+## Sensors and SELinux
+
+Use matching kernel and device revisions for the five dedicated sensor
+nodes. Boot tests ran in Permissive. The last audit found 30 remaining
+denial groups. Enforcing is still pending.
+
+[Boot audit](docs/los16-boot-audit-20261217.md) · [Sensor, audio and MTK checks and rollback](docs/los16-sensors-audio-mtk-20261217.md)
+
 ## Hardware revisions
 
 Use the matching [Nikel test kernel](https://github.com/RM4-Nikel/android_kernel_xiaomi_nikel/tree/lineage-16.0-test).

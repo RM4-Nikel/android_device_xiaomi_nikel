@@ -7,9 +7,9 @@ replacement was performed. The backup remains private.
 
 The test image SHA-256 was
 `b8384e7fcf701ab034782cef38448df3a2ecc5fa3da2ff3193b95ea7000773ce`.
-It included additional local audit, sensor and policy work. This digest
-identifies the tested image only. The scoped GitHub changes have not
-been retested together on a clean checkout.
+The audit, sensor and policy changes used in this test are now on the
+test branches. The digest identifies the tested image only. A clean
+build of the merged branches has not been flashed.
 
 ## Results
 
