@@ -3,6 +3,16 @@
 Android 9 / MediaTek MT6797. Active branch: `lineage-16.0-test`.
 The known working Android 6 release remains on `cm-13.0`.
 
+## Hardware revisions
+
+Use the matching [Nikel test kernel](https://github.com/RM4-Nikel/android_kernel_xiaomi_nikel/tree/lineage-16.0-test).
+The latest Boot test confirmed Tianma Phantom display wake and FT5346
+multitouch. Goodix initialized, but enrollment and unlock were skipped.
+Phantom 2, BOE, GT915L, MXT308U and FPC1145 still need device checks.
+Earlier enrollment results below apply to an earlier build.
+
+[Installation and hardware checks](docs/los16-multirev.md)
+
 ## Graphics and camera on 16 December 2026
 
 Nikel runs SHIFT6m HWC2 and Mali r20p0 userspace on the r18p0 kernel driver.
