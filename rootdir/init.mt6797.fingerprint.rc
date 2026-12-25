@@ -3,10 +3,11 @@ on post-fs-data
     mkdir /data/fpsensor 0770 system system
     restorecon_recursive /data/fpc
     restorecon_recursive /data/fpsensor
-    chown system system /sys/bus/platform/devices/soc/soc:fpc_interrupt@0/irq
-    chown system system /sys/bus/platform/devices/soc/soc:fpc_interrupt@0/clk_enable
-    chown system system /sys/bus/platform/devices/soc/soc:fpc_interrupt@0/do_wakeup
-    chown system system /sys/bus/platform/devices/soc/soc:fpc_interrupt@0/wakeup_enable
+    chown system system /sys/devices/soc/soc:fpc_interrupt@0/reset
+    chown system system /sys/devices/soc/soc:fpc_interrupt@0/irq
+    chown system system /sys/devices/soc/soc:fpc_interrupt@0/clk_enable
+    chown system system /sys/devices/soc/soc:fpc_interrupt@0/do_wakeup
+    chown system system /sys/devices/soc/soc:fpc_interrupt@0/wakeup_enable
 
 service goodixfpd /system/bin/goodixfingerprintd
     class main
